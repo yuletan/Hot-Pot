@@ -70,6 +70,7 @@
 - `tests/run_tests.luau` — Pure Luau unit test suite (`14/14 PASS` via `lune run tests/run_tests.luau`).
 - `tools/model_viewer.html` + `tools/README.md` — Interactive Three.js 3D Furniture & Audit Comparison Viewer.
 - `AUDIT_MODEL_PROMPT.md` — Final copy-paste handoff prompt for the external Audit AI.
+- `prompts/ai_prompts/` — 5 self-contained multi-AI 4-LOD (`VL`/`L`/`M`/`H`) 3D production prompts (`AI_01`..`AI_05` + `README.md`) covering 83 individual modular pieces + full Night-Market Street World Map leaving 6 empty player plot pads.
 
 ### B. Shared Modules (`src/shared/` → `ReplicatedStorage.Shared`)
 - `Types/ProfileTypes.luau` — Strict Luau schemas for `PlayerProfile` (v1), `MergeEventPayload`, `OfflineBankSummary`, and `AICohortReport`.
@@ -132,6 +133,7 @@
 
 ## 6. Reverse-Chronological Changelog
 
+- **2026-12-22 (Step 10 — 5-AI Modular 4-LOD Prompt Suite Committed & Pushed):** Authored 5 completely self-contained multi-AI Blender Python (`bpy`) 4-LOD (`VL`/`L`/`M`/`H`) production prompts under `prompts/ai_prompts/` (`AI_01` Architecture/Carpets/Screens/Elevators [22], `AI_02` Separate Tables/Chairs/Counters/Stations [20], `AI_03` Pots/Hero Dishes/Props/Crates/Pads [18], `AI_04` 13 Vehicles + 4 R15 Staff Rigs + 6 Accessories [23], `AI_05` Full Night-Market Street & Rear Logistics World Map leaving 6 empty `48×52` plot pads) with mandatory `1920×1080` side-by-side 4-LOD PNG render specs and JSON manifests; pushed to `origin/main`.
 - **2026-12-22 (Step 9 — Economy Compression, EXP-07, 2-Layer Experiment Isolation & Side-by-Side Comparison Sheets):** Compressed `FoodConfig` (`$15`–`$2,500`) & `SupplierConfig.ValueMult` (`1×`–`120×`) so max buffed bills cap safely in billions (`<< 2^53`); added `EXP-07_SupplyConsumption` (flat `1` vs. room-scaled `1..500K`) + 2-Layer Mutual-Exclusion Router (`L1_Exclusive` ∩ `L2_Orthogonal` = strictly 2 non-conflicting tests/player, all 7 experiments reported cleanly in `CustomField01..03` = 48 combinations); passed **15/15** unit tests & **8/8** audit repros; rendered 4 side-by-side Primary vs. Audit AI Cycles studio sheets (`assets/renders/comparison/comparison_01..04.png`); rebuilt `.rbxl` and pushed to `origin/main`.
 - **2026-12-22 (Step 8 — Post-Audit Remediation & Audit Comparison Integration):** Integrated the Audit AI's 24 comparison `.glb`s (`assets/exports/audit_comparison/`) and `tests/audit_repro.luau`. Fixed every Blocker (B1–B2), Critical (C1–C4), High (1–7), Medium, and 3D model origin/geometry issue. Verified **8/8 `ok`** on `tests/audit_repro.luau`, **14/14 PASS** on `tests/run_tests.luau`, **0 syntax errors**, rebuilt `build/ImperialHotPotTycoon.rbxl`, updated `catalog.json`, and pushed to `origin/main`.
 - **2026-12-22 (Step 7 — Gate C Complete):** Exported Batches 4 & 5, built all 30 strict Luau files, 14/14 Lune tests, Rojo `.rbxl`, 3D Audit Viewer, and `AUDIT_MODEL_PROMPT.md`.
