@@ -1,0 +1,266 @@
+--!strict
+-- Server-Authoritative Lightweight Dining Simulation (TRAP 2 & Zero-Stall AFK Compliant!)
+-- * ZERO server Humanoids or PathfindingService! Runs deterministic table state timers on server
+--   and broadcasts compact DiningVisualEvents so clients smoothly animate CFrame spline walking,
+--   Gold Lantern Express Elevator 0.5s shimmer teleports, and 1-Leader + follower banquet groups.
+-- * 100% Zero-Stall AFK Contract: Tables ALWAYS cook, dine, pay at Level 1 Cashier, and clear automatically.
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local EconomyConfig = require(Shared.Config.EconomyConfig)
+local FoodConfig = require(Shared.Config.FoodConfig)
+local PotConfig = require(Shared.Config.PotConfig)
+local PadConfig = require(Shared.Config.PadConfig)
+local SupplierConfig = require(Shared.Config.SupplierConfig)
+local StaffConfig = require(Shared.Config.StaffConfig)
+local GamepassConfig = require(Shared.Config.GamepassConfig)
+local Remotes = require(Shared.Net.Remotes)
+
+local DataService = require(script.Parent.DataService)
+local ExperimentService = require(script.Parent.ExperimentService)
+local TelemetryAggregator = require(script.Parent.TelemetryAggregator)
+local PlotService = require(script.Parent.PlotService)
+
+export type TableSession = {
+	TableId: string,
+	RoomType: string,
+	Floor: number,
+	Seats: number,
+	State: "Open" | "Dining",
+	TimerSec: number,
+	MealDurationSec: number,
+	CustomerLv: number,
+	DishId: string,
+	PotTier: number,
+	PendingBill: number,
+}
+
+local DiningService = {}
+
+local tablesByUser: { [number]: { [string]: TableSession } } = {}
+local lastCashCollect: { [number]: number } = {}
+local activeBuffMultByUser: { [number]: number } = {} -- Set by PerkActivityService (Bian Lian / Birthday)
+local CASHIER_COLLECT_DISTANCE = 20
+
+local function getFloorForRoom(roomType: string): number
+	if roomType == "Rooftop" or roomType == "Presidential" then
+		return 3
+	elseif roomType == "VIP" or roomType == "Banquet" then
+		return 2
+	end
+	return 1
+end
+
+local function ensureUnlockedTables(profile: any, userId: number): { [string]: TableSession }
+	local tmap = tablesByUser[userId]
+	if not tmap then
+		tmap = {}
+		tablesByUser[userId] = tmap
+	end
+
+	-- Guarantee at least 1 starter table active once Starter Hall opens (or even on fresh plot for smooth onboarding)
+	for _, pad in ipairs(PadConfig.Pads) do
+		if pad.Kind == "Table" and profile.UnlockedPads[pad.Id] and not tmap[pad.Id] then
+			local roomType = pad.RoomType or "Normal"
+			tmap[pad.Id] = {
+				TableId = pad.Id,
+				RoomType = roomType,
+				Floor = getFloorForRoom(roomType),
+				Seats = pad.SeatsAdded or 4,
+				State = "Open",
+				TimerSec = 1.5,
+				MealDurationSec = 10.0,
+				CustomerLv = 1,
+				DishId = "dish_01_napa_cabbage",
+				PotTier = 1,
+				PendingBill = 0,
+			}
+		end
+	end
+	return tmap
+end
+
+function DiningService.SetActiveBuffMultiplier(userId: number, mult: number)
+	activeBuffMultByUser[userId] = math.max(1.0, mult)
+end
+
+function DiningService.GetActiveTables(userId: number): { [string]: TableSession }
+	return tablesByUser[userId] or {}
+end
+
+function DiningService.GetGuestCounts(userId: number): (number, number)
+	local seated = 0
+	local cap = 0
+	for _, t in pairs(tablesByUser[userId] or {}) do
+		cap += t.Seats
+		if t.State == "Dining" then
+			seated += t.Seats
+		end
+	end
+	return seated, cap
+end
+
+function DiningService.TickPlayer(player: Player, dt: number)
+	local profile = DataService.GetProfile(player.UserId)
+	local plot = PlotService.GetPlotForUser(player.UserId)
+	if not profile or not plot then
+		return
+	end
+
+	local tmap = ensureUnlockedTables(profile, player.UserId)
+	local highestChefLv = StaffConfig.GetHighestRoleTier(profile.Staff.Cook)
+	local highestServerLv = StaffConfig.GetHighestRoleTier(profile.Staff.Server)
+	local highestPerformerLv = StaffConfig.GetHighestRoleTier(profile.Staff.Performer)
+	local serverSpeed = StaffConfig.GetServerSpeedMultiplier(highestServerLv)
+	local supplierMult = SupplierConfig.GetFleetValueMultiplier(profile.Suppliers)
+
+	local gpMult = 1.0
+	if profile.GamepassesOwned["Cash2x"] then
+		gpMult *= GamepassConfig.CASH_2X_MULT
+	end
+	if profile.GamepassesOwned["VIP"] then
+		gpMult *= GamepassConfig.VIP_CASH_MULT
+	end
+	local roomBuffMult = (activeBuffMultByUser[player.UserId] or 1.0)
+		* StaffConfig.GetPerformerTipBonus(highestPerformerLv)
+		* gpMult
+
+	local minLv, maxLv = PadConfig.GetCustomerLevelRange(profile.UnlockedPads)
+	local kitchenStalled = profile.SuppliesInKitchen < EconomyConfig.SUPPLY_COST_PER_SERVING
+	TelemetryAggregator.TickSession(player.UserId, dt, kitchenStalled)
+
+	local visualEv = Remotes.GetEvent(Remotes.Events.DiningVisualEvent)
+	local popupEv = Remotes.GetEvent(Remotes.Events.FloatingCashPopup)
+	local anyChanged = false
+
+	for _, tbl in pairs(tmap) do
+		tbl.TimerSec -= dt * serverSpeed
+
+		if tbl.State == "Open" and tbl.TimerSec <= 0 then
+			-- Kitchen requires supplies to cook and serve (GDD §3A)
+			if profile.SuppliesInKitchen >= EconomyConfig.SUPPLY_COST_PER_SERVING then
+				profile.SuppliesInKitchen -= EconomyConfig.SUPPLY_COST_PER_SERVING
+
+				-- Seat a new party weighted to unlocked zone & room prestige
+				local roomFloorMin = if tbl.Floor == 3 then math.max(minLv, 31) elseif tbl.Floor == 2 then math.max(minLv, 16) elseif tbl.RoomType == "Booth" then math.max(minLv, 6) else minLv
+				local custLv = math.random(math.min(roomFloorMin, maxLv), maxLv)
+				local dish = FoodConfig.RollDishForCustomer(highestChefLv, custLv)
+				local pot = PotConfig.RollPotForCustomer(custLv)
+
+				-- Update Food Mastery & Discovered Pots (both active and AFK advance 5-Star Mastery!)
+				local servings = (profile.FoodMastery[dish.Id] or 0) + 1
+				profile.FoodMastery[dish.Id] = servings
+				profile.DiscoveredPots[pot.Tier] = true
+				local _, masteryMult = EconomyConfig.GetMasteryState(servings)
+
+				local bill = EconomyConfig.ComputeTablePayout({
+					BaseDishValue = dish.BaseValue,
+					MasteryMult = masteryMult,
+					PotRarityMult = pot.Multiplier,
+					SupplierTierMult = supplierMult,
+					RoomType = tbl.RoomType,
+					CustomerLv = custLv,
+					ActiveBuffs = roomBuffMult,
+				})
+
+				tbl.State = "Dining"
+				tbl.CustomerLv = custLv
+				tbl.DishId = dish.Id
+				tbl.PotTier = pot.Tier
+				tbl.PendingBill = bill
+				tbl.MealDurationSec = 9.0
+				tbl.TimerSec = tbl.MealDurationSec
+				anyChanged = true
+
+				-- Notify clients to animate party entry (and Leader + Followers for Banquet tables!)
+				visualEv:FireAllClients({
+					Action = "SeatParty",
+					PlotIndex = plot.PlotIndex,
+					TableId = tbl.TableId,
+					Floor = tbl.Floor,
+					Seats = tbl.Seats,
+					IsBanquetGroup = tbl.Seats >= 8,
+					PotModel = pot.ModelName,
+					DishId = dish.Id,
+					CustomerLv = custLv,
+				})
+			else
+				-- Retry quickly once supplies arrive (never soft-locks)
+				tbl.TimerSec = 1.0
+			end
+		elseif tbl.State == "Dining" and tbl.TimerSec <= 0 then
+			-- Meal complete! Upper-floor guests ride Gold Lantern Express Elevator -> pay at Unified Level 1 Cashier!
+			local bill = tbl.PendingBill
+			tbl.State = "Open"
+			tbl.PendingBill = 0
+			tbl.TimerSec = 2.0
+
+			-- Update rolling Cash/min estimate for Offline Bank accuracy
+			local instantPerMin = bill * (60 / math.max(4, tbl.MealDurationSec))
+			profile.RollingCashPerMin = profile.RollingCashPerMin * 0.85 + instantPerMin * 0.15
+
+			-- Auto-Collect Gamepass deposits straight to Cash; otherwise stacks onto Level 1 Cashier Collect Pad
+			if profile.GamepassesOwned["AutoCollect"] then
+				profile.Cash += bill
+			else
+				profile.PendingCashAtCashier += bill
+			end
+			anyChanged = true
+
+			visualEv:FireAllClients({
+				Action = "CheckoutViaCashier",
+				PlotIndex = plot.PlotIndex,
+				TableId = tbl.TableId,
+				FromFloor = tbl.Floor,
+				UsedExpressElevator = tbl.Floor > 1,
+				Bill = bill,
+			})
+			popupEv:FireClient(player, {
+				Amount = bill,
+				WorldPos = plot.CashierPos + Vector3.new(0, 3.5, 0),
+				Label = "+" .. EconomyConfig.FormatCash(bill),
+			})
+		end
+	end
+
+	if anyChanged then
+		DataService.SyncProfile(player)
+	end
+end
+
+function DiningService.Init()
+	-- Unified Level 1 Cashier Collect Cash Pad Remote (100% server-authoritative distance + debounce)
+	Remotes.GetEvent(Remotes.Events.RequestCollectCash).OnServerEvent:Connect(function(player: Player)
+		local profile = DataService.GetProfile(player.UserId)
+		local plot = PlotService.GetPlotForUser(player.UserId)
+		if not profile or not plot or profile.PendingCashAtCashier <= 0 then
+			return
+		end
+		local now = os.clock()
+		if (now - (lastCashCollect[player.UserId] or 0)) < 0.25 then
+			return
+		end
+
+		local char = player.Character
+		local root = if char then char:FindFirstChild("HumanoidRootPart") :: BasePart? else nil
+		if root and (root.Position - plot.CashierPos).Magnitude > CASHIER_COLLECT_DISTANCE then
+			return
+		end
+
+		lastCashCollect[player.UserId] = now
+		local collected = profile.PendingCashAtCashier
+		profile.PendingCashAtCashier = 0
+		profile.Cash += collected
+		ExperimentService.LogCashEconomy(player, profile, Enum.AnalyticsEconomyFlowType.Source, collected, profile.Cash, "CashierCollect", "Level1Cashier")
+		DataService.SyncProfile(player)
+	end)
+end
+
+function DiningService.CleanupPlayer(userId: number)
+	tablesByUser[userId] = nil
+	lastCashCollect[userId] = nil
+	activeBuffMultByUser[userId] = nil
+end
+
+return DiningService

@@ -1,0 +1,240 @@
+--!strict
+-- 100% Optional Active Hot Pot Perks, Manager Passive AFK Harvest & Bian Lian Stage Show
+-- Zero-Stall AFK Contract: Ignoring any perk prompt NEVER slows down table cooking or payouts!
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local EconomyConfig = require(Shared.Config.EconomyConfig)
+local ExperimentConfig = require(Shared.Config.ExperimentConfig)
+local StaffConfig = require(Shared.Config.StaffConfig)
+local Remotes = require(Shared.Net.Remotes)
+
+local DataService = require(script.Parent.DataService)
+local ExperimentService = require(script.Parent.ExperimentService)
+local PlotService = require(script.Parent.PlotService)
+local DiningService = require(script.Parent.DiningService)
+
+type ActivePerk = {
+	PerkId: string,
+	PerkType: string,
+	TableId: string,
+	TipBonusMult: number, -- +50% to +200% instant tip burst
+	ExpiresAt: number,
+}
+
+type PlayerPerkState = {
+	NextSpawnTime: number,
+	ActivePerks: { [string]: ActivePerk },
+	BianLianCooldownUntil: number,
+	BianLianActiveUntil: number,
+	BirthdayActiveUntil: number,
+	LastNoodleQTE: number,
+	LastSauceMix: number,
+	SeqCounter: number,
+}
+
+local PerkActivityService = {}
+
+local stateByUser: { [number]: PlayerPerkState } = {}
+
+local PERK_POOL = {
+	{ Type = "FoamSkim", Mult = 0.60 },
+	{ Type = "BrothRefill", Mult = 0.85 },
+	{ Type = "BoilOverSave", Mult = 1.25 },
+	{ Type = "CompanionBear", Mult = 1.50 },
+	{ Type = "BirthdaySwarm", Mult = 2.00 }, -- Also activates 1.5x Viral Hype room buff!
+}
+
+local function getState(userId: number): PlayerPerkState
+	local s = stateByUser[userId]
+	if not s then
+		s = {
+			NextSpawnTime = os.clock() + 18,
+			ActivePerks = {},
+			BianLianCooldownUntil = 0,
+			BianLianActiveUntil = 0,
+			BirthdayActiveUntil = 0,
+			LastNoodleQTE = 0,
+			LastSauceMix = 0,
+			SeqCounter = 0,
+		}
+		stateByUser[userId] = s
+	end
+	return s
+end
+
+local function refreshRoomBuff(userId: number, s: PlayerPerkState)
+	local now = os.clock()
+	local mult = 1.0
+	if now < s.BianLianActiveUntil then
+		mult *= EconomyConfig.BIAN_LIAN_TIP_MULT
+	end
+	if now < s.BirthdayActiveUntil then
+		mult *= EconomyConfig.BIRTHDAY_SWARM_MULT
+	end
+	DiningService.SetActiveBuffMultiplier(userId, mult)
+end
+
+function PerkActivityService.TickPlayer(player: Player, _dt: number)
+	local profile = DataService.GetProfile(player.UserId)
+	local plot = PlotService.GetPlotForUser(player.UserId)
+	if not profile or not plot then
+		return
+	end
+
+	local s = getState(player.UserId)
+	local now = os.clock()
+	refreshRoomBuff(player.UserId, s)
+
+	-- Expire old optional prompts & let Managers (Lv 2+) passively harvest 15%-60% while AFK!
+	local highestManager = StaffConfig.GetHighestRoleTier(profile.Staff.Manager)
+	local passiveRate = StaffConfig.GetManagerPassiveHarvestRate(highestManager)
+
+	for perkId, perk in pairs(s.ActivePerks) do
+		if now >= perk.ExpiresAt then
+			s.ActivePerks[perkId] = nil
+			if passiveRate > 0 then
+				local passiveTip = math.max(5, math.floor(math.max(20, profile.RollingCashPerMin * 0.15) * perk.TipBonusMult * passiveRate))
+				profile.Cash += passiveTip
+				DataService.SyncProfile(player)
+			end
+		end
+	end
+
+	-- Spawn new optional table perk prompt on EXP-04 cadence (45s vs 30s)
+	if now >= s.NextSpawnTime then
+		local interval = ExperimentConfig.GetPerkIntervalSec(profile.Experiments)
+		s.NextSpawnTime = now + interval
+
+		local tables = DiningService.GetActiveTables(player.UserId)
+		local diningTables = {}
+		for _, t in pairs(tables) do
+			if t.State == "Dining" then
+				table.insert(diningTables, t)
+			end
+		end
+		if #diningTables > 0 then
+			local pickedTable = diningTables[math.random(1, #diningTables)]
+			local pickedPerk = PERK_POOL[math.random(1, #PERK_POOL)]
+			s.SeqCounter += 1
+			local perkId = string.format("perk_%d_%d", player.UserId, s.SeqCounter)
+			local entry: ActivePerk = {
+				PerkId = perkId,
+				PerkType = pickedPerk.Type,
+				TableId = pickedTable.TableId,
+				TipBonusMult = pickedPerk.Mult,
+				ExpiresAt = now + 18,
+			}
+			s.ActivePerks[perkId] = entry
+			Remotes.GetEvent(Remotes.Events.TablePerkSpawned):FireClient(player, entry)
+		end
+	end
+end
+
+function PerkActivityService.Init()
+	-- 1. Optional Table Perk Trigger (Foam Skim, Broth Refill, Boil-Over Save, Bear Plushie, Birthday Swarm)
+	Remotes.GetEvent(Remotes.Events.RequestTriggerTablePerk).OnServerEvent:Connect(function(player: Player, perkId: any)
+		if type(perkId) ~= "string" then
+			return
+		end
+		local profile = DataService.GetProfile(player.UserId)
+		local plot = PlotService.GetPlotForUser(player.UserId)
+		if not profile or not plot then
+			return
+		end
+		local s = getState(player.UserId)
+		local perk = s.ActivePerks[perkId]
+		if not perk or os.clock() >= perk.ExpiresAt then
+			return
+		end
+		s.ActivePerks[perkId] = nil
+
+		local tipAmount = math.max(15, math.floor(math.max(30, profile.RollingCashPerMin * 0.25) * perk.TipBonusMult))
+		profile.Cash += tipAmount
+		profile.StarXP += 10
+		profile.StarRating = math.min(5.0, math.floor((3.0 + math.min(2.0, profile.StarXP / 1000)) * 10 + 0.5) / 10)
+
+		if perk.PerkType == "BirthdaySwarm" then
+			s.BirthdayActiveUntil = os.clock() + 20
+			refreshRoomBuff(player.UserId, s)
+		end
+
+		ExperimentService.LogCustomMetric(player, profile, "TablePerk_" .. perk.PerkType, 1)
+		Remotes.GetEvent(Remotes.Events.FloatingCashPopup):FireClient(player, {
+			Amount = tipAmount,
+			WorldPos = plot.CashierPos + Vector3.new(0, 5, 0),
+			Label = string.format("%s +%s!", perk.PerkType, EconomyConfig.FormatCash(tipAmount)),
+		})
+		DataService.SyncProfile(player)
+	end)
+
+	-- 2. Bian Lian Stage Show (90s server-authoritative cooldown -> +200% Hype, +50% room tips for 25s)
+	Remotes.GetEvent(Remotes.Events.RequestStartBianLian).OnServerEvent:Connect(function(player: Player)
+		local profile = DataService.GetProfile(player.UserId)
+		local plot = PlotService.GetPlotForUser(player.UserId)
+		if not profile or not plot then
+			return
+		end
+		if not profile.UnlockedPads["z1b_bian_lian_stage"] then
+			return
+		end
+		local s = getState(player.UserId)
+		local now = os.clock()
+		if now < s.BianLianCooldownUntil then
+			return
+		end
+
+		s.BianLianActiveUntil = now + EconomyConfig.BIAN_LIAN_DURATION_SEC
+		s.BianLianCooldownUntil = now + EconomyConfig.BIAN_LIAN_COOLDOWN_SEC
+		refreshRoomBuff(player.UserId, s)
+
+		ExperimentService.LogCustomMetric(player, profile, "BianLianShowStarted", 1)
+		Remotes.GetEvent(Remotes.Events.BianLianState):FireAllClients({
+			PlotIndex = plot.PlotIndex,
+			OwnerUserId = player.UserId,
+			ActiveDurationSec = EconomyConfig.BIAN_LIAN_DURATION_SEC,
+			CooldownSec = EconomyConfig.BIAN_LIAN_COOLDOWN_SEC,
+		})
+	end)
+
+	-- 3. Noodle Dance QTE & DIY Sauce Mixing Optional Tip Bursts
+	Remotes.GetEvent(Remotes.Events.RequestCompleteNoodleQTE).OnServerEvent:Connect(function(player: Player, accuracy: any)
+		local profile = DataService.GetProfile(player.UserId)
+		if not profile or type(accuracy) ~= "number" then
+			return
+		end
+		local s = getState(player.UserId)
+		local now = os.clock()
+		if (now - s.LastNoodleQTE) < 12 then
+			return
+		end
+		s.LastNoodleQTE = now
+		local clamped = math.clamp(accuracy, 0, 1)
+		local bonus = math.max(20, math.floor(profile.RollingCashPerMin * 0.20 * (0.5 + clamped)))
+		profile.Cash += bonus
+		DataService.SyncProfile(player)
+	end)
+
+	Remotes.GetEvent(Remotes.Events.RequestMixSauceBar).OnServerEvent:Connect(function(player: Player)
+		local profile = DataService.GetProfile(player.UserId)
+		if not profile or not profile.UnlockedPads["z1b_diy_sauce_bar"] then
+			return
+		end
+		local s = getState(player.UserId)
+		local now = os.clock()
+		if (now - s.LastSauceMix) < 15 then
+			return
+		end
+		s.LastSauceMix = now
+		local bonus = math.max(25, math.floor(profile.RollingCashPerMin * 0.18))
+		profile.Cash += bonus
+		DataService.SyncProfile(player)
+	end)
+end
+
+function PerkActivityService.CleanupPlayer(userId: number)
+	stateByUser[userId] = nil
+end
+
+return PerkActivityService

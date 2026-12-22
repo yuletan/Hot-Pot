@@ -1,0 +1,306 @@
+--!strict
+-- Imperial Hot Pot Tycoon (v1.0) — Pure Luau Unit Test Suite (Runs via Lune: `lune run tests/run_tests.luau`)
+-- Verifies Economy, 13-Tier 10x Suppliers, 10-Tier Staff, 31-Dish Food Index (>=3/ChefLv),
+-- 5 Hot Pot Vessels, 5->1 Cascading Auto-Merge, 4 Budget Gamepasses, Pad Prerequisite DAG,
+-- and 6-Experiment Deterministic Salted A/B Bucketing.
+
+local EconomyConfig = require("../src/shared/Config/EconomyConfig")
+local SupplierConfig = require("../src/shared/Config/SupplierConfig")
+local StaffConfig = require("../src/shared/Config/StaffConfig")
+local FoodConfig = require("../src/shared/Config/FoodConfig")
+local PotConfig = require("../src/shared/Config/PotConfig")
+local PadConfig = require("../src/shared/Config/PadConfig")
+local GamepassConfig = require("../src/shared/Config/GamepassConfig")
+local ExperimentConfig = require("../src/shared/Config/ExperimentConfig")
+local MergeService = require("../src/server/Services/MergeService")
+
+local passed = 0
+local failed = 0
+
+local function test(name: string, fn: () -> ())
+	local ok, err = pcall(fn)
+	if ok then
+		passed += 1
+		print(string.format("  [PASS] %s", name))
+	else
+		failed += 1
+		print(string.format("  [FAIL] %s -> %s", name, tostring(err)))
+	end
+end
+
+local function assertEq(actual: any, expected: any, msg: string?)
+	if actual ~= expected then
+		error(string.format("%s (expected %s, got %s)", msg or "Assertion failed", tostring(expected), tostring(actual)))
+	end
+end
+
+local function assertNear(actual: number, expected: number, eps: number, msg: string?)
+	if math.abs(actual - expected) > eps then
+		error(string.format("%s (expected ~%.4f, got %.4f)", msg or "Near assertion failed", expected, actual))
+	end
+end
+
+print("============================================================")
+print("Imperial Hot Pot Tycoon v1.0 — Pure Luau Unit Test Suite")
+print("============================================================")
+
+-- 1. Economy & Multiplicative Payout Formula
+test("Economy: Multiplicative payout formula across rooms & customer levels", function()
+	assertNear(EconomyConfig.GetCustomerLevelMultiplier(1), 1.00, 1e-6, "Lv1 mult")
+	assertNear(EconomyConfig.GetCustomerLevelMultiplier(21), 4.00, 1e-6, "Lv21 mult")
+	assertEq(EconomyConfig.RoomMultipliers.Normal, 1.0)
+	assertEq(EconomyConfig.RoomMultipliers.Booth, 1.5)
+	assertEq(EconomyConfig.RoomMultipliers.VIP, 4.0)
+	assertEq(EconomyConfig.RoomMultipliers.Banquet, 12.0)
+	assertEq(EconomyConfig.RoomMultipliers.Rooftop, 25.0)
+	assertEq(EconomyConfig.RoomMultipliers.Presidential, 60.0)
+
+	local payout = EconomyConfig.ComputeTablePayout({
+		BaseDishValue = 100,
+		MasteryMult = 1.75,    -- 3-Star (+75%)
+		PotRarityMult = 18.0,  -- 9-Grid Chongqing
+		SupplierTierMult = 22, -- Lv 4 Small Truck
+		RoomType = "VIP",      -- 4.0x
+		CustomerLv = 21,       -- 4.0x
+		ActiveBuffs = 1.5,     -- Bian Lian / Birthday
+	})
+	-- 100 * 1.75 * 18 * 22 * 4 * 4 * 1.5 = 1,663,200
+	assertEq(payout, 1663200, "Exact multiplicative payout")
+end)
+
+test("Economy: 5-Star Mastery thresholds & bonuses (25 / 150 / 750 / 3000 / 10000)", function()
+	local s0, m0, n0 = EconomyConfig.GetMasteryState(0)
+	assertEq(s0, 0); assertNear(m0, 1.00, 1e-6); assertEq(n0, 25)
+	local s1, m1, n1 = EconomyConfig.GetMasteryState(25)
+	assertEq(s1, 1); assertNear(m1, 1.15, 1e-6); assertEq(n1, 150)
+	local s2, m2, n2 = EconomyConfig.GetMasteryState(150)
+	assertEq(s2, 2); assertNear(m2, 1.35, 1e-6); assertEq(n2, 750)
+	local s3, m3, n3 = EconomyConfig.GetMasteryState(750)
+	assertEq(s3, 3); assertNear(m3, 1.75, 1e-6); assertEq(n3, 3000)
+	local s4, m4, n4 = EconomyConfig.GetMasteryState(3000)
+	assertEq(s4, 4); assertNear(m4, 2.50, 1e-6); assertEq(n4, 10000)
+	local s5, m5, n5 = EconomyConfig.GetMasteryState(10000)
+	assertEq(s5, 5); assertNear(m5, 4.00, 1e-6); assertEq(n5, nil)
+end)
+
+test("Economy: Offline Cash Bank (min away 120s, EXP-05 A vs B, VIP +4h, 12h cap)", function()
+	-- Below 120s threshold -> $0
+	assertEq(EconomyConfig.ComputeOfflineEarnings(119, 1000, 0.30, 4, false), 0, "Under 120s returns 0")
+	-- EXP-05 A: 30% rate, 4h cap (away 10h -> clamped to 4h = 240m * 1000 * 0.30 = 72,000)
+	assertEq(EconomyConfig.ComputeOfflineEarnings(10 * 3600, 1000, 0.30, 4, false), 72000, "EXP-05 A 4h cap")
+	-- EXP-05 B: 50% rate, 6h cap (away 10h -> clamped to 6h = 360m * 1000 * 0.50 = 180,000)
+	assertEq(EconomyConfig.ComputeOfflineEarnings(10 * 3600, 1000, 0.50, 6, false), 180000, "EXP-05 B 6h cap")
+	-- EXP-05 B + VIP (+4h -> 10h total cap, away 20h -> 10h = 600m * 1000 * 0.50 = 300,000)
+	assertEq(EconomyConfig.ComputeOfflineEarnings(20 * 3600, 1000, 0.50, 6, true), 300000, "EXP-05 B + VIP 10h cap")
+	-- Hard cap check (base 10h + VIP 4h -> clamped to 12h hard cap)
+	assertEq(EconomyConfig.ComputeOfflineEarnings(24 * 3600, 100, 0.50, 10, true), 36000, "12h hard cap")
+end)
+
+test("Economy: Compact suffix formatting (FormatNumber & FormatCash)", function()
+	assertEq(EconomyConfig.FormatCash(75), "$75")
+	assertEq(EconomyConfig.FormatNumber(1000), "1K")
+	assertEq(EconomyConfig.FormatNumber(42850), "42.9K")
+	assertEq(EconomyConfig.FormatNumber(10000000), "10M")
+	assertEq(EconomyConfig.FormatNumber(10000000000000), "10T")
+end)
+
+-- 2. Suppliers (13 Tiers, 10x Scaling, 4 Checkpoints, Anti-Soft-Lock, EXP-03)
+test("Suppliers: 13 tiers with exact 10x supply quantities (10 .. 10T)", function()
+	assertEq(SupplierConfig.MAX_TIER, 13)
+	assertEq(#SupplierConfig.Tiers, 13)
+	assertEq(SupplierConfig.MAX_VISUAL_VEHICLES_PER_PLOT, 10, "TRAP 3 visual vehicle cap")
+	for tier = 1, 13 do
+		local spec = SupplierConfig.Tiers[tier]
+		assert(spec ~= nil, "Missing supplier tier " .. tier)
+		local expectedQty = 10 ^ tier
+		assertEq(spec.SuppliesPerDrop, expectedQty, "10x scaling at tier " .. tier)
+	end
+end)
+
+test("Suppliers: 4 Checkpoint Spawners (Lv 1, 4, 8, 11) + Anti-Soft-Lock + EXP-03 (-20%)", function()
+	local checkpoints = { 1, 4, 8, 11 }
+	for _, tier in ipairs(checkpoints) do
+		assert(SupplierConfig.Tiers[tier].BaseHireCost ~= nil, "Missing checkpoint BaseHireCost for tier " .. tier)
+	end
+	-- Anti-soft-lock (TRAP 9): empty inventory still yields free Lv 1 Walker throughput
+	assert(SupplierConfig.GetSuppliesPerSecond({}) > 0, "Empty fleet must still yield starter Walker supplies")
+	-- EXP-03 Variant B discount (-20% on Lv 1 checkpoint hires)
+	local baseCost = SupplierConfig.GetCheckpointHireCost(1, 0, false)
+	local discCost = SupplierConfig.GetCheckpointHireCost(1, 0, true)
+	assertEq(discCost, math.floor(baseCost * 0.80 + 0.5), "EXP-03 -20% discount")
+end)
+
+-- 3. Staff (10 Tiers, 4 Roles, 4 Visual Anchors, Manager Passive Harvest 15%-60%)
+test("Staff: 4 roles x 10 tiers, 4 visual anchors, Manager passive AFK harvest 15%-60%", function()
+	assertEq(StaffConfig.MAX_TIER, 10)
+	assertEq(#StaffConfig.ROLES, 4)
+	for _, role in ipairs(StaffConfig.ROLES) do
+		for tier = 1, 10 do
+			assert(StaffConfig.Names[role][tier] ~= nil, "Missing staff name " .. role .. " Lv " .. tier)
+		end
+	end
+	assertNear(StaffConfig.GetManagerPassiveHarvestRate(1), 0.00, 1e-6)
+	assertNear(StaffConfig.GetManagerPassiveHarvestRate(2), 0.15, 1e-6)
+	assertNear(StaffConfig.GetManagerPassiveHarvestRate(10), 0.60, 1e-6)
+end)
+
+-- 4. Automatic 5-to-1 Cascading Merge Engine (ZERO Merge UI)
+test("MergeService: 5->1 single merge & multi-tier atomic cascade (25->Lv3, 125->Lv4)", function()
+	local fleet: { [number]: number } = { [1] = 4 }
+	local ev0 = MergeService.AddSupplierAndAutoMerge(fleet, 1, 1, SupplierConfig)
+	assertEq(#ev0, 1, "5x Lv1 merges once into 1x Lv2")
+	assertEq(ev0[1].FromTier, 1)
+	assertEq(ev0[1].ToTier, 2)
+	assertEq(fleet[1], 0)
+	assertEq(fleet[2], 1)
+
+	-- Atomic 2-level cascade: 25x Lv1 -> 5x Lv2 -> 1x Lv3
+	local fleet2: { [number]: number } = {}
+	local ev2 = MergeService.AddSupplierAndAutoMerge(fleet2, 1, 25, SupplierConfig)
+	assertEq(#ev2, 2, "25x Lv1 cascades twice")
+	assertEq(ev2[1].ToTier, 2)
+	assertEq(ev2[2].ToTier, 3)
+	assertEq(fleet2[1], 0); assertEq(fleet2[2], 0); assertEq(fleet2[3], 1)
+
+	-- Atomic 3-level cascade: 125x Lv1 -> 1x Lv4
+	local fleet3: { [number]: number } = {}
+	local ev3 = MergeService.AddSupplierAndAutoMerge(fleet3, 1, 125, SupplierConfig)
+	assertEq(#ev3, 3, "125x Lv1 cascades three times")
+	assertEq(fleet3[4], 1)
+end)
+
+test("MergeService: Staff role isolation & max-tier cap safety (never overflows Lv 13 / Lv 10)", function()
+	local staff: { [string]: { [number]: number } } = {
+		Cook = { [1] = 4 },
+		Server = { [1] = 4 },
+	}
+	-- Adding 1 Cook merges Cook only, leaving Server untouched
+	local ev = MergeService.AddStaffAndAutoMerge(staff, "Cook", 1, 1, StaffConfig)
+	assertEq(#ev, 1)
+	assertEq(ev[1].Role, "Cook")
+	assertEq(staff.Cook[2], 1)
+	assertEq(staff.Server[1], 4, "Server inventory must remain isolated")
+
+	-- Max-tier cap: 10x Lv 13 Suppliers stay Lv 13 and emit zero overflow events
+	local maxFleet: { [number]: number } = { [13] = 5 }
+	local evMax = MergeService.AddSupplierAndAutoMerge(maxFleet, 13, 5, SupplierConfig)
+	assertEq(#evMax, 0, "Max tier must not merge past Lv 13")
+	assertEq(maxFleet[13], 10)
+	assertEq(maxFleet[14], nil)
+end)
+
+-- 5. Food Index (Spec Delta: 31 Dishes, >= 3 Dishes per Chef Lv 1-10)
+test("FoodConfig: 31 dishes total & >= 3 distinct dishes at EVERY Chef Lv 1..10", function()
+	assertEq(#FoodConfig.Dishes, 31, "Exact 31 dishes")
+	local countsByLv: { [number]: number } = {}
+	for _, dish in ipairs(FoodConfig.Dishes) do
+		countsByLv[dish.ChefLv] = (countsByLv[dish.ChefLv] or 0) + 1
+		assert(dish.BaseValue > 0, "Positive base value for " .. dish.Id)
+	end
+	for lv = 1, 10 do
+		assert((countsByLv[lv] or 0) >= 3, string.format("Chef Lv %d must have >= 3 dishes (got %d)", lv, countsByLv[lv] or 0))
+	end
+	assertEq(countsByLv[1], 4)
+	assertEq(countsByLv[9], 3)
+	assertEq(countsByLv[10], 3)
+
+	-- Roll bounds: Lv 1 Chef only rolls Lv 1 dishes
+	for i = 0, 9 do
+		local d = FoodConfig.RollDishForCustomer(1, 5, i / 10)
+		assertEq(d.ChefLv, 1, "Lv1 Chef roll must stay within Lv1 pool")
+	end
+end)
+
+-- 6. Hot Pot Vessels (5 Vessels, Customer-Weighted Rolls)
+test("PotConfig: 5 vessels (1x, 2.5x, 6x, 18x, 50x) & Casual vs VIP roll brackets", function()
+	assertEq(#PotConfig.Vessels, 5)
+	assertEq(PotConfig.Vessels[1].Multiplier, 1.0)
+	assertEq(PotConfig.Vessels[2].Multiplier, 2.5)
+	assertEq(PotConfig.Vessels[3].Multiplier, 6.0)
+	assertEq(PotConfig.Vessels[4].Multiplier, 18.0)
+	assertEq(PotConfig.Vessels[5].Multiplier, 50.0)
+
+	-- Casual (Lv 1-5) weights: 75/20/5/0/0 -> never rolls Tier 4 or Tier 5
+	for i = 0, 99 do
+		local p = PotConfig.RollPotForCustomer(3, i / 100)
+		assert(p.Tier <= 3, "Casual diner should not roll Tier 4/5 pot")
+	end
+	-- VIP/Banquet (Lv 16-30) weights: 0/15/35/35/15 -> never rolls Tier 1 Single Pot
+	for i = 1, 99 do
+		local p = PotConfig.RollPotForCustomer(22, i / 100)
+		assert(p.Tier >= 2, "VIP diner should not roll Tier 1 Single pot")
+	end
+end)
+
+-- 7. Monetization (4 Budget Gamepasses ONLY — NO Auto-Merge Pass!)
+test("GamepassConfig: Exactly 4 budget passes (39/49/89/129 R$) and ZERO Auto-Merge pass", function()
+	assertEq(#GamepassConfig.Passes, 4, "Exactly 4 gamepasses")
+	assertEq(GamepassConfig.ByKey["FastWalk"].PriceRobux, 39)
+	assertEq(GamepassConfig.ByKey["AutoCollect"].PriceRobux, 49)
+	assertEq(GamepassConfig.ByKey["Cash2x"].PriceRobux, 89)
+	assertEq(GamepassConfig.ByKey["VIP"].PriceRobux, 129)
+	for _, pass in ipairs(GamepassConfig.Passes) do
+		assert(not string.find(string.lower(pass.Name), "merge"), "Auto-Merge must NEVER be monetized")
+	end
+end)
+
+-- 8. Sequential Green Pad Prerequisite DAG Integrity
+test("PadConfig: Zero broken prerequisite references & acyclic expansion graph", function()
+	assert(#PadConfig.Pads >= 30, "Full 3-floor expansion pad graph")
+	for _, pad in ipairs(PadConfig.Pads) do
+		if pad.PrerequisitePad then
+			assert(PadConfig.ById[pad.PrerequisitePad] ~= nil, "Broken prerequisite on " .. pad.Id)
+		end
+		-- Walk parent chain to prove acyclic
+		local seen: { [string]: boolean } = {}
+		local cur: PadConfig.PadSpec? = pad
+		while cur do
+			assert(not seen[cur.Id], "Cycle detected at " .. cur.Id)
+			seen[cur.Id] = true
+			cur = if cur.PrerequisitePad then PadConfig.ById[cur.PrerequisitePad] else nil
+		end
+	end
+end)
+
+-- 9. Full 6-Experiment Deterministic A/B Bucketing
+test("ExperimentConfig: Deterministic FNV-1a bucketing, persistence & ~50/50 split across 1,000 UserIds", function()
+	assertEq(#ExperimentConfig.Definitions, 6, "All 6 experiments defined")
+
+	-- Determinism check
+	local first = ExperimentConfig.EnsureAllAssignments(123456789, nil)
+	local second = ExperimentConfig.EnsureAllAssignments(123456789, nil)
+	for _, def in ipairs(ExperimentConfig.Definitions) do
+		assertEq(first[def.Id], second[def.Id], "Deterministic assignment for " .. def.Id)
+	end
+
+	-- Persistence check (never mutates already-assigned variant)
+	local forced = { ["EXP-01_SupplyPickup"] = "EXP01_B" }
+	local merged = ExperimentConfig.EnsureAllAssignments(999, forced)
+	assertEq(merged["EXP-01_SupplyPickup"], "EXP01_B", "Must preserve existing persisted variant")
+
+	-- Balance check over 1,000 synthetic UserIds (expect 42%..58% per experiment)
+	for _, def in ipairs(ExperimentConfig.Definitions) do
+		local countB = 0
+		for uid = 100001, 101000 do
+			if ExperimentConfig.AssignVariant(uid, def) == def.VariantB then
+				countB += 1
+			end
+		end
+		assert(countB >= 420 and countB <= 580, string.format("%s split out of 42-58%% range: %d/1000", def.Id, countB))
+	end
+
+	-- Spec Delta parameter checks (EXP-04 30s vs 45s, EXP-05 0.50/6h vs 0.30/4h)
+	assertEq(ExperimentConfig.GetPerkIntervalSec({ ["EXP-04_PerkFrequency"] = "EXP04_A" }), 45)
+	assertEq(ExperimentConfig.GetPerkIntervalSec({ ["EXP-04_PerkFrequency"] = "EXP04_B" }), 30)
+	local rA, cA = ExperimentConfig.GetOfflineParams({ ["EXP-05_OfflineRate"] = "EXP05_A" })
+	assertNear(rA, 0.30, 1e-6); assertEq(cA, 4)
+	local rB, cB = ExperimentConfig.GetOfflineParams({ ["EXP-05_OfflineRate"] = "EXP05_B" })
+	assertNear(rB, 0.50, 1e-6); assertEq(cB, 6)
+end)
+
+print("============================================================")
+print(string.format("RESULTS: %d passed, %d failed (Total: %d)", passed, failed, passed + failed))
+print("============================================================")
+if failed > 0 then
+	error("Unit test suite failed!")
+end
