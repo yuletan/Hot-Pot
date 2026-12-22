@@ -1,0 +1,56 @@
+{
+  "objects": [
+    {
+      "name": "Acc_BianLianMask",
+      "tris": 308,
+      "verts": 160
+    },
+    {
+      "name": "Acc_DragonCrownRankBadge",
+      "tris": 292,
+      "verts": 152
+    },
+    {
+      "name": "Acc_FireFan",
+      "tris": 72,
+      "verts": 40
+    },
+    {
+      "name": "Acc_GoldenWokLadle",
+      "tris": 240,
+      "verts": 126
+    },
+    {
+      "name": "Acc_SilverServingTray",
+      "tris": 188,
+      "verts": 100
+    },
+    {
+      "name": "Acc_VIPClipboard",
+      "tris": 84,
+      "verts": 48
+    },
+    {
+      "name": "StaffAnchor_Lv01_Rookie",
+      "tris": 1436,
+      "verts": 758
+    },
+    {
+      "name": "StaffAnchor_Lv04_ChefExpert",
+      "tris": 1672,
+      "verts": 876
+    },
+    {
+      "name": "StaffAnchor_Lv07_MasterBianLian",
+      "tris": 1564,
+      "verts": 824
+    },
+    {
+      "name": "StaffAnchor_Lv10_ImperialEmperor",
+      "tris": 1688,
+      "verts": 890
+    }
+  ],
+  "total_tris": 7544,
+  "over_budget": []
+}

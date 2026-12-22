@@ -1,0 +1,66 @@
+{
+  "objects": [
+    {
+      "name": "Furn_BianLianStage",
+      "tris": 1040,
+      "verts": 558
+    },
+    {
+      "name": "Furn_CashierCounter",
+      "tris": 156,
+      "verts": 96
+    },
+    {
+      "name": "Furn_DIYSauceBar",
+      "tris": 1652,
+      "verts": 886
+    },
+    {
+      "name": "Furn_DiningStool",
+      "tris": 268,
+      "verts": 144
+    },
+    {
+      "name": "Furn_GoldElevatorCab",
+      "tris": 1092,
+      "verts": 582
+    },
+    {
+      "name": "Furn_IntakeConveyor",
+      "tris": 528,
+      "verts": 308
+    },
+    {
+      "name": "Furn_KitchenPassRange",
+      "tris": 392,
+      "verts": 216
+    },
+    {
+      "name": "Furn_LazySusanBanquet",
+      "tris": 628,
+      "verts": 356
+    },
+    {
+      "name": "Furn_NailSalonStation",
+      "tris": 328,
+      "verts": 184
+    },
+    {
+      "name": "Furn_PrivateVIPTable",
+      "tris": 384,
+      "verts": 220
+    },
+    {
+      "name": "Furn_RedVelvetBooth",
+      "tris": 516,
+      "verts": 280
+    },
+    {
+      "name": "Furn_StarterTable",
+      "tris": 216,
+      "verts": 120
+    }
+  ],
+  "total_tris": 7200,
+  "over_budget": []
+}

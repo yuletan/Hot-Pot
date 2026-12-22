@@ -1,0 +1,658 @@
+{
+  "pipeline": "AI Raster Generation (generate_image) -> Transparent Alpha Extraction + Thick #1E1514 Sticker Border (No SVGs)",
+  "total_icons": 70,
+  "sheets": [
+    {
+      "file": "assets/icons/contact_sheets/sheet_01_hud_nav_shop.png",
+      "title": "SHEET 1 \u2014 HUD, NAVIGATION, SETTINGS & 4 SHOP GAMEPASSES",
+      "count": 18
+    },
+    {
+      "file": "assets/icons/contact_sheets/sheet_02_perks_activities_customer.png",
+      "title": "SHEET 2 \u2014 TABLE PERKS, SIGNATURE ACTIVITIES & CUSTOMER MODE",
+      "count": 16
+    },
+    {
+      "file": "assets/icons/contact_sheets/sheet_03_pots_dishes_lv1_5.png",
+      "title": "SHEET 3 \u2014 5 HOT POT VESSELS & CHEF LV 1\u20135 DISHES",
+      "count": 21
+    },
+    {
+      "file": "assets/icons/contact_sheets/sheet_04_dishes_lv6_10.png",
+      "title": "SHEET 4 \u2014 CHEF LV 6\u201310 HIGH-TIER DISHES (3+ DISHES PER LEVEL)",
+      "count": 15
+    }
+  ],
+  "icons": [
+    {
+      "id": "hud_cash",
+      "label": "HUD: Cash ($)",
+      "sheet": "sheet_01_hud_nav_shop.png",
+      "png": "assets/icons/png/hud_cash.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "hud_star",
+      "label": "HUD: Star Rating",
+      "sheet": "sheet_01_hud_nav_shop.png",
+      "png": "assets/icons/png/hud_star.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "hud_guests",
+      "label": "HUD: Guests Counter",
+      "sheet": "sheet_01_hud_nav_shop.png",
+      "png": "assets/icons/png/hud_guests.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "nav_index",
+      "label": "Nav: Food Index",
+      "sheet": "sheet_01_hud_nav_shop.png",
+      "png": "assets/icons/png/nav_index.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "nav_shop",
+      "label": "Nav: Shop",
+      "sheet": "sheet_01_hud_nav_shop.png",
+      "png": "assets/icons/png/nav_shop.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "nav_more",
+      "label": "Nav: More / Settings",
+      "sheet": "sheet_01_hud_nav_shop.png",
+      "png": "assets/icons/png/nav_more.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "hud_bian_lian",
+      "label": "HUD: Bian Lian Show",
+      "sheet": "sheet_01_hud_nav_shop.png",
+      "png": "assets/icons/png/hud_bian_lian.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "hud_merge_burst",
+      "label": "HUD: Auto-Merge 5->1",
+      "sheet": "sheet_01_hud_nav_shop.png",
+      "png": "assets/icons/png/hud_merge_burst.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "hud_offline_clock",
+      "label": "Modal: Offline Cash Bank",
+      "sheet": "sheet_01_hud_nav_shop.png",
+      "png": "assets/icons/png/hud_offline_clock.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "more_music",
+      "label": "Settings: Music",
+      "sheet": "sheet_01_hud_nav_shop.png",
+      "png": "assets/icons/png/more_music.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "more_sfx",
+      "label": "Settings: SFX",
+      "sheet": "sheet_01_hud_nav_shop.png",
+      "png": "assets/icons/png/more_sfx.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "more_low_fx",
+      "label": "Settings: Low-FX Mobile",
+      "sheet": "sheet_01_hud_nav_shop.png",
+      "png": "assets/icons/png/more_low_fx.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "more_spice_lb",
+      "label": "More: Spice Leaderboard",
+      "sheet": "sheet_01_hud_nav_shop.png",
+      "png": "assets/icons/png/more_spice_lb.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "more_teleport_home",
+      "label": "More: Teleport Home",
+      "sheet": "sheet_01_hud_nav_shop.png",
+      "png": "assets/icons/png/more_teleport_home.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "pass_fast_walk",
+      "label": "Pass: Fast Walk (39 R$)",
+      "sheet": "sheet_01_hud_nav_shop.png",
+      "png": "assets/icons/png/pass_fast_walk.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "pass_auto_collect",
+      "label": "Pass: Auto-Collect (49 R$)",
+      "sheet": "sheet_01_hud_nav_shop.png",
+      "png": "assets/icons/png/pass_auto_collect.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "pass_2x_cash",
+      "label": "Pass: 2x Cash (89 R$)",
+      "sheet": "sheet_01_hud_nav_shop.png",
+      "png": "assets/icons/png/pass_2x_cash.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "pass_vip",
+      "label": "Pass: VIP Crown (129 R$)",
+      "sheet": "sheet_01_hud_nav_shop.png",
+      "png": "assets/icons/png/pass_vip.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "perk_foam_skim",
+      "label": "Perk: Foam Skim",
+      "sheet": "sheet_02_perks_activities_customer.png",
+      "png": "assets/icons/png/perk_foam_skim.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "perk_broth_refill",
+      "label": "Perk: Broth Refill",
+      "sheet": "sheet_02_perks_activities_customer.png",
+      "png": "assets/icons/png/perk_broth_refill.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "perk_boil_over",
+      "label": "Perk: Boil-Over Save!",
+      "sheet": "sheet_02_perks_activities_customer.png",
+      "png": "assets/icons/png/perk_boil_over.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "perk_bear_plushie",
+      "label": "Perk: Companion Bear",
+      "sheet": "sheet_02_perks_activities_customer.png",
+      "png": "assets/icons/png/perk_bear_plushie.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "perk_birthday_swarm",
+      "label": "Perk: Birthday Swarm",
+      "sheet": "sheet_02_perks_activities_customer.png",
+      "png": "assets/icons/png/perk_birthday_swarm.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "act_noodle_dance",
+      "label": "Activity: Noodle Dance",
+      "sheet": "sheet_02_perks_activities_customer.png",
+      "png": "assets/icons/png/act_noodle_dance.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "act_sauce_bar",
+      "label": "Activity: DIY Sauce Bar",
+      "sheet": "sheet_02_perks_activities_customer.png",
+      "png": "assets/icons/png/act_sauce_bar.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "act_waiting_lounge",
+      "label": "Activity: Nail Salon Lounge",
+      "sheet": "sheet_02_perks_activities_customer.png",
+      "png": "assets/icons/png/act_waiting_lounge.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "act_golden_parcel",
+      "label": "Activity: 2x Golden Parcel",
+      "sheet": "sheet_02_perks_activities_customer.png",
+      "png": "assets/icons/png/act_golden_parcel.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "cust_dine_here",
+      "label": "Customer: Dine Here Pad",
+      "sheet": "sheet_02_perks_activities_customer.png",
+      "png": "assets/icons/png/cust_dine_here.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "cust_7up_8down",
+      "label": "Customer: 7-Up 8-Down",
+      "sheet": "sheet_02_perks_activities_customer.png",
+      "png": "assets/icons/png/cust_7up_8down.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "cust_spice_flame",
+      "label": "Customer: Spice Meter",
+      "sheet": "sheet_02_perks_activities_customer.png",
+      "png": "assets/icons/png/cust_spice_flame.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "cust_sour_plum",
+      "label": "Customer: Sour Plum Juice",
+      "sheet": "sheet_02_perks_activities_customer.png",
+      "png": "assets/icons/png/cust_sour_plum.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "cust_ice_jelly",
+      "label": "Customer: Ice Jelly (Bingfen)",
+      "sheet": "sheet_02_perks_activities_customer.png",
+      "png": "assets/icons/png/cust_ice_jelly.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "cust_peer_review",
+      "label": "Customer: Peer Review",
+      "sheet": "sheet_02_perks_activities_customer.png",
+      "png": "assets/icons/png/cust_peer_review.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "cust_locked_mystery",
+      "label": "Codex: Locked (???)",
+      "sheet": "sheet_02_perks_activities_customer.png",
+      "png": "assets/icons/png/cust_locked_mystery.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "pot_01_single",
+      "label": "Pot T1: Single Bone (1x)",
+      "sheet": "sheet_03_pots_dishes_lv1_5.png",
+      "png": "assets/icons/png/pot_01_single.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "pot_02_yinyang",
+      "label": "Pot T2: Yin-Yang (2.5x)",
+      "sheet": "sheet_03_pots_dishes_lv1_5.png",
+      "png": "assets/icons/png/pot_02_yinyang.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "pot_03_quad",
+      "label": "Pot T3: Quad-Grid (6x)",
+      "sheet": "sheet_03_pots_dishes_lv1_5.png",
+      "png": "assets/icons/png/pot_03_quad.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "pot_04_ninegrid",
+      "label": "Pot T4: 9-Grid Bear (18x)",
+      "sheet": "sheet_03_pots_dishes_lv1_5.png",
+      "png": "assets/icons/png/pot_04_ninegrid.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "pot_05_royal_dragon",
+      "label": "Pot T5: Royal Dragon (50x)",
+      "sheet": "sheet_03_pots_dishes_lv1_5.png",
+      "png": "assets/icons/png/pot_05_royal_dragon.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "dish_01_napa_cabbage",
+      "label": "Lv1: Napa Cabbage",
+      "sheet": "sheet_03_pots_dishes_lv1_5.png",
+      "png": "assets/icons/png/dish_01_napa_cabbage.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "dish_02_frozen_tofu",
+      "label": "Lv1: Frozen Tofu",
+      "sheet": "sheet_03_pots_dishes_lv1_5.png",
+      "png": "assets/icons/png/dish_02_frozen_tofu.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "dish_03_sliced_pork",
+      "label": "Lv1: Sliced Pork",
+      "sheet": "sheet_03_pots_dishes_lv1_5.png",
+      "png": "assets/icons/png/dish_03_sliced_pork.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "dish_04_fish_balls",
+      "label": "Lv1: Fish Balls",
+      "sheet": "sheet_03_pots_dishes_lv1_5.png",
+      "png": "assets/icons/png/dish_04_fish_balls.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "dish_05_lotus_root",
+      "label": "Lv2: Lotus Root",
+      "sheet": "sheet_03_pots_dishes_lv1_5.png",
+      "png": "assets/icons/png/dish_05_lotus_root.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "dish_06_enoki_mushrooms",
+      "label": "Lv2: Enoki Mushrooms",
+      "sheet": "sheet_03_pots_dishes_lv1_5.png",
+      "png": "assets/icons/png/dish_06_enoki_mushrooms.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "dish_07_quail_eggs",
+      "label": "Lv2: Quail Eggs",
+      "sheet": "sheet_03_pots_dishes_lv1_5.png",
+      "png": "assets/icons/png/dish_07_quail_eggs.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "dish_08_marbled_beef_rolls",
+      "label": "Lv3: Marbled Beef Rolls",
+      "sheet": "sheet_03_pots_dishes_lv1_5.png",
+      "png": "assets/icons/png/dish_08_marbled_beef_rolls.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "dish_09_handmade_dumplings",
+      "label": "Lv3: Handmade Dumplings",
+      "sheet": "sheet_03_pots_dishes_lv1_5.png",
+      "png": "assets/icons/png/dish_09_handmade_dumplings.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "dish_10_duck_blood",
+      "label": "Lv3: Duck Blood",
+      "sheet": "sheet_03_pots_dishes_lv1_5.png",
+      "png": "assets/icons/png/dish_10_duck_blood.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "dish_11_shrimp_paste",
+      "label": "Lv4: Shrimp Paste",
+      "sheet": "sheet_03_pots_dishes_lv1_5.png",
+      "png": "assets/icons/png/dish_11_shrimp_paste.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "dish_12_beef_tripe",
+      "label": "Lv4: Crisp Beef Tripe",
+      "sheet": "sheet_03_pots_dishes_lv1_5.png",
+      "png": "assets/icons/png/dish_12_beef_tripe.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "dish_13_pork_belly",
+      "label": "Lv4: Pork Belly Slices",
+      "sheet": "sheet_03_pots_dishes_lv1_5.png",
+      "png": "assets/icons/png/dish_13_pork_belly.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "dish_14_kung_fu_noodles",
+      "label": "Lv5: Kung Fu Noodles",
+      "sheet": "sheet_03_pots_dishes_lv1_5.png",
+      "png": "assets/icons/png/dish_14_kung_fu_noodles.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "dish_15_shrimp_dumplings",
+      "label": "Lv5: Shrimp Dumplings",
+      "sheet": "sheet_03_pots_dishes_lv1_5.png",
+      "png": "assets/icons/png/dish_15_shrimp_dumplings.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "dish_16_lamb_shoulder",
+      "label": "Lv5: Lamb Shoulder",
+      "sheet": "sheet_03_pots_dishes_lv1_5.png",
+      "png": "assets/icons/png/dish_16_lamb_shoulder.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "dish_17_angus_ribeye",
+      "label": "Lv6: Prime Angus Ribeye",
+      "sheet": "sheet_04_dishes_lv6_10.png",
+      "png": "assets/icons/png/dish_17_angus_ribeye.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "dish_18_seafood_platter",
+      "label": "Lv6: Seafood Platter Mix",
+      "sheet": "sheet_04_dishes_lv6_10.png",
+      "png": "assets/icons/png/dish_18_seafood_platter.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "dish_19_bamboo_fungus",
+      "label": "Lv6: Bamboo Fungus",
+      "sheet": "sheet_04_dishes_lv6_10.png",
+      "png": "assets/icons/png/dish_19_bamboo_fungus.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "dish_20_wagyu_rose",
+      "label": "Lv7: A5 Wagyu Beef Rose",
+      "sheet": "sheet_04_dishes_lv6_10.png",
+      "png": "assets/icons/png/dish_20_wagyu_rose.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "dish_21_fresh_scallops",
+      "label": "Lv7: Fresh Scallops",
+      "sheet": "sheet_04_dishes_lv6_10.png",
+      "png": "assets/icons/png/dish_21_fresh_scallops.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "dish_22_tiger_prawns",
+      "label": "Lv7: Black Tiger Prawns",
+      "sheet": "sheet_04_dishes_lv6_10.png",
+      "png": "assets/icons/png/dish_22_tiger_prawns.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "dish_23_fresh_abalone",
+      "label": "Lv8: Fresh Abalone",
+      "sheet": "sheet_04_dishes_lv6_10.png",
+      "png": "assets/icons/png/dish_23_fresh_abalone.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "dish_24_matsutake",
+      "label": "Lv8: Matsutake Mushrooms",
+      "sheet": "sheet_04_dishes_lv6_10.png",
+      "png": "assets/icons/png/dish_24_matsutake.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "dish_25_king_crab_legs",
+      "label": "Lv8: King Crab Legs",
+      "sheet": "sheet_04_dishes_lv6_10.png",
+      "png": "assets/icons/png/dish_25_king_crab_legs.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "dish_26_spiny_lobster",
+      "label": "Lv9: Whole Spiny Lobster",
+      "sheet": "sheet_04_dishes_lv6_10.png",
+      "png": "assets/icons/png/dish_26_spiny_lobster.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "dish_27_golden_fish_maw",
+      "label": "Lv9: Golden Fish Maw",
+      "sheet": "sheet_04_dishes_lv6_10.png",
+      "png": "assets/icons/png/dish_27_golden_fish_maw.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "dish_28_dragon_tower",
+      "label": "Lv10: Imperial Dragon Tower",
+      "sheet": "sheet_04_dishes_lv6_10.png",
+      "png": "assets/icons/png/dish_28_dragon_tower.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "dish_29_cosmic_wagyu",
+      "label": "Lv10: Cosmic Wagyu Platter",
+      "sheet": "sheet_04_dishes_lv6_10.png",
+      "png": "assets/icons/png/dish_29_cosmic_wagyu.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "dish_30_royal_geoduck",
+      "label": "Lv9: Royal Geoduck Sashimi",
+      "sheet": "sheet_04_dishes_lv6_10.png",
+      "png": "assets/icons/png/dish_30_royal_geoduck.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "dish_31_phoenix_truffle",
+      "label": "Lv10: Phoenix Truffle Platter",
+      "sheet": "sheet_04_dishes_lv6_10.png",
+      "png": "assets/icons/png/dish_31_phoenix_truffle.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Draft (Awaiting Gate A Approval)",
+      "roblox_asset_id": ""
+    }
+  ]
+}
