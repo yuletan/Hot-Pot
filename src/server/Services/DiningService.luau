@@ -9,6 +9,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local EconomyConfig = require(Shared.Config.EconomyConfig)
+local ExperimentConfig = require(Shared.Config.ExperimentConfig)
 local FoodConfig = require(Shared.Config.FoodConfig)
 local PotConfig = require(Shared.Config.PotConfig)
 local PadConfig = require(Shared.Config.PadConfig)
@@ -166,8 +167,7 @@ function DiningService.TickPlayer(player: Player, dt: number)
 		* gpMult
 
 	local minLv, maxLv = PadConfig.GetCustomerLevelRange(profile.UnlockedPads)
-	local kitchenStalled = profile.SuppliesInKitchen < EconomyConfig.SUPPLY_COST_PER_SERVING
-	TelemetryAggregator.TickSession(player.UserId, dt, kitchenStalled)
+	local anyTableStalled = false
 
 	local visualEv = Remotes.GetEvent(Remotes.Events.DiningVisualEvent)
 	local popupEv = Remotes.GetEvent(Remotes.Events.FloatingCashPopup)
@@ -177,9 +177,10 @@ function DiningService.TickPlayer(player: Player, dt: number)
 		tbl.TimerSec -= dt * serverSpeed
 
 		if tbl.State == "Open" and tbl.TimerSec <= 0 then
-			-- Kitchen requires supplies to cook and serve (GDD §3A)
-			if profile.SuppliesInKitchen >= EconomyConfig.SUPPLY_COST_PER_SERVING then
-				profile.SuppliesInKitchen -= EconomyConfig.SUPPLY_COST_PER_SERVING
+			-- Kitchen requires supplies to cook and serve (EXP-07 A = flat 1; EXP-07 B = room-scaled 1..500K)
+			local supplyCost = ExperimentConfig.GetSupplyCostPerServing(profile.Experiments, tbl.RoomType)
+			if profile.SuppliesInKitchen >= supplyCost then
+				profile.SuppliesInKitchen -= supplyCost
 
 				-- Seat a new party weighted to unlocked zone & room prestige
 				local roomFloorMin = if tbl.Floor == 3 then math.max(minLv, 31) elseif tbl.Floor == 2 then math.max(minLv, 16) elseif tbl.RoomType == "Booth" then math.max(minLv, 6) else minLv
@@ -225,7 +226,8 @@ function DiningService.TickPlayer(player: Player, dt: number)
 					CustomerLv = custLv,
 				})
 			else
-				-- Retry quickly once supplies arrive (never soft-locks)
+				-- Retry quickly once supplies arrive (never soft-locks; Normal tables always cost 1!)
+				anyTableStalled = true
 				tbl.TimerSec = 1.0
 			end
 		elseif tbl.State == "Dining" and tbl.TimerSec <= 0 then
@@ -261,6 +263,8 @@ function DiningService.TickPlayer(player: Player, dt: number)
 			})
 		end
 	end
+
+	TelemetryAggregator.TickSession(player.UserId, dt, anyTableStalled)
 
 	if anyChanged then
 		local seated, cap = DiningService.GetGuestCounts(player.UserId)

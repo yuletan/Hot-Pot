@@ -17,12 +17,18 @@ type PlayerProfile = ProfileTypes.PlayerProfile
 
 local ExperimentService = {}
 
--- High #5 Fix: Roblox AnalyticsService requires string keys via Enum.AnalyticsCustomFieldKeys.CustomField01..03.Name
+-- 2-Layer Mutual Exclusion Analytics Breakdown (8 L1 values x 6 L2 values x 1 schema = 48 combinations << 8,000 cap!)
+-- Covers ALL 7 experiments cleanly via each player's 2 enrolled non-conflicting slots!
 local function buildCompactCustomFields(profile: PlayerProfile): { [string]: string }
+	local exps = profile.Experiments
+	local activeL1 = exps["_ActiveL1"]
+	local activeL2 = exps["_ActiveL2"]
+	local l1Tag = if activeL1 and exps[activeL1] then exps[activeL1] else "L1_NONE"
+	local l2Tag = if activeL2 and exps[activeL2] then exps[activeL2] else "L2_NONE"
 	return {
-		[Enum.AnalyticsCustomFieldKeys.CustomField01.Name] = profile.Experiments["EXP-01_SupplyPickup"] or "EXP01_A",
-		[Enum.AnalyticsCustomFieldKeys.CustomField02.Name] = profile.Experiments["EXP-02_TutorialMode"] or "EXP02_A",
-		[Enum.AnalyticsCustomFieldKeys.CustomField03.Name] = profile.Experiments["EXP-03_EarlyMergeCost"] or "EXP03_A",
+		[Enum.AnalyticsCustomFieldKeys.CustomField01.Name] = l1Tag,
+		[Enum.AnalyticsCustomFieldKeys.CustomField02.Name] = l2Tag,
+		[Enum.AnalyticsCustomFieldKeys.CustomField03.Name] = "L1L2_v1",
 	}
 end
 

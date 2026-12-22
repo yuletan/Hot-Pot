@@ -130,6 +130,7 @@ function TycoonPadService.HandleStepPad(player: Player, padId: string): boolean
 		profile.SpawnerPurchaseCounts = profile.SpawnerPurchaseCounts or {}
 		profile.SpawnerPurchaseCounts[pad.Id] = (profile.SpawnerPurchaseCounts[pad.Id] or 0) + 1
 		merges = MergeService.AddSupplierAndAutoMerge(profile.Suppliers, pad.SpawnerTier, 1, SupplierConfig)
+		TelemetryAggregator.RecordSupplierHire(player.UserId, SupplierConfig.GetHighestTier(profile.Suppliers))
 	elseif pad.Kind == "StaffSpawner" and pad.SpawnerTier and pad.StaffRole then
 		profile.SpawnerPurchaseCounts = profile.SpawnerPurchaseCounts or {}
 		profile.SpawnerPurchaseCounts[pad.Id] = (profile.SpawnerPurchaseCounts[pad.Id] or 0) + 1

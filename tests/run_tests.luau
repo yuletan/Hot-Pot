@@ -262,15 +262,47 @@ test("PadConfig: Zero broken prerequisite references & acyclic expansion graph",
 	end
 end)
 
--- 9. Full 6-Experiment Deterministic A/B Bucketing
-test("ExperimentConfig: Deterministic FNV-1a bucketing, persistence & ~50/50 split across 1,000 UserIds", function()
-	assertEq(#ExperimentConfig.Definitions, 6, "All 6 experiments defined")
+-- 9. Compressed Late-Game Economy Ceiling (Millions/Billions range, strictly << 2^53 exact integer limit)
+test("Economy: Compressed max late-game bill stays safely in billions (<< 2^53)", function()
+	local maxDish = FoodConfig.Dishes[#FoodConfig.Dishes].BaseValue
+	local maxSupMult = SupplierConfig.Tiers[13].ValueMult
+	local maxBuffedBill = EconomyConfig.ComputeTablePayout({
+		BaseDishValue = maxDish,    -- $2,500 (Lv 10 Mythic)
+		MasteryMult = 4.0,          -- 5-Star (+300%)
+		PotRarityMult = 50.0,       -- Royal Dragon Banquet
+		SupplierTierMult = maxSupMult, -- 120x (Lv 13 Cosmic Spaceship)
+		RoomType = "Presidential",  -- 60x
+		CustomerLv = 50,            -- 8.35x
+		ActiveBuffs = 9.38,         -- 2x Cash + VIP + Bian Lian + Birthday + Nail Salon + Lv10 Performer
+	})
+	assert(maxBuffedBill >= 1e9 and maxBuffedBill < 1e12, string.format("Expected billions range (<1T), got %.0f", maxBuffedBill))
+	assert(maxBuffedBill < 9007199254740992, "Must stay strictly below 2^53 IEEE-754 exact integer limit")
+end)
 
-	-- Determinism check
+-- 10. Full 7-Experiment 2-Layer Mutual-Exclusion A/B Architecture (Max 2 non-conflicting tests per player + EXP-07)
+test("ExperimentConfig: 7 experiments, 2-layer isolation (<= 2 active/player), determinism & EXP-07 scaling", function()
+	assertEq(#ExperimentConfig.Definitions, 7, "All 7 experiments defined")
+
+	-- Determinism & strict 2-layer mutual exclusion check
 	local first = ExperimentConfig.EnsureAllAssignments(123456789, nil)
 	local second = ExperimentConfig.EnsureAllAssignments(123456789, nil)
 	for _, def in ipairs(ExperimentConfig.Definitions) do
 		assertEq(first[def.Id], second[def.Id], "Deterministic assignment for " .. def.Id)
+	end
+	local enrolled = ExperimentConfig.GetEnrolledExperimentIds(first)
+	assertEq(#enrolled, 2, "Every player is enrolled in strictly 2 non-conflicting experiments (1 L1 + 1 L2)")
+	assertEq(ExperimentConfig.ById[enrolled[1]].Layer, "L1_Exclusive")
+	assertEq(ExperimentConfig.ById[enrolled[2]].Layer, "L2_Orthogonal")
+
+	-- Verify EVERY non-enrolled experiment is pinned strictly to Control (VariantA) across 500 synthetic users
+	for uid = 200001, 200500 do
+		local exps = ExperimentConfig.EnsureAllAssignments(uid, nil)
+		local activeL1, activeL2 = exps["_ActiveL1"], exps["_ActiveL2"]
+		for _, def in ipairs(ExperimentConfig.Definitions) do
+			if def.Id ~= activeL1 and def.Id ~= activeL2 then
+				assertEq(exps[def.Id], def.VariantA, "Non-enrolled experiment must stay Control for uid " .. uid)
+			end
+		end
 	end
 
 	-- Persistence check (never mutates already-assigned variant)
@@ -289,13 +321,18 @@ test("ExperimentConfig: Deterministic FNV-1a bucketing, persistence & ~50/50 spl
 		assert(countB >= 420 and countB <= 580, string.format("%s split out of 42-58%% range: %d/1000", def.Id, countB))
 	end
 
-	-- Spec Delta parameter checks (EXP-04 30s vs 45s, EXP-05 0.50/6h vs 0.30/4h)
+	-- Parameter checks (EXP-04, EXP-05, EXP-07)
 	assertEq(ExperimentConfig.GetPerkIntervalSec({ ["EXP-04_PerkFrequency"] = "EXP04_A" }), 45)
 	assertEq(ExperimentConfig.GetPerkIntervalSec({ ["EXP-04_PerkFrequency"] = "EXP04_B" }), 30)
 	local rA, cA = ExperimentConfig.GetOfflineParams({ ["EXP-05_OfflineRate"] = "EXP05_A" })
 	assertNear(rA, 0.30, 1e-6); assertEq(cA, 4)
 	local rB, cB = ExperimentConfig.GetOfflineParams({ ["EXP-05_OfflineRate"] = "EXP05_B" })
 	assertNear(rB, 0.50, 1e-6); assertEq(cB, 6)
+	assertEq(ExperimentConfig.GetSupplyCostPerServing({ ["EXP-07_SupplyConsumption"] = "EXP07_A" }, "Presidential"), 1)
+	assertEq(ExperimentConfig.GetSupplyCostPerServing({ ["EXP-07_SupplyConsumption"] = "EXP07_B" }, "Normal"), 1)
+	assertEq(ExperimentConfig.GetSupplyCostPerServing({ ["EXP-07_SupplyConsumption"] = "EXP07_B" }, "Booth"), 10)
+	assertEq(ExperimentConfig.GetSupplyCostPerServing({ ["EXP-07_SupplyConsumption"] = "EXP07_B" }, "VIP"), 250)
+	assertEq(ExperimentConfig.GetSupplyCostPerServing({ ["EXP-07_SupplyConsumption"] = "EXP07_B" }, "Presidential"), 500000)
 end)
 
 print("============================================================")

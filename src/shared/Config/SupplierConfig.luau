@@ -21,19 +21,19 @@ export type SupplierTierSpec = {
 }
 
 SupplierConfig.Tiers = {
-	[1] = { Tier = 1, Name = "Walker NPC", ModelName = "Veh_01_WalkerCart", Lane = "Road", SuppliesPerDrop = 10, SuppliesLabel = "+10", ValueMult = 1, TripDurationSec = 6.0, CheckpointZone = "Zone1A", BaseHireCost = 45 },
-	[2] = { Tier = 2, Name = "Bicycle", ModelName = "Veh_02_Bicycle", Lane = "Road", SuppliesPerDrop = 100, SuppliesLabel = "+100", ValueMult = 3, TripDurationSec = 5.5 },
-	[3] = { Tier = 3, Name = "Car", ModelName = "Veh_03_Car", Lane = "Road", SuppliesPerDrop = 1000, SuppliesLabel = "+1K", ValueMult = 8, TripDurationSec = 5.0 },
-	[4] = { Tier = 4, Name = "Small Truck", ModelName = "Veh_04_SmallTruck", Lane = "Road", SuppliesPerDrop = 10000, SuppliesLabel = "+10K", ValueMult = 22, TripDurationSec = 5.0, CheckpointZone = "Zone1B", BaseHireCost = 2400 },
-	[5] = { Tier = 5, Name = "Refrigerated Truck", ModelName = "Veh_05_RefrigeratedTruck", Lane = "Road", SuppliesPerDrop = 100000, SuppliesLabel = "+100K", ValueMult = 60, TripDurationSec = 5.0 },
-	[6] = { Tier = 6, Name = "Container Truck", ModelName = "Veh_06_ContainerTruck", Lane = "Road", SuppliesPerDrop = 1000000, SuppliesLabel = "+1M", ValueMult = 160, TripDurationSec = 5.5 },
-	[7] = { Tier = 7, Name = "18-Wheeler Rig", ModelName = "Veh_07_18WheelerRig", Lane = "Road", SuppliesPerDrop = 10000000, SuppliesLabel = "+10M", ValueMult = 450, TripDurationSec = 6.0 },
-	[8] = { Tier = 8, Name = "River Boat", ModelName = "Veh_08_RiverBoat", Lane = "Canal", SuppliesPerDrop = 100000000, SuppliesLabel = "+100M", ValueMult = 1200, TripDurationSec = 6.5, CheckpointZone = "Zone2", BaseHireCost = 185000 },
-	[9] = { Tier = 9, Name = "Big Cargo Trawler", ModelName = "Veh_09_CargoTrawler", Lane = "Canal", SuppliesPerDrop = 1000000000, SuppliesLabel = "+1B", ValueMult = 3500, TripDurationSec = 7.0 },
-	[10] = { Tier = 10, Name = "Ocean Container Ship", ModelName = "Veh_10_OceanContainerShip", Lane = "Canal", SuppliesPerDrop = 10000000000, SuppliesLabel = "+10B", ValueMult = 10000, TripDurationSec = 7.5 },
-	[11] = { Tier = 11, Name = "Cargo Prop Plane", ModelName = "Veh_11_CargoPropPlane", Lane = "Air", SuppliesPerDrop = 100000000000, SuppliesLabel = "+100B", ValueMult = 30000, TripDurationSec = 6.0, CheckpointZone = "Zone3", BaseHireCost = 45000000 },
-	[12] = { Tier = 12, Name = "Heavy Air-Freighter", ModelName = "Veh_12_HeavyAirFreighter", Lane = "Air", SuppliesPerDrop = 1000000000000, SuppliesLabel = "+1T", ValueMult = 90000, TripDurationSec = 6.5 },
-	[13] = { Tier = 13, Name = "Cosmic Spaceship", ModelName = "Veh_13_CosmicSpaceship", Lane = "Orbital", SuppliesPerDrop = 10000000000000, SuppliesLabel = "+10T", ValueMult = 300000, TripDurationSec = 5.5 },
+	[1] = { Tier = 1, Name = "Walker NPC", ModelName = "Veh_01_WalkerCart", Lane = "Road", SuppliesPerDrop = 10, SuppliesLabel = "+10", ValueMult = 1.0, TripDurationSec = 6.0, CheckpointZone = "Zone1A", BaseHireCost = 45 },
+	[2] = { Tier = 2, Name = "Bicycle", ModelName = "Veh_02_Bicycle", Lane = "Road", SuppliesPerDrop = 100, SuppliesLabel = "+100", ValueMult = 1.6, TripDurationSec = 5.5 },
+	[3] = { Tier = 3, Name = "Car", ModelName = "Veh_03_Car", Lane = "Road", SuppliesPerDrop = 1000, SuppliesLabel = "+1K", ValueMult = 2.5, TripDurationSec = 5.0 },
+	[4] = { Tier = 4, Name = "Small Truck", ModelName = "Veh_04_SmallTruck", Lane = "Road", SuppliesPerDrop = 10000, SuppliesLabel = "+10K", ValueMult = 4.0, TripDurationSec = 5.0, CheckpointZone = "Zone1B", BaseHireCost = 2400 },
+	[5] = { Tier = 5, Name = "Refrigerated Truck", ModelName = "Veh_05_RefrigeratedTruck", Lane = "Road", SuppliesPerDrop = 100000, SuppliesLabel = "+100K", ValueMult = 6.0, TripDurationSec = 5.0 },
+	[6] = { Tier = 6, Name = "Container Truck", ModelName = "Veh_06_ContainerTruck", Lane = "Road", SuppliesPerDrop = 1000000, SuppliesLabel = "+1M", ValueMult = 9.0, TripDurationSec = 5.5 },
+	[7] = { Tier = 7, Name = "18-Wheeler Rig", ModelName = "Veh_07_18WheelerRig", Lane = "Road", SuppliesPerDrop = 10000000, SuppliesLabel = "+10M", ValueMult = 14.0, TripDurationSec = 6.0 },
+	[8] = { Tier = 8, Name = "River Boat", ModelName = "Veh_08_RiverBoat", Lane = "Canal", SuppliesPerDrop = 100000000, SuppliesLabel = "+100M", ValueMult = 22.0, TripDurationSec = 6.5, CheckpointZone = "Zone2", BaseHireCost = 185000 },
+	[9] = { Tier = 9, Name = "Big Cargo Trawler", ModelName = "Veh_09_CargoTrawler", Lane = "Canal", SuppliesPerDrop = 1000000000, SuppliesLabel = "+1B", ValueMult = 32.0, TripDurationSec = 7.0 },
+	[10] = { Tier = 10, Name = "Ocean Container Ship", ModelName = "Veh_10_OceanContainerShip", Lane = "Canal", SuppliesPerDrop = 10000000000, SuppliesLabel = "+10B", ValueMult = 46.0, TripDurationSec = 7.5 },
+	[11] = { Tier = 11, Name = "Cargo Prop Plane", ModelName = "Veh_11_CargoPropPlane", Lane = "Air", SuppliesPerDrop = 100000000000, SuppliesLabel = "+100B", ValueMult = 66.0, TripDurationSec = 6.0, CheckpointZone = "Zone3", BaseHireCost = 45000000 },
+	[12] = { Tier = 12, Name = "Heavy Air-Freighter", ModelName = "Veh_12_HeavyAirFreighter", Lane = "Air", SuppliesPerDrop = 1000000000000, SuppliesLabel = "+1T", ValueMult = 90.0, TripDurationSec = 6.5 },
+	[13] = { Tier = 13, Name = "Cosmic Spaceship", ModelName = "Veh_13_CosmicSpaceship", Lane = "Orbital", SuppliesPerDrop = 10000000000000, SuppliesLabel = "+10T", ValueMult = 120.0, TripDurationSec = 5.5 },
 }
 
 -- Returns the highest owned Supplier tier (minimum 1 — starter Lv 1 Walker always active for free)

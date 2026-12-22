@@ -17,6 +17,8 @@ export type SessionMetrics = {
 	JoinTime: number,
 	Experiments: { [string]: string },
 	MergesCount: number,
+	SupplierHiresCount: number,
+	HighestSupplierTier: number,
 	ReachedFirstMerge: boolean,
 	UnlockedConveyor: boolean,
 	TutorialCompleted: boolean,
@@ -31,6 +33,8 @@ export type CohortBucket = {
 	players: number,
 	sessionDurationsMin: { number },
 	totalMergesPerMin: number,
+	totalSupplierHires: number,
+	totalHighestSupplierTier: number,
 	reached5mCount: number,
 	reached15mCount: number,
 	reached30mCount: number,
@@ -59,6 +63,8 @@ local function getOrCreateBucket(expId: string, variant: string): CohortBucket
 			players = 0,
 			sessionDurationsMin = {},
 			totalMergesPerMin = 0,
+			totalSupplierHires = 0,
+			totalHighestSupplierTier = 0,
 			reached5mCount = 0,
 			reached15mCount = 0,
 			reached30mCount = 0,
@@ -98,11 +104,20 @@ function TelemetryAggregator.SetWebhookUrl(url: string?)
 end
 
 function TelemetryAggregator.StartSession(userId: number, profile: PlayerProfile)
+	local highestSup = 1
+	for tier = 13, 1, -1 do
+		if (profile.Suppliers[tier] or 0) > 0 then
+			highestSup = tier
+			break
+		end
+	end
 	activeSessions[userId] = {
 		UserId = userId,
 		JoinTime = os.clock(),
 		Experiments = table.clone(profile.Experiments),
 		MergesCount = 0,
+		SupplierHiresCount = 0,
+		HighestSupplierTier = highestSup,
 		ReachedFirstMerge = false,
 		UnlockedConveyor = profile.UnlockedPads["z1b_intake_conveyor"] == true,
 		TutorialCompleted = profile.TutorialCompleted,
@@ -142,6 +157,16 @@ function TelemetryAggregator.RecordMerge(userId: number)
 	end
 end
 
+function TelemetryAggregator.RecordSupplierHire(userId: number, highestTierNow: number)
+	local s = activeSessions[userId]
+	if s then
+		s.SupplierHiresCount += 1
+		if highestTierNow > s.HighestSupplierTier then
+			s.HighestSupplierTier = highestTierNow
+		end
+	end
+end
+
 function TelemetryAggregator.RecordConveyorUnlock(userId: number)
 	local s = activeSessions[userId]
 	if s then
@@ -174,28 +199,35 @@ function TelemetryAggregator.EndSession(userId: number)
 	local sessionMin = sessionSec / 60
 	local mergesPerMin = s.MergesCount / math.max(0.1, sessionMin)
 
-	for _, expDef in ipairs(ExperimentConfig.Definitions) do
-		local variant = s.Experiments[expDef.Id] or expDef.VariantA
-		local b = getOrCreateBucket(expDef.Id, variant)
-		b.players += 1
-		table.insert(b.sessionDurationsMin, sessionMin)
-		b.totalMergesPerMin += mergesPerMin
-		if s.Reached5m then b.reached5mCount += 1 end
-		if s.Reached15m then b.reached15mCount += 1 end
-		if s.Reached30m then b.reached30mCount += 1 end
-		if s.ReachedFirstMerge then b.reachedFirstMergeCount += 1 end
-		if s.UnlockedConveyor then b.unlockedConveyorCount += 1 end
-		if s.TutorialCompleted then b.tutorialCompletedCount += 1 end
-		b.totalStallSec += s.KitchenStallSec
-		b.totalSessionSec += sessionSec
-		if s.RobuxSpent > 0 then
-			b.purchasersCount += 1
-			b.totalRobux += s.RobuxSpent
+	-- Only tally player into the 1-2 experiments they are actually enrolled in (zero cohort dilution!)
+	local enrolledIds = ExperimentConfig.GetEnrolledExperimentIds(s.Experiments)
+	for _, expId in ipairs(enrolledIds) do
+		local expDef = ExperimentConfig.ById[expId]
+		if expDef then
+			local variant = s.Experiments[expDef.Id] or expDef.VariantA
+			local b = getOrCreateBucket(expDef.Id, variant)
+			b.players += 1
+			table.insert(b.sessionDurationsMin, sessionMin)
+			b.totalMergesPerMin += mergesPerMin
+			b.totalSupplierHires += s.SupplierHiresCount
+			b.totalHighestSupplierTier += s.HighestSupplierTier
+			if s.Reached5m then b.reached5mCount += 1 end
+			if s.Reached15m then b.reached15mCount += 1 end
+			if s.Reached30m then b.reached30mCount += 1 end
+			if s.ReachedFirstMerge then b.reachedFirstMergeCount += 1 end
+			if s.UnlockedConveyor then b.unlockedConveyorCount += 1 end
+			if s.TutorialCompleted then b.tutorialCompletedCount += 1 end
+			b.totalStallSec += s.KitchenStallSec
+			b.totalSessionSec += sessionSec
+			if s.RobuxSpent > 0 then
+				b.purchasersCount += 1
+				b.totalRobux += s.RobuxSpent
+			end
 		end
 	end
 end
 
--- Produces the standardized AI-Ready JSON cohort summary table (GDD §8B)
+-- Produces the standardized AI-Ready JSON cohort summary table (GDD §8B + EXP-07 Supply-Demand KPIs)
 function TelemetryAggregator.BuildCohortReport(experimentId: string, dateRange: string?): { [string]: any }
 	local buckets = cohortsByExp[experimentId] or {}
 	local cohortsOut: { [string]: any } = {}
@@ -209,6 +241,8 @@ function TelemetryAggregator.BuildCohortReport(experimentId: string, dateRange: 
 			retention_15m_pct = round2((b.reached15mCount / p) * 100),
 			retention_30m_pct = round2((b.reached30mCount / p) * 100),
 			avg_merges_per_min = round2(b.totalMergesPerMin / p),
+			avg_supplier_hires = round2(b.totalSupplierHires / p),
+			avg_highest_supplier_tier = round2(b.totalHighestSupplierTier / p),
 			pct_reached_first_merge = round2((b.reachedFirstMergeCount / p) * 100),
 			pct_unlocked_conveyor = round2((b.unlockedConveyorCount / p) * 100),
 			tutorial_completion_pct = round2((b.tutorialCompletedCount / p) * 100),
@@ -220,7 +254,7 @@ function TelemetryAggregator.BuildCohortReport(experimentId: string, dateRange: 
 	end
 
 	return {
-		schema_version = "1.0-ai-ready",
+		schema_version = "1.1-ai-ready-2layer",
 		experiment_id = experimentId,
 		date_range = dateRange or os.date("!%Y-%m-%d"),
 		cohorts = cohortsOut,
