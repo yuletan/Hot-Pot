@@ -20,6 +20,8 @@ type CustomerSession = {
 	HostUserId: number,
 	HeatPercent: number, -- 0..100 Spice Tolerance Meter
 	CurrentStreak: number,
+	DipsCompleted: number,
+	SessionStartClock: number,
 	LastDipTime: number,
 	LastCoolTime: number,
 }
@@ -29,11 +31,20 @@ local CustomerModeService = {}
 local sessions: { [number]: CustomerSession } = {}
 local reviewedHostToday: { [string]: number } = {} -- Key: "visitorId:hostId" -> timestamp
 local REVIEW_COOLDOWN_SEC = 3600
+local DIP_CYCLE_SPEED = 0.55 -- Matches CustomerModeUI sweep rate (server-authoritative timing!)
+local PERFECT_MIN_PHASE = 0.65
+local PERFECT_MAX_PHASE = 0.87
+local MAX_STREAK_PAYOUT_CAP = 20
+local MAX_DIPS_PER_SESSION = 30
 
 local COOLERS = {
 	SourPlumJuice = { HeatReduction = 40, Cost = 25 },
 	IceJelly = { HeatReduction = 60, Cost = 35 },
 }
+
+local function isFiniteNumber(v: any): boolean
+	return type(v) == "number" and v == v and v ~= math.huge and v ~= -math.huge
+end
 
 local function broadcastSpiceLeaderboard()
 	local board = {}
@@ -55,29 +66,39 @@ end
 
 local function syncSession(player: Player)
 	local s = sessions[player.UserId]
+	local phase = if s then ((os.clock() - s.SessionStartClock) * DIP_CYCLE_SPEED) % 1.0 else 0
 	Remotes.GetEvent(Remotes.Events.CustomerModeState):FireClient(player, if s then {
 		Active = true,
 		HostPlotIndex = s.HostPlotIndex,
 		HostUserId = s.HostUserId,
 		HeatPercent = s.HeatPercent,
 		CurrentStreak = s.CurrentStreak,
+		Phase = phase,
+		CycleSpeed = DIP_CYCLE_SPEED,
+		DipsRemaining = math.max(0, MAX_DIPS_PER_SESSION - s.DipsCompleted),
 	} else { Active = false })
 end
 
 function CustomerModeService.Init()
-	-- Enter [DINE HERE!] Customer Mode (strictly read-only check on target plot!)
+	-- Enter [DINE HERE!] Customer Mode (strictly read-only check on target plot; blocks own-plot farming!)
 	Remotes.GetEvent(Remotes.Events.RequestEnterCustomerMode).OnServerEvent:Connect(function(player: Player, plotIndex: any)
-		if type(plotIndex) ~= "number" then
+		if not isFiniteNumber(plotIndex) then
 			return
 		end
 		local plot = PlotService.GetPlotByIndex(math.floor(plotIndex))
 		if not plot or not plot.OwnerUserId then
 			return
 		end
-		local char = player.Character
-		local root = if char then char:FindFirstChild("HumanoidRootPart") :: BasePart? else nil
-		if root and (root.Position - plot.DineHerePos).Magnitude > 22 then
+		-- C3 Fix: Block own-plot Customer Mode farming
+		if plot.OwnerUserId == player.UserId then
 			return
+		end
+		local char = player.Character
+		if char then
+			local root = char:FindFirstChild("HumanoidRootPart") :: BasePart?
+			if not root or (root.Position - plot.DineHerePos).Magnitude > 22 then
+				return
+			end
 		end
 
 		sessions[player.UserId] = {
@@ -85,6 +106,8 @@ function CustomerModeService.Init()
 			HostUserId = plot.OwnerUserId,
 			HeatPercent = 15,
 			CurrentStreak = 0,
+			DipsCompleted = 0,
+			SessionStartClock = os.clock(),
 			LastDipTime = 0,
 			LastCoolTime = 0,
 		}
@@ -97,11 +120,14 @@ function CustomerModeService.Init()
 		syncSession(player)
 	end)
 
-	-- "7-Up, 8-Down" Circular Cooking Timing Result (server validates cadence & heat bounds)
-	Remotes.GetEvent(Remotes.Events.RequestCustomerDipResult).OnServerEvent:Connect(function(player: Player, quality: any)
+	-- C3 Fix: "7-Up, 8-Down" Circular Cooking Timing Result (100% SERVER-TIMED — ignores client "Perfect" claim!)
+	Remotes.GetEvent(Remotes.Events.RequestCustomerDipResult).OnServerEvent:Connect(function(player: Player, _ignoredClientQuality: any)
 		local s = sessions[player.UserId]
 		local prof = DataService.GetProfile(player.UserId)
 		if not s or not prof then
+			return
+		end
+		if s.DipsCompleted >= MAX_DIPS_PER_SESSION then
 			return
 		end
 		local now = os.clock()
@@ -109,12 +135,16 @@ function CustomerModeService.Init()
 			return
 		end
 		s.LastDipTime = now
+		s.DipsCompleted += 1
 
-		local isPerfect = (quality == "Perfect")
+		-- Server computes the authoritative cursor phase directly from SessionStartClock!
+		local serverPhase = ((now - s.SessionStartClock) * DIP_CYCLE_SPEED) % 1.0
+		local isPerfect = (serverPhase >= PERFECT_MIN_PHASE and serverPhase <= PERFECT_MAX_PHASE)
 		if isPerfect then
 			s.CurrentStreak += 1
 			s.HeatPercent = math.min(100, s.HeatPercent + 18)
-			local bonus = 45 + s.CurrentStreak * 20
+			local cappedStreak = math.min(s.CurrentStreak, MAX_STREAK_PAYOUT_CAP)
+			local bonus = 45 + cappedStreak * 15
 			prof.Cash += bonus
 			if s.CurrentStreak > prof.SpiceBestStreak then
 				prof.SpiceBestStreak = s.CurrentStreak
@@ -153,21 +183,29 @@ function CustomerModeService.Init()
 		DataService.SyncProfile(player)
 	end)
 
-	-- 1-5 Star Peer Review (rate-limited, rewards both visitor and host!)
+	-- 1-5 Star Peer Review (C4 Fix: strictly reject NaN/Inf; High #4: always exit session cleanly on submit)
 	Remotes.GetEvent(Remotes.Events.RequestSubmitPeerReview).OnServerEvent:Connect(function(player: Player, stars: any)
 		local s = sessions[player.UserId]
 		local visitorProf = DataService.GetProfile(player.UserId)
-		if not s or not visitorProf or type(stars) ~= "number" then
+		if not s or not visitorProf then
+			return
+		end
+		if not isFiniteNumber(stars) then
 			return
 		end
 		-- Prevent self-review farming
 		if s.HostUserId == player.UserId then
+			sessions[player.UserId] = nil
+			syncSession(player)
 			return
 		end
 		local clampedStars = math.clamp(math.floor(stars + 0.5), 1, 5)
 		local key = string.format("%d:%d", player.UserId, s.HostUserId)
 		local now = os.time()
 		if (now - (reviewedHostToday[key] or 0)) < REVIEW_COOLDOWN_SEC then
+			-- Already reviewed this host recently: still exit Customer Mode cleanly so UI never locks (High #4)
+			sessions[player.UserId] = nil
+			syncSession(player)
 			return
 		end
 		reviewedHostToday[key] = now

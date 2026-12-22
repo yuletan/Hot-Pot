@@ -6,6 +6,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local ExperimentConfig = require(Shared.Config.ExperimentConfig)
 local Remotes = require(Shared.Net.Remotes)
 
 -- 1. Ensure RemoteEvents & RemoteFunctions exist before any client connects
@@ -33,6 +34,16 @@ PerkActivityService.Init()
 MonetizationService.Init()
 CustomerModeService.Init()
 
+-- High #5 Fix: Periodic AI-ready telemetry webhook flush every 300s (no-ops cleanly if webhook URL unset)
+task.spawn(function()
+	while true do
+		task.wait(300)
+		for _, exp in ipairs(ExperimentConfig.Definitions) do
+			TelemetryAggregator.FlushWebhookAsync(exp.Id)
+		end
+	end
+end)
+
 -- Initial Snapshot RPC for late-joining / initializing clients
 Remotes.GetFunction(Remotes.Functions.GetInitialSnapshot).OnServerInvoke = function(player: Player)
 	local profile = DataService.GetProfile(player.UserId)
@@ -49,19 +60,27 @@ end
 
 local function onPlayerAdded(player: Player)
 	local profile = DataService.LoadPlayer(player)
+	if not player.Parent then
+		-- Player was kicked (e.g. active session lock on another server)
+		return
+	end
 	ExperimentService.InitPlayer(player, profile)
 	TelemetryAggregator.StartSession(player.UserId, profile)
 
 	local plot = PlotService.AssignPlot(player)
 	if plot then
 		TycoonPadService.RestorePlotVisuals(player)
-		player.CharacterAdded:Connect(function(char: Model)
+		local function placeAtPlot(char: Model)
 			task.defer(function()
 				if char.PrimaryPart then
 					char:PivotTo(plot.Origin * CFrame.new(-24, 3.5, 0))
 				end
 			end)
-		end)
+		end
+		if player.Character then
+			placeAtPlot(player.Character)
+		end
+		player.CharacterAdded:Connect(placeAtPlot)
 	end
 
 	MonetizationService.SyncOwnershipOnJoin(player)

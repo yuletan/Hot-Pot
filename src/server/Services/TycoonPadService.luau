@@ -23,9 +23,12 @@ local TycoonPadService = {}
 local PAD_MAX_DISTANCE = 22
 local PAD_DEBOUNCE_SEC = 0.25
 local lastPadStep: { [number]: number } = {}
-local spawnerPurchaseCounts: { [number]: { [string]: number } } = {}
 
-local function getPadCostForPlayer(profile: any, pad: PadConfig.PadSpec, userId: number): number
+local function isFiniteNumber(v: any): boolean
+	return type(v) == "number" and v == v and v ~= math.huge and v ~= -math.huge
+end
+
+local function getPadCostForPlayer(profile: any, pad: PadConfig.PadSpec): number
 	-- EXP-02 Variant B (SuperSimple): First Walker hire is $0 to trigger instant 5->1 Bicycle merge!
 	if pad.Id == "z1a_hire_supplier_lv1"
 		and ExperimentService.IsVariantB(profile, "EXP-02_TutorialMode")
@@ -39,7 +42,8 @@ local function getPadCostForPlayer(profile: any, pad: PadConfig.PadSpec, userId:
 	local exp03Active = ExperimentService.IsVariantB(profile, "EXP-03_EarlyMergeCost")
 		and (profile.Zone1BFirstMergesCount or 0) < 3
 
-	local counts = spawnerPurchaseCounts[userId] or {}
+	-- High #2 Fix: Read persisted purchase count from PlayerProfile so rejoining never resets prices
+	local counts = profile.SpawnerPurchaseCounts or {}
 	local bought = counts[pad.Id] or 0
 
 	if pad.Kind == "SupplierSpawner" and pad.SpawnerTier then
@@ -50,9 +54,9 @@ local function getPadCostForPlayer(profile: any, pad: PadConfig.PadSpec, userId:
 	return pad.Cost
 end
 
-local function refreshPlotPads(player: Player, plot: PlotService.PlotRecord, profile: any)
+local function refreshPlotPads(plot: PlotService.PlotRecord, profile: any)
 	PlotService.RefreshGreenPads(plot, profile.UnlockedPads, function(spec: PadConfig.PadSpec): number
-		return getPadCostForPlayer(profile, spec, player.UserId)
+		return getPadCostForPlayer(profile, spec)
 	end, EconomyConfig.FormatCash)
 end
 
@@ -70,7 +74,7 @@ function TycoonPadService.RestorePlotVisuals(player: Player)
 			end
 		end
 	end
-	refreshPlotPads(player, plot, profile)
+	refreshPlotPads(plot, profile)
 end
 
 function TycoonPadService.HandleStepPad(player: Player, padId: string): boolean
@@ -102,15 +106,15 @@ function TycoonPadService.HandleStepPad(player: Player, padId: string): boolean
 
 	-- Server-side distance check (TRAP 5)
 	local char = player.Character
-	local root = if char then char:FindFirstChild("HumanoidRootPart") :: BasePart? else nil
-	if root then
+	if char then
+		local root = char:FindFirstChild("HumanoidRootPart") :: BasePart?
 		local padWorld = (plot.Origin * CFrame.new(pad.LocalOffset[1], pad.LocalOffset[2], pad.LocalOffset[3])).Position
-		if (root.Position - padWorld).Magnitude > PAD_MAX_DISTANCE then
+		if not root or (root.Position - padWorld).Magnitude > PAD_MAX_DISTANCE then
 			return false
 		end
 	end
 
-	local cost = getPadCostForPlayer(profile, pad, player.UserId)
+	local cost = getPadCostForPlayer(profile, pad)
 	if profile.Cash < cost then
 		return false
 	end
@@ -123,12 +127,12 @@ function TycoonPadService.HandleStepPad(player: Player, padId: string): boolean
 
 	local merges = {}
 	if pad.Kind == "SupplierSpawner" and pad.SpawnerTier then
-		spawnerPurchaseCounts[player.UserId] = spawnerPurchaseCounts[player.UserId] or {}
-		spawnerPurchaseCounts[player.UserId][pad.Id] = (spawnerPurchaseCounts[player.UserId][pad.Id] or 0) + 1
+		profile.SpawnerPurchaseCounts = profile.SpawnerPurchaseCounts or {}
+		profile.SpawnerPurchaseCounts[pad.Id] = (profile.SpawnerPurchaseCounts[pad.Id] or 0) + 1
 		merges = MergeService.AddSupplierAndAutoMerge(profile.Suppliers, pad.SpawnerTier, 1, SupplierConfig)
 	elseif pad.Kind == "StaffSpawner" and pad.SpawnerTier and pad.StaffRole then
-		spawnerPurchaseCounts[player.UserId] = spawnerPurchaseCounts[player.UserId] or {}
-		spawnerPurchaseCounts[player.UserId][pad.Id] = (spawnerPurchaseCounts[player.UserId][pad.Id] or 0) + 1
+		profile.SpawnerPurchaseCounts = profile.SpawnerPurchaseCounts or {}
+		profile.SpawnerPurchaseCounts[pad.Id] = (profile.SpawnerPurchaseCounts[pad.Id] or 0) + 1
 		merges = MergeService.AddStaffAndAutoMerge(profile.Staff, pad.StaffRole, pad.SpawnerTier, 1, StaffConfig)
 	else
 		profile.UnlockedPads[padId] = true
@@ -161,7 +165,7 @@ function TycoonPadService.HandleStepPad(player: Player, padId: string): boolean
 		ExperimentService.LogProgressionFunnel(player, profile, "ZoneProgression", tostring(player.UserId), 4, "Zone3_RooftopUnlocked")
 	end
 
-	refreshPlotPads(player, plot, profile)
+	refreshPlotPads(plot, profile)
 	DataService.SyncProfile(player)
 	return true
 end
@@ -171,7 +175,7 @@ function TycoonPadService.Init()
 		TycoonPadService.HandleStepPad(player, padId)
 	end)
 
-	-- Tutorial step completion remote (EXP-02 Simple / SuperSimple + Skip button)
+	-- Tutorial step completion remote (EXP-02 Simple / SuperSimple + Skip button; C4 finite-number guard)
 	Remotes.GetEvent(Remotes.Events.RequestTutorialStep).OnServerEvent:Connect(function(player: Player, action: any)
 		local profile = DataService.GetProfile(player.UserId)
 		if not profile then
@@ -182,7 +186,7 @@ function TycoonPadService.Init()
 			TelemetryAggregator.RecordTutorialComplete(player.UserId)
 			ExperimentService.LogOnboardingStep(player, profile, 3, "Tutorial_" .. tostring(action))
 			DataService.SyncProfile(player)
-		elseif type(action) == "number" then
+		elseif isFiniteNumber(action) then
 			profile.TutorialStep = math.clamp(math.floor(action), 1, 4)
 			DataService.SyncProfile(player)
 		end
@@ -191,7 +195,6 @@ end
 
 function TycoonPadService.CleanupPlayer(userId: number)
 	lastPadStep[userId] = nil
-	spawnerPurchaseCounts[userId] = nil
 end
 
 return TycoonPadService

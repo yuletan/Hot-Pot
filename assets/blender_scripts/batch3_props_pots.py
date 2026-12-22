@@ -67,19 +67,25 @@ def build_batch3_props(mats: dict, col) -> list[bpy.types.Object]:
     p.append(add_uv_sphere("p1_jujube", 0.32 * S, (0.15 * S, 0.68 * S, 1.68 * S), mats["lacquer_red"], col, segments=10, ring_count=7))
     assets.append(join_objects(p, "Pot_01_Single", col))
 
-    # 2. Pot_02_YinYang — Tier 2 Rare: Copper Yin-Yang Dual Pot (Mala & Bone Broth, 2.5x)
+    # 2. Pot_02_YinYang — Tier 2 Rare: Copper Yin-Yang Dual Pot (Mala Red & Creamy Bone Broth, 2.5x)
     p = []
-    p.append(add_cylinder("p2_body", 2.1 * S, 1.55 * S, (0, 0, 0.78 * S), mats["copper"], col, vertices=22, radius_top=2.35 * S))
-    p.append(add_cylinder("p2_rim", 2.50 * S, 0.22 * S, (0, 0, 1.52 * S), mats["imperial_gold"], col, vertices=22))
-    # Dual broth halves cleanly above rim cap + S-divider wall rising higher
-    p.append(add_cylinder("p2_broth_base", 2.18 * S, 0.16 * S, (0, 0, 1.65 * S), mats["broth_bone"], col, vertices=22))
-    p.append(add_box("p2_mala_half", (1.85 * S, 3.35 * S, 0.18 * S), (-0.98 * S, 0, 1.67 * S), mats["broth_mala"], col))
-    p.append(add_cylinder("p2_mala_lobe", 1.05 * S, 0.18 * S, (-0.82 * S, 0, 1.67 * S), mats["broth_mala"], col, vertices=16))
-    p.append(add_box("p2_div1", (0.24 * S, 2.2 * S, 0.42 * S), (-0.14 * S, -1.0 * S, 1.78 * S), mats["steel"], col, rotation=(0, 0, math.radians(16))))
-    p.append(add_box("p2_div2", (0.24 * S, 2.2 * S, 0.42 * S), (0.14 * S, 1.0 * S, 1.78 * S), mats["steel"], col, rotation=(0, 0, math.radians(-16))))
+    p.append(add_cylinder("p2_body", 2.1 * S, 1.55 * S, (0, 0, 0.78 * S), mats["copper"], col, vertices=24, radius_top=2.35 * S))
+    p.append(add_cylinder("p2_rim", 2.50 * S, 0.22 * S, (0, 0, 1.52 * S), mats["imperial_gold"], col, vertices=24))
+    # True half-and-half contrasting broths (Creamy Bone right half, Spicy Red Mala left half)
+    p.append(add_cylinder("p2_broth_bone", 2.18 * S, 0.16 * S, (0, 0, 1.65 * S), mats["broth_bone"], col, vertices=24))
+    for k in range(5):
+        ang = math.radians(110 + k * 35)
+        lx, ly = math.cos(ang) * 1.05 * S, math.sin(ang) * 1.05 * S
+        p.append(add_cylinder(f"p2_mala_seg_{k}", 0.92 * S, 0.19 * S, (lx, ly, 1.67 * S), mats["broth_mala"], col, vertices=14))
+    p.append(add_cylinder("p2_mala_centerL", 1.02 * S, 0.19 * S, (-0.75 * S, 0.35 * S, 1.67 * S), mats["broth_mala"], col, vertices=16))
+    p.append(add_cylinder("p2_bone_lobe", 0.96 * S, 0.21 * S, (0.45 * S, -0.55 * S, 1.68 * S), mats["broth_bone"], col, vertices=16))
+    # Distinct S-curve stainless steel Yin-Yang divider wall rising cleanly above both broths
+    p.append(add_box("p2_div1", (0.24 * S, 1.55 * S, 0.44 * S), (-0.28 * S, -1.15 * S, 1.82 * S), mats["steel"], col, rotation=(0, 0, math.radians(-26))))
+    p.append(add_box("p2_div2", (0.24 * S, 1.45 * S, 0.44 * S), (0.0, 0.0, 1.82 * S), mats["steel"], col, rotation=(0, 0, math.radians(38))))
+    p.append(add_box("p2_div3", (0.24 * S, 1.55 * S, 0.44 * S), (0.28 * S, 1.15 * S, 1.82 * S), mats["steel"], col, rotation=(0, 0, math.radians(-26))))
     # Chili garnish in Mala side, scallions in Bone side
-    p.append(add_uv_sphere("p2_chili", 0.28 * S, (-1.1 * S, 0.55 * S, 1.82 * S), mats["lacquer_bright"], col, segments=8, ring_count=6, scale=(1.6, 0.7, 0.6)))
-    p.append(add_cylinder("p2_scallion", 0.30 * S, 0.14 * S, (1.05 * S, -0.45 * S, 1.80 * S), mats["vibrant_green"], col, vertices=10))
+    p.append(add_uv_sphere("p2_chili", 0.28 * S, (-1.15 * S, 0.55 * S, 1.84 * S), mats["lacquer_bright"], col, segments=8, ring_count=6, scale=(1.6, 0.7, 0.6)))
+    p.append(add_cylinder("p2_scallion", 0.30 * S, 0.14 * S, (1.15 * S, -0.45 * S, 1.84 * S), mats["vibrant_green"], col, vertices=10))
     for side in (-1, 1):
         p.append(add_box(f"p2_hdl_{side}", (0.75 * S, 1.2 * S, 0.4 * S), (side * 2.68 * S, 0, 1.2 * S), mats["imperial_gold"], col))
     assets.append(join_objects(p, "Pot_02_YinYang", col))
@@ -117,18 +123,28 @@ def build_batch3_props(mats: dict, col) -> list[bpy.types.Object]:
     p.append(add_uv_sphere("p4_bear_eyeR", 0.08 * S, (0.2 * S, -0.48 * S, 3.02 * S), mats["charcoal"], col, segments=8, ring_count=6))
     assets.append(join_objects(p, "Pot_04_NineGridButterBear", col))
 
-    # 5. Pot_05_RoyalDragonBanquet — Tier 5 Mythic: Imperial Gold Dragon Banquet Centerpiece Pot (50.0x)
+    # 5. Pot_05_RoyalDragonBanquet — Tier 5 Mythic: Open Imperial Broth Bowl + Sculpted Twin Gold Dragons & Pearl Arch (50.0x)
     p = []
     p.append(add_cylinder("p5_ped", 2.0 * S, 0.7 * S, (0, 0, 0.35 * S), mats["imperial_gold"], col, vertices=20, radius_top=1.6 * S))
-    p.append(add_cylinder("p5_body", 2.5 * S, 1.85 * S, (0, 0, 1.52 * S), mats["imperial_gold"], col, vertices=24, radius_top=2.85 * S))
-    p.append(add_cylinder("p5_gem_band", 2.74 * S, 0.45 * S, (0, 0, 1.52 * S), mats["lacquer_red"], col, vertices=24))
-    p.append(add_cylinder("p5_broth", 2.65 * S, 0.18 * S, (0, 0, 2.50 * S), mats["broth_mala"], col, vertices=24))
-    p.append(add_cylinder("p5_chimney", 0.85 * S, 2.6 * S, (0, 0, 3.25 * S), mats["gold_glow"], col, vertices=16, radius_top=0.65 * S))
-    p.extend(build_curved_pagoda_roof("p5_crown", (0, 0, 4.45 * S), 2.8 * S, 2.8 * S, 1.3 * S, mats, col))
+    p.append(add_cylinder("p5_body", 2.55 * S, 1.85 * S, (0, 0, 1.52 * S), mats["imperial_gold"], col, vertices=24, radius_top=2.95 * S))
+    p.append(add_cylinder("p5_gem_band", 2.84 * S, 0.48 * S, (0, 0, 1.52 * S), mats["lacquer_red"], col, vertices=24))
+    p.append(add_cylinder("p5_rim", 3.12 * S, 0.24 * S, (0, 0, 2.46 * S), mats["gold_glow"], col, vertices=24))
+    # Wide unobstructed simmering Mala + Golden Fish Maw broth cleanly visible from top and 3/4!
+    p.append(add_cylinder("p5_broth", 2.82 * S, 0.20 * S, (0, 0, 2.60 * S), mats["broth_mala"], col, vertices=24))
+    p.append(add_cylinder("p5_broth_gold", 1.35 * S, 0.24 * S, (0, 0, 2.64 * S), mats["broth_bone"], col, vertices=20))
+    p.append(add_cylinder("p5_inner_ring", 1.44 * S, 0.34 * S, (0, 0, 2.74 * S), mats["imperial_gold"], col, vertices=20))
+    # Sculpted Twin Imperial Dragons arching over the rim toward a central flaming Dragon Pearl!
     for side in (-1, 1):
-        p.append(add_box(f"p5_drg_neck_{side}", (0.7 * S, 0.7 * S, 2.0 * S), (side * 3.1 * S, 0, 2.5 * S), mats["imperial_gold"], col, rotation=(0, side * math.radians(20), 0)))
-        p.append(add_uv_sphere(f"p5_drg_head_{side}", 0.65 * S, (side * 3.45 * S, 0, 3.5 * S), mats["gold_glow"], col, segments=10, ring_count=7, scale=(1.3, 0.85, 0.9)))
-        p.append(add_uv_sphere(f"p5_drg_gem_{side}", 0.35 * S, (0, side * 2.68 * S, 1.55 * S), mats["lacquer_bright"], col, segments=10, ring_count=7))
+        p.append(add_cylinder(f"p5_drg_tail_{side}", 0.42 * S, 1.6 * S, (side * 2.95 * S, 0, 1.85 * S), mats["imperial_gold"], col, vertices=10, rotation=(0, side * math.radians(-18), 0)))
+        p.append(add_cylinder(f"p5_drg_neck_{side}", 0.44 * S, 1.8 * S, (side * 2.75 * S, 0, 3.25 * S), mats["gold_glow"], col, vertices=10, rotation=(0, side * math.radians(28), 0)))
+        p.append(add_uv_sphere(f"p5_drg_head_{side}", 0.62 * S, (side * 2.15 * S, 0, 4.15 * S), mats["gold_glow"], col, segments=12, ring_count=8, scale=(1.35, 0.82, 0.85)))
+        p.append(add_box(f"p5_drg_snout_{side}", (0.75 * S, 0.55 * S, 0.42 * S), (side * 1.45 * S, 0, 4.10 * S), mats["imperial_gold"], col))
+        p.append(add_cylinder(f"p5_drg_horn1_{side}", 0.12 * S, 0.75 * S, (side * 2.45 * S, 0.28 * S, 4.72 * S), mats["lacquer_bright"], col, vertices=8, radius_top=0.03 * S, rotation=(0, side * math.radians(-25), 0)))
+        p.append(add_cylinder(f"p5_drg_horn2_{side}", 0.12 * S, 0.75 * S, (side * 2.45 * S, -0.28 * S, 4.72 * S), mats["lacquer_bright"], col, vertices=8, radius_top=0.03 * S, rotation=(0, side * math.radians(-25), 0)))
+        p.append(add_uv_sphere(f"p5_drg_gem_{side}", 0.35 * S, (0, side * 2.78 * S, 1.55 * S), mats["lacquer_bright"], col, segments=10, ring_count=7))
+    # Central Imperial Dragon Pearl suspended between the twin dragon snouts
+    p.append(add_box("p5_arch_bar", (2.6 * S, 0.22 * S, 0.22 * S), (0, 0, 4.12 * S), mats["imperial_gold"], col))
+    p.append(add_uv_sphere("p5_pearl", 0.52 * S, (0, 0, 4.25 * S), mats["lantern_glow"], col, segments=12, ring_count=8))
     assets.append(join_objects(p, "Pot_05_RoyalDragonBanquet", col))
 
     # 6. Prop_SupplyCrate_Std — Rear Dock Wooden Ingredient Crate on Pallet (+10..+10T counter sits above)
@@ -141,11 +157,23 @@ def build_batch3_props(mats: dict, col) -> list[bpy.types.Object]:
     p.append(add_box("sc_tag", (1.2 * S, 3.36 * S, 0.9 * S), (0, 0, 1.85 * S), mats["warm_cream"], col))
     assets.append(join_objects(p, "Prop_SupplyCrate_Std", col))
 
-    # 7. Prop_SupplyCrate_Gold2x — Periodic Glowing Golden Parcel (Optional 2x Active Burst!)
+    # 7. Prop_SupplyCrate_Gold2x — Periodic Glowing Golden Parcel with bold embossed 3D "2X" badge!
     p = []
     p.append(add_box("gc_box", (3.4 * S, 3.4 * S, 3.1 * S), (0, 0, 1.55 * S), mats["gold_glow"], col, bevel=0.08))
-    p.append(add_box("gc_rib1", (3.55 * S, 0.65 * S, 3.22 * S), (0, 0, 1.55 * S), mats["lacquer_bright"], col))
-    p.append(add_box("gc_rib2", (0.65 * S, 3.55 * S, 3.22 * S), (0, 0, 1.55 * S), mats["lacquer_bright"], col))
+    p.append(add_box("gc_rib1", (3.55 * S, 0.55 * S, 3.22 * S), (0, 0, 1.55 * S), mats["lacquer_bright"], col))
+    p.append(add_box("gc_rib2", (0.55 * S, 3.55 * S, 3.22 * S), (0, 0, 1.55 * S), mats["lacquer_bright"], col))
+    # Bold embossed 3D "2X" plaque on Front (-Y) and Back (+Y) faces
+    for face_y in (-1.74 * S, 1.74 * S):
+        p.append(add_box(f"gc_plaque_{face_y:.1f}", (2.4 * S, 0.24 * S, 1.55 * S), (0, face_y, 1.55 * S), mats["lacquer_dark"], col))
+        # Numeral "2" (left side)
+        p.append(add_box(f"gc_2t_{face_y:.1f}", (0.78 * S, 0.34 * S, 0.20 * S), (-0.52 * S, face_y, 2.02 * S), mats["pad_green"], col))
+        p.append(add_box(f"gc_2m_{face_y:.1f}", (0.78 * S, 0.34 * S, 0.20 * S), (-0.52 * S, face_y, 1.55 * S), mats["pad_green"], col))
+        p.append(add_box(f"gc_2b_{face_y:.1f}", (0.78 * S, 0.34 * S, 0.20 * S), (-0.52 * S, face_y, 1.08 * S), mats["pad_green"], col))
+        p.append(add_box(f"gc_2r_{face_y:.1f}", (0.20 * S, 0.34 * S, 0.52 * S), (-0.22 * S, face_y, 1.78 * S), mats["pad_green"], col))
+        p.append(add_box(f"gc_2l_{face_y:.1f}", (0.20 * S, 0.34 * S, 0.52 * S), (-0.82 * S, face_y, 1.32 * S), mats["pad_green"], col))
+        # Letter "X" (right side)
+        p.append(add_box(f"gc_x1_{face_y:.1f}", (0.22 * S, 0.34 * S, 1.12 * S), (0.55 * S, face_y, 1.55 * S), mats["pad_green"], col, rotation=(0, math.radians(34), 0)))
+        p.append(add_box(f"gc_x2_{face_y:.1f}", (0.22 * S, 0.34 * S, 1.12 * S), (0.55 * S, face_y, 1.55 * S), mats["pad_green"], col, rotation=(0, math.radians(-34), 0)))
     # Festive bow on top
     for side in (-1, 1):
         p.append(add_uv_sphere(f"gc_bow_{side}", 0.65 * S, (side * 0.75 * S, 0, 3.45 * S), mats["lacquer_bright"], col, segments=10, ring_count=7, scale=(1.2, 0.75, 0.85)))
@@ -156,7 +184,7 @@ def build_batch3_props(mats: dict, col) -> list[bpy.types.Object]:
     p = []
     p.append(add_cylinder("rb_base", 1.8 * S, 0.9 * S, (0, 0, 0.45 * S), mats["charcoal"], col, vertices=18))
     p.append(add_cylinder("rb_ring", 1.86 * S, 0.22 * S, (0, 0, 0.75 * S), mats["orbital_cyan"], col, vertices=18))
-    p.append(add_box("rb_spine", (0.9 * S, 1.8 * S, 4.4 * S), (0.9 * S, 0, 3.0 * S), mats["robot_white"], col, bevel=0.06))
+    p.append(add_box("rb_spine", (0.9 * S, 1.8 * S, 4.8 * S), (0.9 * S, 0, 3.1 * S), mats["robot_white"], col, bevel=0.06))
     # 3 Illuminated Food Serving Trays
     for tz in (1.7 * S, 3.0 * S, 4.3 * S):
         p.append(add_box(f"rb_tray_{tz:.1f}", (2.6 * S, 2.2 * S, 0.25 * S), (-0.1 * S, 0, tz), mats["lacquer_red"], col, bevel=0.03))
@@ -164,18 +192,21 @@ def build_batch3_props(mats: dict, col) -> list[bpy.types.Object]:
     p.append(add_box("rb_head", (1.6 * S, 2.2 * S, 1.5 * S), (0.2 * S, 0, 5.8 * S), mats["robot_white"], col, bevel=0.08))
     p.append(add_box("rb_face", (0.25 * S, 1.75 * S, 1.05 * S), (-0.58 * S, 0, 5.8 * S), mats["orbital_cyan"], col))
     for side in (-1, 1):
-        p.append(add_cylinder(f"rb_ear_{side}", 0.35 * S, 0.65 * S, (0.2 * S, side * 0.75 * S, 6.8 * S), mats["imperial_gold"], col, vertices=8, radius_top=0.05 * S))
+        p.append(add_cylinder(f"rb_ear_{side}", 0.35 * S, 0.65 * S, (0.2 * S, side * 0.75 * S, 6.7 * S), mats["imperial_gold"], col, vertices=8, radius_top=0.05 * S))
     assets.append(join_objects(p, "Prop_DeliveryRobot", col))
 
-    # 9. Prop_RollingCart — 3-Tier Luxury Lacquer & Gold Dim Sum / Hot Pot Rolling Trolley
+    # 9. Prop_RollingCart — 3-Tier Luxury Lacquer & Gold Dim Sum / Hot Pot Rolling Trolley (zero gaps!)
     p = []
     for sx in (-1.7 * S, 1.7 * S):
         for sy in (-1.1 * S, 1.1 * S):
-            p.append(add_cylinder(f"rc_whl_{sx:.1f}_{sy:.1f}", 0.32 * S, 0.25 * S, (sx, sy, 0.32 * S), mats["charcoal"], col, vertices=10, rotation=(math.radians(90), 0, 0)))
-            p.append(add_cylinder(f"rc_post_{sx:.1f}_{sy:.1f}", 0.14 * S, 3.6 * S, (sx, sy, 2.3 * S), mats["imperial_gold"], col, vertices=8))
+            p.append(add_cylinder(f"rc_whl_{sx:.1f}_{sy:.1f}", 0.32 * S, 0.28 * S, (sx, sy, 0.32 * S), mats["charcoal"], col, vertices=10, rotation=(math.radians(90), 0, 0)))
+            p.append(add_cylinder(f"rc_post_{sx:.1f}_{sy:.1f}", 0.16 * S, 3.95 * S, (sx, sy, 2.25 * S), mats["imperial_gold"], col, vertices=8))
     for tz in (0.95 * S, 2.35 * S, 3.75 * S):
         p.append(add_box(f"rc_shelf_{tz:.1f}", (3.8 * S, 2.5 * S, 0.25 * S), (0, 0, tz), mats["lacquer_red"], col))
-    p.append(add_cylinder("rc_handle", 0.14 * S, 2.4 * S, (-2.05 * S, 0, 4.15 * S), mats["imperial_gold"], col, vertices=8, rotation=(math.radians(90), 0, 0)))
+    # Connect push handle solidly to both rear corner posts
+    for sy in (-1.1 * S, 1.1 * S):
+        p.append(add_box(f"rc_hstrut_{sy:.1f}", (0.55 * S, 0.20 * S, 0.20 * S), (-1.9 * S, sy, 4.15 * S), mats["imperial_gold"], col))
+    p.append(add_cylinder("rc_handle", 0.14 * S, 2.4 * S, (-2.12 * S, 0, 4.15 * S), mats["imperial_gold"], col, vertices=8, rotation=(math.radians(90), 0, 0)))
     # Stacked luxury platter dome on top shelf
     p.append(add_uv_sphere("rc_dome", 0.95 * S, (0.2 * S, 0, 4.1 * S), mats["steel"], col, segments=14, ring_count=8, scale=(1.0, 1.0, 0.65)))
     assets.append(join_objects(p, "Prop_RollingCart", col))
@@ -237,9 +268,11 @@ def main() -> int:
     audit = audit_scene_meshes(max_tris_per_object=20000)
 
     if do_export:
+        from blender_common import center_origin_to_base
         export_dir = REPO_ROOT / "assets" / "exports" / "batch3"
         export_dir.mkdir(parents=True, exist_ok=True)
         for obj in assets:
+            center_origin_to_base(obj)
             bpy.ops.object.select_all(action="DESELECT")
             obj.select_set(True)
             bpy.context.view_layer.objects.active = obj

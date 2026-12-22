@@ -103,7 +103,9 @@ end
 
 function StaffConfig.GetCheckpointHireCost(tier: number, purchaseCount: number, exp03Discount: boolean): number
 	local base = StaffConfig.CheckpointBaseCost[tier] or 65
-	local cost = base * (1.35 ^ math.max(0, purchaseCount))
+	-- Flattened 1.12x curve capped at 30 purchases so 125 hires for Lv 10 staff stays achievable (TRAP 1)
+	local steps = math.clamp(purchaseCount, 0, 30)
+	local cost = base * (1.12 ^ steps)
 	if tier == 1 and exp03Discount then
 		cost *= 0.80
 	end

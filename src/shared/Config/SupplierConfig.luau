@@ -76,7 +76,9 @@ end
 function SupplierConfig.GetCheckpointHireCost(tier: number, totalPurchasesForTier: number, exp03DiscountActive: boolean): number
 	local spec = SupplierConfig.Tiers[tier]
 	assert(spec and spec.BaseHireCost, "Tier is not a checkpoint spawner: " .. tostring(tier))
-	local scaled = spec.BaseHireCost * (1.35 ^ math.max(0, totalPurchasesForTier))
+	-- Flattened 1.12x curve capped at 30 purchases so 25-125 checkpoint hires stay achievable
+	local steps = math.clamp(totalPurchasesForTier, 0, 30)
+	local scaled = spec.BaseHireCost * (1.12 ^ steps)
 	-- Spec Delta EXP-03 Variant B: -20% faster first 3 merges on Zone 1A hires
 	if tier == 1 and exp03DiscountActive then
 		scaled *= 0.80

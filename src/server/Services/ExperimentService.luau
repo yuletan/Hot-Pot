@@ -17,12 +17,12 @@ type PlayerProfile = ProfileTypes.PlayerProfile
 
 local ExperimentService = {}
 
--- Compact custom fields map (Strictly Enum.AnalyticsCustomFieldKeys.CustomField01..03, 8 total combinations)
-local function buildCompactCustomFields(profile: PlayerProfile): { [Enum.AnalyticsCustomFieldKeys]: string }
+-- High #5 Fix: Roblox AnalyticsService requires string keys via Enum.AnalyticsCustomFieldKeys.CustomField01..03.Name
+local function buildCompactCustomFields(profile: PlayerProfile): { [string]: string }
 	return {
-		[Enum.AnalyticsCustomFieldKeys.CustomField01] = profile.Experiments["EXP-01_SupplyPickup"] or "EXP01_A",
-		[Enum.AnalyticsCustomFieldKeys.CustomField02] = profile.Experiments["EXP-02_TutorialMode"] or "EXP02_A",
-		[Enum.AnalyticsCustomFieldKeys.CustomField03] = profile.Experiments["EXP-03_EarlyMergeCost"] or "EXP03_A",
+		[Enum.AnalyticsCustomFieldKeys.CustomField01.Name] = profile.Experiments["EXP-01_SupplyPickup"] or "EXP01_A",
+		[Enum.AnalyticsCustomFieldKeys.CustomField02.Name] = profile.Experiments["EXP-02_TutorialMode"] or "EXP02_A",
+		[Enum.AnalyticsCustomFieldKeys.CustomField03.Name] = profile.Experiments["EXP-03_EarlyMergeCost"] or "EXP03_A",
 	}
 end
 
@@ -81,6 +81,8 @@ end
 function ExperimentService.InitPlayer(player: Player, profile: PlayerProfile)
 	profile.Experiments = ExperimentConfig.EnsureAllAssignments(player.UserId, profile.Experiments)
 	ExperimentService.LogOnboardingStep(player, profile, 1, "JoinedAndBucketed")
+	-- High #5 Fix: Always log ZoneProgression Funnel Step 1 so Steps 2-4 link properly in Creator Analytics
+	ExperimentService.LogProgressionFunnel(player, profile, "ZoneProgression", tostring(player.UserId), 1, "Zone1A_Started")
 end
 
 return ExperimentService

@@ -26,6 +26,7 @@ Remotes.Events = {
 	RequestTutorialStep = "RequestTutorialStep",
 	RequestUpdateSettings = "RequestUpdateSettings",
 	RequestTeleportHome = "RequestTeleportHome",
+	RequestUseElevator = "RequestUseElevator",
 
 	-- Monetization
 	RequestPurchaseGamepass = "RequestPurchaseGamepass",
@@ -39,6 +40,8 @@ Remotes.Events = {
 
 	-- Server -> Client State Sync & Visual Effects
 	ProfileSync = "ProfileSync",
+	PlotAssigned = "PlotAssigned",
+	GuestCountsSync = "GuestCountsSync",
 	AutoMergeToast = "AutoMergeToast",
 	OfflineBankReady = "OfflineBankReady",
 	SoftShopNudge = "SoftShopNudge",

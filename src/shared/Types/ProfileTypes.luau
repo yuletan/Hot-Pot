@@ -43,6 +43,7 @@ export type PlayerProfile = {
 	ReviewScoreSum: number,
 	ReviewCount: number,
 	Zone1BFirstMergesCount: number,
+	SpawnerPurchaseCounts: { [string]: number },
 	GamepassesOwned: { [string]: boolean },
 	Settings: SettingsData,
 }

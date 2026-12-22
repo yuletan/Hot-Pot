@@ -192,11 +192,11 @@ def build_intermediate_accessories(mats: dict, col) -> list[bpy.types.Object]:
     ]
     acc.append(join_objects(p, "Acc_GoldenWokLadle", col))
 
-    # 3. Acc_VIPClipboard (Manager Lv 2-3 / 5-6)
+    # 3. Acc_VIPClipboard (Manager Lv 2-3 / 5-6 — clean manifold zero open edges!)
     p = [
-        add_box("a3_board", (1.4 * S, 0.18 * S, 2.0 * S), (0, 0, 1.0 * S), mats["lacquer_red"], col, bevel=0.03),
-        add_box("a3_paper", (1.1 * S, 0.22 * S, 1.55 * S), (0, -0.02 * S, 0.95 * S), mats["warm_cream"], col),
-        add_box("a3_clip", (0.55 * S, 0.28 * S, 0.28 * S), (0, -0.04 * S, 1.88 * S), mats["imperial_gold"], col),
+        add_box("a3_board", (1.4 * S, 0.20 * S, 2.0 * S), (0, 0, 1.0 * S), mats["lacquer_red"], col),
+        add_box("a3_paper", (1.1 * S, 0.24 * S, 1.55 * S), (0, -0.02 * S, 0.95 * S), mats["warm_cream"], col),
+        add_box("a3_clip", (0.55 * S, 0.30 * S, 0.28 * S), (0, -0.04 * S, 1.88 * S), mats["imperial_gold"], col),
     ]
     acc.append(join_objects(p, "Acc_VIPClipboard", col))
 
@@ -204,7 +204,7 @@ def build_intermediate_accessories(mats: dict, col) -> list[bpy.types.Object]:
     p = [
         add_uv_sphere("a4_face", 0.95 * S, (0, 0, 1.15 * S), mats["lacquer_bright"], col, segments=14, ring_count=10, scale=(0.92, 0.55, 1.15)),
         add_box("a4_brow", (1.2 * S, 0.55 * S, 0.25 * S), (0, -0.25 * S, 1.48 * S), mats["mask_white"], col),
-        add_cylinder("a4_crown", 0.78 * S, 0.45 * S, (0, 0, 2.25 * S), mats["gold_glow"], col, vertices=12),
+        add_cylinder("a4_crown", 0.78 * S, 0.45 * S, (0, 0, 2.15 * S), mats["gold_glow"], col, vertices=12),
     ]
     acc.append(join_objects(p, "Acc_BianLianMask", col))
 
@@ -215,11 +215,11 @@ def build_intermediate_accessories(mats: dict, col) -> list[bpy.types.Object]:
     ]
     acc.append(join_objects(p, "Acc_FireFan", col))
 
-    # 6. Acc_DragonCrownRankBadge (Lv 8-9 Elite Crown Swaps)
+    # 6. Acc_DragonCrownRankBadge (Lv 8-9 Elite Crown Swaps — spire seated solidly on crown!)
     p = [
-        add_cylinder("a6_base", 0.95 * S, 0.45 * S, (0, 0, 0.25 * S), mats["imperial_gold"], col, vertices=14),
-        add_uv_sphere("a6_gem", 0.35 * S, (0, -0.82 * S, 0.35 * S), mats["lacquer_bright"], col, segments=10, ring_count=7),
-        add_uv_sphere("a6_spire", 0.38 * S, (0, 0, 0.95 * S), mats["gold_glow"], col, segments=10, ring_count=7),
+        add_cylinder("a6_base", 0.95 * S, 0.48 * S, (0, 0, 0.24 * S), mats["imperial_gold"], col, vertices=14),
+        add_uv_sphere("a6_gem", 0.35 * S, (0, -0.82 * S, 0.30 * S), mats["lacquer_bright"], col, segments=10, ring_count=7),
+        add_uv_sphere("a6_spire", 0.38 * S, (0, 0, 0.62 * S), mats["gold_glow"], col, segments=10, ring_count=7),
     ]
     acc.append(join_objects(p, "Acc_DragonCrownRankBadge", col))
 
@@ -246,10 +246,16 @@ def main() -> int:
     audit = audit_scene_meshes(max_tris_per_object=20000)
 
     if do_export:
+        from blender_common import center_origin_to_base
         export_dir = REPO_ROOT / "assets" / "exports" / "batch5"
         export_dir.mkdir(parents=True, exist_ok=True)
         # Export rigged anchor characters as Roblox-ready FBX (TRAP 7: no leaf bones, FBX Unit Scale) + GLB preview copy
         for mesh_obj, arm_obj in rigs:
+            # Ensure rig mesh origin sits cleanly at (0,0,0) matching armature base between the feet
+            bpy.ops.object.select_all(action="DESELECT")
+            mesh_obj.select_set(True)
+            bpy.context.view_layer.objects.active = mesh_obj
+            bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
             bpy.ops.object.select_all(action="DESELECT")
             arm_obj.select_set(True)
             mesh_obj.select_set(True)
@@ -272,8 +278,9 @@ def main() -> int:
                 export_apply=True,
                 export_materials="EXPORT",
             )
-        # Export 6 intermediate rank accessories as standalone GLB
+        # Export 6 intermediate rank accessories as standalone base-centered GLB
         for acc_obj in accessories:
+            center_origin_to_base(acc_obj)
             bpy.ops.object.select_all(action="DESELECT")
             acc_obj.select_set(True)
             bpy.context.view_layer.objects.active = acc_obj

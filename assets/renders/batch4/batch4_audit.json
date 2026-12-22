@@ -52,13 +52,13 @@
     },
     {
       "name": "Veh_11_CargoPropPlane",
-      "tris": 640,
-      "verts": 348
+      "tris": 780,
+      "verts": 428
     },
     {
       "name": "Veh_12_HeavyAirFreighter",
-      "tris": 956,
-      "verts": 518
+      "tris": 1144,
+      "verts": 630
     },
     {
       "name": "Veh_13_CosmicSpaceship",
@@ -66,6 +66,6 @@
       "verts": 476
     }
   ],
-  "total_tris": 7288,
+  "total_tris": 7616,
   "over_budget": []
 }

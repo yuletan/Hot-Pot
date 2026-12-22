@@ -101,9 +101,9 @@ function SupplyChainService.TickPlayer(player: Player, dt: number)
 		dock.SuppliesWaitingAtDock = 0
 	else
 		dock.SuppliesWaitingAtDock += generated
-		-- EXP-01 Variant B: Slow NPC Dock Hauler automatically carries supplies bit-by-bit (20% speed)
+		-- EXP-01 Variant B: Slow NPC Dock Hauler automatically carries supplies bit-by-bit (true 20% speed)
 		if ExperimentService.IsVariantB(profile, "EXP-01_SupplyPickup") then
-			local haulerTransfer = math.min(dock.SuppliesWaitingAtDock, math.max(1.5 * dt, suppliesPerSec * 0.20 * dt))
+			local haulerTransfer = math.min(dock.SuppliesWaitingAtDock, suppliesPerSec * 0.20 * dt)
 			dock.SuppliesWaitingAtDock -= haulerTransfer
 			profile.SuppliesInKitchen += haulerTransfer
 		end

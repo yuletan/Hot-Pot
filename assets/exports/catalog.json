@@ -4,6 +4,7 @@
   "maxTrisPerMesh": 20000,
   "totalGlbCount": 49,
   "totalFbxCount": 4,
+  "auditComparisonCount": 24,
   "models": [
     {
       "id": "Furn_BianLianStage",
@@ -13,9 +14,10 @@
       "categoryOrder": 1,
       "glb": "assets/exports/furniture/Furn_BianLianStage.glb",
       "fbx": null,
-      "sizeKB": 60.5,
+      "sizeKB": 60.4,
       "tris": 1040,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Furn_BianLianStage.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/Furn_BianLianStage.glb",
+      "hasAuditComparison": true
     },
     {
       "id": "Furn_CashierCounter",
@@ -25,9 +27,10 @@
       "categoryOrder": 1,
       "glb": "assets/exports/furniture/Furn_CashierCounter.glb",
       "fbx": null,
-      "sizeKB": 13.0,
+      "sizeKB": 12.9,
       "tris": 156,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Furn_CashierCounter.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/Furn_CashierCounter.glb",
+      "hasAuditComparison": true
     },
     {
       "id": "Furn_DIYSauceBar",
@@ -39,7 +42,8 @@
       "fbx": null,
       "sizeKB": 88.8,
       "tris": 1652,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Furn_DIYSauceBar.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/Furn_DIYSauceBar.glb",
+      "hasAuditComparison": true
     },
     {
       "id": "Furn_DiningStool",
@@ -51,7 +55,8 @@
       "fbx": null,
       "sizeKB": 14.7,
       "tris": 268,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Furn_DiningStool.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/Furn_DiningStool.glb",
+      "hasAuditComparison": true
     },
     {
       "id": "Furn_GoldElevatorCab",
@@ -61,9 +66,10 @@
       "categoryOrder": 1,
       "glb": "assets/exports/furniture/Furn_GoldElevatorCab.glb",
       "fbx": null,
-      "sizeKB": 62.4,
+      "sizeKB": 62.3,
       "tris": 1092,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Furn_GoldElevatorCab.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/Furn_GoldElevatorCab.glb",
+      "hasAuditComparison": true
     },
     {
       "id": "Furn_IntakeConveyor",
@@ -73,9 +79,10 @@
       "categoryOrder": 1,
       "glb": "assets/exports/furniture/Furn_IntakeConveyor.glb",
       "fbx": null,
-      "sizeKB": 28.8,
+      "sizeKB": 28.7,
       "tris": 528,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Furn_IntakeConveyor.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/Furn_IntakeConveyor.glb",
+      "hasAuditComparison": true
     },
     {
       "id": "Furn_KitchenPassRange",
@@ -85,9 +92,10 @@
       "categoryOrder": 1,
       "glb": "assets/exports/furniture/Furn_KitchenPassRange.glb",
       "fbx": null,
-      "sizeKB": 19.1,
-      "tris": 392,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Furn_KitchenPassRange.glb"
+      "sizeKB": 21.4,
+      "tris": 416,
+      "auditComparisonGlb": "assets/exports/audit_comparison/Furn_KitchenPassRange.glb",
+      "hasAuditComparison": true
     },
     {
       "id": "Furn_LazySusanBanquet",
@@ -97,9 +105,10 @@
       "categoryOrder": 1,
       "glb": "assets/exports/furniture/Furn_LazySusanBanquet.glb",
       "fbx": null,
-      "sizeKB": 31.5,
+      "sizeKB": 31.4,
       "tris": 628,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Furn_LazySusanBanquet.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/Furn_LazySusanBanquet.glb",
+      "hasAuditComparison": true
     },
     {
       "id": "Furn_NailSalonStation",
@@ -109,9 +118,10 @@
       "categoryOrder": 1,
       "glb": "assets/exports/furniture/Furn_NailSalonStation.glb",
       "fbx": null,
-      "sizeKB": 18.9,
+      "sizeKB": 18.8,
       "tris": 328,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Furn_NailSalonStation.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/Furn_NailSalonStation.glb",
+      "hasAuditComparison": true
     },
     {
       "id": "Furn_PrivateVIPTable",
@@ -121,9 +131,10 @@
       "categoryOrder": 1,
       "glb": "assets/exports/furniture/Furn_PrivateVIPTable.glb",
       "fbx": null,
-      "sizeKB": 22.6,
+      "sizeKB": 22.5,
       "tris": 384,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Furn_PrivateVIPTable.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/Furn_PrivateVIPTable.glb",
+      "hasAuditComparison": true
     },
     {
       "id": "Furn_RedVelvetBooth",
@@ -133,9 +144,10 @@
       "categoryOrder": 1,
       "glb": "assets/exports/furniture/Furn_RedVelvetBooth.glb",
       "fbx": null,
-      "sizeKB": 27.0,
+      "sizeKB": 26.9,
       "tris": 516,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Furn_RedVelvetBooth.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/Furn_RedVelvetBooth.glb",
+      "hasAuditComparison": true
     },
     {
       "id": "Furn_StarterTable",
@@ -147,7 +159,8 @@
       "fbx": null,
       "sizeKB": 13.7,
       "tris": 216,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Furn_StarterTable.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/Furn_StarterTable.glb",
+      "hasAuditComparison": true
     },
     {
       "id": "Pot_01_Single",
@@ -157,9 +170,10 @@
       "categoryOrder": 2,
       "glb": "assets/exports/batch3/Pot_01_Single.glb",
       "fbx": null,
-      "sizeKB": 25.3,
+      "sizeKB": 25.2,
       "tris": 444,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Pot_01_Single.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/Pot_01_Single.glb",
+      "hasAuditComparison": true
     },
     {
       "id": "Pot_02_YinYang",
@@ -169,9 +183,10 @@
       "categoryOrder": 2,
       "glb": "assets/exports/batch3/Pot_02_YinYang.glb",
       "fbx": null,
-      "sizeKB": 28.0,
-      "tris": 488,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Pot_02_YinYang.glb"
+      "sizeKB": 43.5,
+      "tris": 832,
+      "auditComparisonGlb": "assets/exports/audit_comparison/Pot_02_YinYang.glb",
+      "hasAuditComparison": true
     },
     {
       "id": "Pot_03_QuadGrid",
@@ -181,9 +196,10 @@
       "categoryOrder": 2,
       "glb": "assets/exports/batch3/Pot_03_QuadGrid.glb",
       "fbx": null,
-      "sizeKB": 13.6,
+      "sizeKB": 13.5,
       "tris": 168,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Pot_03_QuadGrid.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/Pot_03_QuadGrid.glb",
+      "hasAuditComparison": true
     },
     {
       "id": "Pot_04_NineGridButterBear",
@@ -195,7 +211,8 @@
       "fbx": null,
       "sizeKB": 55.1,
       "tris": 980,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Pot_04_NineGridButterBear.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/Pot_04_NineGridButterBear.glb",
+      "hasAuditComparison": true
     },
     {
       "id": "Pot_05_RoyalDragonBanquet",
@@ -205,9 +222,10 @@
       "categoryOrder": 2,
       "glb": "assets/exports/batch3/Pot_05_RoyalDragonBanquet.glb",
       "fbx": null,
-      "sizeKB": 96.1,
-      "tris": 1720,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Pot_05_RoyalDragonBanquet.glb"
+      "sizeKB": 86.3,
+      "tris": 1632,
+      "auditComparisonGlb": "assets/exports/audit_comparison/Pot_05_RoyalDragonBanquet.glb",
+      "hasAuditComparison": true
     },
     {
       "id": "Prop_BirthdayCake",
@@ -217,9 +235,10 @@
       "categoryOrder": 2,
       "glb": "assets/exports/batch3/Prop_BirthdayCake.glb",
       "fbx": null,
-      "sizeKB": 25.8,
+      "sizeKB": 25.7,
       "tris": 472,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Prop_BirthdayCake.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/Prop_BirthdayCake.glb",
+      "hasAuditComparison": true
     },
     {
       "id": "Prop_CompanionBearPlushie",
@@ -229,9 +248,10 @@
       "categoryOrder": 2,
       "glb": "assets/exports/batch3/Prop_CompanionBearPlushie.glb",
       "fbx": null,
-      "sizeKB": 116.2,
+      "sizeKB": 116.1,
       "tris": 1996,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Prop_CompanionBearPlushie.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/Prop_CompanionBearPlushie.glb",
+      "hasAuditComparison": true
     },
     {
       "id": "Prop_CondimentSet",
@@ -241,9 +261,10 @@
       "categoryOrder": 2,
       "glb": "assets/exports/batch3/Prop_CondimentSet.glb",
       "fbx": null,
-      "sizeKB": 32.5,
+      "sizeKB": 32.4,
       "tris": 588,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Prop_CondimentSet.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/Prop_CondimentSet.glb",
+      "hasAuditComparison": true
     },
     {
       "id": "Prop_DeliveryRobot",
@@ -255,7 +276,8 @@
       "fbx": null,
       "sizeKB": 26.5,
       "tris": 504,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Prop_DeliveryRobot.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/Prop_DeliveryRobot.glb",
+      "hasAuditComparison": true
     },
     {
       "id": "Prop_RollingCart",
@@ -265,9 +287,10 @@
       "categoryOrder": 2,
       "glb": "assets/exports/batch3/Prop_RollingCart.glb",
       "fbx": null,
-      "sizeKB": 29.3,
-      "tris": 516,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Prop_RollingCart.glb"
+      "sizeKB": 30.5,
+      "tris": 540,
+      "auditComparisonGlb": "assets/exports/audit_comparison/Prop_RollingCart.glb",
+      "hasAuditComparison": true
     },
     {
       "id": "Prop_SupplyCrate_Gold2x",
@@ -277,9 +300,10 @@
       "categoryOrder": 2,
       "glb": "assets/exports/batch3/Prop_SupplyCrate_Gold2x.glb",
       "fbx": null,
-      "sizeKB": 27.3,
-      "tris": 444,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Prop_SupplyCrate_Gold2x.glb"
+      "sizeKB": 38.1,
+      "tris": 636,
+      "auditComparisonGlb": "assets/exports/audit_comparison/Prop_SupplyCrate_Gold2x.glb",
+      "hasAuditComparison": true
     },
     {
       "id": "Prop_SupplyCrate_Std",
@@ -289,9 +313,10 @@
       "categoryOrder": 2,
       "glb": "assets/exports/batch3/Prop_SupplyCrate_Std.glb",
       "fbx": null,
-      "sizeKB": 8.4,
+      "sizeKB": 8.3,
       "tris": 108,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Prop_SupplyCrate_Std.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/Prop_SupplyCrate_Std.glb",
+      "hasAuditComparison": true
     },
     {
       "id": "Veh_01_WalkerCart",
@@ -303,7 +328,8 @@
       "fbx": null,
       "sizeKB": 20.5,
       "tris": 344,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Veh_01_WalkerCart.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/Veh_01_WalkerCart.glb",
+      "hasAuditComparison": false
     },
     {
       "id": "Veh_02_Bicycle",
@@ -313,9 +339,10 @@
       "categoryOrder": 3,
       "glb": "assets/exports/batch4/Veh_02_Bicycle.glb",
       "fbx": null,
-      "sizeKB": 19.9,
+      "sizeKB": 19.8,
       "tris": 328,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Veh_02_Bicycle.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/Veh_02_Bicycle.glb",
+      "hasAuditComparison": false
     },
     {
       "id": "Veh_03_Car",
@@ -325,9 +352,10 @@
       "categoryOrder": 3,
       "glb": "assets/exports/batch4/Veh_03_Car.glb",
       "fbx": null,
-      "sizeKB": 38.5,
+      "sizeKB": 38.4,
       "tris": 696,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Veh_03_Car.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/Veh_03_Car.glb",
+      "hasAuditComparison": false
     },
     {
       "id": "Veh_04_SmallTruck",
@@ -337,9 +365,10 @@
       "categoryOrder": 3,
       "glb": "assets/exports/batch4/Veh_04_SmallTruck.glb",
       "fbx": null,
-      "sizeKB": 27.0,
+      "sizeKB": 26.9,
       "tris": 508,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Veh_04_SmallTruck.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/Veh_04_SmallTruck.glb",
+      "hasAuditComparison": false
     },
     {
       "id": "Veh_05_RefrigeratedTruck",
@@ -349,9 +378,10 @@
       "categoryOrder": 3,
       "glb": "assets/exports/batch4/Veh_05_RefrigeratedTruck.glb",
       "fbx": null,
-      "sizeKB": 29.0,
+      "sizeKB": 28.9,
       "tris": 520,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Veh_05_RefrigeratedTruck.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/Veh_05_RefrigeratedTruck.glb",
+      "hasAuditComparison": false
     },
     {
       "id": "Veh_06_ContainerTruck",
@@ -361,9 +391,10 @@
       "categoryOrder": 3,
       "glb": "assets/exports/batch4/Veh_06_ContainerTruck.glb",
       "fbx": null,
-      "sizeKB": 35.0,
+      "sizeKB": 34.9,
       "tris": 672,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Veh_06_ContainerTruck.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/Veh_06_ContainerTruck.glb",
+      "hasAuditComparison": false
     },
     {
       "id": "Veh_07_18WheelerRig",
@@ -373,9 +404,10 @@
       "categoryOrder": 3,
       "glb": "assets/exports/batch4/Veh_07_18WheelerRig.glb",
       "fbx": null,
-      "sizeKB": 54.8,
+      "sizeKB": 54.7,
       "tris": 1120,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Veh_07_18WheelerRig.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/Veh_07_18WheelerRig.glb",
+      "hasAuditComparison": false
     },
     {
       "id": "Veh_08_RiverBoat",
@@ -385,9 +417,10 @@
       "categoryOrder": 3,
       "glb": "assets/exports/batch4/Veh_08_RiverBoat.glb",
       "fbx": null,
-      "sizeKB": 18.2,
+      "sizeKB": 18.1,
       "tris": 276,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Veh_08_RiverBoat.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/Veh_08_RiverBoat.glb",
+      "hasAuditComparison": false
     },
     {
       "id": "Veh_09_CargoTrawler",
@@ -397,9 +430,10 @@
       "categoryOrder": 3,
       "glb": "assets/exports/batch4/Veh_09_CargoTrawler.glb",
       "fbx": null,
-      "sizeKB": 12.7,
+      "sizeKB": 12.6,
       "tris": 164,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Veh_09_CargoTrawler.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/Veh_09_CargoTrawler.glb",
+      "hasAuditComparison": false
     },
     {
       "id": "Veh_10_OceanContainerShip",
@@ -409,9 +443,10 @@
       "categoryOrder": 3,
       "glb": "assets/exports/batch4/Veh_10_OceanContainerShip.glb",
       "fbx": null,
-      "sizeKB": 14.7,
+      "sizeKB": 14.6,
       "tris": 168,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Veh_10_OceanContainerShip.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/Veh_10_OceanContainerShip.glb",
+      "hasAuditComparison": false
     },
     {
       "id": "Veh_11_CargoPropPlane",
@@ -421,9 +456,10 @@
       "categoryOrder": 3,
       "glb": "assets/exports/batch4/Veh_11_CargoPropPlane.glb",
       "fbx": null,
-      "sizeKB": 36.1,
-      "tris": 640,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Veh_11_CargoPropPlane.glb"
+      "sizeKB": 43.1,
+      "tris": 780,
+      "auditComparisonGlb": "assets/exports/audit_comparison/Veh_11_CargoPropPlane.glb",
+      "hasAuditComparison": false
     },
     {
       "id": "Veh_12_HeavyAirFreighter",
@@ -433,9 +469,10 @@
       "categoryOrder": 3,
       "glb": "assets/exports/batch4/Veh_12_HeavyAirFreighter.glb",
       "fbx": null,
-      "sizeKB": 52.1,
-      "tris": 956,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Veh_12_HeavyAirFreighter.glb"
+      "sizeKB": 62.5,
+      "tris": 1144,
+      "auditComparisonGlb": "assets/exports/audit_comparison/Veh_12_HeavyAirFreighter.glb",
+      "hasAuditComparison": false
     },
     {
       "id": "Veh_13_CosmicSpaceship",
@@ -445,9 +482,10 @@
       "categoryOrder": 3,
       "glb": "assets/exports/batch4/Veh_13_CosmicSpaceship.glb",
       "fbx": null,
-      "sizeKB": 48.8,
+      "sizeKB": 48.7,
       "tris": 896,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Veh_13_CosmicSpaceship.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/Veh_13_CosmicSpaceship.glb",
+      "hasAuditComparison": false
     },
     {
       "id": "Acc_BianLianMask",
@@ -457,9 +495,10 @@
       "categoryOrder": 4,
       "glb": "assets/exports/batch5/Acc_BianLianMask.glb",
       "fbx": null,
-      "sizeKB": 19.4,
+      "sizeKB": 19.3,
       "tris": 308,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Acc_BianLianMask.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/Acc_BianLianMask.glb",
+      "hasAuditComparison": false
     },
     {
       "id": "Acc_DragonCrownRankBadge",
@@ -469,9 +508,10 @@
       "categoryOrder": 4,
       "glb": "assets/exports/batch5/Acc_DragonCrownRankBadge.glb",
       "fbx": null,
-      "sizeKB": 18.8,
+      "sizeKB": 17.9,
       "tris": 292,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Acc_DragonCrownRankBadge.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/Acc_DragonCrownRankBadge.glb",
+      "hasAuditComparison": false
     },
     {
       "id": "Acc_FireFan",
@@ -481,9 +521,10 @@
       "categoryOrder": 4,
       "glb": "assets/exports/batch5/Acc_FireFan.glb",
       "fbx": null,
-      "sizeKB": 5.3,
+      "sizeKB": 5.2,
       "tris": 72,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Acc_FireFan.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/Acc_FireFan.glb",
+      "hasAuditComparison": false
     },
     {
       "id": "Acc_GoldenWokLadle",
@@ -493,9 +534,10 @@
       "categoryOrder": 4,
       "glb": "assets/exports/batch5/Acc_GoldenWokLadle.glb",
       "fbx": null,
-      "sizeKB": 15.2,
+      "sizeKB": 15.1,
       "tris": 240,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Acc_GoldenWokLadle.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/Acc_GoldenWokLadle.glb",
+      "hasAuditComparison": false
     },
     {
       "id": "Acc_SilverServingTray",
@@ -507,7 +549,8 @@
       "fbx": null,
       "sizeKB": 10.3,
       "tris": 188,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Acc_SilverServingTray.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/Acc_SilverServingTray.glb",
+      "hasAuditComparison": false
     },
     {
       "id": "Acc_VIPClipboard",
@@ -517,9 +560,10 @@
       "categoryOrder": 4,
       "glb": "assets/exports/batch5/Acc_VIPClipboard.glb",
       "fbx": null,
-      "sizeKB": 6.5,
-      "tris": 84,
-      "auditComparisonGlb": "assets/exports/audit_comparison/Acc_VIPClipboard.glb"
+      "sizeKB": 4.1,
+      "tris": 36,
+      "auditComparisonGlb": "assets/exports/audit_comparison/Acc_VIPClipboard.glb",
+      "hasAuditComparison": false
     },
     {
       "id": "StaffAnchor_Lv01_Rookie",
@@ -531,7 +575,8 @@
       "fbx": "assets/exports/batch5/StaffAnchor_Lv01_Rookie.fbx",
       "sizeKB": 137.9,
       "tris": 1436,
-      "auditComparisonGlb": "assets/exports/audit_comparison/StaffAnchor_Lv01_Rookie.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/StaffAnchor_Lv01_Rookie.glb",
+      "hasAuditComparison": false
     },
     {
       "id": "StaffAnchor_Lv04_ChefExpert",
@@ -543,7 +588,8 @@
       "fbx": "assets/exports/batch5/StaffAnchor_Lv04_ChefExpert.fbx",
       "sizeKB": 164.1,
       "tris": 1672,
-      "auditComparisonGlb": "assets/exports/audit_comparison/StaffAnchor_Lv04_ChefExpert.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/StaffAnchor_Lv04_ChefExpert.glb",
+      "hasAuditComparison": false
     },
     {
       "id": "StaffAnchor_Lv07_MasterBianLian",
@@ -555,7 +601,8 @@
       "fbx": "assets/exports/batch5/StaffAnchor_Lv07_MasterBianLian.fbx",
       "sizeKB": 154.0,
       "tris": 1564,
-      "auditComparisonGlb": "assets/exports/audit_comparison/StaffAnchor_Lv07_MasterBianLian.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/StaffAnchor_Lv07_MasterBianLian.glb",
+      "hasAuditComparison": false
     },
     {
       "id": "StaffAnchor_Lv10_ImperialEmperor",
@@ -567,7 +614,8 @@
       "fbx": "assets/exports/batch5/StaffAnchor_Lv10_ImperialEmperor.fbx",
       "sizeKB": 165.4,
       "tris": 1688,
-      "auditComparisonGlb": "assets/exports/audit_comparison/StaffAnchor_Lv10_ImperialEmperor.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/StaffAnchor_Lv10_ImperialEmperor.glb",
+      "hasAuditComparison": false
     },
     {
       "id": "batch2_architecture",
@@ -579,7 +627,8 @@
       "fbx": null,
       "sizeKB": 592.7,
       "tris": 11104,
-      "auditComparisonGlb": "assets/exports/audit_comparison/batch2_architecture.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/batch2_architecture.glb",
+      "hasAuditComparison": false
     },
     {
       "id": "batch1_world",
@@ -591,7 +640,8 @@
       "fbx": null,
       "sizeKB": 1625.1,
       "tris": 30072,
-      "auditComparisonGlb": "assets/exports/audit_comparison/batch1_world.glb"
+      "auditComparisonGlb": "assets/exports/audit_comparison/batch1_world.glb",
+      "hasAuditComparison": false
     }
   ]
 }

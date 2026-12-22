@@ -99,12 +99,14 @@ def build_furniture_catalog(mats: dict, col) -> list[bpy.types.Object]:
         p.append(add_box(f"c_bill_{k}", (1.4 * S, 2.2 * S, 0.55 * S), (3.1 * S, (k - 1) * 1.45 * S, 0.58 * S), mats["vibrant_green"], col))
     assets.append(join_objects(p, "Furn_CashierCounter", col))
 
-    # 5. Furn_KitchenPassRange — Commercial Stainless Steel Wok & Hot Pot Prep Pass + Vent Hood
+    # 5. Furn_KitchenPassRange — Commercial Stainless Steel Wok & Hot Pot Prep Pass + Vent Hood (zero floating gap!)
     p = []
     p.append(add_box("k_counter", (4.2 * S, 11.5 * S, 3.4 * S), (0, 0, 1.7 * S), mats["steel"], col))
-    p.append(add_box("k_splash", (0.45 * S, 11.5 * S, 3.0 * S), (1.9 * S, 0, 4.9 * S), mats["steel"], col))
-    p.append(add_box("k_hood", (4.6 * S, 11.2 * S, 2.2 * S), (0.2 * S, 0, 9.0 * S), mats["steel"], col))
-    p.append(add_cylinder("k_duct", 1.0 * S, 2.6 * S, (0.6 * S, 0, 11.3 * S), mats["steel"], col, vertices=12))
+    p.append(add_box("k_splash", (0.55 * S, 11.5 * S, 5.2 * S), (1.85 * S, 0, 5.9 * S), mats["steel"], col))
+    for ry in (-5.2 * S, 5.2 * S):
+        p.append(add_box(f"k_riser_{ry:.1f}", (0.7 * S, 0.7 * S, 5.2 * S), (1.75 * S, ry, 5.9 * S), mats["charcoal"], col))
+    p.append(add_box("k_hood", (4.6 * S, 11.5 * S, 2.2 * S), (0.2 * S, 0, 9.0 * S), mats["steel"], col))
+    p.append(add_cylinder("k_duct", 1.0 * S, 2.6 * S, (0.6 * S, 0, 11.2 * S), mats["steel"], col, vertices=12))
     for py_st in (-3.4, 0.0, 3.4):
         p.append(add_cylinder(f"k_burner_{py_st}", 1.35 * S, 0.35 * S, (-0.3 * S, py_st * S, 3.55 * S), mats["charcoal"], col, vertices=14))
         p.append(add_cylinder(f"k_stockpot_{py_st}", 1.15 * S, 1.45 * S, (-0.3 * S, py_st * S, 4.4 * S), mats["copper"], col, vertices=14))
@@ -223,9 +225,11 @@ def main() -> int:
 
     # Export individual standalone centered-at-origin GLBs if approved & requested!
     if do_export:
+        from blender_common import center_origin_to_base
         export_dir = REPO_ROOT / "assets" / "exports" / "furniture"
         export_dir.mkdir(parents=True, exist_ok=True)
         for obj in assets:
+            center_origin_to_base(obj)
             bpy.ops.object.select_all(action="DESELECT")
             obj.select_set(True)
             bpy.context.view_layer.objects.active = obj

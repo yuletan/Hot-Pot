@@ -37,20 +37,83 @@ local PLOT_LAYOUT = {
 	{ Index = 6, Side = 1, Pos = Vector3.new(41, 0, 64) },
 }
 
-local function createMarkerPart(name: string, size: Vector3, cf: CFrame, color: Color3, material: Enum.Material, parent: Instance): Part
+local function createMarkerPart(name: string, size: Vector3, cf: CFrame, color: Color3, material: Enum.Material, parent: Instance, canCollide: boolean?): Part
 	local part = Instance.new("Part")
 	part.Name = name
 	part.Size = size
 	part.CFrame = cf
 	part.Anchored = true
-	part.CanCollide = false
+	part.CanCollide = if canCollide ~= nil then canCollide else false
 	part.Color = color
 	part.Material = material
 	part.Parent = parent
 	return part
 end
 
+local lastElevatorUse: { [number]: number } = {}
+local FLOOR_HEIGHTS = { [1] = 0.5, [2] = 14.5, [3] = 28.0 }
+
+local function createElevatorPad(plot: PlotRecord, floorNum: number, parent: Instance)
+	local padName = "ElevatorPad_F" .. tostring(floorNum)
+	if parent:FindFirstChild(padName) then
+		return
+	end
+	local y = FLOOR_HEIGHTS[floorNum] or 0.5
+	local cf = plot.Origin * CFrame.new(-14.5, y, -17.5)
+	local pad = createMarkerPart(padName, Vector3.new(5.5, 0.5, 5.5), cf, Color3.fromRGB(245, 184, 65), Enum.Material.Neon, parent, true)
+	pad:SetAttribute("PlotIndex", plot.PlotIndex)
+	pad:SetAttribute("PadRole", "ExpressElevator")
+	pad:SetAttribute("FloorNumber", floorNum)
+
+	local bb = Instance.new("BillboardGui")
+	bb.Name = "ElevatorLabel"
+	bb.Size = UDim2.fromOffset(180, 48)
+	bb.StudsOffset = Vector3.new(0, 4.2, 0)
+	bb.MaxDistance = 80
+	bb.Parent = pad
+
+	local lbl = Instance.new("TextLabel")
+	lbl.Size = UDim2.fromScale(1, 1)
+	lbl.BackgroundColor3 = Color3.fromRGB(139, 30, 20)
+	lbl.Font = Enum.Font.GothamBlack
+	lbl.TextColor3 = Color3.fromRGB(245, 184, 65)
+	lbl.TextScaled = true
+	lbl.Text = string.format("GOLD ELEVATOR (F%d)", floorNum)
+	lbl.Parent = bb
+end
+
 function PlotService.Init()
+	-- B1 Fix: Always guarantee a collidable Night-Market cobblestone floor & SpawnLocation even in a fresh .rbxl
+	local worldFolder = Workspace:FindFirstChild("NightMarketWorld") :: Folder?
+	if not worldFolder then
+		worldFolder = Instance.new("Folder")
+		worldFolder.Name = "NightMarketWorld"
+		worldFolder.Parent = Workspace
+	end
+	if not worldFolder:FindFirstChild("NightMarketBaseFloor") then
+		createMarkerPart(
+			"NightMarketBaseFloor",
+			Vector3.new(320, 2, 260),
+			CFrame.new(0, -1, 0),
+			Color3.fromRGB(54, 46, 44),
+			Enum.Material.Cobblestone,
+			worldFolder,
+			true
+		)
+	end
+	if not worldFolder:FindFirstChild("NightMarketSpawn") then
+		local spawnLoc = Instance.new("SpawnLocation")
+		spawnLoc.Name = "NightMarketSpawn"
+		spawnLoc.Size = Vector3.new(12, 1, 12)
+		spawnLoc.CFrame = CFrame.new(0, 0.5, -18)
+		spawnLoc.Anchored = true
+		spawnLoc.CanCollide = true
+		spawnLoc.Neutral = true
+		spawnLoc.Color = Color3.fromRGB(139, 30, 20)
+		spawnLoc.Material = Enum.Material.SmoothPlastic
+		spawnLoc.Parent = worldFolder
+	end
+
 	local rootFolder = Workspace:FindFirstChild("TycoonPlots") :: Folder?
 	if not rootFolder then
 		rootFolder = Instance.new("Folder")
@@ -66,6 +129,17 @@ function PlotService.Init()
 		pFolder.Name = "Plot_" .. tostring(info.Index)
 		pFolder.Parent = rootFolder
 
+		-- Collidable ground floor slab per plot (B1 Fix)
+		createMarkerPart(
+			"PlotGroundSlab",
+			Vector3.new(48, 0.6, 52),
+			origin * CFrame.new(0, -0.3, 0),
+			Color3.fromRGB(235, 224, 210),
+			Enum.Material.SmoothPlastic,
+			pFolder,
+			true
+		)
+
 		-- Key functional anchor CFrames relative to plot origin
 		local cashierCF = origin * CFrame.new(-9.1, 0.5, -11.5)
 		local rearDockCF = origin * CFrame.new(20.5, 0.5, 0)
@@ -73,15 +147,15 @@ function PlotService.Init()
 		local elevatorCF = origin * CFrame.new(-14.5, 0.5, -17.5)
 
 		-- Spawn tactile glowing Collect Cash Pad, Rear Dock Pad, and [DINE HERE!] Customer Mode Pad
-		local cashPad = createMarkerPart("CollectCashPad", Vector3.new(4.2, 0.4, 5.5), cashierCF, Color3.fromRGB(78, 228, 78), Enum.Material.Neon, pFolder)
+		local cashPad = createMarkerPart("CollectCashPad", Vector3.new(4.2, 0.4, 5.5), cashierCF, Color3.fromRGB(78, 228, 78), Enum.Material.Neon, pFolder, false)
 		cashPad:SetAttribute("PlotIndex", info.Index)
 		cashPad:SetAttribute("PadRole", "CollectCash")
 
-		local dockPad = createMarkerPart("RearDockPickupPad", Vector3.new(5.5, 0.4, 10.0), rearDockCF, Color3.fromRGB(245, 184, 65), Enum.Material.Neon, pFolder)
+		local dockPad = createMarkerPart("RearDockPickupPad", Vector3.new(5.5, 0.4, 10.0), rearDockCF, Color3.fromRGB(245, 184, 65), Enum.Material.Neon, pFolder, false)
 		dockPad:SetAttribute("PlotIndex", info.Index)
 		dockPad:SetAttribute("PadRole", "RearDock")
 
-		local dinePad = createMarkerPart("DineHerePad", Vector3.new(3.6, 0.4, 5.2), dineHereCF, Color3.fromRGB(63, 216, 245), Enum.Material.Neon, pFolder)
+		local dinePad = createMarkerPart("DineHerePad", Vector3.new(3.6, 0.4, 5.2), dineHereCF, Color3.fromRGB(63, 216, 245), Enum.Material.Neon, pFolder, false)
 		dinePad:SetAttribute("PlotIndex", info.Index)
 		dinePad:SetAttribute("PadRole", "DineHere")
 
@@ -110,11 +184,60 @@ function PlotService.Init()
 			char:PivotTo(spawnCF)
 		end
 	end)
+
+	-- B2 Fix: Gold Lantern Express Elevator player transport across Floors 1 -> 2 -> 3 -> 1
+	Remotes.GetEvent(Remotes.Events.RequestUseElevator).OnServerEvent:Connect(function(player: Player, targetFloorArg: any)
+		local now = os.clock()
+		if (now - (lastElevatorUse[player.UserId] or 0)) < 0.75 then
+			return
+		end
+		local plot = PlotService.GetPlotForUser(player.UserId)
+		if not plot then
+			return
+		end
+		local unlocks = plot.Folder:FindFirstChild("UnlockedAssets")
+		if not unlocks then
+			return
+		end
+		local hasFloor2 = unlocks:FindFirstChild("z2_mezzanine_unlock") ~= nil
+		local hasFloor3 = unlocks:FindFirstChild("z3_rooftop_unlock") ~= nil
+		if not hasFloor2 then
+			return
+		end
+
+		local char = player.Character
+		local root = if char then char:FindFirstChild("HumanoidRootPart") :: BasePart? else nil
+		if not root then
+			return
+		end
+
+		-- Determine current floor from character height and validate proximity to elevator shaft
+		local currentFloor = if root.Position.Y >= 22 then 3 elseif root.Position.Y >= 9 then 2 else 1
+		local currentElevPos = (plot.Origin * CFrame.new(-14.5, FLOOR_HEIGHTS[currentFloor], -17.5)).Position
+		if (root.Position - currentElevPos).Magnitude > 14 then
+			return
+		end
+
+		local maxFloor = if hasFloor3 then 3 else 2
+		local nextFloor = (currentFloor % maxFloor) + 1
+		if type(targetFloorArg) == "number" and targetFloorArg == targetFloorArg then
+			local req = math.floor(targetFloorArg)
+			if req >= 1 and req <= maxFloor and req ~= currentFloor then
+				nextFloor = req
+			end
+		end
+
+		lastElevatorUse[player.UserId] = now
+		local destCF = plot.Origin * CFrame.new(-14.5, FLOOR_HEIGHTS[nextFloor] + 3.5, -13.0)
+		char:PivotTo(destCF)
+	end)
 end
 
 function PlotService.AssignPlot(player: Player): PlotRecord?
 	if userIdToPlot[player.UserId] then
-		return plots[userIdToPlot[player.UserId]]
+		local existing = plots[userIdToPlot[player.UserId]]
+		Remotes.GetEvent(Remotes.Events.PlotAssigned):FireClient(player, existing.PlotIndex)
+		return existing
 	end
 	for i = 1, 6 do
 		if plots[i] and plots[i].OwnerUserId == nil then
@@ -122,6 +245,7 @@ function PlotService.AssignPlot(player: Player): PlotRecord?
 			userIdToPlot[player.UserId] = i
 			plots[i].Folder:SetAttribute("OwnerUserId", player.UserId)
 			plots[i].Folder:SetAttribute("OwnerName", player.DisplayName)
+			Remotes.GetEvent(Remotes.Events.PlotAssigned):FireClient(player, i)
 			return plots[i]
 		end
 	end
@@ -130,6 +254,7 @@ end
 
 function PlotService.ReleasePlot(userId: number)
 	local idx = userIdToPlot[userId]
+	lastElevatorUse[userId] = nil
 	if not idx then
 		return
 	end
@@ -145,6 +270,10 @@ function PlotService.ReleasePlot(userId: number)
 		local greenFolder = plot.Folder:FindFirstChild("GreenPads")
 		if greenFolder then
 			greenFolder:Destroy()
+		end
+		local elevFolder = plot.Folder:FindFirstChild("ElevatorPads")
+		if elevFolder then
+			elevFolder:Destroy()
 		end
 	end
 	userIdToPlot[userId] = nil
@@ -178,6 +307,46 @@ function PlotService.SpawnUnlockedPadVisual(plot: PlotRecord, padSpec: PadConfig
 	local offset = padSpec.LocalOffset
 	local worldCF = plot.Origin * CFrame.new(offset[1], offset[2], offset[3])
 
+	-- B1/B2 Fix: Spawn collidable Mezzanine/Rooftop slabs & Gold Lantern Express Elevator pads when upper floors unlock
+	if padSpec.Id == "z2_mezzanine_unlock" then
+		createMarkerPart(
+			"Zone2_MezzanineFloorSlab",
+			Vector3.new(44, 0.8, 46),
+			plot.Origin * CFrame.new(0, 14.0, 0),
+			Color3.fromRGB(224, 206, 184),
+			Enum.Material.WoodPlanks,
+			unlocks,
+			true
+		)
+		local elevFolder = plot.Folder:FindFirstChild("ElevatorPads") :: Folder?
+		if not elevFolder then
+			elevFolder = Instance.new("Folder")
+			elevFolder.Name = "ElevatorPads"
+			elevFolder.Parent = plot.Folder
+		end
+		createElevatorPad(plot, 1, elevFolder)
+		createElevatorPad(plot, 2, elevFolder)
+	elseif padSpec.Id == "z3_rooftop_unlock" then
+		createMarkerPart(
+			"Zone3_RooftopFloorSlab",
+			Vector3.new(44, 0.8, 46),
+			plot.Origin * CFrame.new(0, 27.5, 0),
+			Color3.fromRGB(215, 224, 210),
+			Enum.Material.Cobblestone,
+			unlocks,
+			true
+		)
+		local elevFolder = plot.Folder:FindFirstChild("ElevatorPads") :: Folder?
+		if not elevFolder then
+			elevFolder = Instance.new("Folder")
+			elevFolder.Name = "ElevatorPads"
+			elevFolder.Parent = plot.Folder
+		end
+		createElevatorPad(plot, 1, elevFolder)
+		createElevatorPad(plot, 2, elevFolder)
+		createElevatorPad(plot, 3, elevFolder)
+	end
+
 	-- Prefer imported Blender GLB/FBX Model inside ReplicatedStorage.ModelAssets if present!
 	local assetFolder = ReplicatedStorage:FindFirstChild("ModelAssets")
 	local template = if assetFolder and padSpec.ModelAsset then assetFolder:FindFirstChild(padSpec.ModelAsset) else nil
@@ -193,6 +362,7 @@ function PlotService.SpawnUnlockedPadVisual(plot: PlotRecord, padSpec: PadConfig
 	local marker = Instance.new("Part")
 	marker.Name = padSpec.Id
 	marker.Anchored = true
+	marker.CanCollide = (padSpec.Kind ~= "Structure")
 	marker.Size = if padSpec.Kind == "Table" then Vector3.new(5.4, 3.2, 5.4) else Vector3.new(6, 4, 6)
 	marker.CFrame = worldCF * CFrame.new(0, marker.Size.Y * 0.5, 0)
 	marker.Color = Color3.fromRGB(139, 30, 20)

@@ -41,7 +41,41 @@ local DiningService = {}
 local tablesByUser: { [number]: { [string]: TableSession } } = {}
 local lastCashCollect: { [number]: number } = {}
 local activeBuffMultByUser: { [number]: number } = {} -- Set by PerkActivityService (Bian Lian / Birthday)
+local revenueLedgerByUser: { [number]: { { Time: number, Amount: number } } } = {}
+local revenueStartTimeByUser: { [number]: number } = {}
 local CASHIER_COLLECT_DISTANCE = 20
+local ROLLING_WINDOW_SEC = 60
+
+local function recordRestaurantRevenue(userId: number, profile: any, amount: number)
+	local now = os.clock()
+	local ledger = revenueLedgerByUser[userId]
+	if not ledger then
+		ledger = {}
+		revenueLedgerByUser[userId] = ledger
+		revenueStartTimeByUser[userId] = now
+	end
+	table.insert(ledger, { Time = now, Amount = amount })
+
+	-- Prune entries older than ROLLING_WINDOW_SEC and compute true restaurant-wide $/min
+	local cutoff = now - ROLLING_WINDOW_SEC
+	local writeIdx = 1
+	local windowSum = 0
+	for i = 1, #ledger do
+		local entry = ledger[i]
+		if entry.Time >= cutoff then
+			ledger[writeIdx] = entry
+			writeIdx += 1
+			windowSum += entry.Amount
+		end
+	end
+	for i = writeIdx, #ledger do
+		ledger[i] = nil
+	end
+
+	local elapsed = math.clamp(now - (revenueStartTimeByUser[userId] or now), 10, ROLLING_WINDOW_SEC)
+	local ratePerMin = windowSum * (60 / elapsed)
+	profile.RollingCashPerMin = math.floor(ratePerMin + 0.5)
+end
 
 local function getFloorForRoom(roomType: string): number
 	if roomType == "Rooftop" or roomType == "Presidential" then
@@ -59,7 +93,6 @@ local function ensureUnlockedTables(profile: any, userId: number): { [string]: T
 		tablesByUser[userId] = tmap
 	end
 
-	-- Guarantee at least 1 starter table active once Starter Hall opens (or even on fresh plot for smooth onboarding)
 	for _, pad in ipairs(PadConfig.Pads) do
 		if pad.Kind == "Table" and profile.UnlockedPads[pad.Id] and not tmap[pad.Id] then
 			local roomType = pad.RoomType or "Normal"
@@ -112,7 +145,12 @@ function DiningService.TickPlayer(player: Player, dt: number)
 	local highestChefLv = StaffConfig.GetHighestRoleTier(profile.Staff.Cook)
 	local highestServerLv = StaffConfig.GetHighestRoleTier(profile.Staff.Server)
 	local highestPerformerLv = StaffConfig.GetHighestRoleTier(profile.Staff.Performer)
-	local serverSpeed = StaffConfig.GetServerSpeedMultiplier(highestServerLv)
+	-- Delivery Robot Dock ($18,000) adds +20% service speed; Nail Salon ($6,800) adds +15% hospitality tips & faster seating
+	local robotSpeedMult = if profile.UnlockedPads["z1b_delivery_robot"] then 1.20 else 1.0
+	local nailSalonTipMult = if profile.UnlockedPads["z1b_nail_salon"] then 1.15 else 1.0
+	local openWaitSec = if profile.UnlockedPads["z1b_nail_salon"] then 0.8 else 2.0
+
+	local serverSpeed = StaffConfig.GetServerSpeedMultiplier(highestServerLv) * robotSpeedMult
 	local supplierMult = SupplierConfig.GetFleetValueMultiplier(profile.Suppliers)
 
 	local gpMult = 1.0
@@ -124,6 +162,7 @@ function DiningService.TickPlayer(player: Player, dt: number)
 	end
 	local roomBuffMult = (activeBuffMultByUser[player.UserId] or 1.0)
 		* StaffConfig.GetPerformerTipBonus(highestPerformerLv)
+		* nailSalonTipMult
 		* gpMult
 
 	local minLv, maxLv = PadConfig.GetCustomerLevelRange(profile.UnlockedPads)
@@ -194,11 +233,10 @@ function DiningService.TickPlayer(player: Player, dt: number)
 			local bill = tbl.PendingBill
 			tbl.State = "Open"
 			tbl.PendingBill = 0
-			tbl.TimerSec = 2.0
+			tbl.TimerSec = openWaitSec
 
-			-- Update rolling Cash/min estimate for Offline Bank accuracy
-			local instantPerMin = bill * (60 / math.max(4, tbl.MealDurationSec))
-			profile.RollingCashPerMin = profile.RollingCashPerMin * 0.85 + instantPerMin * 0.15
+			-- High #7 Fix: True restaurant-wide 60s rolling Cash/min across ALL tables
+			recordRestaurantRevenue(player.UserId, profile, bill)
 
 			-- Auto-Collect Gamepass deposits straight to Cash; otherwise stacks onto Level 1 Cashier Collect Pad
 			if profile.GamepassesOwned["AutoCollect"] then
@@ -225,6 +263,8 @@ function DiningService.TickPlayer(player: Player, dt: number)
 	end
 
 	if anyChanged then
+		local seated, cap = DiningService.GetGuestCounts(player.UserId)
+		Remotes.GetEvent(Remotes.Events.GuestCountsSync):FireClient(player, seated, cap)
 		DataService.SyncProfile(player)
 	end
 end
@@ -243,9 +283,11 @@ function DiningService.Init()
 		end
 
 		local char = player.Character
-		local root = if char then char:FindFirstChild("HumanoidRootPart") :: BasePart? else nil
-		if root and (root.Position - plot.CashierPos).Magnitude > CASHIER_COLLECT_DISTANCE then
-			return
+		if char then
+			local root = char:FindFirstChild("HumanoidRootPart") :: BasePart?
+			if not root or (root.Position - plot.CashierPos).Magnitude > CASHIER_COLLECT_DISTANCE then
+				return
+			end
 		end
 
 		lastCashCollect[player.UserId] = now
@@ -261,6 +303,8 @@ function DiningService.CleanupPlayer(userId: number)
 	tablesByUser[userId] = nil
 	lastCashCollect[userId] = nil
 	activeBuffMultByUser[userId] = nil
+	revenueLedgerByUser[userId] = nil
+	revenueStartTimeByUser[userId] = nil
 end
 
 return DiningService

@@ -12,6 +12,8 @@ local RunService = game:GetService("RunService")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local EconomyConfig = require(Shared.Config.EconomyConfig)
 local ExperimentConfig = require(Shared.Config.ExperimentConfig)
+local SupplierConfig = require(Shared.Config.SupplierConfig)
+local StaffConfig = require(Shared.Config.StaffConfig)
 local ProfileTypes = require(Shared.Types.ProfileTypes)
 local Remotes = require(Shared.Net.Remotes)
 
@@ -30,7 +32,12 @@ local dataStore: DataStore? = nil
 local profiles: { [number]: PlayerProfile } = {}
 local loadSucceeded: { [number]: boolean } = {}
 local pendingOfflineBank: { [number]: OfflineSummary } = {}
+local inFlightSaves = 0
 local sessionId = string.format("%s_%d", game.JobId ~= "" and game.JobId or "Studio", os.time())
+
+local function isFiniteNumber(v: any): boolean
+	return type(v) == "number" and v == v and v ~= math.huge and v ~= -math.huge
+end
 
 local function deepCopy(tbl: any): any
 	if type(tbl) ~= "table" then
@@ -43,9 +50,34 @@ local function deepCopy(tbl: any): any
 	return copy
 end
 
+-- C2 Fix: Dense contiguous 1..N arrays with zero gaps so Roblox DataStore serializes them reliably
+local function createDenseTierArray(maxTier: number, initial: { [number]: number }?): { [number]: number }
+	local arr: { [number]: number } = table.create(maxTier, 0)
+	if initial then
+		for tier = 1, maxTier do
+			local val = initial[tier]
+			arr[tier] = if isFiniteNumber(val) and val > 0 then math.floor(val) else 0
+		end
+	end
+	return arr
+end
+
+local function createDensePotArray(initial: { [number]: boolean }?): { [number]: boolean }
+	local arr: { [number]: boolean } = table.create(5, false)
+	arr[1] = true
+	if initial then
+		for tier = 1, 5 do
+			if initial[tier] == true then
+				arr[tier] = true
+			end
+		end
+	end
+	return arr
+end
+
 function DataService.CreateDefaultProfile(userId: number): PlayerProfile
 	local experiments = ExperimentConfig.EnsureAllAssignments(userId, nil)
-	local startSuppliers: { [number]: number } = { [1] = 1 } -- TRAP 9: Free starter Lv 1 Walker always active
+	local startSuppliers = createDenseTierArray(SupplierConfig.MAX_TIER, { [1] = 1 }) -- TRAP 9: Free starter Lv 1 Walker always active
 	-- EXP-02 Variant B (SuperSimple): Start with 4 Walkers ready for instant $0 5th -> 5->1 merge!
 	if experiments["EXP-02_TutorialMode"] == "EXP02_B" then
 		startSuppliers[1] = 4
@@ -66,18 +98,19 @@ function DataService.CreateDefaultProfile(userId: number): PlayerProfile
 		UnlockedPads = {},
 		Suppliers = startSuppliers,
 		Staff = {
-			Server = { [1] = 1 },
-			Cook = { [1] = 1 },
-			Manager = {},
-			Performer = {},
+			Server = createDenseTierArray(StaffConfig.MAX_TIER, { [1] = 1 }),
+			Cook = createDenseTierArray(StaffConfig.MAX_TIER, { [1] = 1 }),
+			Manager = createDenseTierArray(StaffConfig.MAX_TIER, nil),
+			Performer = createDenseTierArray(StaffConfig.MAX_TIER, nil),
 		},
 		FoodMastery = {},
-		DiscoveredPots = { [1] = true },
+		DiscoveredPots = createDensePotArray({ [1] = true }),
 		SpiceBestStreak = 0,
 		ReviewsSubmitted = 0,
 		ReviewScoreSum = 0,
 		ReviewCount = 0,
 		Zone1BFirstMergesCount = 0,
+		SpawnerPurchaseCounts = {},
 		GamepassesOwned = {},
 		Settings = {
 			MusicVolume = 0.40,
@@ -98,22 +131,36 @@ local function reconcileProfile(userId: number, loaded: any): PlayerProfile
 		end
 	end
 	loaded.Experiments = ExperimentConfig.EnsureAllAssignments(userId, loaded.Experiments)
+
+	-- C2 Fix: Enforce dense gapless arrays for Staff, Suppliers, and DiscoveredPots
 	if type(loaded.Staff) ~= "table" then
 		loaded.Staff = defaults.Staff
 	else
 		for _, role in ipairs({ "Server", "Cook", "Manager", "Performer" }) do
-			if type(loaded.Staff[role]) ~= "table" then
-				loaded.Staff[role] = {}
-			end
+			loaded.Staff[role] = createDenseTierArray(StaffConfig.MAX_TIER, if type(loaded.Staff[role]) == "table" then loaded.Staff[role] else nil)
 		end
 	end
-	if type(loaded.Suppliers) ~= "table" then
-		loaded.Suppliers = { [1] = 1 }
+	loaded.Suppliers = createDenseTierArray(SupplierConfig.MAX_TIER, if type(loaded.Suppliers) == "table" then loaded.Suppliers else { [1] = 1 })
+	loaded.DiscoveredPots = createDensePotArray(if type(loaded.DiscoveredPots) == "table" then loaded.DiscoveredPots else nil)
+
+	if type(loaded.SpawnerPurchaseCounts) ~= "table" then
+		loaded.SpawnerPurchaseCounts = {}
 	end
+	-- Guard StarRating / ReviewScoreSum against any legacy NaN
+	if not isFiniteNumber(loaded.StarRating) then
+		loaded.StarRating = 3.0
+	end
+	if not isFiniteNumber(loaded.ReviewScoreSum) then
+		loaded.ReviewScoreSum = 0
+	end
+	if not isFiniteNumber(loaded.RollingCashPerMin) or loaded.RollingCashPerMin < 0 then
+		loaded.RollingCashPerMin = 60
+	end
+
 	-- Guarantee starter Lv 1 Walker floor (TRAP 9)
 	local anySupplier = false
-	for _, cnt in pairs(loaded.Suppliers) do
-		if cnt > 0 then
+	for tier = 1, SupplierConfig.MAX_TIER do
+		if (loaded.Suppliers[tier] or 0) > 0 then
 			anySupplier = true
 			break
 		end
@@ -161,17 +208,17 @@ function DataService.Init()
 		DataService.SyncProfile(player)
 	end)
 
-	-- Update Client Settings Remote (validated bounds)
+	-- Update Client Settings Remote (C4 Fix: strictly reject NaN / Inf values)
 	local settingsEv = Remotes.GetEvent(Remotes.Events.RequestUpdateSettings)
 	settingsEv.OnServerEvent:Connect(function(player: Player, newSettings: any)
 		local profile = profiles[player.UserId]
 		if not profile or type(newSettings) ~= "table" then
 			return
 		end
-		if type(newSettings.MusicVolume) == "number" then
+		if isFiniteNumber(newSettings.MusicVolume) then
 			profile.Settings.MusicVolume = math.clamp(newSettings.MusicVolume, 0, 1)
 		end
-		if type(newSettings.SFXVolume) == "number" then
+		if isFiniteNumber(newSettings.SFXVolume) then
 			profile.Settings.SFXVolume = math.clamp(newSettings.SFXVolume, 0, 1)
 		end
 		if type(newSettings.LowFXMode) == "boolean" then
@@ -190,7 +237,7 @@ function DataService.Init()
 		end
 	end)
 
-	-- Graceful BindToClose respecting ~30s shutdown budget (TRAP 4)
+	-- Graceful BindToClose respecting ~30s shutdown budget AND waiting on in-flight leave saves (TRAP 4)
 	game:BindToClose(function()
 		local startClock = os.clock()
 		local remaining = 0
@@ -201,7 +248,7 @@ function DataService.Init()
 				remaining -= 1
 			end)
 		end
-		while remaining > 0 and (os.clock() - startClock) < 25 do
+		while (remaining > 0 or inFlightSaves > 0) and (os.clock() - startClock) < 25 do
 			task.wait(0.1)
 		end
 	end)
@@ -218,29 +265,49 @@ function DataService.LoadPlayer(player: Player): PlayerProfile
 		return fallback
 	end
 
+	-- C1 Fix: Explicitly verify lock acquisition! If another server holds a fresh lock,
+	-- retry with backoff and NEVER mark loadSucceeded=true or overwrite the player's save.
 	local loadedData: any = nil
-	local ok, err = retryPcall(function()
-		return (dataStore :: DataStore):UpdateAsync(key, function(oldRecord: any)
-			local now = os.time()
-			if type(oldRecord) == "table" and type(oldRecord._Lock) == "table" then
-				local lockAge = now - (oldRecord._Lock.Time or 0)
-				if oldRecord._Lock.SessionId ~= sessionId and lockAge < SESSION_LOCK_STALE_SEC then
-					-- Active session lock elsewhere; steal only after stale timeout
-					return nil
-				end
-			end
-			local record = if type(oldRecord) == "table" then oldRecord else {}
-			record._Lock = { SessionId = sessionId, Time = now }
-			loadedData = record.Profile
-			return record
-		end)
-	end)
+	local lockAcquired = false
+	local lastErr: any = nil
 
-	if not ok then
-		warn(string.format("[DataService] Load failed for User_%d: %s (saving disabled for this session!)", userId, tostring(err)))
+	for attempt = 1, MAX_RETRIES do
+		lockAcquired = false
+		local ok, res = pcall(function()
+			return (dataStore :: DataStore):UpdateAsync(key, function(oldRecord: any)
+				local now = os.time()
+				if type(oldRecord) == "table" and type(oldRecord._Lock) == "table" then
+					local lockAge = now - (oldRecord._Lock.Time or 0)
+					if oldRecord._Lock.SessionId ~= sessionId and lockAge < SESSION_LOCK_STALE_SEC then
+						-- Active session lock on another server; abort without claiming lock
+						return nil
+					end
+				end
+				local record = if type(oldRecord) == "table" then oldRecord else {}
+				record._Lock = { SessionId = sessionId, Time = now }
+				loadedData = record.Profile
+				lockAcquired = true
+				return record
+			end)
+		end)
+
+		if ok and lockAcquired then
+			break
+		end
+		lastErr = if not ok then res else "SessionLockedByAnotherServer"
+		if attempt < MAX_RETRIES then
+			task.wait(0.5 * (2 ^ (attempt - 1)))
+		end
+	end
+
+	if not lockAcquired then
+		warn(string.format("[DataService] Load blocked/failed for User_%d: %s (saving DISABLED to prevent wipe!)", userId, tostring(lastErr)))
 		local safeProfile = DataService.CreateDefaultProfile(userId)
 		profiles[userId] = safeProfile
-		loadSucceeded[userId] = false -- TRAP 4: NEVER save a player whose initial load failed
+		loadSucceeded[userId] = false -- TRAP 4 / C1 Fix: NEVER overwrite DataStore when lock was not acquired!
+		pcall(function()
+			player:Kick("Your restaurant save is still finishing on a previous server. Please rejoin in a few seconds.")
+		end)
 		return safeProfile
 	end
 
@@ -271,7 +338,7 @@ function DataService.LoadPlayer(player: Player): PlayerProfile
 end
 
 function DataService.SavePlayer(userId: number, releaseLock: boolean): boolean
-	-- TRAP 4: NEVER save if initial load failed!
+	-- TRAP 4 / C1 Fix: NEVER save if initial load failed or lock was not acquired!
 	if not loadSucceeded[userId] or not dataStore then
 		return false
 	end
@@ -280,8 +347,11 @@ function DataService.SavePlayer(userId: number, releaseLock: boolean): boolean
 		return false
 	end
 
+	inFlightSaves += 1
 	profile.LastLogoutUnix = os.time()
 	local snapshot = deepCopy(profile)
+	-- Never persist GamepassesOwned as authoritative truth (MonetizationService verifies live via MarketplaceService)
+	snapshot.GamepassesOwned = {}
 	local key = string.format("User_%d", userId)
 
 	local ok, err = retryPcall(function()
@@ -297,6 +367,7 @@ function DataService.SavePlayer(userId: number, releaseLock: boolean): boolean
 		end)
 	end)
 
+	inFlightSaves = math.max(0, inFlightSaves - 1)
 	if not ok and not RunService:IsStudio() then
 		warn(string.format("[DataService] Save failed for User_%d: %s", userId, tostring(err)))
 	end
@@ -305,6 +376,13 @@ end
 
 function DataService.ReleasePlayer(player: Player)
 	local userId = player.UserId
+	-- High #7 Fix: Auto-credit any unclaimed Offline Bank earnings before final save so leaving doesn't lose them
+	local unclaimed = pendingOfflineBank[userId]
+	local profile = profiles[userId]
+	if unclaimed and profile and unclaimed.EarnedCash > 0 then
+		profile.Cash += unclaimed.EarnedCash
+		pendingOfflineBank[userId] = nil
+	end
 	DataService.SavePlayer(userId, true)
 	profiles[userId] = nil
 	loadSucceeded[userId] = nil
@@ -313,6 +391,10 @@ end
 
 function DataService.GetProfile(userId: number): PlayerProfile?
 	return profiles[userId]
+end
+
+function DataService.IsLoadSucceeded(userId: number): boolean
+	return loadSucceeded[userId] == true
 end
 
 function DataService.GetPendingOffline(userId: number): OfflineSummary?

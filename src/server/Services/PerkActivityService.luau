@@ -29,6 +29,7 @@ type PlayerPerkState = {
 	BianLianCooldownUntil: number,
 	BianLianActiveUntil: number,
 	BirthdayActiveUntil: number,
+	ActiveNoodleQTEUntil: number,
 	LastNoodleQTE: number,
 	LastSauceMix: number,
 	SeqCounter: number,
@@ -37,6 +38,23 @@ type PlayerPerkState = {
 local PerkActivityService = {}
 
 local stateByUser: { [number]: PlayerPerkState } = {}
+local PLOT_INTERACT_MAX_DIST = 42
+
+local function isFiniteNumber(v: any): boolean
+	return type(v) == "number" and v == v and v ~= math.huge and v ~= -math.huge
+end
+
+local function isWithinPlotRange(player: Player, targetWorldPos: Vector3, maxDist: number): boolean
+	local char = player.Character
+	if not char then
+		return true
+	end
+	local root = char:FindFirstChild("HumanoidRootPart") :: BasePart?
+	if not root then
+		return false
+	end
+	return (root.Position - targetWorldPos).Magnitude <= maxDist
+end
 
 local PERK_POOL = {
 	{ Type = "FoamSkim", Mult = 0.60 },
@@ -55,6 +73,7 @@ local function getState(userId: number): PlayerPerkState
 			BianLianCooldownUntil = 0,
 			BianLianActiveUntil = 0,
 			BirthdayActiveUntil = 0,
+			ActiveNoodleQTEUntil = 0,
 			LastNoodleQTE = 0,
 			LastSauceMix = 0,
 			SeqCounter = 0,
@@ -127,6 +146,10 @@ function PerkActivityService.TickPlayer(player: Player, _dt: number)
 				ExpiresAt = now + 18,
 			}
 			s.ActivePerks[perkId] = entry
+			-- Open Noodle QTE window if Bian Lian Stage is unlocked
+			if profile.UnlockedPads["z1b_bian_lian_stage"] then
+				s.ActiveNoodleQTEUntil = now + 18
+			end
 			Remotes.GetEvent(Remotes.Events.TablePerkSpawned):FireClient(player, entry)
 		end
 	end
@@ -143,6 +166,9 @@ function PerkActivityService.Init()
 		if not profile or not plot then
 			return
 		end
+		if not isWithinPlotRange(player, plot.Origin.Position, PLOT_INTERACT_MAX_DIST) then
+			return
+		end
 		local s = getState(player.UserId)
 		local perk = s.ActivePerks[perkId]
 		if not perk or os.clock() >= perk.ExpiresAt then
@@ -153,7 +179,10 @@ function PerkActivityService.Init()
 		local tipAmount = math.max(15, math.floor(math.max(30, profile.RollingCashPerMin * 0.25) * perk.TipBonusMult))
 		profile.Cash += tipAmount
 		profile.StarXP += 10
-		profile.StarRating = math.min(5.0, math.floor((3.0 + math.min(2.0, profile.StarXP / 1000)) * 10 + 0.5) / 10)
+		-- Medium Fix: Only derive StarRating from StarXP when no peer reviews exist; never overwrite peer-review rating!
+		if (profile.ReviewCount or 0) == 0 then
+			profile.StarRating = math.min(5.0, math.floor((3.0 + math.min(2.0, profile.StarXP / 1000)) * 10 + 0.5) / 10)
+		end
 
 		if perk.PerkType == "BirthdaySwarm" then
 			s.BirthdayActiveUntil = os.clock() + 20
@@ -179,6 +208,9 @@ function PerkActivityService.Init()
 		if not profile.UnlockedPads["z1b_bian_lian_stage"] then
 			return
 		end
+		if not isWithinPlotRange(player, plot.Origin.Position, PLOT_INTERACT_MAX_DIST + 12) then
+			return
+		end
 		local s = getState(player.UserId)
 		local now = os.clock()
 		if now < s.BianLianCooldownUntil then
@@ -187,6 +219,7 @@ function PerkActivityService.Init()
 
 		s.BianLianActiveUntil = now + EconomyConfig.BIAN_LIAN_DURATION_SEC
 		s.BianLianCooldownUntil = now + EconomyConfig.BIAN_LIAN_COOLDOWN_SEC
+		s.ActiveNoodleQTEUntil = now + EconomyConfig.BIAN_LIAN_DURATION_SEC
 		refreshRoomBuff(player.UserId, s)
 
 		ExperimentService.LogCustomMetric(player, profile, "BianLianShowStarted", 1)
@@ -198,27 +231,41 @@ function PerkActivityService.Init()
 		})
 	end)
 
-	-- 3. Noodle Dance QTE & DIY Sauce Mixing Optional Tip Bursts
+	-- 3. Noodle Dance QTE (High #1 Fix: requires unlocked Bian Lian Stage, active server QTE window, plot range & finite accuracy!)
 	Remotes.GetEvent(Remotes.Events.RequestCompleteNoodleQTE).OnServerEvent:Connect(function(player: Player, accuracy: any)
 		local profile = DataService.GetProfile(player.UserId)
-		if not profile or type(accuracy) ~= "number" then
+		local plot = PlotService.GetPlotForUser(player.UserId)
+		if not profile or not plot or not isFiniteNumber(accuracy) then
+			return
+		end
+		if not profile.UnlockedPads["z1b_bian_lian_stage"] then
+			return
+		end
+		if not isWithinPlotRange(player, plot.Origin.Position, PLOT_INTERACT_MAX_DIST) then
 			return
 		end
 		local s = getState(player.UserId)
 		local now = os.clock()
-		if (now - s.LastNoodleQTE) < 12 then
+		if now >= s.ActiveNoodleQTEUntil or (now - s.LastNoodleQTE) < 12 then
 			return
 		end
 		s.LastNoodleQTE = now
+		s.ActiveNoodleQTEUntil = 0 -- Consume active QTE prompt!
 		local clamped = math.clamp(accuracy, 0, 1)
 		local bonus = math.max(20, math.floor(profile.RollingCashPerMin * 0.20 * (0.5 + clamped)))
 		profile.Cash += bonus
 		DataService.SyncProfile(player)
 	end)
 
+	-- 4. DIY Sauce Mixing Optional Tip Burst (requires unlocked Sauce Bar & proximity!)
 	Remotes.GetEvent(Remotes.Events.RequestMixSauceBar).OnServerEvent:Connect(function(player: Player)
 		local profile = DataService.GetProfile(player.UserId)
-		if not profile or not profile.UnlockedPads["z1b_diy_sauce_bar"] then
+		local plot = PlotService.GetPlotForUser(player.UserId)
+		if not profile or not plot or not profile.UnlockedPads["z1b_diy_sauce_bar"] then
+			return
+		end
+		local saucePos = (plot.Origin * CFrame.new(1.5, 0.5, -5.5)).Position
+		if not isWithinPlotRange(player, saucePos, 24) then
 			return
 		end
 		local s = getState(player.UserId)

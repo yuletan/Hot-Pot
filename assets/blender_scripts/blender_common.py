@@ -272,6 +272,30 @@ def join_objects(objs: list[bpy.types.Object], name: str, col: bpy.types.Collect
     return merged
 
 
+def center_origin_to_base(obj: bpy.types.Object) -> bpy.types.Object:
+    """Bake transforms and shift mesh vertices so bounding-box base center sits strictly at (0, 0, 0)."""
+    bpy.ops.object.select_all(action="DESELECT")
+    obj.select_set(True)
+    bpy.context.view_layer.objects.active = obj
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+
+    verts = obj.data.vertices
+    if len(verts) == 0:
+        return obj
+    xs = [v.co.x for v in verts]
+    ys = [v.co.y for v in verts]
+    zs = [v.co.z for v in verts]
+    cx = 0.5 * (min(xs) + max(xs))
+    cy = 0.5 * (min(ys) + max(ys))
+    min_z = min(zs)
+    shift = Vector((-cx, -cy, -min_z))
+    for v in verts:
+        v.co += shift
+    obj.data.update()
+    obj.location = Vector((0.0, 0.0, 0.0))
+    return obj
+
+
 def get_mesh_tri_count(obj: bpy.types.Object) -> int:
     if obj.type != "MESH":
         return 0

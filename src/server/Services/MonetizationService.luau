@@ -70,9 +70,9 @@ function MonetizationService.Init()
 		end
 	end)
 
-	-- Grant perks immediately upon verified Roblox purchase completion
+	-- Grant perks immediately upon server-verified Roblox ownership (do not blindly trust wasPurchased!)
 	MarketplaceService.PromptGamePassPurchaseFinished:Connect(function(player: Player, gamePassId: number, wasPurchased: boolean)
-		if not wasPurchased then
+		if not wasPurchased or gamePassId <= 0 then
 			return
 		end
 		local profile = DataService.GetProfile(player.UserId)
@@ -80,7 +80,13 @@ function MonetizationService.Init()
 			return
 		end
 		for _, pass in ipairs(GamepassConfig.Passes) do
-			if pass.RobloxPassId == gamePassId and gamePassId > 0 then
+			if pass.RobloxPassId == gamePassId then
+				local ok, owns = pcall(function()
+					return MarketplaceService:UserOwnsGamePassAsync(player.UserId, gamePassId)
+				end)
+				if not (ok and owns) then
+					return
+				end
 				profile.GamepassesOwned[pass.Key] = true
 				TelemetryAggregator.RecordGamepassPurchase(player.UserId, pass.PriceRobux)
 				ExperimentService.LogCustomMetric(player, profile, "GamepassPurchased_" .. pass.Key, pass.PriceRobux)

@@ -1,0 +1,290 @@
+{
+ "Furn_StarterTable": {
+  "tris": 780,
+  "size_studs": [
+   5.0,
+   5.0,
+   2.98
+  ],
+  "floating_groups": 0,
+  "loose": [],
+  "inverted_parts": 0,
+  "open_edges": 0
+ },
+ "Furn_DiningStool": {
+  "tris": 976,
+  "size_studs": [
+   1.84,
+   1.84,
+   1.86
+  ],
+  "floating_groups": 0,
+  "loose": [],
+  "inverted_parts": 0,
+  "open_edges": 0
+ },
+ "Furn_RedVelvetBooth": {
+  "tris": 3044,
+  "size_studs": [
+   7.0,
+   7.15,
+   4.57
+  ],
+  "floating_groups": 0,
+  "loose": [],
+  "inverted_parts": 0,
+  "open_edges": 0
+ },
+ "Furn_CashierCounter": {
+  "tris": 1040,
+  "size_studs": [
+   7.4,
+   2.6,
+   5.3
+  ],
+  "floating_groups": 0,
+  "loose": [],
+  "inverted_parts": 0,
+  "open_edges": 0
+ },
+ "Furn_KitchenPassRange": {
+  "tris": 3288,
+  "size_studs": [
+   8.2,
+   2.9,
+   5.35
+  ],
+  "floating_groups": 0,
+  "loose": [],
+  "inverted_parts": 0,
+  "open_edges": 0
+ },
+ "Furn_DIYSauceBar": {
+  "tris": 2928,
+  "size_studs": [
+   7.8,
+   3.1,
+   5.96
+  ],
+  "floating_groups": 0,
+  "loose": [],
+  "inverted_parts": 0,
+  "open_edges": 0
+ },
+ "Furn_NailSalonStation": {
+  "tris": 1796,
+  "size_studs": [
+   5.0,
+   6.0,
+   3.92
+  ],
+  "floating_groups": 0,
+  "loose": [],
+  "inverted_parts": 0,
+  "open_edges": 0
+ },
+ "Furn_BianLianStage": {
+  "tris": 5884,
+  "size_studs": [
+   13.0,
+   9.15,
+   8.8
+  ],
+  "floating_groups": 0,
+  "loose": [],
+  "inverted_parts": 0,
+  "open_edges": 0
+ },
+ "Furn_IntakeConveyor": {
+  "tris": 1452,
+  "size_studs": [
+   9.34,
+   3.2,
+   5.44
+  ],
+  "floating_groups": 0,
+  "loose": [],
+  "inverted_parts": 0,
+  "open_edges": 0
+ },
+ "Furn_PrivateVIPTable": {
+  "tris": 6416,
+  "size_studs": [
+   10.0,
+   10.0,
+   4.94
+  ],
+  "floating_groups": 0,
+  "loose": [],
+  "inverted_parts": 0,
+  "open_edges": 0
+ },
+ "Furn_LazySusanBanquet": {
+  "tris": 12112,
+  "size_studs": [
+   14.6,
+   14.6,
+   4.34
+  ],
+  "floating_groups": 0,
+  "loose": [],
+  "inverted_parts": 0,
+  "open_edges": 0
+ },
+ "Furn_GoldElevatorCab": {
+  "tris": 1812,
+  "size_studs": [
+   6.0,
+   6.0,
+   9.47
+  ],
+  "floating_groups": 0,
+  "loose": [],
+  "inverted_parts": 0,
+  "open_edges": 0
+ },
+ "Pot_01_Single": {
+  "tris": 1680,
+  "size_studs": [
+   3.7,
+   2.64,
+   1.35
+  ],
+  "floating_groups": 0,
+  "loose": [],
+  "inverted_parts": 0,
+  "open_edges": 0
+ },
+ "Pot_02_YinYang": {
+  "tris": 2700,
+  "size_studs": [
+   4.2,
+   3.14,
+   1.4
+  ],
+  "floating_groups": 0,
+  "loose": [],
+  "inverted_parts": 0,
+  "open_edges": 0
+ },
+ "Pot_03_QuadGrid": {
+  "tris": 2408,
+  "size_studs": [
+   4.6,
+   3.54,
+   1.6
+  ],
+  "floating_groups": 0,
+  "loose": [],
+  "inverted_parts": 0,
+  "open_edges": 0
+ },
+ "Pot_04_NineGridButterBear": {
+  "tris": 5472,
+  "size_studs": [
+   4.8,
+   3.74,
+   2.07
+  ],
+  "floating_groups": 0,
+  "loose": [],
+  "inverted_parts": 0,
+  "open_edges": 0
+ },
+ "Pot_05_RoyalDragonBanquet": {
+  "tris": 6272,
+  "size_studs": [
+   5.9,
+   4.84,
+   3.44
+  ],
+  "floating_groups": 0,
+  "loose": [],
+  "inverted_parts": 0,
+  "open_edges": 0
+ },
+ "Prop_SupplyCrate_Std": {
+  "tris": 1832,
+  "size_studs": [
+   2.33,
+   2.37,
+   2.34
+  ],
+  "floating_groups": 0,
+  "loose": [],
+  "inverted_parts": 0,
+  "open_edges": 0
+ },
+ "Prop_SupplyCrate_Gold2x": {
+  "tris": 2248,
+  "size_studs": [
+   2.33,
+   2.35,
+   2.5
+  ],
+  "floating_groups": 0,
+  "loose": [],
+  "inverted_parts": 0,
+  "open_edges": 0
+ },
+ "Prop_DeliveryRobot": {
+  "tris": 5788,
+  "size_studs": [
+   2.5,
+   2.5,
+   6.07
+  ],
+  "floating_groups": 0,
+  "loose": [],
+  "inverted_parts": 0,
+  "open_edges": 0
+ },
+ "Prop_RollingCart": {
+  "tris": 2904,
+  "size_studs": [
+   3.66,
+   2.2,
+   3.82
+  ],
+  "floating_groups": 0,
+  "loose": [],
+  "inverted_parts": 0,
+  "open_edges": 0
+ },
+ "Prop_CompanionBearPlushie": {
+  "tris": 5244,
+  "size_studs": [
+   2.81,
+   2.45,
+   3.91
+  ],
+  "floating_groups": 0,
+  "loose": [],
+  "inverted_parts": 0,
+  "open_edges": 0
+ },
+ "Prop_BirthdayCake": {
+  "tris": 6168,
+  "size_studs": [
+   3.9,
+   3.9,
+   3.98
+  ],
+  "floating_groups": 0,
+  "loose": [],
+  "inverted_parts": 0,
+  "open_edges": 0
+ },
+ "Prop_CondimentSet": {
+  "tris": 2552,
+  "size_studs": [
+   4.0,
+   2.44,
+   2.01
+  ],
+  "floating_groups": 0,
+  "loose": [],
+  "inverted_parts": 0,
+  "open_edges": 0
+ }
+}

@@ -43,14 +43,31 @@ function CustomerModeUI.Init(rootGui: ScreenGui)
 	decorate(panel, 16, 4)
 
 	local header = Instance.new("TextLabel")
-	header.Size = UDim2.new(1, 0, 0, 44)
+	header.Size = UDim2.new(1, -60, 0, 44)
 	header.BackgroundColor3 = Color3.fromHex("8B1E14")
 	header.Font = Enum.Font.GothamBlack
 	header.TextColor3 = Color3.fromHex("F5B841")
-	header.TextSize = 16
-	header.Text = "CUSTOMER MODE — 7-UP, 8-DOWN & SPICE METER"
+	header.TextSize = 15
+	header.Text = "CUSTOMER MODE — 7-UP, 8-DOWN"
 	header.Parent = panel
 	decorate(header, 12, 2)
+
+	-- High #4 Fix: Explicit Exit button (>= 52px touch target) so player can ALWAYS leave Customer Mode
+	local exitBtn = Instance.new("TextButton")
+	exitBtn.Name = "ExitCustomerBtn"
+	exitBtn.Size = UDim2.fromOffset(56, 44)
+	exitBtn.Position = UDim2.new(1, -56, 0, 0)
+	exitBtn.BackgroundColor3 = Color3.fromHex("D93B2B")
+	exitBtn.Font = Enum.Font.GothamBlack
+	exitBtn.TextColor3 = Color3.fromHex("FFF8EE")
+	exitBtn.TextSize = 14
+	exitBtn.Text = "EXIT"
+	exitBtn.Parent = panel
+	decorate(exitBtn, 10, 2)
+	exitBtn.Activated:Connect(function()
+		reviewFrame.Visible = false
+		Remotes.GetEvent(Remotes.Events.RequestExitCustomerMode):FireServer()
+	end)
 
 	-- Timing Bar / 7-Up 8-Down Golden Zone
 	local track = Instance.new("Frame")
@@ -74,7 +91,7 @@ function CustomerModeUI.Init(rootGui: ScreenGui)
 	ringCursor.Parent = track
 	decorate(ringCursor, 4, 2)
 
-	-- Dip / Lift Touch-Friendly Button (>= 52px)
+	-- Dip / Lift Touch-Friendly Button (>= 52px) — server evaluates timing directly
 	local dipBtn = Instance.new("TextButton")
 	dipBtn.Size = UDim2.fromOffset(170, 54)
 	dipBtn.Position = UDim2.fromOffset(16, 94)
@@ -87,8 +104,7 @@ function CustomerModeUI.Init(rootGui: ScreenGui)
 	decorate(dipBtn, 12, 3)
 
 	dipBtn.Activated:Connect(function()
-		local quality = if dipPhase >= 0.68 and dipPhase <= 0.84 then "Perfect" else "Miss"
-		Remotes.GetEvent(Remotes.Events.RequestCustomerDipResult):FireServer(quality)
+		Remotes.GetEvent(Remotes.Events.RequestCustomerDipResult):FireServer()
 	end)
 
 	-- Spice Tolerance Meter Bar
@@ -127,7 +143,7 @@ function CustomerModeUI.Init(rootGui: ScreenGui)
 
 	-- Cool-Down Drinks (Sour Plum Juice -40%, Ice Jelly -60%)
 	local plumBtn = Instance.new("TextButton")
-	plumBtn.Size = UDim2.fromOffset(114, 52)
+	plumBtn.Size = UDim2.fromOffset(114, 54)
 	plumBtn.Position = UDim2.fromOffset(16, 166)
 	plumBtn.BackgroundColor3 = Color3.fromHex("9446C9")
 	plumBtn.Font = Enum.Font.GothamBlack
@@ -141,7 +157,7 @@ function CustomerModeUI.Init(rootGui: ScreenGui)
 	end)
 
 	local jellyBtn = Instance.new("TextButton")
-	jellyBtn.Size = UDim2.fromOffset(114, 52)
+	jellyBtn.Size = UDim2.fromOffset(114, 54)
 	jellyBtn.Position = UDim2.fromOffset(138, 166)
 	jellyBtn.BackgroundColor3 = Color3.fromHex("3FD8F5")
 	jellyBtn.Font = Enum.Font.GothamBlack
@@ -155,7 +171,7 @@ function CustomerModeUI.Init(rootGui: ScreenGui)
 	end)
 
 	local reviewBtn = Instance.new("TextButton")
-	reviewBtn.Size = UDim2.fromOffset(114, 52)
+	reviewBtn.Size = UDim2.fromOffset(114, 54)
 	reviewBtn.Position = UDim2.fromOffset(260, 166)
 	reviewBtn.BackgroundColor3 = Color3.fromHex("F5B841")
 	reviewBtn.Font = Enum.Font.GothamBlack
@@ -190,8 +206,8 @@ function CustomerModeUI.Init(rootGui: ScreenGui)
 
 	for star = 1, 5 do
 		local sb = Instance.new("TextButton")
-		sb.Size = UDim2.fromOffset(54, 54) -- >= 52px mobile touch target
-		sb.Position = UDim2.fromOffset(16 + (star - 1) * 63, 62)
+		sb.Size = UDim2.fromOffset(56, 56) -- >= 52px mobile touch target
+		sb.Position = UDim2.fromOffset(14 + (star - 1) * 63, 62)
 		sb.BackgroundColor3 = Color3.fromHex("F5B841")
 		sb.Font = Enum.Font.GothamBlack
 		sb.TextColor3 = Color3.fromHex("1E1514")
@@ -205,7 +221,7 @@ function CustomerModeUI.Init(rootGui: ScreenGui)
 		end)
 	end
 
-	-- Sync state from CustomerModeService
+	-- Sync state & authoritative phase from CustomerModeService
 	Remotes.GetEvent(Remotes.Events.CustomerModeState).OnClientEvent:Connect(function(st: any)
 		isActive = st and st.Active == true
 		panel.Visible = isActive
@@ -213,13 +229,16 @@ function CustomerModeUI.Init(rootGui: ScreenGui)
 			reviewFrame.Visible = false
 			return
 		end
+		if type(st.Phase) == "number" then
+			dipPhase = st.Phase % 1.0
+		end
 		local pct = math.clamp(st.HeatPercent or 0, 0, 100)
 		heatFill.Size = UDim2.fromScale(pct / 100, 1)
 		heatText.Text = string.format("Spice Heat: %d%%", math.floor(pct))
 		streakText.Text = string.format("Streak: %d", st.CurrentStreak or 0)
 	end)
 
-	-- Smooth client-side timing cursor sweep
+	-- Smooth client-side timing cursor sweep synchronized to server CycleSpeed (0.55)
 	RunService.RenderStepped:Connect(function(dt: number)
 		if not isActive then
 			return

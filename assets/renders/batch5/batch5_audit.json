@@ -27,8 +27,8 @@
     },
     {
       "name": "Acc_VIPClipboard",
-      "tris": 84,
-      "verts": 48
+      "tris": 36,
+      "verts": 24
     },
     {
       "name": "StaffAnchor_Lv01_Rookie",
@@ -51,6 +51,6 @@
       "verts": 890
     }
   ],
-  "total_tris": 7544,
+  "total_tris": 7496,
   "over_budget": []
 }

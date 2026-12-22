@@ -32,8 +32,8 @@
     },
     {
       "name": "Furn_KitchenPassRange",
-      "tris": 392,
-      "verts": 216
+      "tris": 416,
+      "verts": 232
     },
     {
       "name": "Furn_LazySusanBanquet",
@@ -61,6 +61,6 @@
       "verts": 120
     }
   ],
-  "total_tris": 7200,
+  "total_tris": 7224,
   "over_budget": []
 }

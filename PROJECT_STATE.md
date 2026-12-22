@@ -6,18 +6,17 @@
 
 ## 1. Current Status & Active Gate
 
-- **Active Phase:** **APPROVAL GATE C — READY FOR REVIEW (COMPLETE v1.0 BUILD, TESTS PASSING, 3D VIEWER & AUDIT PROMPT READY)**
+- **Active Phase:** **POST-AUDIT REMEDIATION COMPLETE — READY FOR ROBLOX STUDIO IMPORT & RE-AUDIT**
 - **Completed:**
   - **APPROVAL GATE A (UI Icons) — APPROVED, LOCKED & PUSHED:** 70 real AI-generated raster transparent `512×512` PNG icons with thick `#1E1514` black sticker outlines (`0` SVGs; 31 dishes = `>= 3` dishes per Chef Lv 1–10).
-  - **APPROVAL GATE B (All 5 Blender 3D Batches + Standalone Furniture) — APPROVED, EXPORTED & PUSHED:** **53 exported 3D model files** (`49` `.glb` + `4` Roblox-ready rigged `.fbx` anchors) across Batch 1 World, Batch 2 3-Floor Shell, Batch 2B 12 Individual Furniture GLBs, Batch 3 5 Pots + 7 Props, Batch 4 13 Supplier Vehicles, and Batch 5 4 R15 Staff Anchors + 6 Accessories. Zero meshes exceed Roblox's `20,000`-triangle cap.
-  - **APPROVAL GATE C (Rojo + Luau Core Loop, 6-Experiment A/B Telemetry & Unit Tests) — BUILT & VERIFIED:**
-    - 30 strict Luau files (`src/shared`, `src/server`, `src/client`) parsed cleanly with **0 syntax errors** via Lune (`0.11.2`).
-    - Pure Luau unit test suite (`tests/run_tests.luau`) passed **14 / 14 tests** (0 failures).
-    - Rojo (`7.8.1`) compiled **`build/ImperialHotPotTycoon.rbxl`** (`74 KB`, exit code 0).
-  - **Interactive 3D Furniture & Audit Comparison Viewer:** Built `tools/model_viewer.html` + `assets/exports/catalog.json` + `tools/README.md` supporting live Roblox stud scaling (`1 stud = 0.28m`), triangle-budget checks, wireframe/lighting toggles, and synced side-by-side comparison against `assets/exports/audit_comparison/*.glb`.
-  - **External Audit AI Prompt:** Finalized **`AUDIT_MODEL_PROMPT.md`** at repo root with full project summary, every Spec Delta vs. `imperial_hot_pot_tycoon_gdd.pdf`, verification commands, and independent 3D comparison instructions.
-- **Blockers:** None.
-- **Exact Next Action:** User reviews Gate C deliverables, uploads approved Gate A PNGs & Gate B `.glb`/`.fbx` assets into Roblox Studio (replacing placeholder `IconAssetId` / `RobloxPassId` values once published to Creator Hub), and hands `AUDIT_MODEL_PROMPT.md` + `imperial_hot_pot_tycoon_gdd.pdf` to the external Audit AI.
+  - **APPROVAL GATE B (All 5 Blender 3D Batches + Standalone Furniture) — APPROVED, RE-EXPORTED & PUSHED:** **53 exported primary 3D model files** (`49` `.glb` + `4` Roblox-ready rigged `.fbx` anchors) + **24 external Audit AI comparison `.glb`s** staged in `assets/exports/audit_comparison/` for instant side-by-side comparison in `tools/model_viewer.html`. All 43 static standalone GLBs are strictly base-centered at `(0, 0, 0)` (`0.000` stud offset), with connected range hood/plane landing gear/rolling cart/crown badge, clean manifold clipboard, upgraded Yin-Yang & Royal Dragon pots, and embossed 3D `2X` gold crate.
+  - **APPROVAL GATE C + EXTERNAL AUDIT REMEDIATION — ALL BLOCKERS, CRITICALS & HIGHS RESOLVED:**
+    - 30 strict Luau files parsed cleanly (**0 syntax errors**).
+    - Pure Luau unit test suite (`tests/run_tests.luau`): **14 / 14 PASS**.
+    - External Audit AI reproduction suite (`tests/audit_repro.luau`): **8 / 8 `ok`** (all 8 reproduced bugs fixed & verified!).
+    - Rojo (`7.8.1`) compiled **`build/ImperialHotPotTycoon.rbxl`** cleanly (now includes collidable Night-Market base floor, `SpawnLocation`, Floor 1/2/3 collidable slabs, and working player Gold Lantern Express Elevator!).
+- **Blockers:** None (only Studio-side Creator Hub upload of approved PNG Asset IDs, `.glb`/`.fbx` imports into `ReplicatedStorage.ModelAssets`, and 4 live Gamepass IDs remain before public publish).
+- **Exact Next Action:** Open `tools/model_viewer.html` locally to compare all 24 Primary vs. Audit AI `.glb` models side-by-side, sync into Roblox Studio, upload approved assets/Gamepass IDs, and optionally re-run the Audit AI on the updated `main` commit.
 
 ---
 
@@ -108,26 +107,30 @@
 
 ### E. Network Contract (`ReplicatedStorage.HotPotRemotes`) & Persistence
 - **RemoteFunction (1):** `GetInitialSnapshot`
-- **Client → Server RemoteEvents (17):** `RequestCollectCash`, `RequestStepPad`, `RequestManualSupplyPickup`, `RequestGoldenParcelPickup`, `RequestClaimOfflineBank`, `RequestTriggerTablePerk`, `RequestStartBianLian`, `RequestCompleteNoodleQTE`, `RequestMixSauceBar`, `RequestTutorialStep`, `RequestUpdateSettings`, `RequestTeleportHome`, `RequestPurchaseGamepass`, `RequestEnterCustomerMode`, `RequestExitCustomerMode`, `RequestCustomerDipResult`, `RequestCustomerCoolDown`, `RequestSubmitPeerReview` (18 total C→S events).
-- **Server → Client RemoteEvents (11):** `ProfileSync`, `AutoMergeToast`, `OfflineBankReady`, `SoftShopNudge`, `FleetSnapshot`, `DiningVisualEvent`, `TablePerkSpawned`, `FloatingCashPopup`, `BianLianState`, `CustomerModeState`, `SpiceLeaderboardSync`.
-- **DataStore Schema:** `v1` (`ImperialHotPot_PlayerData_v1`, key `User_{UserId}`, `UpdateAsync` session lock).
+- **Client → Server RemoteEvents (19):** `RequestCollectCash`, `RequestStepPad`, `RequestManualSupplyPickup`, `RequestGoldenParcelPickup`, `RequestClaimOfflineBank`, `RequestTriggerTablePerk`, `RequestStartBianLian`, `RequestCompleteNoodleQTE`, `RequestMixSauceBar`, `RequestTutorialStep`, `RequestUpdateSettings`, `RequestTeleportHome`, `RequestUseElevator`, `RequestPurchaseGamepass`, `RequestEnterCustomerMode`, `RequestExitCustomerMode`, `RequestCustomerDipResult`, `RequestCustomerCoolDown`, `RequestSubmitPeerReview`.
+- **Server → Client RemoteEvents (13):** `ProfileSync`, `PlotAssigned`, `GuestCountsSync`, `AutoMergeToast`, `OfflineBankReady`, `SoftShopNudge`, `FleetSnapshot`, `DiningVisualEvent`, `TablePerkSpawned`, `FloatingCashPopup`, `BianLianState`, `CustomerModeState`, `SpiceLeaderboardSync`.
+- **DataStore Schema:** `v1` (`ImperialHotPotTycoon_v1`, key `User_{UserId}`, `UpdateAsync` session lock with strict `lockAcquired` guard + dense zero-filled tier arrays).
 - **Active A/B Experiments (6):** `EXP-01_SupplyPickup`, `EXP-02_TutorialMode`, `EXP-03_EarlyMergeCost`, `EXP-04_PerkFrequency`, `EXP-05_OfflineRate`, `EXP-06_ShopPromptTiming`.
 
 ---
 
 ## 5. Traps Hit, Bug Fixes & Decisions
 
-- **2026-12-22 (Green Tycoon Pad Visuals & Client Proximity Trigger):** During Gate C verification, caught that `PlotService` spawned CollectCash/RearDock/DineHere markers while `TycoonPadService` awaited `RequestStepPad` without visible Green Pad parts in `Workspace`. Added `PlotService.RefreshGreenPads` (neon green/gold pads with `BillboardGui` titles & dynamic `$Cost` labels) and client proximity trigger in `src/client/init.client.luau` so the entire 3-floor expansion loop is playable out-of-the-box on first Studio Play.
-- **2026-12-22 (Batch 5 Rigged FBX + GLB Dual Export):** Roblox Studio expects rigged staff anchors as `.fbx` (`add_leaf_bones=False`, `FBX_SCALE_UNITS`), while our web Three.js 3D Model Viewer loads `.glb`; `batch5_staff_rigs.py` exports BOTH `.fbx` (Roblox) and `.glb` (Viewer) for each of the 4 staff anchors.
-- **2026-12-21 (Batch 3 Pot Broth Occlusion Fix):** Raised colored broth surfaces above solid rim caps and raised metallic dividers above broths on Pots 1–4.
-- **2026-12-21 (Blender glTF Export `numpy` Dependency):** Installed `python3-numpy` for system Blender 4.0 `io_scene_gltf2` + added `--export-only` fast path.
-- **2026-12-21 (Batch 1 Visual QA Fix):** Added `GroundAlleyTerrain` bamboo alleys + smooth concave lofted `bmesh` Chinese roofs (`build_curved_pagoda_roof`).
-- **2026-12-21 (Gate A Raster Override — No SVGs):** Replaced SVG pipeline with AI-generated raster grids (`generate_image`) + transparent alpha extraction + thick `#1E1514` black sticker borders (`512×512` RGBA PNGs).
+- **2026-12-22 (Post-Audit Remediation — B1/B2, C1–C4, High 1–7, Mediums & 3D Models):**
+  - **B1/B2:** Added collidable `NightMarketBaseFloor`, `SpawnLocation`, per-plot Floor 1/2/3 slabs, and player-usable Gold Lantern Express Elevator (`RequestUseElevator`) in `PlotService.luau` + `src/client/init.client.luau`.
+  - **C1/C2:** Fixed `DataService.LoadPlayer` to verify explicit `lockAcquired` (retried then kicked without ever marking `loadSucceeded=true`), converted `Suppliers`/`Staff`/`DiscoveredPots` to dense zero-filled arrays (zero DataStore gaps), added `inFlightSaves` wait in `BindToClose`, and auto-credited unclaimed Offline Bank on leave.
+  - **C3/C4:** Server-timed Customer Mode dips from `SessionStartClock`, blocked own-plot dining, capped streak & session dips, added explicit `EXIT` button in `CustomerModeUI`, and enforced `isFiniteNumber` (`NaN`/`Inf` rejection) on every numeric remote.
+  - **High 1–7 & Mediums:** Gated Noodle QTE & Sauce Bar behind unlocked pads + active server prompts + range checks; persisted `SpawnerPurchaseCounts` & flattened hire curve (`1.12x` capped at 30 steps); fixed client startup race via `PlotAssigned` + retry; keyed `AnalyticsService` custom fields by `.Name` string + logged `ZoneProgression` Step 1 + periodic 300s `FlushWebhookAsync`; fixed EXP-01 hauler to exact `20%`; replaced single-table `RollingCashPerMin` with 60s restaurant-wide ledger; added live `GuestCountsSync`, `SoundService` `MusicGroup`/`SFXGroup`, `0.85` min `UIScale` (`>= 52.7px` mobile touch targets), `UserOwnsGamePassAsync` re-verification, non-clobbering `StarRating`, and real Nail Salon (`+15%` tips / faster turn) & Delivery Robot (`+20%` speed) effects.
+  - **3D Models:** Added `center_origin_to_base` in `blender_common.py` so all 43 static standalone GLBs have exact `(0,0,0)` base center; fixed `Furn_KitchenPassRange` hood risers, Plane 11/12 landing gear struts, `Prop_RollingCart` posts/handle, `Acc_VIPClipboard` open edges, `Acc_DragonCrownRankBadge` gap, `Pot_02_YinYang` dual-broth split, `Pot_05_RoyalDragonBanquet` open broth + twin dragons, and `Prop_SupplyCrate_Gold2x` 3D `2X` badge.
+- **2026-12-22 (Green Tycoon Pad Visuals & Client Proximity Trigger):** Added `PlotService.RefreshGreenPads` and client proximity trigger in `src/client/init.client.luau`.
+- **2026-12-22 (Batch 5 Rigged FBX + GLB Dual Export):** Exported BOTH `.fbx` (Roblox) and `.glb` (Viewer) for each of the 4 staff anchors.
+- **2026-12-21 (Gate A Raster Override — No SVGs):** Replaced SVG pipeline with AI-generated raster grids + transparent alpha extraction + thick `#1E1514` black sticker borders (`512×512` RGBA PNGs).
 
 ---
 
 ## 6. Reverse-Chronological Changelog
 
-- **2026-12-22 (Step 7 — Gate C Complete: Full Luau Build, 14/14 Lune Tests, Rojo `.rbxl`, 3D Audit Viewer & Final Push):** Exported Batches 4 & 5 (`13` vehicle GLBs + `4` staff FBXs + `4` staff GLBs + `6` accessory GLBs). Built all 30 strict Luau files across `src/shared`, `src/server`, and `src/client`, wired dynamic Green Tycoon Pads + client step triggers, verified 0 syntax errors, passed 14/14 pure Luau unit tests (`lune run tests/run_tests.luau`), built `build/ImperialHotPotTycoon.rbxl` (`74 KB`), built interactive 3D Furniture & Audit Comparison Viewer (`tools/model_viewer.html` + `assets/exports/catalog.json`), finalized `PROJECT_STATE.md` & `AUDIT_MODEL_PROMPT.md`, and pushed everything to `origin/main`.
-- **2026-12-22 (Step 6 — Batches 2/2B/3 Exported & Pushed; Batches 4 & 5 Reviewed):** Exported `batch2_architecture.glb`, 12 standalone furniture `.glb`s, and 12 standalone Batch 3 pot/prop `.glb`s. Built & rendered Batch 4 (13 Supplier Vehicles) and Batch 5 (4 R15 Staff Anchors + 6 Accessories).
-- **2026-12-21 (Step 1–5):** Toolchain setup, Gate A locked (70 raster icons / 31 dishes), Batch 1 exported (`batch1_world.glb`), Batch 2/2B/3 scripts + `AUDIT_MODEL_PROMPT.md` initialized.
+- **2026-12-22 (Step 8 — Post-Audit Remediation & Audit Comparison Integration):** Integrated the Audit AI's 24 comparison `.glb`s (`assets/exports/audit_comparison/`) and `tests/audit_repro.luau`. Fixed every Blocker (B1–B2), Critical (C1–C4), High (1–7), Medium, and 3D model origin/geometry issue. Verified **8/8 `ok`** on `tests/audit_repro.luau`, **14/14 PASS** on `tests/run_tests.luau`, **0 syntax errors**, rebuilt `build/ImperialHotPotTycoon.rbxl`, updated `catalog.json`, and pushed to `origin/main`.
+- **2026-12-22 (Step 7 — Gate C Complete):** Exported Batches 4 & 5, built all 30 strict Luau files, 14/14 Lune tests, Rojo `.rbxl`, 3D Audit Viewer, and `AUDIT_MODEL_PROMPT.md`.
+- **2026-12-22 (Step 6 — Batches 2/2B/3 Exported & Pushed; Batches 4 & 5 Reviewed):** Exported `batch2_architecture.glb`, 12 standalone furniture `.glb`s, and 12 Batch 3 pot/prop `.glb`s; built & rendered Batches 4 & 5.
+- **2026-12-21 (Step 1–5):** Toolchain setup, Gate A locked (70 raster icons / 31 dishes), Batch 1 exported, Batch 2/2B/3 scripts + `AUDIT_MODEL_PROMPT.md` initialized.

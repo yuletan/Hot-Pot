@@ -224,8 +224,13 @@ def build_batch4_vehicles(mats: dict, col) -> list[bpy.types.Object]:
     for sx in (-3.6 * S, 3.6 * S):
         p.append(add_cylinder(f"v11_eng_{sx:.1f}", 0.62 * S, 2.2 * S, (sx, 1.4 * S, 3.2 * S), mats["imperial_gold"], col, vertices=12, rotation=(math.radians(90), 0, 0)))
         p.append(add_box(f"v11_prop_{sx:.1f}", (2.4 * S, 0.16 * S, 0.32 * S), (sx, 2.65 * S, 3.2 * S), mats["charcoal"], col))
-    # Landing Gear
+    # Landing Gear with solid struts connecting wheels to fuselage & wings (zero floating gap!)
     add_wheel_pair(p, "v11g", 0.2 * S, 1.8 * S, 0.55 * S, 0.35 * S, mats, col)
+    for sx in (-1.8 * S, 1.8 * S):
+        p.append(add_cylinder(f"v11_strut_{sx:.1f}", 0.18 * S, 2.1 * S, (sx, 0.2 * S, 1.55 * S), mats["charcoal"], col, vertices=8))
+    p.append(add_box("v11_axle_bar", (3.8 * S, 0.28 * S, 0.28 * S), (0, 0.2 * S, 1.85 * S), mats["steel"], col))
+    p.append(add_cylinder("v11_nose_strut", 0.16 * S, 1.6 * S, (0, 4.2 * S, 1.15 * S), mats["charcoal"], col, vertices=8))
+    p.append(add_cylinder("v11_nose_whl", 0.42 * S, 0.30 * S, (0, 4.2 * S, 0.42 * S), mats["charcoal"], col, vertices=12, rotation=(0, math.radians(90), 0)))
     assets.append(join_objects(p, "Veh_11_CargoPropPlane", col))
 
     # 12. Veh_12_HeavyAirFreighter (Lv 12 — +1T Supplies): Quad-Jet Jumbo Imperial Gold & Red Air-Freighter
@@ -241,7 +246,13 @@ def build_batch4_vehicles(mats: dict, col) -> list[bpy.types.Object]:
     for sx in (-5.8 * S, -3.2 * S, 3.2 * S, 5.8 * S):
         p.append(add_cylinder(f"v12_jet_{sx:.1f}", 0.65 * S, 2.4 * S, (sx, 0.8 * S, 3.6 * S), mats["lacquer_red"], col, vertices=12, rotation=(math.radians(90), 0, 0)))
         p.append(add_cylinder(f"v12_glow_{sx:.1f}", 0.5 * S, 0.25 * S, (sx, -0.45 * S, 3.6 * S), mats["orbital_cyan"], col, vertices=12, rotation=(math.radians(90), 0, 0)))
+        p.append(add_box(f"v12_pylon_{sx:.1f}", (0.35 * S, 1.4 * S, 0.9 * S), (sx, 0.6 * S, 4.1 * S), mats["steel"], col))
     add_wheel_pair(p, "v12g", 0.0, 2.2 * S, 0.65 * S, 0.45 * S, mats, col)
+    for sx in (-2.2 * S, 2.2 * S):
+        p.append(add_cylinder(f"v12_strut_{sx:.1f}", 0.22 * S, 2.4 * S, (sx, 0.0, 1.8 * S), mats["charcoal"], col, vertices=8))
+    p.append(add_box("v12_axle_bar", (4.6 * S, 0.34 * S, 0.34 * S), (0, 0.0, 2.1 * S), mats["steel"], col))
+    p.append(add_cylinder("v12_nose_strut", 0.20 * S, 2.0 * S, (0, 5.0 * S, 1.45 * S), mats["charcoal"], col, vertices=8))
+    p.append(add_cylinder("v12_nose_whl", 0.52 * S, 0.36 * S, (0, 5.0 * S, 0.52 * S), mats["charcoal"], col, vertices=12, rotation=(0, math.radians(90), 0)))
     assets.append(join_objects(p, "Veh_12_HeavyAirFreighter", col))
 
     # 13. Veh_13_CosmicSpaceship (Lv 13 — +10T Supplies, Orbital Beam Pad): Imperial Dragon-Gold Cosmic Freighter Saucer
@@ -278,9 +289,11 @@ def main() -> int:
     audit = audit_scene_meshes(max_tris_per_object=20000)
 
     if do_export:
+        from blender_common import center_origin_to_base
         export_dir = REPO_ROOT / "assets" / "exports" / "batch4"
         export_dir.mkdir(parents=True, exist_ok=True)
         for obj in assets:
+            center_origin_to_base(obj)
             bpy.ops.object.select_all(action="DESELECT")
             obj.select_set(True)
             bpy.context.view_layer.objects.active = obj

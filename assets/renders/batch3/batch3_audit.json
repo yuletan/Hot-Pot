@@ -7,8 +7,8 @@
     },
     {
       "name": "Pot_02_YinYang",
-      "tris": 488,
-      "verts": 266
+      "tris": 832,
+      "verts": 450
     },
     {
       "name": "Pot_03_QuadGrid",
@@ -22,8 +22,8 @@
     },
     {
       "name": "Pot_05_RoyalDragonBanquet",
-      "tris": 1720,
-      "verts": 902
+      "tris": 1632,
+      "verts": 862
     },
     {
       "name": "Prop_BirthdayCake",
@@ -47,13 +47,13 @@
     },
     {
       "name": "Prop_RollingCart",
-      "tris": 516,
-      "verts": 284
+      "tris": 540,
+      "verts": 300
     },
     {
       "name": "Prop_SupplyCrate_Gold2x",
-      "tris": 444,
-      "verts": 234
+      "tris": 636,
+      "verts": 362
     },
     {
       "name": "Prop_SupplyCrate_Std",
@@ -61,6 +61,6 @@
       "verts": 64
     }
   ],
-  "total_tris": 8428,
+  "total_tris": 8900,
   "over_budget": []
 }
