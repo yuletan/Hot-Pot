@@ -58,10 +58,10 @@ local PLOT_LAYOUT = {
 }
 
 local STAFF_STATIONS = {
-	Cook = { Offset = Vector3.new(10.5, 0, 10.5), YawDeg = -90 },
+	Cook = { Offset = Vector3.new(11.5, 0, 3.5), YawDeg = -90 },
 	Server = { Offset = Vector3.new(-4.5, 0, 6.0), YawDeg = 0 },
-	Manager = { Offset = Vector3.new(-11.5, 0, -11.5), YawDeg = 90 },
-	Performer = { Offset = Vector3.new(-10.5, 0.8, 20.0), YawDeg = 180 },
+	Manager = { Offset = Vector3.new(-11.5, 0, -8.5), YawDeg = -90 },
+	Performer = { Offset = Vector3.new(-1.5, 1.2, 19.5), YawDeg = 180 },
 }
 
 local function currentLOD(): AssetCatalog.LODTier
@@ -284,8 +284,8 @@ function NPCAnimatorController.Init()
 			local leader = makeDinerCapsule(Color3.fromHex("4EE44E"))
 			table.insert(activeTrips, {
 				Part = leader,
-				FromPos = plotBase + Vector3.new(-14, floorY, -17),
-				ToPos = plotBase + Vector3.new(-9, 2.2, -11),
+				FromPos = plotBase + Vector3.new(-17.5, floorY, 19.5),
+				ToPos = plotBase + Vector3.new(-11.0, 2.2, -8.5),
 				Elapsed = 0,
 				Duration = if ev.UsedExpressElevator then 0.5 else 1.2,
 				Followers = {},

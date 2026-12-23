@@ -1,6 +1,7 @@
 --!strict
 -- Sequential 3-Floor Green-Pad Expansion Graph + 4 Zone Checkpoint Spawners
 -- Every structural, furniture, and station pad is assembled modularly from canonical Batch A, B & C 4-LOD assets.
+-- Verified zero-overlap floorplan across Plot local bounds X in [-24, +24], Z in [-26, +26] (local -X faces street, +X faces rear lanes).
 
 local PadConfig = {}
 
@@ -24,10 +25,10 @@ export type PadSpec = {
 	SeatsAdded: number?,
 	SpawnerTier: number?,
 	StaffRole: string?,
-	ModelAsset: string?,                 -- Primary hero asset ID (canonical AssetCatalog ID)
+	ModelAsset: string?,                  -- Primary hero asset ID (canonical AssetCatalog ID)
 	ModularPieces: { ModularPieceSpec }?, -- Full modular multi-piece assembly spawned on unlock
-	LocalOffset: { number },             -- { x, y, z } in Roblox studs relative to plot origin
-	Repeatable: boolean?,                -- True for Checkpoint Spawner hire pads
+	LocalOffset: { number },              -- { x, y, z } in Roblox studs relative to plot origin
+	Repeatable: boolean?,                 -- True for Checkpoint Spawner hire pads
 }
 
 -- Helper to generate radial seating around round/square dining tables
@@ -73,33 +74,34 @@ PadConfig.Pads = {
 		Kind = "Structure",
 		Cost = 0,
 		ModelAsset = "Station_CashierCounter",
-		LocalOffset = { -16, 0.5, -5 },
+		LocalOffset = { -15.5, 0.5, -8.5 },
 		ModularPieces = {
 			-- Storefront facade & entrance facing the Night-Market Street (-X edge of plot)
 			{ AssetId = "Arch_WallMoonGateArch", Offset = { -23.2, 0, 0 }, YawDeg = 90, PlotRelative = true },
-			{ AssetId = "Decor_NeonStorefrontSign", Offset = { -23.6, 11.2, 0 }, YawDeg = 90, PlotRelative = true },
+			{ AssetId = "Decor_NeonStorefrontSign", Offset = { -24.8, 11.4, 0 }, YawDeg = -90, PlotRelative = true },
 			{ AssetId = "Arch_WallWindowPanel", Offset = { -23.2, 0, -13 }, YawDeg = 90, PlotRelative = true },
 			{ AssetId = "Arch_WallWindowPanel", Offset = { -23.2, 0, 13 }, YawDeg = 90, PlotRelative = true },
-			{ AssetId = "Decor_GuardianFuLion", Offset = { -25.2, 0, -8.2 }, YawDeg = -90, PlotRelative = true },
-			{ AssetId = "Decor_GuardianFuLion", Offset = { -25.2, 0, 8.2 }, YawDeg = -90, PlotRelative = true },
-			{ AssetId = "Carpet_HallRunner", Offset = { -14.5, 0.05, 0 }, YawDeg = 90, PlotRelative = true },
-			-- Structural perimeter columns, side walls & starter lighting
-			{ AssetId = "Arch_ImperialColumn", Offset = { -22.5, 0, -24.5 }, YawDeg = 0, PlotRelative = true },
-			{ AssetId = "Arch_ImperialColumn", Offset = { -22.5, 0, 24.5 }, YawDeg = 0, PlotRelative = true },
-			{ AssetId = "Arch_ImperialColumn", Offset = { 22.5, 0, -24.5 }, YawDeg = 0, PlotRelative = true },
-			{ AssetId = "Arch_ImperialColumn", Offset = { 22.5, 0, 24.5 }, YawDeg = 0, PlotRelative = true },
+			{ AssetId = "Decor_GuardianFuLion", Offset = { -26.2, 0, -7.8 }, YawDeg = -90, PlotRelative = true },
+			{ AssetId = "Decor_GuardianFuLion", Offset = { -26.2, 0, 7.8 }, YawDeg = -90, PlotRelative = true },
+			{ AssetId = "Carpet_HallRunner", Offset = { -15.0, 0.05, 0 }, YawDeg = 90, PlotRelative = true },
+			-- Structural perimeter columns, North wall & rear wall north half
+			{ AssetId = "Arch_ImperialColumn", Offset = { -22.5, 0, -24.0 }, YawDeg = 0, PlotRelative = true },
+			{ AssetId = "Arch_ImperialColumn", Offset = { -22.5, 0, 24.0 }, YawDeg = 0, PlotRelative = true },
+			{ AssetId = "Arch_ImperialColumn", Offset = { 22.5, 0, -24.0 }, YawDeg = 0, PlotRelative = true },
+			{ AssetId = "Arch_ImperialColumn", Offset = { 22.5, 0, 24.0 }, YawDeg = 0, PlotRelative = true },
+			{ AssetId = "Arch_WallSolidPanel", Offset = { -12, 0, 25.0 }, YawDeg = 0, PlotRelative = true },
 			{ AssetId = "Arch_WallSolidPanel", Offset = { 0, 0, 25.0 }, YawDeg = 0, PlotRelative = true },
 			{ AssetId = "Arch_WallSolidPanel", Offset = { 12, 0, 25.0 }, YawDeg = 0, PlotRelative = true },
-			{ AssetId = "Arch_WallSolidPanel", Offset = { 23.2, 0, 13 }, YawDeg = 90, PlotRelative = true },
+			{ AssetId = "Arch_WallSolidPanel", Offset = { 23.2, 0, 15.0 }, YawDeg = 90, PlotRelative = true },
 			{ AssetId = "Light_WallLanternSconce", Offset = { -22.2, 6.5, -7.5 }, YawDeg = 90, PlotRelative = true },
 			{ AssetId = "Light_WallLanternSconce", Offset = { -22.2, 6.5, 7.5 }, YawDeg = 90, PlotRelative = true },
-			{ AssetId = "Light_ImperialChandelier", Offset = { -5.5, 9.2, 9.0 }, YawDeg = 0, PlotRelative = true },
+			{ AssetId = "Light_ImperialChandelier", Offset = { -4.5, 9.2, 6.0 }, YawDeg = 0, PlotRelative = true },
 			-- Unified Level 1 Cashier Counter + Starter Kitchen Pass + Rolling Cart + Dock Crate
-			{ AssetId = "Station_CashierCounter", Offset = { -13.5, 0, -11.5 }, YawDeg = 90, PlotRelative = true },
-			{ AssetId = "Prop_CashStackBundle", Offset = { -13.5, 3.6, -10.2 }, YawDeg = 0, PlotRelative = true },
-			{ AssetId = "Station_KitchenPassRange", Offset = { 14.5, 0, 10.5 }, YawDeg = -90, PlotRelative = true },
-			{ AssetId = "Prop_RollingCart", Offset = { 8.0, 0, 8.5 }, YawDeg = 15, PlotRelative = true },
-			{ AssetId = "Prop_SupplyCrate_Std", Offset = { 19.5, 0, 5.0 }, YawDeg = 0, PlotRelative = true },
+			{ AssetId = "Station_CashierCounter", Offset = { -15.5, 0, -8.5 }, YawDeg = 90, PlotRelative = true },
+			{ AssetId = "Prop_CashStackBundle", Offset = { -15.5, 3.6, -7.2 }, YawDeg = 0, PlotRelative = true },
+			{ AssetId = "Station_KitchenPassRange", Offset = { 9.0, 0, 3.5 }, YawDeg = -90, PlotRelative = true },
+			{ AssetId = "Prop_RollingCart", Offset = { 7.5, 0, -2.5 }, YawDeg = 15, PlotRelative = true },
+			{ AssetId = "Prop_SupplyCrate_Std", Offset = { 19.5, 0, 4.5 }, YawDeg = 0, PlotRelative = true },
 		},
 	},
 	{
@@ -112,8 +114,8 @@ PadConfig.Pads = {
 		RoomType = "Normal",
 		SeatsAdded = 4,
 		ModelAsset = "Table_StarterSquare",
-		LocalOffset = { -10, 0.5, 4 },
-		ModularPieces = buildTableAssembly("Table_StarterSquare", "Seat_StarterStool", 4, 3.4, "Pot_01_Single", {
+		LocalOffset = { -9.5, 0.5, 0.0 },
+		ModularPieces = buildTableAssembly("Table_StarterSquare", "Seat_StarterStool", 4, 3.6, "Pot_01_Single", {
 			{ AssetId = "Prop_CondimentSet", Offset = { 1.6, 3.0, 1.6 }, YawDeg = 0 },
 		}),
 	},
@@ -130,8 +132,8 @@ PadConfig.Pads = {
 		RoomType = "Normal",
 		SeatsAdded = 4,
 		ModelAsset = "Table_StarterSquare",
-		LocalOffset = { -10, 0.5, 14 },
-		ModularPieces = buildTableAssembly("Table_StarterSquare", "Seat_StarterStool", 4, 3.4, "Pot_01_Single", {
+		LocalOffset = { -9.5, 0.5, 10.5 },
+		ModularPieces = buildTableAssembly("Table_StarterSquare", "Seat_StarterStool", 4, 3.6, "Pot_01_Single", {
 			{ AssetId = "Prop_CondimentSet", Offset = { 1.6, 3.0, -1.6 }, YawDeg = 90 },
 		}),
 	},
@@ -146,8 +148,8 @@ PadConfig.Pads = {
 		RoomType = "Normal",
 		SeatsAdded = 4,
 		ModelAsset = "Table_StarterSquare",
-		LocalOffset = { -1, 0.5, 4 },
-		ModularPieces = buildTableAssembly("Table_StarterSquare", "Seat_LacquerDiningChair", 4, 3.6, "Pot_02_YinYang", {
+		LocalOffset = { 0.0, 0.5, 0.0 },
+		ModularPieces = buildTableAssembly("Table_StarterSquare", "Seat_LacquerDiningChair", 4, 3.8, "Pot_02_YinYang", {
 			{ AssetId = "Prop_CondimentSet", Offset = { -1.6, 3.0, 1.6 }, YawDeg = 180 },
 		}),
 	},
@@ -161,8 +163,8 @@ PadConfig.Pads = {
 		RoomType = "Normal",
 		SeatsAdded = 4,
 		ModelAsset = "Table_StarterSquare",
-		LocalOffset = { -1, 0.5, 14 },
-		ModularPieces = buildTableAssembly("Table_StarterSquare", "Seat_LacquerDiningChair", 4, 3.6, "Pot_02_YinYang", {
+		LocalOffset = { 0.0, 0.5, 10.5 },
+		ModularPieces = buildTableAssembly("Table_StarterSquare", "Seat_LacquerDiningChair", 4, 3.8, "Pot_02_YinYang", {
 			{ AssetId = "Prop_CondimentSet", Offset = { -1.6, 3.0, -1.6 }, YawDeg = 270 },
 		}),
 	},
@@ -178,13 +180,13 @@ PadConfig.Pads = {
 		ModelAsset = "Screen_FrostedLatticeDivider",
 		LocalOffset = { -4, 0.5, -14 },
 		ModularPieces = {
+			{ AssetId = "Arch_WallWindowPanel", Offset = { -12, 0, -25.0 }, YawDeg = 0, PlotRelative = true },
 			{ AssetId = "Arch_WallWindowPanel", Offset = { 0, 0, -25.0 }, YawDeg = 0, PlotRelative = true },
 			{ AssetId = "Arch_WallWindowPanel", Offset = { 12, 0, -25.0 }, YawDeg = 0, PlotRelative = true },
-			{ AssetId = "Arch_WallSolidPanel", Offset = { -12, 0, -25.0 }, YawDeg = 0, PlotRelative = true },
-			{ AssetId = "Arch_WallSolidPanel", Offset = { 23.2, 0, -13 }, YawDeg = 90, PlotRelative = true },
-			{ AssetId = "Screen_FrostedLatticeDivider", Offset = { -3.5, 0, -10.5 }, YawDeg = 0, PlotRelative = true },
-			{ AssetId = "Carpet_HallRunner", Offset = { 2.5, 0.05, -13.0 }, YawDeg = 90, PlotRelative = true },
-			{ AssetId = "Light_ImperialChandelier", Offset = { 2.0, 9.2, -14.0 }, YawDeg = 0, PlotRelative = true },
+			{ AssetId = "Arch_WallSolidPanel", Offset = { 23.2, 0, -15.0 }, YawDeg = 90, PlotRelative = true },
+			{ AssetId = "Screen_FrostedLatticeDivider", Offset = { -5.5, 0, -11.5 }, YawDeg = 0, PlotRelative = true },
+			{ AssetId = "Carpet_HallRunner", Offset = { 3.5, 0.05, -12.0 }, YawDeg = 90, PlotRelative = true },
+			{ AssetId = "Light_ImperialChandelier", Offset = { 4.0, 9.2, -16.0 }, YawDeg = 0, PlotRelative = true },
 			{ AssetId = "Light_WallLanternSconce", Offset = { 12.0, 6.5, -24.0 }, YawDeg = 0, PlotRelative = true },
 		},
 	},
@@ -196,7 +198,7 @@ PadConfig.Pads = {
 		Cost = 1800,
 		PrerequisitePad = "z1b_unlock",
 		ModelAsset = "Station_IntakeConveyor",
-		LocalOffset = { 17, 0.5, -3.5 },
+		LocalOffset = { 17.0, 0.5, -1.0 },
 		ModularPieces = {
 			{ AssetId = "Station_IntakeConveyor", Offset = { 0, 0, 0 }, YawDeg = 0 },
 			{ AssetId = "Prop_SupplyCrate_Std", Offset = { 2.4, 2.8, 0 }, YawDeg = 0 },
@@ -213,22 +215,22 @@ PadConfig.Pads = {
 		RoomType = "Booth",
 		SeatsAdded = 8,
 		ModelAsset = "Table_BoothRect",
-		LocalOffset = { 2, 0.5, -19 },
+		LocalOffset = { 4.5, 0.5, -18.5 },
 		ModularPieces = {
 			-- Booth Bay #1
-			{ AssetId = "Table_BoothRect", Offset = { -4.2, 0, 0 }, YawDeg = 0 },
-			{ AssetId = "Seat_RedVelvetBoothBench", Offset = { -4.2, 0, -4.2 }, YawDeg = 0 },
-			{ AssetId = "Seat_RedVelvetBoothBench", Offset = { -4.2, 0, 4.2 }, YawDeg = 180 },
-			{ AssetId = "Pot_02_YinYang", Offset = { -4.2, 3.05, 0 }, YawDeg = 0 },
-			{ AssetId = "Prop_CondimentSet", Offset = { -4.2, 3.05, 2.1 }, YawDeg = 0 },
+			{ AssetId = "Table_BoothRect", Offset = { -4.8, 0, 0 }, YawDeg = 0 },
+			{ AssetId = "Seat_RedVelvetBoothBench", Offset = { -4.8, 0, -4.4 }, YawDeg = 0 },
+			{ AssetId = "Seat_RedVelvetBoothBench", Offset = { -4.8, 0, 4.4 }, YawDeg = 180 },
+			{ AssetId = "Pot_02_YinYang", Offset = { -4.8, 3.05, 0 }, YawDeg = 0 },
+			{ AssetId = "Prop_CondimentSet", Offset = { -4.8, 3.05, 2.1 }, YawDeg = 0 },
 			-- Carved Privacy Divider between the two booths
-			{ AssetId = "Screen_CarvedPrivacyShield", Offset = { 0.4, 0, 0 }, YawDeg = 90 },
+			{ AssetId = "Screen_CarvedPrivacyShield", Offset = { 0, 0, 0 }, YawDeg = 90 },
 			-- Booth Bay #2
-			{ AssetId = "Table_BoothRect", Offset = { 5.0, 0, 0 }, YawDeg = 0 },
-			{ AssetId = "Seat_RedVelvetBoothBench", Offset = { 5.0, 0, -4.2 }, YawDeg = 0 },
-			{ AssetId = "Seat_RedVelvetBoothBench", Offset = { 5.0, 0, 4.2 }, YawDeg = 180 },
-			{ AssetId = "Pot_03_QuadGrid", Offset = { 5.0, 3.05, 0 }, YawDeg = 0 },
-			{ AssetId = "Prop_CondimentSet", Offset = { 5.0, 3.05, -2.1 }, YawDeg = 180 },
+			{ AssetId = "Table_BoothRect", Offset = { 4.8, 0, 0 }, YawDeg = 0 },
+			{ AssetId = "Seat_RedVelvetBoothBench", Offset = { 4.8, 0, -4.4 }, YawDeg = 0 },
+			{ AssetId = "Seat_RedVelvetBoothBench", Offset = { 4.8, 0, 4.4 }, YawDeg = 180 },
+			{ AssetId = "Pot_03_QuadGrid", Offset = { 4.8, 3.05, 0 }, YawDeg = 0 },
+			{ AssetId = "Prop_CondimentSet", Offset = { 4.8, 3.05, -2.1 }, YawDeg = 180 },
 		},
 	},
 	{ Id = "z1b_hire_supplier_lv4", Zone = "Zone1B", DisplayName = "Checkpoint: Hire Lv 4 Small Truck", Kind = "SupplierSpawner", Cost = 2400, PrerequisitePad = "z1b_intake_conveyor", SpawnerTier = 4, Repeatable = true, LocalOffset = { 18, 0.5, -9 } },
@@ -240,11 +242,11 @@ PadConfig.Pads = {
 		Cost = 4200,
 		PrerequisitePad = "z1b_red_booths",
 		ModelAsset = "Station_DIYSauceBar",
-		LocalOffset = { 1.5, 0.5, -5.5 },
+		LocalOffset = { 1.5, 0.5, -7.0 },
 		ModularPieces = {
 			{ AssetId = "Station_DIYSauceBar", Offset = { 0, 0, 0 }, YawDeg = 180 },
 			{ AssetId = "Prop_CondimentSet", Offset = { -2.2, 3.6, 0 }, YawDeg = 0 },
-			{ AssetId = "Prop_RollingCart", Offset = { 5.6, 0, 0.5 }, YawDeg = -20 },
+			{ AssetId = "Prop_RollingCart", Offset = { 6.4, 0, 0.2 }, YawDeg = -20 },
 		},
 	},
 	{
@@ -255,14 +257,14 @@ PadConfig.Pads = {
 		Cost = 6800,
 		PrerequisitePad = "z1b_diy_sauce_bar",
 		ModelAsset = "Station_NailSalonDesk",
-		LocalOffset = { -15.5, 0.5, -20 },
+		LocalOffset = { -14.5, 0.5, -19.0 },
 		ModularPieces = {
 			{ AssetId = "Carpet_VIPRoundRug", Offset = { 0, 0.05, 0 }, YawDeg = 0 },
-			{ AssetId = "Station_NailSalonDesk", Offset = { 0, 0, 0 }, YawDeg = 0 },
-			{ AssetId = "Seat_LacquerDiningChair", Offset = { -1.6, 0, 2.4 }, YawDeg = 180 },
-			{ AssetId = "Seat_LacquerDiningChair", Offset = { 1.6, 0, -2.4 }, YawDeg = 0 },
-			{ AssetId = "Station_WaitingLoungeBench", Offset = { -4.6, 0, 3.6 }, YawDeg = 90 },
-			{ AssetId = "Station_WaitingSnackCart", Offset = { 4.8, 0, 2.2 }, YawDeg = -30 },
+			{ AssetId = "Station_NailSalonDesk", Offset = { -1.5, 0, -1.0 }, YawDeg = 0 },
+			{ AssetId = "Seat_LacquerDiningChair", Offset = { -1.5, 0, 2.1 }, YawDeg = 180 },
+			{ AssetId = "Seat_LacquerDiningChair", Offset = { -1.5, 0, -4.1 }, YawDeg = 0 },
+			{ AssetId = "Station_WaitingLoungeBench", Offset = { -6.5, 0, 0.0 }, YawDeg = 90 },
+			{ AssetId = "Station_WaitingSnackCart", Offset = { 5.0, 0, -1.0 }, YawDeg = -30 },
 		},
 	},
 	{
@@ -273,13 +275,13 @@ PadConfig.Pads = {
 		Cost = 11500,
 		PrerequisitePad = "z1b_nail_salon",
 		ModelAsset = "Station_BianLianStage",
-		LocalOffset = { -10.5, 0.5, 20.8 },
+		LocalOffset = { -1.5, 0.5, 19.5 },
 		ModularPieces = {
 			{ AssetId = "Station_BianLianStage", Offset = { 0, 0, 0 }, YawDeg = 180 },
-			{ AssetId = "Decor_OperaWallBanner", Offset = { -7.8, 2.4, 3.2 }, YawDeg = 180 },
-			{ AssetId = "Decor_OperaWallBanner", Offset = { 7.8, 2.4, 3.2 }, YawDeg = 180 },
-			{ AssetId = "Light_WallLanternSconce", Offset = { -7.2, 6.8, -1.8 }, YawDeg = 180 },
-			{ AssetId = "Light_WallLanternSconce", Offset = { 7.2, 6.8, -1.8 }, YawDeg = 180 },
+			{ AssetId = "Decor_OperaWallBanner", Offset = { -8.5, 2.4, 4.8 }, YawDeg = 180 },
+			{ AssetId = "Decor_OperaWallBanner", Offset = { 8.5, 2.4, 4.8 }, YawDeg = 180 },
+			{ AssetId = "Light_WallLanternSconce", Offset = { -7.2, 6.8, 4.6 }, YawDeg = 180 },
+			{ AssetId = "Light_WallLanternSconce", Offset = { 7.2, 6.8, 4.6 }, YawDeg = 180 },
 		},
 	},
 	{ Id = "z1b_hire_performer_lv1", Zone = "Zone1B", DisplayName = "Hire Lv 1 Noodle Boy Performer", Kind = "StaffSpawner", Cost = 8500, PrerequisitePad = "z1b_bian_lian_stage", SpawnerTier = 1, StaffRole = "Performer", Repeatable = true, LocalOffset = { -5, 0.5, 20 } },
@@ -291,10 +293,10 @@ PadConfig.Pads = {
 		Cost = 18000,
 		PrerequisitePad = "z1b_bian_lian_stage",
 		ModelAsset = "Station_RobotChargingDock",
-		LocalOffset = { 15.5, 0.5, -11.5 },
+		LocalOffset = { 18.5, 0.5, -12.0 },
 		ModularPieces = {
 			{ AssetId = "Station_RobotChargingDock", Offset = { 0, 0, 0 }, YawDeg = -90 },
-			{ AssetId = "Prop_DeliveryRobot", Offset = { -3.4, 0, 0 }, YawDeg = -90 },
+			{ AssetId = "Prop_DeliveryRobot", Offset = { -3.8, 0, 0 }, YawDeg = -90 },
 		},
 	},
 
@@ -307,29 +309,31 @@ PadConfig.Pads = {
 		Cost = 42000,
 		PrerequisitePad = "z1b_delivery_robot",
 		ModelAsset = "Elev_ShaftTower",
-		LocalOffset = { -14.5, 0.5, -17.5 },
+		LocalOffset = { -17.5, 0.5, 19.5 },
 		ModularPieces = {
-			-- Gold Lantern Express Elevator Shaft + Cab + Doors on Floors 1 & 2
-			{ AssetId = "Elev_ShaftTower", Offset = { -14.5, 0, -17.5 }, YawDeg = 0, PlotRelative = true },
-			{ AssetId = "Elev_GoldLanternCab", Offset = { -14.5, 0.3, -17.5 }, YawDeg = 0, PlotRelative = true },
-			{ AssetId = "Elev_SlidingDoors", Offset = { -14.5, 0, -13.6 }, YawDeg = 0, PlotRelative = true },
-			{ AssetId = "Elev_SlidingDoors", Offset = { -14.5, 14.4, -13.6 }, YawDeg = 0, PlotRelative = true },
-			-- Grand Imperial Staircase connecting Ground -> Mezzanine
-			{ AssetId = "Arch_GrandStaircase", Offset = { 17.0, 0, 14.5 }, YawDeg = 180, PlotRelative = true },
-			-- Open-Cutaway Mezzanine Railings overlooking the Ground Hall
-			{ AssetId = "Arch_MezzanineRailing", Offset = { -21.2, 14.4, -10 }, YawDeg = 90, PlotRelative = true },
-			{ AssetId = "Arch_MezzanineRailing", Offset = { -21.2, 14.4, 2 }, YawDeg = 90, PlotRelative = true },
-			{ AssetId = "Arch_MezzanineRailing", Offset = { -21.2, 14.4, 14 }, YawDeg = 90, PlotRelative = true },
-			{ AssetId = "Arch_MezzanineRailing", Offset = { -6.0, 14.4, -22.2 }, YawDeg = 0, PlotRelative = true },
+			-- Gold Lantern Express Elevator Shaft + Cab + Doors (Front-North corner, clear of all F1/F2 stations)
+			{ AssetId = "Elev_ShaftTower", Offset = { -17.5, 0, 19.5 }, YawDeg = 0, PlotRelative = true },
+			{ AssetId = "Elev_GoldLanternCab", Offset = { -17.5, 0.3, 19.5 }, YawDeg = 0, PlotRelative = true },
+			{ AssetId = "Elev_SlidingDoors", Offset = { -17.5, 0, 15.6 }, YawDeg = 180, PlotRelative = true },
+			{ AssetId = "Elev_SlidingDoors", Offset = { -17.5, 14.4, 15.6 }, YawDeg = 180, PlotRelative = true },
+			-- Grand Imperial Staircase (Back-North corner, clear on both F1 and F2)
+			{ AssetId = "Arch_GrandStaircase", Offset = { 17.0, 0, 12.5 }, YawDeg = 0, PlotRelative = true },
+			-- Open-Cutaway Mezzanine Railings overlooking the Night-Market Street & Ground Hall
+			{ AssetId = "Arch_MezzanineRailing", Offset = { -21.2, 14.4, -12 }, YawDeg = 90, PlotRelative = true },
+			{ AssetId = "Arch_MezzanineRailing", Offset = { -21.2, 14.4, 0 }, YawDeg = 90, PlotRelative = true },
+			{ AssetId = "Arch_MezzanineRailing", Offset = { -21.2, 14.4, 10 }, YawDeg = 90, PlotRelative = true },
+			{ AssetId = "Arch_MezzanineRailing", Offset = { -10, 14.4, -22.2 }, YawDeg = 0, PlotRelative = true },
+			{ AssetId = "Arch_MezzanineRailing", Offset = { 2, 14.4, -22.2 }, YawDeg = 0, PlotRelative = true },
+			{ AssetId = "Arch_MezzanineRailing", Offset = { 14, 14.4, -22.2 }, YawDeg = 0, PlotRelative = true },
 			-- Mezzanine Structural Columns, Tea Lounge & Chandeliers
-			{ AssetId = "Arch_ImperialColumn", Offset = { -21.5, 14.4, -22.5 }, YawDeg = 0, PlotRelative = true },
-			{ AssetId = "Arch_ImperialColumn", Offset = { 21.5, 14.4, -22.5 }, YawDeg = 0, PlotRelative = true },
-			{ AssetId = "Arch_ImperialColumn", Offset = { -21.5, 14.4, 22.5 }, YawDeg = 0, PlotRelative = true },
-			{ AssetId = "Arch_ImperialColumn", Offset = { 21.5, 14.4, 22.5 }, YawDeg = 0, PlotRelative = true },
-			{ AssetId = "Station_TeaLoungeSet", Offset = { -13.0, 14.4, -3.5 }, YawDeg = 90, PlotRelative = true },
-			{ AssetId = "Screen_FrostedLatticeDivider", Offset = { -5.0, 14.4, -3.5 }, YawDeg = 90, PlotRelative = true },
-			{ AssetId = "Light_ImperialChandelier", Offset = { -11.0, 23.2, 17.5 }, YawDeg = 0, PlotRelative = true },
-			{ AssetId = "Light_ImperialChandelier", Offset = { 10.5, 23.2, 2.0 }, YawDeg = 0, PlotRelative = true },
+			{ AssetId = "Arch_ImperialColumn", Offset = { -21.5, 14.4, -22.0 }, YawDeg = 0, PlotRelative = true },
+			{ AssetId = "Arch_ImperialColumn", Offset = { 21.5, 14.4, -22.0 }, YawDeg = 0, PlotRelative = true },
+			{ AssetId = "Arch_ImperialColumn", Offset = { -21.5, 14.4, 22.0 }, YawDeg = 0, PlotRelative = true },
+			{ AssetId = "Arch_ImperialColumn", Offset = { 21.5, 14.4, 22.0 }, YawDeg = 0, PlotRelative = true },
+			{ AssetId = "Station_TeaLoungeSet", Offset = { -14.5, 14.4, 4.5 }, YawDeg = 90, PlotRelative = true },
+			{ AssetId = "Screen_FrostedLatticeDivider", Offset = { -9.5, 14.4, 4.5 }, YawDeg = 90, PlotRelative = true },
+			{ AssetId = "Light_ImperialChandelier", Offset = { -11.0, 23.2, -12.5 }, YawDeg = 0, PlotRelative = true },
+			{ AssetId = "Light_ImperialChandelier", Offset = { 8.5, 23.2, -6.5 }, YawDeg = 0, PlotRelative = true },
 		},
 	},
 	{ Id = "z2_hire_cook_lv4", Zone = "Zone2", DisplayName = "Checkpoint: Hire Lv 4 Broth Chef", Kind = "StaffSpawner", Cost = 48000, PrerequisitePad = "z2_mezzanine_unlock", SpawnerTier = 4, StaffRole = "Cook", Repeatable = true, LocalOffset = { 12, 14.5, 16 } },
@@ -346,11 +350,11 @@ PadConfig.Pads = {
 		RoomType = "VIP",
 		SeatsAdded = 6,
 		ModelAsset = "Table_VIPRound",
-		LocalOffset = { -11, 14.5, 17.5 },
-		ModularPieces = buildTableAssembly("Table_VIPRound", "Seat_VIPVelvetChair", 6, 4.9, "Pot_03_QuadGrid", {
+		LocalOffset = { -11.0, 14.5, -12.5 },
+		ModularPieces = buildTableAssembly("Table_VIPRound", "Seat_VIPVelvetChair", 6, 5.2, "Pot_03_QuadGrid", {
 			{ AssetId = "Carpet_VIPRoundRug", Offset = { 0, -0.05, 0 }, YawDeg = 0 },
-			{ AssetId = "Screen_CarvedPrivacyShield", Offset = { 5.8, -0.1, 0 }, YawDeg = 90 },
-			{ AssetId = "Screen_CarvedPrivacyShield", Offset = { 0, -0.1, -6.2 }, YawDeg = 0 },
+			{ AssetId = "Screen_CarvedPrivacyShield", Offset = { 7.4, 0, 0 }, YawDeg = 90 },
+			{ AssetId = "Screen_CarvedPrivacyShield", Offset = { 0, 0, 7.4 }, YawDeg = 0 },
 			{ AssetId = "Dish_WagyuBeefRose", Offset = { 2.1, 3.1, 1.4 }, YawDeg = 0 },
 			{ AssetId = "Prop_CondimentSet", Offset = { -2.2, 3.1, -1.2 }, YawDeg = 45 },
 		}),
@@ -366,8 +370,8 @@ PadConfig.Pads = {
 		RoomType = "Banquet",
 		SeatsAdded = 10,
 		ModelAsset = "Table_LazySusanBanquet",
-		LocalOffset = { 10.5, 14.5, 2 },
-		ModularPieces = buildTableAssembly("Table_LazySusanBanquet", "Seat_BanquetDragonChair", 8, 7.2, "Pot_04_NineGridButterBear", {
+		LocalOffset = { 8.5, 14.5, -6.5 },
+		ModularPieces = buildTableAssembly("Table_LazySusanBanquet", "Seat_BanquetDragonChair", 8, 7.4, "Pot_04_NineGridButterBear", {
 			{ AssetId = "Carpet_BanquetDragonRug", Offset = { 0, -0.05, 0 }, YawDeg = 0 },
 			{ AssetId = "Dish_KingCrabPlatter", Offset = { 3.4, 3.4, 0 }, YawDeg = 0 },
 			{ AssetId = "Dish_WagyuBeefRose", Offset = { -3.4, 3.4, 0 }, YawDeg = 90 },
@@ -384,22 +388,27 @@ PadConfig.Pads = {
 		Cost = 4500000,
 		PrerequisitePad = "z2_lazy_susan_banquet",
 		ModelAsset = "Roof_KoiPondBasin",
-		LocalOffset = { -8.5, 28.0, 2.5 },
+		LocalOffset = { -9.5, 28.0, -12.0 },
 		ModularPieces = {
-			-- Floor 3 Elevator Doors
-			{ AssetId = "Elev_SlidingDoors", Offset = { -14.5, 27.9, -13.6 }, YawDeg = 0, PlotRelative = true },
+			-- Floor 3 Elevator Doors matching ShaftTower front-north corner
+			{ AssetId = "Elev_SlidingDoors", Offset = { -17.5, 27.9, 15.6 }, YawDeg = 180, PlotRelative = true },
 			-- Koi Pond Basin + Arched Koi Bridge spanning across it
-			{ AssetId = "Roof_KoiPondBasin", Offset = { -9.0, 27.9, -4.0 }, YawDeg = 0, PlotRelative = true },
-			{ AssetId = "Roof_ArchedKoiBridge", Offset = { -9.0, 28.1, -4.0 }, YawDeg = 0, PlotRelative = true },
-			-- Rooftop Sky Perimeter Railings & Guardian Fu Lions
+			{ AssetId = "Roof_KoiPondBasin", Offset = { -9.5, 27.9, -12.0 }, YawDeg = 0, PlotRelative = true },
+			{ AssetId = "Roof_ArchedKoiBridge", Offset = { -9.5, 28.0, -12.0 }, YawDeg = 0, PlotRelative = true },
+			-- Rooftop Sky Perimeter Railings along West, South & North edges
 			{ AssetId = "Arch_MezzanineRailing", Offset = { -21.2, 27.9, -12 }, YawDeg = 90, PlotRelative = true },
 			{ AssetId = "Arch_MezzanineRailing", Offset = { -21.2, 27.9, 0 }, YawDeg = 90, PlotRelative = true },
-			{ AssetId = "Arch_MezzanineRailing", Offset = { -21.2, 27.9, 12 }, YawDeg = 90, PlotRelative = true },
-			{ AssetId = "Arch_MezzanineRailing", Offset = { 0, 27.9, -22.2 }, YawDeg = 0, PlotRelative = true },
-			{ AssetId = "Arch_MezzanineRailing", Offset = { 0, 27.9, 22.2 }, YawDeg = 0, PlotRelative = true },
-			{ AssetId = "Decor_GuardianFuLion", Offset = { -18.5, 27.9, -10.5 }, YawDeg = 0, PlotRelative = true },
-			{ AssetId = "Decor_GuardianFuLion", Offset = { -10.5, 27.9, -10.5 }, YawDeg = 0, PlotRelative = true },
-			{ AssetId = "Light_WallLanternSconce", Offset = { -14.5, 34.0, -13.2 }, YawDeg = 0, PlotRelative = true },
+			{ AssetId = "Arch_MezzanineRailing", Offset = { -21.2, 27.9, 10 }, YawDeg = 90, PlotRelative = true },
+			{ AssetId = "Arch_MezzanineRailing", Offset = { -10, 27.9, -22.2 }, YawDeg = 0, PlotRelative = true },
+			{ AssetId = "Arch_MezzanineRailing", Offset = { 2, 27.9, -22.2 }, YawDeg = 0, PlotRelative = true },
+			{ AssetId = "Arch_MezzanineRailing", Offset = { 14, 27.9, -22.2 }, YawDeg = 0, PlotRelative = true },
+			{ AssetId = "Arch_MezzanineRailing", Offset = { -6, 27.9, 22.2 }, YawDeg = 0, PlotRelative = true },
+			{ AssetId = "Arch_MezzanineRailing", Offset = { 6, 27.9, 22.2 }, YawDeg = 0, PlotRelative = true },
+			{ AssetId = "Arch_MezzanineRailing", Offset = { 16, 27.9, 22.2 }, YawDeg = 0, PlotRelative = true },
+			-- Guardian Fu Lions framing Koi Garden approach
+			{ AssetId = "Decor_GuardianFuLion", Offset = { -16.5, 27.9, -4.8 }, YawDeg = 0, PlotRelative = true },
+			{ AssetId = "Decor_GuardianFuLion", Offset = { -2.5, 27.9, -4.8 }, YawDeg = 0, PlotRelative = true },
+			{ AssetId = "Light_WallLanternSconce", Offset = { -17.5, 34.0, 15.2 }, YawDeg = 180, PlotRelative = true },
 		},
 	},
 	{
@@ -412,24 +421,24 @@ PadConfig.Pads = {
 		RoomType = "Rooftop",
 		SeatsAdded = 8,
 		ModelAsset = "Table_RooftopGardenStone",
-		LocalOffset = { -8.5, 28.0, 12 },
+		LocalOffset = { -9.0, 28.0, 5.5 },
 		ModularPieces = {
-			-- Stone Garden Table #1 + 4 Chairs + Pot
-			{ AssetId = "Table_RooftopGardenStone", Offset = { -4.8, 0, 0 }, YawDeg = 0 },
-			{ AssetId = "Pot_04_NineGridButterBear", Offset = { -4.8, 3.05, 0 }, YawDeg = 0 },
-			{ AssetId = "Seat_LacquerDiningChair", Offset = { -9.2, 0, 0 }, YawDeg = -90 },
-			{ AssetId = "Seat_LacquerDiningChair", Offset = { -0.4, 0, 0 }, YawDeg = 90 },
-			{ AssetId = "Seat_LacquerDiningChair", Offset = { -4.8, 0, -4.4 }, YawDeg = 0 },
-			{ AssetId = "Seat_LacquerDiningChair", Offset = { -4.8, 0, 4.4 }, YawDeg = 180 },
-			{ AssetId = "Dish_KingCrabPlatter", Offset = { -2.8, 3.05, 1.5 }, YawDeg = 0 },
+			-- Stone Garden Table #1 + 4 Chairs + Pot (well-separated from Table #2)
+			{ AssetId = "Table_RooftopGardenStone", Offset = { -5.0, 0, -1.5 }, YawDeg = 0 },
+			{ AssetId = "Pot_04_NineGridButterBear", Offset = { -5.0, 3.05, -1.5 }, YawDeg = 0 },
+			{ AssetId = "Seat_LacquerDiningChair", Offset = { -9.8, 0, -1.5 }, YawDeg = -90 },
+			{ AssetId = "Seat_LacquerDiningChair", Offset = { -0.2, 0, -1.5 }, YawDeg = 90 },
+			{ AssetId = "Seat_LacquerDiningChair", Offset = { -5.0, 0, -6.3 }, YawDeg = 0 },
+			{ AssetId = "Seat_LacquerDiningChair", Offset = { -5.0, 0, 3.3 }, YawDeg = 180 },
+			{ AssetId = "Dish_KingCrabPlatter", Offset = { -3.0, 3.05, 0.0 }, YawDeg = 0 },
 			-- Stone Garden Table #2 + 4 Chairs + Pot
-			{ AssetId = "Table_RooftopGardenStone", Offset = { 5.2, 0, 0 }, YawDeg = 0 },
-			{ AssetId = "Pot_04_NineGridButterBear", Offset = { 5.2, 3.05, 0 }, YawDeg = 0 },
-			{ AssetId = "Seat_LacquerDiningChair", Offset = { 0.8, 0, 0 }, YawDeg = -90 },
-			{ AssetId = "Seat_LacquerDiningChair", Offset = { 9.6, 0, 0 }, YawDeg = 90 },
-			{ AssetId = "Seat_LacquerDiningChair", Offset = { 5.2, 0, -4.4 }, YawDeg = 0 },
-			{ AssetId = "Seat_LacquerDiningChair", Offset = { 5.2, 0, 4.4 }, YawDeg = 180 },
-			{ AssetId = "Dish_WagyuBeefRose", Offset = { 7.2, 3.05, -1.5 }, YawDeg = 45 },
+			{ AssetId = "Table_RooftopGardenStone", Offset = { 5.5, 0, 2.0 }, YawDeg = 0 },
+			{ AssetId = "Pot_04_NineGridButterBear", Offset = { 5.5, 3.05, 2.0 }, YawDeg = 0 },
+			{ AssetId = "Seat_LacquerDiningChair", Offset = { 0.7, 0, 2.0 }, YawDeg = -90 },
+			{ AssetId = "Seat_LacquerDiningChair", Offset = { 10.3, 0, 2.0 }, YawDeg = 90 },
+			{ AssetId = "Seat_LacquerDiningChair", Offset = { 5.5, 0, -2.8 }, YawDeg = 0 },
+			{ AssetId = "Seat_LacquerDiningChair", Offset = { 5.5, 0, 6.8 }, YawDeg = 180 },
+			{ AssetId = "Dish_WagyuBeefRose", Offset = { 7.5, 3.05, 0.5 }, YawDeg = 45 },
 		},
 	},
 	{ Id = "z3_hire_cook_lv7", Zone = "Zone3", DisplayName = "Checkpoint: Hire Lv 7 Head Chef", Kind = "StaffSpawner", Cost = 18500000, PrerequisitePad = "z3_rooftop_unlock", SpawnerTier = 7, StaffRole = "Cook", Repeatable = true, LocalOffset = { 14, 28.0, 18 } },
@@ -447,13 +456,13 @@ PadConfig.Pads = {
 		RoomType = "Presidential",
 		SeatsAdded = 12,
 		ModelAsset = "Roof_PagodaGazebo",
-		LocalOffset = { 9.0, 28.0, 9.0 },
-		ModularPieces = buildTableAssembly("Table_LazySusanBanquet", "Seat_BanquetDragonChair", 8, 7.2, "Pot_05_RoyalDragonBanquet", {
+		LocalOffset = { 11.5, 28.0, 4.0 },
+		ModularPieces = buildTableAssembly("Table_LazySusanBanquet", "Seat_BanquetDragonChair", 8, 7.4, "Pot_05_RoyalDragonBanquet", {
 			{ AssetId = "Roof_PagodaGazebo", Offset = { 0, -0.1, 0 }, YawDeg = 0 },
 			{ AssetId = "Carpet_BanquetDragonRug", Offset = { 0, -0.05, 0 }, YawDeg = 0 },
 			{ AssetId = "Dish_ImperialDragonTower", Offset = { 3.5, 3.4, 0 }, YawDeg = 0 },
 			{ AssetId = "Dish_KingCrabPlatter", Offset = { -3.5, 3.4, 0 }, YawDeg = 180 },
-			{ AssetId = "Light_ImperialChandelier", Offset = { 0, 8.6, 0 }, YawDeg = 0 },
+			{ AssetId = "Light_ImperialChandelier", Offset = { 0, 6.8, 0 }, YawDeg = 0 },
 		}),
 	},
 }

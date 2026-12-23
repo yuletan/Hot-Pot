@@ -6,20 +6,20 @@
 
 ## 1. Current Status & Active Gate
 
-- **Active Phase:** **FULL 84-MODEL 4-LOD MODULAR INTEGRATION COMPLETE — READY FOR ROBLOX STUDIO IMPORT & PLAYTEST**
+- **Active Phase:** **FULL 6-PLOT WORLD ASSEMBLED, ZERO-OVERLAP VERIFIED & 480p RENDERED — READY FOR ROBLOX STUDIO IMPORT & PUBLISH**
 - **Completed:**
   - **APPROVAL GATE A (UI Icons) — APPROVED, LOCKED & PUSHED:** 70 real AI-generated raster transparent `512×512` PNG icons with thick `#1E1514` black sticker outlines (`0` SVGs; 31 dishes = `>= 3` dishes per Chef Lv 1–10).
-  - **5-AI MODULAR 4-LOD ASSET LIBRARY (Batches A–E) — COLLAGED, WIRED & CLEANED:**
-    - Rendered **11 crisp 480p (`854×480`) contact collages** (`assets/collages_480p/collage_480p_01..11*.png`) showcasing all **84 models** (`336` verified `.glb` meshes across `VL / L / M / H`, `0` meshes over Roblox's 20K limit, `100%` monotonic LOD tris).
-    - **Removed ALL old prototype 3D models, Blender scripts, renders, and legacy viewer** (`assets/exports/`, `assets/blender_scripts/`, `assets/renders/`, `tools/model_viewer.html`).
-    - Wired **84 / 84** canonical 4-LOD assets into Roblox Luau (`AssetCatalog.luau`, `PadConfig.luau`, `PlotService.luau`, `VisualFleetController.luau`, `NPCAnimatorController.luau`, `TableVFXController.luau`, `init.client.luau`), aligned 1:1 with Batch E `world_manifest.json` (`Road X=±74`, `Canal X=±104.5 Y=-2.2`, `Air X=±128.75 Y=10`, `Orbital X=±149.6 Y=14.09..28`, Spawn `(0,0,-18)`).
+  - **5-AI MODULAR 4-LOD ASSET LIBRARY (Batches A–E) — COLLAGED, WIRED, ZERO-OVERLAP & FULL-MAP RENDERED:**
+    - Rendered **11 crisp 480p (`854×480`) contact collages** (`assets/collages_480p/`) showcasing all **84 models** (`336` verified `.glb` meshes across `VL/L/M/H`).
+    - Eliminated all spatial overlaps across all 3 floors (**`0` unintended overlaps** via OBB-vs-circle audit across 179 pieces/maxed plot), flipped `Decor_NeonStorefrontSign` (`YawDeg: 90 → -90`) so neon faces the street, aligned elevator/cashier/staff anchors (`(-17.5, y, 19.5)` / `(-11.0, y, -8.5)`), and sized `NightMarketBaseFloor` invisibly to `166×2×230` when `Map_NightMarket` is mounted so recessed Canals remain open.
+    - Assembled the full live 6-plot server + 24 logistics vehicles + 24 staff rigs verbatim from `PadConfig.luau` via `tools/render_full_map_480p.py` and rendered **8 multi-angle 480p (`854×480`) Cycles shots** (`assets/renders_full_map/`).
   - **APPROVAL GATE C + AUDIT REMEDIATION — ALL CHECKS GREEN:**
     - **33 / 33** Luau files compile with **0 syntax errors**.
-    - Pure Luau unit test suite (`tests/run_tests.luau`): **17 / 17 PASS** (verifying all 84 4-LOD models & 100% cross-config wiring with zero legacy/orphaned IDs).
+    - Pure Luau unit test suite (`tests/run_tests.luau`): **17 / 17 PASS**.
     - External Audit AI reproduction suite (`tests/audit_repro.luau`): **8 / 8 `ok`**.
-    - Rojo (`7.8.1`) compiled **`build/ImperialHotPotTycoon.rbxl`** (`102 KB`).
-- **Blockers:** None (only Studio-side Creator Hub upload of the 70 approved PNG Asset IDs, `.glb` imports from `assets/ai_batches/` into `ReplicatedStorage.ModelAssets`, and 4 live Gamepass IDs remain before public publish).
-- **Exact Next Action:** Review the 480p collage gallery, inspect any model live in `tools/lod_viewer.html` (via `python3 -m http.server` locally), then import desired LOD `.glb` tiers into `ReplicatedStorage.ModelAssets` in Roblox Studio and sync via Rojo.
+    - Rojo (`7.8.1`) compiled **`build/ImperialHotPotTycoon.rbxl`** (`103 KB`).
+- **Blockers:** None — only the **4 Roblox Studio / Creator Hub manual steps** remain (import chosen LOD `.glb` tiers into `ReplicatedStorage.ModelAssets`, upload the 70 approved PNG icons & paste `IconAssetId`s, create & paste the 4 live Gamepass IDs in `GamepassConfig.luau`, and enable Studio API Services / publish).
+- **Exact Next Action:** Open `build/ImperialHotPotTycoon.rbxl` in Roblox Studio, complete the 4 Creator Hub / import steps above, run a quick live Studio playtest, and publish.
 
 ---
 
@@ -131,6 +131,7 @@
 
 ## 6. Reverse-Chronological Changelog
 
+- **2026-12-23 (Step 13 — Full 6-Plot World Assembly, Zero-Overlap Floorplan & 8 Multi-Angle 480p Previews):** Fixed all modular spatial overlaps across Floors 1–3 (`0` unintended overlaps via OBB-vs-circle audit on 179 pieces/maxed plot), flipped `Decor_NeonStorefrontSign` (`YawDeg: 90 → -90`) to face the avenue, relocated elevator core to front-north `(-17.5, y, 19.5)` and updated `PlotService` & `NPCAnimatorController` cashier/staff/elevator anchors, sized `NightMarketBaseFloor` invisibly to `166×2×230` when `Map_NightMarket` is mounted so recessed Canals remain open, built `tools/render_full_map_480p.py`, rendered 8 multi-angle 480p (`854×480`) Cycles shots (`assets/renders_full_map/`), verified **17/17** unit tests & **8/8** `audit_repro` & **33/33** syntax OK, rebuilt `build/ImperialHotPotTycoon.rbxl` (`103 KB`), and pushed to `origin/main`.
 - **2026-12-23 (Step 12 — 480p Collages, Legacy Cleanup & Full 84-Model 4-LOD Code Integration):** Rendered 4 missing Batch A hero tiles and generated 11 480p (`854×480`) collages (`assets/collages_480p/`); deleted all old prototype models, Blender scripts, renders, and legacy viewer (`assets/exports/`, `assets/blender_scripts/`, `assets/renders/`, `tools/model_viewer.html`); created `src/shared/Config/AssetCatalog.luau` and wired all **84/84** canonical 4-LOD models modularly across `PadConfig`, `PlotService`, `DiningService`, `VisualFleetController`, `NPCAnimatorController`, `TableVFXController`, and `init.client.luau`; verified **17/17** unit tests, **8/8** `audit_repro`, **33/33** Luau syntax compile, rebuilt `build/ImperialHotPotTycoon.rbxl` (`102 KB`), and pushed to `origin/main`.
 - **2026-12-23 (Step 11 — 5-AI Modular 4-LOD Batches Downloaded, Unzipped, Audited & Pushed):** Downloaded all 5 batch `.zip` archives from Google Drive into `assets/ai_batches/batch_a..batch_e` (84 assets, 336 `.glb`s, 0 errors), built `catalog_4lod.json` & `tools/lod_viewer.html`, and pushed to `origin/main`.
 - **2026-12-22 (Step 10 — 5-AI Modular 4-LOD Prompt Suite):** Authored `prompts/ai_prompts/AI_01..AI_05` + `README.md`.

@@ -113,7 +113,7 @@ local function createElevatorPad(plot: PlotRecord, floorNum: number, parent: Ins
 		return
 	end
 	local y = FLOOR_HEIGHTS[floorNum] or 0.5
-	local cf = plot.Origin * CFrame.new(-14.5, y, -17.5)
+	local cf = plot.Origin * CFrame.new(-17.5, y, 19.5)
 	local pad = createMarkerPart(padName, Vector3.new(5.5, 0.5, 5.5), cf, Color3.fromRGB(245, 184, 65), Enum.Material.Neon, parent, true)
 	pad:SetAttribute("PlotIndex", plot.PlotIndex)
 	pad:SetAttribute("PadRole", "ExpressElevator")
@@ -146,20 +146,26 @@ function PlotService.Init()
 	end
 
 	-- Mount Batch E 4-LOD Night-Market Street & 4-Lane Rear Logistics World Map at world origin (0, 0, 0)
-	if not worldFolder:FindFirstChild("Map_NightMarket") then
-		tryCloneAsset("Map_NightMarket", "Map_NightMarket", CFrame.new(0, 0, 0), worldFolder, "M")
+	local mapMounted = worldFolder:FindFirstChild("Map_NightMarket") ~= nil
+	if not mapMounted then
+		mapMounted = tryCloneAsset("Map_NightMarket", "Map_NightMarket", CFrame.new(0, 0, 0), worldFolder, "M") ~= nil
 	end
 
 	if not worldFolder:FindFirstChild("NightMarketBaseFloor") then
-		createMarkerPart(
+		-- When Batch E Map_NightMarket is mounted, keep physics floor invisible and 166 studs wide (X in [-83, +83])
+		-- so Avenue + Plots + Service Roads stay solid without covering the recessed Canal water at X = ±84.5..±109.5!
+		local baseFloor = createMarkerPart(
 			"NightMarketBaseFloor",
-			Vector3.new(320, 2, 230),
+			if mapMounted then Vector3.new(166, 2, 230) else Vector3.new(320, 2, 230),
 			CFrame.new(0, -1, 0),
 			Color3.fromRGB(54, 46, 44),
 			Enum.Material.Cobblestone,
 			worldFolder,
 			true
 		)
+		if mapMounted then
+			baseFloor.Transparency = 1
+		end
 	end
 	if not worldFolder:FindFirstChild("NightMarketSpawn") then
 		local spawnLoc = Instance.new("SpawnLocation")
@@ -201,10 +207,10 @@ function PlotService.Init()
 		)
 
 		-- Key functional anchor CFrames relative to plot origin
-		local cashierCF = origin * CFrame.new(-9.1, 0.5, -11.5)
+		local cashierCF = origin * CFrame.new(-11.0, 0.5, -8.5)
 		local rearDockCF = origin * CFrame.new(20.5, 0.5, 0)
 		local dineHereCF = origin * CFrame.new(-25.0, 0.5, 6.5)
-		local elevatorCF = origin * CFrame.new(-14.5, 0.5, -17.5)
+		local elevatorCF = origin * CFrame.new(-17.5, 0.5, 19.5)
 
 		-- Spawn tactile glowing Collect Cash Pad, Rear Dock Pad, and [DINE HERE!] Customer Mode Pad
 		local cashPad = createMarkerPart("CollectCashPad", Vector3.new(4.2, 0.4, 5.5), cashierCF, Color3.fromRGB(78, 228, 78), Enum.Material.Neon, pFolder, false)
@@ -276,7 +282,7 @@ function PlotService.Init()
 
 		-- Determine current floor from character height and validate proximity to elevator shaft
 		local currentFloor = if root.Position.Y >= 22 then 3 elseif root.Position.Y >= 9 then 2 else 1
-		local currentElevPos = (plot.Origin * CFrame.new(-14.5, FLOOR_HEIGHTS[currentFloor], -17.5)).Position
+		local currentElevPos = (plot.Origin * CFrame.new(-17.5, FLOOR_HEIGHTS[currentFloor], 19.5)).Position
 		if (root.Position - currentElevPos).Magnitude > 14 then
 			return
 		end
@@ -291,7 +297,7 @@ function PlotService.Init()
 		end
 
 		lastElevatorUse[player.UserId] = now
-		local destCF = plot.Origin * CFrame.new(-14.5, FLOOR_HEIGHTS[nextFloor] + 3.5, -13.0)
+		local destCF = plot.Origin * CFrame.new(-17.5, FLOOR_HEIGHTS[nextFloor] + 3.5, 14.5)
 		char:PivotTo(destCF)
 	end)
 end
