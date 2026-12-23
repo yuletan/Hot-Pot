@@ -1,22 +1,14 @@
-# Imperial Hot Pot Tycoon — 3D Furniture & Audit Comparison Viewer
+# 3D 4-LOD Model Viewer (`lod_viewer.html`)
 
-`tools/model_viewer.html` is a zero-build interactive Three.js 3D viewer for inspecting all **49 exported `.glb` models** (12 standalone furniture pieces, 5 hot pot vessels, 7 props, 13 supplier vehicles, 4 rigged staff anchors + 6 accessories, 3-floor restaurant shell, and 6-plot night-market world) and comparing them side-by-side with an external Audit AI's comparison models.
+Interactive Three.js inspector for all **84 modular 4-LOD (`VL / L / M / H`) assets** (**336 `.glb` meshes**) across Batches A–E, plus the full **Batch E Night-Market Street World Map** (`assets/ai_batches/catalog_4lod.json`).
 
-## How to Launch Locally
+## Usage
 
-Because browsers block `fetch()` against `file://` URLs (CORS), run any static file server from the repository root:
+Because browsers block local `fetch()` calls over `file://`, serve the repository root locally with any static HTTP server:
 
 ```bash
-python3 -m http.server 8000
+cd /path/to/Hot-Pot
+python3 -m http.server 8080
 ```
 
-Then open in your browser:
-- `http://localhost:8000/tools/model_viewer.html`
-
-## Features
-- **Roblox Scale Verification:** Displays live bounding-box dimensions in **Roblox Studs** (`1 stud = 0.28 m`) with a 1-stud grid floor.
-- **Mesh Budget Audit:** Computes live triangle counts and per-mesh max triangles against Roblox's `< 20,000` triangle limit (`PASS` / `OVER 20K`).
-- **Side-by-Side Audit AI Comparison:**
-  - Click **Side-by-Side Audit: ON** to split the viewport with synced 3D orbit cameras.
-  - Drop any `.glb` file into the right pane (or place matching filenames in `assets/exports/audit_comparison/<ModelName>.glb` for automatic side-by-side loading).
-- **Wireframe & Night-Market Lighting Toggle:** Switch between neutral Studio lighting and warm Night-Market lantern lighting.
+Then open `http://localhost:8080/tools/lod_viewer.html` in your browser to inspect every model, switch live between `VL` (Mobile Very Low), `L` (Low), `M` (Medium), and `H` (PC High), toggle wireframe, and check real-time triangle counts.

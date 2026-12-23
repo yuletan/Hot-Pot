@@ -104,12 +104,19 @@ local function applyProfileUpdate(profile: any, guestsSeated: number?, guestsCap
 			sfxGroup.Volume = math.clamp(profile.Settings.SFXVolume, 0, 1)
 		end
 	end
+	if myPlotIndex then
+		NPCAnimatorController.SyncStaffVisuals(myPlotIndex, profile)
+	end
 end
 
 -- Listen immediately to PlotAssigned & GuestCountsSync BEFORE invoking snapshot (prevents startup race!)
 Remotes.GetEvent(Remotes.Events.PlotAssigned).OnClientEvent:Connect(function(plotIdx: any)
 	if type(plotIdx) == "number" then
 		myPlotIndex = plotIdx
+		TableVFXController.SetMyPlotIndex(plotIdx)
+		if latestProfile then
+			NPCAnimatorController.SyncStaffVisuals(plotIdx, latestProfile)
+		end
 	end
 end)
 
@@ -135,6 +142,7 @@ local function fetchSnapshotWithRetry()
 		if ok and type(snap) == "table" then
 			if snap.PlotIndex then
 				myPlotIndex = snap.PlotIndex
+				TableVFXController.SetMyPlotIndex(snap.PlotIndex)
 			end
 			if snap.Profile then
 				applyProfileUpdate(snap.Profile, snap.GuestsSeated, snap.GuestsCap)

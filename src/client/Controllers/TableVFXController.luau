@@ -1,11 +1,14 @@
 --!strict
--- Client Table Perks Prompt & Pooled Floating Cash Popups Controller (Capped at 15 Simultaneous Popups!)
+-- Client Table Perks Prompt, 4-LOD Perk Props (Companion Bear Plushie & Birthday Cake) & Pooled Floating Cash Popups
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local AssetCatalog = require(Shared.Config.AssetCatalog)
+local PadConfig = require(Shared.Config.PadConfig)
 local Remotes = require(Shared.Net.Remotes)
 
 local TableVFXController = {}
@@ -14,10 +17,79 @@ local MAX_POOLED_POPUPS = 15 -- GDD §9: Pooled floating cash popups capped at 1
 local popupPool: { Part } = {}
 local popupCursor = 1
 local lowFXMode = false
+local isTouchOnly = UserInputService.TouchEnabled and (not UserInputService.KeyboardEnabled)
 local perkBtnContainer: Frame
+local perkPropsFolder: Folder
+local activePlotIndex: number? = nil
+
+local PLOT_LAYOUT = {
+	[1] = { Side = -1, Pos = Vector3.new(-41, 0, -64) },
+	[2] = { Side = -1, Pos = Vector3.new(-41, 0, 0) },
+	[3] = { Side = -1, Pos = Vector3.new(-41, 0, 64) },
+	[4] = { Side = 1, Pos = Vector3.new(41, 0, -64) },
+	[5] = { Side = 1, Pos = Vector3.new(41, 0, 0) },
+	[6] = { Side = 1, Pos = Vector3.new(41, 0, 64) },
+}
+
+-- Maps active optional table perk types to canonical Batch C 3D prop models
+local PERK_PROP_ASSET: { [string]: string } = {
+	CompanionBear = "Prop_CompanionBearPlushie",
+	BirthdaySwarm = "Prop_BirthdayCake",
+}
 
 function TableVFXController.SetLowFX(enabled: boolean)
 	lowFXMode = enabled
+end
+
+function TableVFXController.SetMyPlotIndex(plotIdx: number?)
+	activePlotIndex = plotIdx
+end
+
+local function spawnTablePerkProp(perkId: string, perkType: string, tableId: string?): Instance?
+	local assetId = PERK_PROP_ASSET[perkType]
+	if not assetId or not activePlotIndex or not tableId then
+		return nil
+	end
+	local info = PLOT_LAYOUT[activePlotIndex]
+	local pad = PadConfig.ById[tableId]
+	if not info or not pad then
+		return nil
+	end
+
+	local yaw = if info.Side == 1 then 0 else math.pi
+	local origin = CFrame.new(info.Pos) * CFrame.Angles(0, yaw, 0)
+	local floorY = if pad.LocalOffset[2] >= 25 then 27.9 elseif pad.LocalOffset[2] >= 12 then 14.4 else 0.0
+	local propCF = origin * CFrame.new(pad.LocalOffset[1] - 1.8, floorY + 3.1, pad.LocalOffset[3] - 1.6)
+
+	local assetFolder = ReplicatedStorage:FindFirstChild("ModelAssets")
+	local lod = AssetCatalog.GetPreferredLOD(lowFXMode, isTouchOnly)
+	local template = AssetCatalog.FindTemplate(assetFolder, assetId, lod)
+	if template and template:IsA("Model") then
+		local clone = template:Clone()
+		clone.Name = "PerkProp_" .. perkId
+		for _, desc in ipairs(clone:GetDescendants()) do
+			if desc:IsA("BasePart") then
+				desc.Anchored = true
+				desc.CanCollide = false
+			end
+		end
+		clone:PivotTo(propCF)
+		clone.Parent = perkPropsFolder
+		return clone
+	end
+
+	local entry = AssetCatalog.Get(assetId)
+	local sz = if entry then Vector3.new(entry.SizeStuds[1], entry.SizeStuds[2], entry.SizeStuds[3]) else Vector3.new(2.5, 3.2, 2.5)
+	local p = Instance.new("Part")
+	p.Name = "PerkProp_" .. perkId
+	p.Size = sz
+	p.CFrame = propCF * CFrame.new(0, sz.Y * 0.5, 0)
+	p.Anchored = true
+	p.CanCollide = false
+	p.Color = if entry then Color3.fromHex(entry.FallbackColorHex) else Color3.fromHex("F5B841")
+	p.Material = Enum.Material.SmoothPlastic
+	p.Parent = perkPropsFolder
+	return p
 end
 
 local function spawnCashPopup(worldPos: Vector3, label: string)
@@ -56,6 +128,10 @@ function TableVFXController.Init(rootGui: ScreenGui)
 	local poolFolder = Instance.new("Folder")
 	poolFolder.Name = "ClientPopupPool"
 	poolFolder.Parent = Workspace
+
+	perkPropsFolder = Instance.new("Folder")
+	perkPropsFolder.Name = "ClientPerkProps"
+	perkPropsFolder.Parent = Workspace
 
 	for i = 1, MAX_POOLED_POPUPS do
 		local p = Instance.new("Part")
@@ -115,6 +191,8 @@ function TableVFXController.Init(rootGui: ScreenGui)
 			return
 		end
 
+		local propInst = spawnTablePerkProp(perk.PerkId, tostring(perk.PerkType or ""), perk.TableId)
+
 		local btn = Instance.new("TextButton")
 		btn.Name = perk.PerkId
 		btn.Size = UDim2.fromOffset(204, 54) -- >= 52px mobile touch target
@@ -133,16 +211,21 @@ function TableVFXController.Init(rootGui: ScreenGui)
 		s.Thickness = 3
 		s.Parent = btn
 
-		btn.Activated:Connect(function()
-			Remotes.GetEvent(Remotes.Events.RequestTriggerTablePerk):FireServer(perk.PerkId)
-			btn:Destroy()
-		end)
-
-		task.delay(17.5, function()
+		local function cleanup()
 			if btn.Parent then
 				btn:Destroy()
 			end
+			if propInst and propInst.Parent then
+				propInst:Destroy()
+			end
+		end
+
+		btn.Activated:Connect(function()
+			Remotes.GetEvent(Remotes.Events.RequestTriggerTablePerk):FireServer(perk.PerkId)
+			cleanup()
 		end)
+
+		task.delay(17.5, cleanup)
 	end)
 end
 

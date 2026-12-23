@@ -1,12 +1,15 @@
 --!strict
--- 6-Plot Night-Market Street Ownership, Coordinate Anchors & Modular Zone Runtime Spawner
--- Matches Batch 1 World Geometry exactly:
---   Plots 1-3 on West (-X = -41 studs), Plots 4-6 on East (+X = +41 studs) along Z = -64, 0, +64 studs.
+-- 6-Plot Night-Market Street Ownership, Coordinate Anchors & Modular 4-LOD Asset Spawner
+-- Aligned 1:1 with Batch E world_manifest.json:
+--   World bounds: X = [-160, +160], Z = [-115, +115] studs; Spawn Plaza at (0, 0, -18)
+--   Plots 1-3 on West (X = -41, yaw = 180°), Plots 4-6 on East (X = +41, yaw = 0°) along Z = -64, 0, +64 studs.
+--   Each empty plot pad is 48 × 52 studs flat at Y = 0; local -X faces street, +X faces rear logistics lanes.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local AssetCatalog = require(Shared.Config.AssetCatalog)
 local PadConfig = require(Shared.Config.PadConfig)
 local Remotes = require(Shared.Net.Remotes)
 
@@ -27,7 +30,7 @@ local PlotService = {}
 local plots: { [number]: PlotRecord } = {}
 local userIdToPlot: { [number]: number } = {}
 
--- Exact stud coordinates aligned with Batch 1 (batch1_world.py)
+-- Exact stud coordinates aligned with Batch E (Map_NightMarket + world_manifest.json)
 local PLOT_LAYOUT = {
 	{ Index = 1, Side = -1, Pos = Vector3.new(-41, 0, -64) },
 	{ Index = 2, Side = -1, Pos = Vector3.new(-41, 0, 0) },
@@ -48,6 +51,57 @@ local function createMarkerPart(name: string, size: Vector3, cf: CFrame, color: 
 	part.Material = material
 	part.Parent = parent
 	return part
+end
+
+-- Spawns a cloned 4-LOD template from ReplicatedStorage.ModelAssets if imported, or returns nil
+local function tryCloneAsset(assetId: string, name: string, cf: CFrame, parent: Instance, preferredLod: AssetCatalog.LODTier?): Instance?
+	if type((ReplicatedStorage :: any).FindFirstChild) ~= "function" then
+		return nil
+	end
+	local assetFolder = ReplicatedStorage:FindFirstChild("ModelAssets")
+	local template = AssetCatalog.FindTemplate(assetFolder, assetId, preferredLod or "M")
+	if not template then
+		return nil
+	end
+	local clone = template:Clone()
+	clone.Name = name
+	if clone:IsA("Model") then
+		for _, desc in ipairs(clone:GetDescendants()) do
+			if desc:IsA("BasePart") then
+				desc.Anchored = true
+			end
+		end
+		clone:PivotTo(cf)
+	elseif clone:IsA("BasePart") then
+		clone.Anchored = true
+		clone.CFrame = cf
+	end
+	clone:SetAttribute("AssetId", assetId)
+	clone.Parent = parent
+	return clone
+end
+
+local function spawnPieceOrFallback(piece: PadConfig.ModularPieceSpec, pieceCF: CFrame, parent: Instance, allowCollide: boolean)
+	local cloned = tryCloneAsset(piece.AssetId, piece.AssetId, pieceCF, parent, "M")
+	if cloned then
+		return
+	end
+
+	-- Fallback part sized and tinted directly from AssetCatalog so Rojo builds run cleanly pre-Studio GLB import
+	local entry = AssetCatalog.Get(piece.AssetId)
+	local sz = if entry then Vector3.new(entry.SizeStuds[1], entry.SizeStuds[2], entry.SizeStuds[3]) else Vector3.new(4, 3, 4)
+	local col = if entry then Color3.fromHex(entry.FallbackColorHex) else Color3.fromRGB(139, 30, 20)
+	local isNonColliding = (entry ~= nil and (entry.Category == "Carpet" or entry.Category == "Lighting" or entry.Category == "Decor"))
+	local part = createMarkerPart(
+		piece.AssetId,
+		sz,
+		pieceCF * CFrame.new(0, sz.Y * 0.5, 0),
+		col,
+		Enum.Material.SmoothPlastic,
+		parent,
+		allowCollide and (not isNonColliding)
+	)
+	part:SetAttribute("AssetId", piece.AssetId)
 end
 
 local lastElevatorUse: { [number]: number } = {}
@@ -83,17 +137,23 @@ local function createElevatorPad(plot: PlotRecord, floorNum: number, parent: Ins
 end
 
 function PlotService.Init()
-	-- B1 Fix: Always guarantee a collidable Night-Market cobblestone floor & SpawnLocation even in a fresh .rbxl
+	-- B1 Fix + Batch E World Map: Guarantee collidable Night-Market floor & SpawnLocation AND mount Map_NightMarket GLB if imported
 	local worldFolder = Workspace:FindFirstChild("NightMarketWorld") :: Folder?
 	if not worldFolder then
 		worldFolder = Instance.new("Folder")
 		worldFolder.Name = "NightMarketWorld"
 		worldFolder.Parent = Workspace
 	end
+
+	-- Mount Batch E 4-LOD Night-Market Street & 4-Lane Rear Logistics World Map at world origin (0, 0, 0)
+	if not worldFolder:FindFirstChild("Map_NightMarket") then
+		tryCloneAsset("Map_NightMarket", "Map_NightMarket", CFrame.new(0, 0, 0), worldFolder, "M")
+	end
+
 	if not worldFolder:FindFirstChild("NightMarketBaseFloor") then
 		createMarkerPart(
 			"NightMarketBaseFloor",
-			Vector3.new(320, 2, 260),
+			Vector3.new(320, 2, 230),
 			CFrame.new(0, -1, 0),
 			Color3.fromRGB(54, 46, 44),
 			Enum.Material.Cobblestone,
@@ -129,7 +189,7 @@ function PlotService.Init()
 		pFolder.Name = "Plot_" .. tostring(info.Index)
 		pFolder.Parent = rootFolder
 
-		-- Collidable ground floor slab per plot (B1 Fix)
+		-- Collidable ground floor slab per plot (48 × 52 studs matching Batch E empty plot pad!)
 		createMarkerPart(
 			"PlotGroundSlab",
 			Vector3.new(48, 0.6, 52),
@@ -150,14 +210,17 @@ function PlotService.Init()
 		local cashPad = createMarkerPart("CollectCashPad", Vector3.new(4.2, 0.4, 5.5), cashierCF, Color3.fromRGB(78, 228, 78), Enum.Material.Neon, pFolder, false)
 		cashPad:SetAttribute("PlotIndex", info.Index)
 		cashPad:SetAttribute("PadRole", "CollectCash")
+		tryCloneAsset("Prop_CashStackBundle", "CashStackVisual", cashierCF * CFrame.new(0, 0.25, 0), cashPad, "M")
 
 		local dockPad = createMarkerPart("RearDockPickupPad", Vector3.new(5.5, 0.4, 10.0), rearDockCF, Color3.fromRGB(245, 184, 65), Enum.Material.Neon, pFolder, false)
 		dockPad:SetAttribute("PlotIndex", info.Index)
 		dockPad:SetAttribute("PadRole", "RearDock")
+		tryCloneAsset("Prop_SupplyCrate_Std", "DockCrateVisual", rearDockCF * CFrame.new(0, 0.25, -2.5), dockPad, "M")
 
 		local dinePad = createMarkerPart("DineHerePad", Vector3.new(3.6, 0.4, 5.2), dineHereCF, Color3.fromRGB(63, 216, 245), Enum.Material.Neon, pFolder, false)
 		dinePad:SetAttribute("PlotIndex", info.Index)
 		dinePad:SetAttribute("PadRole", "DineHere")
+		tryCloneAsset("Pad_DineHerePedestal", "DineHerePedestalVisual", dineHereCF * CFrame.new(0, -0.5, 0) * CFrame.Angles(0, math.rad(-90), 0), dinePad, "M")
 
 		plots[info.Index] = {
 			PlotIndex = info.Index,
@@ -292,7 +355,7 @@ function PlotService.GetAllPlots(): { [number]: PlotRecord }
 	return plots
 end
 
--- Spawns visual placeholder or cloned Studio Asset (from ReplicatedStorage.ModelAssets if imported)
+-- Spawns modular multi-piece 4-LOD assembly (from ReplicatedStorage.ModelAssets if imported, or AssetCatalog-sized fallbacks)
 function PlotService.SpawnUnlockedPadVisual(plot: PlotRecord, padSpec: PadConfig.PadSpec)
 	local unlocks = plot.Folder:FindFirstChild("UnlockedAssets") :: Folder?
 	if not unlocks then
@@ -305,7 +368,9 @@ function PlotService.SpawnUnlockedPadVisual(plot: PlotRecord, padSpec: PadConfig
 	end
 
 	local offset = padSpec.LocalOffset
-	local worldCF = plot.Origin * CFrame.new(offset[1], offset[2], offset[3])
+	-- Floor-grounded reference CFrame (padSpec.LocalOffset Y is 0.5/14.5/28.0 for pad markers; ground pieces sit cleanly on slab)
+	local baseFloorY = if offset[2] >= 25 then 27.9 elseif offset[2] >= 12 then 14.4 else 0.0
+	local padBaseCF = plot.Origin * CFrame.new(offset[1], baseFloorY, offset[3])
 
 	-- B1/B2 Fix: Spawn collidable Mezzanine/Rooftop slabs & Gold Lantern Express Elevator pads when upper floors unlock
 	if padSpec.Id == "z2_mezzanine_unlock" then
@@ -347,29 +412,36 @@ function PlotService.SpawnUnlockedPadVisual(plot: PlotRecord, padSpec: PadConfig
 		createElevatorPad(plot, 3, elevFolder)
 	end
 
-	-- Prefer imported Blender GLB/FBX Model inside ReplicatedStorage.ModelAssets if present!
-	local assetFolder = ReplicatedStorage:FindFirstChild("ModelAssets")
-	local template = if assetFolder and padSpec.ModelAsset then assetFolder:FindFirstChild(padSpec.ModelAsset) else nil
-	if template and template:IsA("Model") then
-		local clone = template:Clone()
-		clone.Name = padSpec.Id
-		clone:PivotTo(worldCF)
-		clone.Parent = unlocks
-		return
+	-- Create a named Model container for this unlocked pad with PrimaryPart anchored at padBaseCF
+	local assembly = Instance.new("Model")
+	assembly.Name = padSpec.Id
+	assembly:SetAttribute("DisplayName", padSpec.DisplayName)
+	assembly:SetAttribute("ModelAsset", padSpec.ModelAsset or "")
+
+	local anchor = Instance.new("Part")
+	anchor.Name = "AssemblyAnchor"
+	anchor.Size = Vector3.new(1, 1, 1)
+	anchor.Transparency = 1
+	anchor.Anchored = true
+	anchor.CanCollide = false
+	anchor.CFrame = padBaseCF
+	anchor.Parent = assembly
+	assembly.PrimaryPart = anchor
+
+	local allowCollide = (padSpec.Kind ~= "Structure")
+	local pieces = padSpec.ModularPieces
+	if pieces and #pieces > 0 then
+		for _, piece in ipairs(pieces) do
+			local refCF = if piece.PlotRelative then plot.Origin else padBaseCF
+			local rot = CFrame.Angles(0, math.rad(piece.YawDeg or 0), 0)
+			local pieceCF = refCF * CFrame.new(piece.Offset[1], piece.Offset[2], piece.Offset[3]) * rot
+			spawnPieceOrFallback(piece, pieceCF, assembly, allowCollide)
+		end
+	elseif padSpec.ModelAsset and padSpec.ModelAsset ~= "" then
+		spawnPieceOrFallback({ AssetId = padSpec.ModelAsset, Offset = { 0, 0, 0 }, YawDeg = 0 }, padBaseCF, assembly, allowCollide)
 	end
 
-	-- Clean fallback block so Rojo build works immediately even before Studio GLB import
-	local marker = Instance.new("Part")
-	marker.Name = padSpec.Id
-	marker.Anchored = true
-	marker.CanCollide = (padSpec.Kind ~= "Structure")
-	marker.Size = if padSpec.Kind == "Table" then Vector3.new(5.4, 3.2, 5.4) else Vector3.new(6, 4, 6)
-	marker.CFrame = worldCF * CFrame.new(0, marker.Size.Y * 0.5, 0)
-	marker.Color = Color3.fromRGB(139, 30, 20)
-	marker.Material = Enum.Material.SmoothPlastic
-	marker:SetAttribute("DisplayName", padSpec.DisplayName)
-	marker:SetAttribute("ModelAsset", padSpec.ModelAsset or "")
-	marker.Parent = unlocks
+	assembly.Parent = unlocks
 end
 
 -- Spawns or refreshes sequential glowing Green Tycoon Pads for all prerequisite-met pads
@@ -404,6 +476,12 @@ function PlotService.RefreshGreenPads(
 				part:SetAttribute("PadId", pad.Id)
 				part:SetAttribute("PadKind", pad.Kind)
 				part:SetAttribute("PadCost", cost)
+
+				-- Attach canonical Batch C Pad_GreenTycoonBase 3D visual when imported in Studio
+				local padVisual = tryCloneAsset("Pad_GreenTycoonBase", "GreenPadBaseVisual", padCF * CFrame.new(0, -0.22, 0), part, "M")
+				if padVisual then
+					part.Transparency = 1 -- Keep hitbox invisible while showing the detailed 3D pad base!
+				end
 
 				local bb = Instance.new("BillboardGui")
 				bb.Name = "PadLabel"

@@ -223,6 +223,7 @@ function DiningService.TickPlayer(player: Player, dt: number)
 					IsBanquetGroup = tbl.Seats >= 8,
 					PotModel = pot.ModelName,
 					DishId = dish.Id,
+					DishRarity = dish.Rarity,
 					CustomerLv = custLv,
 				})
 			else

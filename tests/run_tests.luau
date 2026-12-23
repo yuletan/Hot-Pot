@@ -4,6 +4,7 @@
 -- 5 Hot Pot Vessels, 5->1 Cascading Auto-Merge, 4 Budget Gamepasses, Pad Prerequisite DAG,
 -- and 6-Experiment Deterministic Salted A/B Bucketing.
 
+local AssetCatalog = require("../src/shared/Config/AssetCatalog")
 local EconomyConfig = require("../src/shared/Config/EconomyConfig")
 local SupplierConfig = require("../src/shared/Config/SupplierConfig")
 local StaffConfig = require("../src/shared/Config/StaffConfig")
@@ -333,6 +334,92 @@ test("ExperimentConfig: 7 experiments, 2-layer isolation (<= 2 active/player), d
 	assertEq(ExperimentConfig.GetSupplyCostPerServing({ ["EXP-07_SupplyConsumption"] = "EXP07_B" }, "Booth"), 10)
 	assertEq(ExperimentConfig.GetSupplyCostPerServing({ ["EXP-07_SupplyConsumption"] = "EXP07_B" }, "VIP"), 250)
 	assertEq(ExperimentConfig.GetSupplyCostPerServing({ ["EXP-07_SupplyConsumption"] = "EXP07_B" }, "Presidential"), 500000)
+end)
+
+-- 11. Canonical 84-Asset 4-LOD Catalog Verification (Batches A–E, 336 GLBs)
+test("AssetCatalog: 84 canonical models (A:22, B:20, C:18, D:23, E:1) & monotonic 4-LOD tris", function()
+	assertEq(#AssetCatalog.Entries, 84, "Exactly 84 canonical 4-LOD models")
+	local batchCounts: { [string]: number } = { A = 0, B = 0, C = 0, D = 0, E = 0 }
+	for _, entry in ipairs(AssetCatalog.Entries) do
+		batchCounts[entry.Batch] = (batchCounts[entry.Batch] or 0) + 1
+		assert(entry.Tris.VL < entry.Tris.L and entry.Tris.L < entry.Tris.M and entry.Tris.M < entry.Tris.H, "Non-monotonic LOD tris on " .. entry.Id)
+		assert(#entry.SizeStuds == 3 and entry.SizeStuds[1] > 0 and entry.SizeStuds[2] > 0 and entry.SizeStuds[3] > 0, "Invalid stud bounds on " .. entry.Id)
+	end
+	assertEq(batchCounts.A, 22, "Batch A count")
+	assertEq(batchCounts.B, 20, "Batch B count")
+	assertEq(batchCounts.C, 18, "Batch C count")
+	assertEq(batchCounts.D, 23, "Batch D count")
+	assertEq(batchCounts.E, 1, "Batch E count")
+
+	assertEq(AssetCatalog.GetPreferredLOD(true, false), "VL")
+	assertEq(AssetCatalog.GetPreferredLOD(false, true), "L")
+	assertEq(AssetCatalog.GetPreferredLOD(false, false), "M")
+
+	-- Verify FindTemplate LOD fallback resolution with a mock folder
+	local mockFolder = {
+		children = { ["Pot_05_RoyalDragonBanquet_L"] = { Name = "Pot_05_RoyalDragonBanquet_L" } },
+		FindFirstChild = function(self: any, name: string)
+			return self.children[name]
+		end,
+	}
+	local resolved = AssetCatalog.FindTemplate(mockFolder, "Pot_05_RoyalDragonBanquet", "M")
+	assert(resolved ~= nil and resolved.Name == "Pot_05_RoyalDragonBanquet_L", "Should fall back from M -> L cleanly")
+end)
+
+-- 12. 100% Cross-Config Modular Asset Wiring & Zero Legacy/Orphaned Assets
+test("AssetWiring: Every config/modular piece resolves in AssetCatalog & all 84 models are wired", function()
+	local used: { [string]: boolean } = {}
+	local function markUsed(id: string, ctx: string)
+		assert(AssetCatalog.Exists(id), string.format("Unknown AssetId '%s' referenced in %s", id, ctx))
+		used[id] = true
+	end
+
+	-- PadConfig primary & ModularPieces
+	for _, pad in ipairs(PadConfig.Pads) do
+		if pad.ModelAsset then
+			markUsed(pad.ModelAsset, "PadConfig." .. pad.Id .. ".ModelAsset")
+		end
+		if pad.ModularPieces then
+			for i, piece in ipairs(pad.ModularPieces) do
+				markUsed(piece.AssetId, string.format("PadConfig.%s.ModularPieces[%d]", pad.Id, i))
+			end
+		end
+	end
+
+	-- PotConfig (5 vessels)
+	for _, pot in ipairs(PotConfig.Vessels) do
+		markUsed(pot.ModelName, "PotConfig." .. pot.Id)
+	end
+
+	-- SupplierConfig (13 vehicles)
+	for _, tier in ipairs(SupplierConfig.Tiers) do
+		markUsed(tier.ModelName, "SupplierConfig.Tier" .. tostring(tier.Tier))
+	end
+
+	-- StaffConfig (4 anchors + 6 accessories)
+	for tier, rigId in pairs(StaffConfig.AnchorRigByTier) do
+		markUsed(rigId, "StaffConfig.AnchorRigByTier[" .. tostring(tier) .. "]")
+	end
+	for role, accMap in pairs(StaffConfig.AccessoryByRoleAndTier) do
+		for tier, accId in pairs(accMap) do
+			markUsed(accId, string.format("StaffConfig.Accessory.%s[%d]", role, tier))
+		end
+	end
+
+	-- Runtime PlotService / TableVFX / VisualFleet / NPCAnimator dynamic models
+	markUsed("Map_NightMarket", "PlotService.Init")
+	markUsed("Pad_GreenTycoonBase", "PlotService.RefreshGreenPads")
+	markUsed("Pad_DineHerePedestal", "PlotService.Init")
+	markUsed("Prop_CompanionBearPlushie", "TableVFXController")
+	markUsed("Prop_BirthdayCake", "TableVFXController")
+
+	-- Assert 84/84 models are actively wired into the game!
+	local usedCount = 0
+	for _, entry in ipairs(AssetCatalog.Entries) do
+		assert(used[entry.Id], "AssetCatalog model not wired anywhere in game code: " .. entry.Id)
+		usedCount += 1
+	end
+	assertEq(usedCount, 84, "All 84 canonical models must be wired into gameplay")
 end)
 
 print("============================================================")
