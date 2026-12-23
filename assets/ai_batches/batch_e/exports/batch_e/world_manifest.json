@@ -1,0 +1,5872 @@
+{
+ "stud_meters": 0.28,
+ "glb_units": "metres, Y-up (Roblox axes)",
+ "exporter": "built-in numpy GLB writer (no Blender)",
+ "world_bounds_studs": {
+  "contract_x": [
+   -160,
+   160
+  ],
+  "contract_z": [
+   -115,
+   115
+  ],
+  "measured_min": [
+   -160.0,
+   -6.0,
+   -115.0
+  ],
+  "measured_max": [
+   160.0,
+   28.55,
+   115.0
+  ]
+ },
+ "spawn_position_studs": [
+  0,
+  0,
+  -18
+ ],
+ "plot_local_frame": "world = center + CFrame.Angles(0, yaw, 0) * local; local -X faces the street, +X faces the rear lanes",
+ "anchor_note": "cashier and dine_here anchors are PROPOSED placeholders (not read from server code); rear_dock is the back-edge midpoint.",
+ "plots": [
+  {
+   "id": "Plot_1",
+   "center_studs": [
+    -41,
+    0,
+    -64
+   ],
+   "size_studs": [
+    48,
+    52
+   ],
+   "yaw_deg": 180,
+   "street_facing_dir": [
+    1,
+    0,
+    0
+   ],
+   "cashier_anchor_local": [
+    -18,
+    0,
+    8
+   ],
+   "dine_here_anchor_local": [
+    -12,
+    0,
+    -10
+   ],
+   "rear_dock_anchor_local": [
+    24,
+    0,
+    0
+   ],
+   "anchors_world_studs": {
+    "cashier_anchor": [
+     -23,
+     0,
+     -72
+    ],
+    "dine_here_anchor": [
+     -29,
+     0,
+     -54
+    ],
+    "rear_dock_anchor": [
+     -65,
+     0,
+     -64
+    ]
+   },
+   "verified_empty": true
+  },
+  {
+   "id": "Plot_2",
+   "center_studs": [
+    -41,
+    0,
+    0
+   ],
+   "size_studs": [
+    48,
+    52
+   ],
+   "yaw_deg": 180,
+   "street_facing_dir": [
+    1,
+    0,
+    0
+   ],
+   "cashier_anchor_local": [
+    -18,
+    0,
+    8
+   ],
+   "dine_here_anchor_local": [
+    -12,
+    0,
+    -10
+   ],
+   "rear_dock_anchor_local": [
+    24,
+    0,
+    0
+   ],
+   "anchors_world_studs": {
+    "cashier_anchor": [
+     -23,
+     0,
+     -8
+    ],
+    "dine_here_anchor": [
+     -29,
+     0,
+     10
+    ],
+    "rear_dock_anchor": [
+     -65,
+     0,
+     0
+    ]
+   },
+   "verified_empty": true
+  },
+  {
+   "id": "Plot_3",
+   "center_studs": [
+    -41,
+    0,
+    64
+   ],
+   "size_studs": [
+    48,
+    52
+   ],
+   "yaw_deg": 180,
+   "street_facing_dir": [
+    1,
+    0,
+    0
+   ],
+   "cashier_anchor_local": [
+    -18,
+    0,
+    8
+   ],
+   "dine_here_anchor_local": [
+    -12,
+    0,
+    -10
+   ],
+   "rear_dock_anchor_local": [
+    24,
+    0,
+    0
+   ],
+   "anchors_world_studs": {
+    "cashier_anchor": [
+     -23,
+     0,
+     56
+    ],
+    "dine_here_anchor": [
+     -29,
+     0,
+     74
+    ],
+    "rear_dock_anchor": [
+     -65,
+     0,
+     64
+    ]
+   },
+   "verified_empty": true
+  },
+  {
+   "id": "Plot_4",
+   "center_studs": [
+    41,
+    0,
+    -64
+   ],
+   "size_studs": [
+    48,
+    52
+   ],
+   "yaw_deg": 0,
+   "street_facing_dir": [
+    -1,
+    0,
+    0
+   ],
+   "cashier_anchor_local": [
+    -18,
+    0,
+    8
+   ],
+   "dine_here_anchor_local": [
+    -12,
+    0,
+    -10
+   ],
+   "rear_dock_anchor_local": [
+    24,
+    0,
+    0
+   ],
+   "anchors_world_studs": {
+    "cashier_anchor": [
+     23,
+     0,
+     -56
+    ],
+    "dine_here_anchor": [
+     29,
+     0,
+     -74
+    ],
+    "rear_dock_anchor": [
+     65,
+     0,
+     -64
+    ]
+   },
+   "verified_empty": true
+  },
+  {
+   "id": "Plot_5",
+   "center_studs": [
+    41,
+    0,
+    0
+   ],
+   "size_studs": [
+    48,
+    52
+   ],
+   "yaw_deg": 0,
+   "street_facing_dir": [
+    -1,
+    0,
+    0
+   ],
+   "cashier_anchor_local": [
+    -18,
+    0,
+    8
+   ],
+   "dine_here_anchor_local": [
+    -12,
+    0,
+    -10
+   ],
+   "rear_dock_anchor_local": [
+    24,
+    0,
+    0
+   ],
+   "anchors_world_studs": {
+    "cashier_anchor": [
+     23,
+     0,
+     8
+    ],
+    "dine_here_anchor": [
+     29,
+     0,
+     -10
+    ],
+    "rear_dock_anchor": [
+     65,
+     0,
+     0
+    ]
+   },
+   "verified_empty": true
+  },
+  {
+   "id": "Plot_6",
+   "center_studs": [
+    41,
+    0,
+    64
+   ],
+   "size_studs": [
+    48,
+    52
+   ],
+   "yaw_deg": 0,
+   "street_facing_dir": [
+    -1,
+    0,
+    0
+   ],
+   "cashier_anchor_local": [
+    -18,
+    0,
+    8
+   ],
+   "dine_here_anchor_local": [
+    -12,
+    0,
+    -10
+   ],
+   "rear_dock_anchor_local": [
+    24,
+    0,
+    0
+   ],
+   "anchors_world_studs": {
+    "cashier_anchor": [
+     23,
+     0,
+     72
+    ],
+    "dine_here_anchor": [
+     29,
+     0,
+     54
+    ],
+    "rear_dock_anchor": [
+     65,
+     0,
+     64
+    ]
+   },
+   "verified_empty": true
+  }
+ ],
+ "logistics_lanes": [
+  {
+   "name": "Road",
+   "unlock_levels": [
+    1,
+    7
+   ],
+   "note": "asphalt surface Y=0",
+   "West": {
+    "waypoints_studs": [
+     [
+      -74,
+      0,
+      -112
+     ],
+     [
+      -74,
+      0,
+      -64
+     ],
+     [
+      -74,
+      0,
+      0
+     ],
+     [
+      -74,
+      0,
+      64
+     ],
+     [
+      -74,
+      0,
+      112
+     ]
+    ],
+    "stops_studs": [
+     [
+      -68,
+      0,
+      -64
+     ],
+     [
+      -68,
+      0,
+      0
+     ],
+     [
+      -68,
+      0,
+      64
+     ]
+    ]
+   },
+   "East": {
+    "waypoints_studs": [
+     [
+      74,
+      0,
+      -112
+     ],
+     [
+      74,
+      0,
+      -64
+     ],
+     [
+      74,
+      0,
+      0
+     ],
+     [
+      74,
+      0,
+      64
+     ],
+     [
+      74,
+      0,
+      112
+     ]
+    ],
+    "stops_studs": [
+     [
+      68,
+      0,
+      -64
+     ],
+     [
+      68,
+      0,
+      0
+     ],
+     [
+      68,
+      0,
+      64
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Canal",
+   "unlock_levels": [
+    8,
+    10
+   ],
+   "note": "water line Y=-2.2",
+   "West": {
+    "waypoints_studs": [
+     [
+      -104.5,
+      -2.2,
+      -112
+     ],
+     [
+      -104.5,
+      -2.2,
+      -64
+     ],
+     [
+      -104.5,
+      -2.2,
+      0
+     ],
+     [
+      -104.5,
+      -2.2,
+      64
+     ],
+     [
+      -104.5,
+      -2.2,
+      112
+     ]
+    ],
+    "stops_studs": [
+     [
+      -104.5,
+      -2.2,
+      -64
+     ],
+     [
+      -104.5,
+      -2.2,
+      0
+     ],
+     [
+      -104.5,
+      -2.2,
+      64
+     ]
+    ]
+   },
+   "East": {
+    "waypoints_studs": [
+     [
+      104.5,
+      -2.2,
+      -112
+     ],
+     [
+      104.5,
+      -2.2,
+      -64
+     ],
+     [
+      104.5,
+      -2.2,
+      0
+     ],
+     [
+      104.5,
+      -2.2,
+      64
+     ],
+     [
+      104.5,
+      -2.2,
+      112
+     ]
+    ],
+    "stops_studs": [
+     [
+      104.5,
+      -2.2,
+      -64
+     ],
+     [
+      104.5,
+      -2.2,
+      0
+     ],
+     [
+      104.5,
+      -2.2,
+      64
+     ]
+    ]
+   },
+   "clearance_under_crane_crate_studs": 3.8,
+   "max_beam_studs": 4
+  },
+  {
+   "name": "Air",
+   "unlock_levels": [
+    11,
+    12
+   ],
+   "note": "runway Y=10, climbs out toward +Z",
+   "West": {
+    "waypoints_studs": [
+     [
+      -128.75,
+      10,
+      -108
+     ],
+     [
+      -128.75,
+      10,
+      -20
+     ],
+     [
+      -128.75,
+      10,
+      40
+     ],
+     [
+      -128.75,
+      16,
+      80
+     ],
+     [
+      -128.75,
+      28,
+      112
+     ]
+    ],
+    "stops_studs": [
+     [
+      -128.75,
+      10,
+      -64
+     ],
+     [
+      -128.75,
+      10,
+      0
+     ],
+     [
+      -128.75,
+      10,
+      64
+     ]
+    ]
+   },
+   "East": {
+    "waypoints_studs": [
+     [
+      128.75,
+      10,
+      -108
+     ],
+     [
+      128.75,
+      10,
+      -20
+     ],
+     [
+      128.75,
+      10,
+      40
+     ],
+     [
+      128.75,
+      16,
+      80
+     ],
+     [
+      128.75,
+      28,
+      112
+     ]
+    ],
+    "stops_studs": [
+     [
+      128.75,
+      10,
+      -64
+     ],
+     [
+      128.75,
+      10,
+      0
+     ],
+     [
+      128.75,
+      10,
+      64
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Orbital",
+   "unlock_levels": [
+    13
+   ],
+   "note": "hover path Y=28, touchdown on pads Y=14.09",
+   "West": {
+    "waypoints_studs": [
+     [
+      -149.6,
+      32,
+      -112
+     ],
+     [
+      -149.6,
+      28,
+      -64
+     ],
+     [
+      -149.6,
+      28,
+      0
+     ],
+     [
+      -149.6,
+      28,
+      64
+     ],
+     [
+      -149.6,
+      32,
+      112
+     ]
+    ],
+    "stops_studs": [
+     [
+      -149.6,
+      14.09,
+      -64
+     ],
+     [
+      -149.6,
+      14.09,
+      0
+     ],
+     [
+      -149.6,
+      14.09,
+      64
+     ]
+    ]
+   },
+   "East": {
+    "waypoints_studs": [
+     [
+      149.6,
+      32,
+      -112
+     ],
+     [
+      149.6,
+      28,
+      -64
+     ],
+     [
+      149.6,
+      28,
+      0
+     ],
+     [
+      149.6,
+      28,
+      64
+     ],
+     [
+      149.6,
+      32,
+      112
+     ]
+    ],
+    "stops_studs": [
+     [
+      149.6,
+      14.09,
+      -64
+     ],
+     [
+      149.6,
+      14.09,
+      0
+     ],
+     [
+      149.6,
+      14.09,
+      64
+     ]
+    ]
+   }
+  }
+ ],
+ "collision_boxes": [
+  {
+   "name": "Col_Avenue",
+   "center_studs": [
+    0.0,
+    -1.5,
+    0.0
+   ],
+   "size_studs": [
+    34,
+    3,
+    230
+   ]
+  },
+  {
+   "name": "Col_Sidewalk_W",
+   "center_studs": [
+    -14.5,
+    0.1,
+    0.0
+   ],
+   "size_studs": [
+    5,
+    0.6,
+    220
+   ]
+  },
+  {
+   "name": "Col_PlotRow_W",
+   "center_studs": [
+    -41.0,
+    -1.5,
+    0.0
+   ],
+   "size_studs": [
+    48,
+    3,
+    230
+   ]
+  },
+  {
+   "name": "Col_Road_W",
+   "center_studs": [
+    -74.0,
+    -3.0,
+    0.0
+   ],
+   "size_studs": [
+    18,
+    6,
+    230
+   ]
+  },
+  {
+   "name": "Col_Quay_W",
+   "center_studs": [
+    -83.75,
+    -3.0,
+    0.0
+   ],
+   "size_studs": [
+    1.5,
+    6,
+    230
+   ]
+  },
+  {
+   "name": "Col_CanalBed_W",
+   "center_studs": [
+    -97.0,
+    -5.1,
+    0.0
+   ],
+   "size_studs": [
+    25.0,
+    1.8,
+    230
+   ]
+  },
+  {
+   "name": "Col_CanalWall_W",
+   "center_studs": [
+    -110.5,
+    -3.6,
+    0.0
+   ],
+   "size_studs": [
+    2.0,
+    4.8,
+    230
+   ]
+  },
+  {
+   "name": "Col_CanalEndN_W",
+   "center_studs": [
+    -98.0,
+    -3.0,
+    -114.5
+   ],
+   "size_studs": [
+    27.0,
+    6,
+    1
+   ]
+  },
+  {
+   "name": "Col_CanalEndS_W",
+   "center_studs": [
+    -98.0,
+    -3.0,
+    114.5
+   ],
+   "size_studs": [
+    27.0,
+    6,
+    1
+   ]
+  },
+  {
+   "name": "Col_Pier1_W",
+   "center_studs": [
+    -93.25,
+    -0.35,
+    -64.0
+   ],
+   "size_studs": [
+    17.5,
+    0.7,
+    10
+   ]
+  },
+  {
+   "name": "Col_Pier2_W",
+   "center_studs": [
+    -93.25,
+    -0.35,
+    0.0
+   ],
+   "size_studs": [
+    17.5,
+    0.7,
+    10
+   ]
+  },
+  {
+   "name": "Col_Pier3_W",
+   "center_studs": [
+    -93.25,
+    -0.35,
+    64.0
+   ],
+   "size_studs": [
+    17.5,
+    0.7,
+    10
+   ]
+  },
+  {
+   "name": "Col_Cliff1_W",
+   "center_studs": [
+    -112.7,
+    -2.125,
+    0.0
+   ],
+   "size_studs": [
+    2.4,
+    7.75,
+    230
+   ]
+  },
+  {
+   "name": "Col_Cliff2_W",
+   "center_studs": [
+    -115.05000000000001,
+    -0.075,
+    0.0
+   ],
+   "size_studs": [
+    2.3,
+    11.85,
+    230
+   ]
+  },
+  {
+   "name": "Col_Cliff3_W",
+   "center_studs": [
+    -117.85,
+    2.0,
+    0.0
+   ],
+   "size_studs": [
+    3.3,
+    16,
+    230
+   ]
+  },
+  {
+   "name": "Col_Runway_W",
+   "center_studs": [
+    -129.55,
+    2.0,
+    0.0
+   ],
+   "size_studs": [
+    20.1,
+    16,
+    230
+   ]
+  },
+  {
+   "name": "Col_OrbitalDeck_W",
+   "center_studs": [
+    -149.3,
+    3.8,
+    0.0
+   ],
+   "size_studs": [
+    19.4,
+    19.6,
+    230
+   ]
+  },
+  {
+   "name": "Col_Rim_W",
+   "center_studs": [
+    -159.5,
+    4.8,
+    0.0
+   ],
+   "size_studs": [
+    1,
+    21.6,
+    230
+   ]
+  },
+  {
+   "name": "Col_Boundary_W",
+   "center_studs": [
+    -160.5,
+    27.0,
+    0.0
+   ],
+   "size_studs": [
+    1,
+    66,
+    230
+   ],
+   "optional_invisible_boundary": true
+  },
+  {
+   "name": "Col_Sidewalk_E",
+   "center_studs": [
+    14.5,
+    0.1,
+    0.0
+   ],
+   "size_studs": [
+    5,
+    0.6,
+    220
+   ]
+  },
+  {
+   "name": "Col_PlotRow_E",
+   "center_studs": [
+    41.0,
+    -1.5,
+    0.0
+   ],
+   "size_studs": [
+    48,
+    3,
+    230
+   ]
+  },
+  {
+   "name": "Col_Road_E",
+   "center_studs": [
+    74.0,
+    -3.0,
+    0.0
+   ],
+   "size_studs": [
+    18,
+    6,
+    230
+   ]
+  },
+  {
+   "name": "Col_Quay_E",
+   "center_studs": [
+    83.75,
+    -3.0,
+    0.0
+   ],
+   "size_studs": [
+    1.5,
+    6,
+    230
+   ]
+  },
+  {
+   "name": "Col_CanalBed_E",
+   "center_studs": [
+    97.0,
+    -5.1,
+    0.0
+   ],
+   "size_studs": [
+    25.0,
+    1.8,
+    230
+   ]
+  },
+  {
+   "name": "Col_CanalWall_E",
+   "center_studs": [
+    110.5,
+    -3.6,
+    0.0
+   ],
+   "size_studs": [
+    2.0,
+    4.8,
+    230
+   ]
+  },
+  {
+   "name": "Col_CanalEndN_E",
+   "center_studs": [
+    98.0,
+    -3.0,
+    -114.5
+   ],
+   "size_studs": [
+    27.0,
+    6,
+    1
+   ]
+  },
+  {
+   "name": "Col_CanalEndS_E",
+   "center_studs": [
+    98.0,
+    -3.0,
+    114.5
+   ],
+   "size_studs": [
+    27.0,
+    6,
+    1
+   ]
+  },
+  {
+   "name": "Col_Pier1_E",
+   "center_studs": [
+    93.25,
+    -0.35,
+    -64.0
+   ],
+   "size_studs": [
+    17.5,
+    0.7,
+    10
+   ]
+  },
+  {
+   "name": "Col_Pier2_E",
+   "center_studs": [
+    93.25,
+    -0.35,
+    0.0
+   ],
+   "size_studs": [
+    17.5,
+    0.7,
+    10
+   ]
+  },
+  {
+   "name": "Col_Pier3_E",
+   "center_studs": [
+    93.25,
+    -0.35,
+    64.0
+   ],
+   "size_studs": [
+    17.5,
+    0.7,
+    10
+   ]
+  },
+  {
+   "name": "Col_Cliff1_E",
+   "center_studs": [
+    112.7,
+    -2.125,
+    0.0
+   ],
+   "size_studs": [
+    2.4,
+    7.75,
+    230
+   ]
+  },
+  {
+   "name": "Col_Cliff2_E",
+   "center_studs": [
+    115.05000000000001,
+    -0.075,
+    0.0
+   ],
+   "size_studs": [
+    2.3,
+    11.85,
+    230
+   ]
+  },
+  {
+   "name": "Col_Cliff3_E",
+   "center_studs": [
+    117.85,
+    2.0,
+    0.0
+   ],
+   "size_studs": [
+    3.3,
+    16,
+    230
+   ]
+  },
+  {
+   "name": "Col_Runway_E",
+   "center_studs": [
+    129.55,
+    2.0,
+    0.0
+   ],
+   "size_studs": [
+    20.1,
+    16,
+    230
+   ]
+  },
+  {
+   "name": "Col_OrbitalDeck_E",
+   "center_studs": [
+    149.3,
+    3.8,
+    0.0
+   ],
+   "size_studs": [
+    19.4,
+    19.6,
+    230
+   ]
+  },
+  {
+   "name": "Col_Rim_E",
+   "center_studs": [
+    159.5,
+    4.8,
+    0.0
+   ],
+   "size_studs": [
+    1,
+    21.6,
+    230
+   ]
+  },
+  {
+   "name": "Col_Boundary_E",
+   "center_studs": [
+    160.5,
+    27.0,
+    0.0
+   ],
+   "size_studs": [
+    1,
+    66,
+    230
+   ],
+   "optional_invisible_boundary": true
+  },
+  {
+   "name": "Col_AlleyWall1_W",
+   "center_studs": [
+    -41.0,
+    1.05,
+    -37.45
+   ],
+   "size_studs": [
+    38,
+    2.1,
+    0.7
+   ]
+  },
+  {
+   "name": "Col_AlleyWall2_W",
+   "center_studs": [
+    -41.0,
+    1.05,
+    -26.55
+   ],
+   "size_studs": [
+    38,
+    2.1,
+    0.7
+   ]
+  },
+  {
+   "name": "Col_AlleyWall3_W",
+   "center_studs": [
+    -41.0,
+    1.05,
+    26.55
+   ],
+   "size_studs": [
+    38,
+    2.1,
+    0.7
+   ]
+  },
+  {
+   "name": "Col_AlleyWall4_W",
+   "center_studs": [
+    -41.0,
+    1.05,
+    37.45
+   ],
+   "size_studs": [
+    38,
+    2.1,
+    0.7
+   ]
+  },
+  {
+   "name": "Col_LampPost1_W",
+   "center_studs": [
+    -16.2,
+    9.25,
+    -92.0
+   ],
+   "size_studs": [
+    0.8,
+    18.5,
+    0.8
+   ]
+  },
+  {
+   "name": "Col_LampPost2_W",
+   "center_studs": [
+    -16.2,
+    9.25,
+    -36.0
+   ],
+   "size_studs": [
+    0.8,
+    18.5,
+    0.8
+   ]
+  },
+  {
+   "name": "Col_LampPost3_W",
+   "center_studs": [
+    -16.2,
+    9.25,
+    -28.0
+   ],
+   "size_studs": [
+    0.8,
+    18.5,
+    0.8
+   ]
+  },
+  {
+   "name": "Col_LampPost4_W",
+   "center_studs": [
+    -16.2,
+    9.25,
+    28.0
+   ],
+   "size_studs": [
+    0.8,
+    18.5,
+    0.8
+   ]
+  },
+  {
+   "name": "Col_LampPost5_W",
+   "center_studs": [
+    -16.2,
+    9.25,
+    36.0
+   ],
+   "size_studs": [
+    0.8,
+    18.5,
+    0.8
+   ]
+  },
+  {
+   "name": "Col_LampPost6_W",
+   "center_studs": [
+    -16.2,
+    9.25,
+    92.0
+   ],
+   "size_studs": [
+    0.8,
+    18.5,
+    0.8
+   ]
+  },
+  {
+   "name": "Col_Planter1_W",
+   "center_studs": [
+    -14.9,
+    1.15,
+    -87.0
+   ],
+   "size_studs": [
+    2.0,
+    1.5,
+    2.0
+   ]
+  },
+  {
+   "name": "Col_Planter2_W",
+   "center_studs": [
+    -14.9,
+    1.15,
+    -42.0
+   ],
+   "size_studs": [
+    2.0,
+    1.5,
+    2.0
+   ]
+  },
+  {
+   "name": "Col_Planter3_W",
+   "center_studs": [
+    -14.9,
+    1.15,
+    -22.0
+   ],
+   "size_studs": [
+    2.0,
+    1.5,
+    2.0
+   ]
+  },
+  {
+   "name": "Col_Planter4_W",
+   "center_studs": [
+    -14.9,
+    1.15,
+    22.0
+   ],
+   "size_studs": [
+    2.0,
+    1.5,
+    2.0
+   ]
+  },
+  {
+   "name": "Col_Planter5_W",
+   "center_studs": [
+    -14.9,
+    1.15,
+    42.0
+   ],
+   "size_studs": [
+    2.0,
+    1.5,
+    2.0
+   ]
+  },
+  {
+   "name": "Col_Planter6_W",
+   "center_studs": [
+    -14.9,
+    1.15,
+    87.0
+   ],
+   "size_studs": [
+    2.0,
+    1.5,
+    2.0
+   ]
+  },
+  {
+   "name": "Col_Tower_W",
+   "center_studs": [
+    -138.3,
+    16.75,
+    -100.0
+   ],
+   "size_studs": [
+    3.2,
+    13.5,
+    3.2
+   ]
+  },
+  {
+   "name": "Col_OrbitalPad1_W",
+   "center_studs": [
+    -149.6,
+    13.8,
+    -64.0
+   ],
+   "size_studs": [
+    13.0,
+    0.4,
+    13.0
+   ]
+  },
+  {
+   "name": "Col_OrbitalPad2_W",
+   "center_studs": [
+    -149.6,
+    13.8,
+    0.0
+   ],
+   "size_studs": [
+    13.0,
+    0.4,
+    13.0
+   ]
+  },
+  {
+   "name": "Col_OrbitalPad3_W",
+   "center_studs": [
+    -149.6,
+    13.8,
+    64.0
+   ],
+   "size_studs": [
+    13.0,
+    0.4,
+    13.0
+   ]
+  },
+  {
+   "name": "Col_ArchN1_W",
+   "center_studs": [
+    -6.8,
+    8.9,
+    -104.0
+   ],
+   "size_studs": [
+    2.0,
+    17.8,
+    2.0
+   ]
+  },
+  {
+   "name": "Col_ArchN2_W",
+   "center_studs": [
+    -15.4,
+    6.8,
+    -104.0
+   ],
+   "size_studs": [
+    1.7,
+    13.6,
+    1.7
+   ]
+  },
+  {
+   "name": "Col_FuLionN_W",
+   "center_studs": [
+    -14.3,
+    2.95,
+    -99.3
+   ],
+   "size_studs": [
+    2.9,
+    5.1,
+    3.8
+   ]
+  },
+  {
+   "name": "Col_ArchS1_W",
+   "center_studs": [
+    -6.8,
+    8.9,
+    104.0
+   ],
+   "size_studs": [
+    2.0,
+    17.8,
+    2.0
+   ]
+  },
+  {
+   "name": "Col_ArchS2_W",
+   "center_studs": [
+    -15.4,
+    6.8,
+    104.0
+   ],
+   "size_studs": [
+    1.7,
+    13.6,
+    1.7
+   ]
+  },
+  {
+   "name": "Col_FuLionS_W",
+   "center_studs": [
+    -14.3,
+    2.95,
+    99.3
+   ],
+   "size_studs": [
+    2.9,
+    5.1,
+    3.8
+   ]
+  },
+  {
+   "name": "Col_AlleyWall1_E",
+   "center_studs": [
+    41.0,
+    1.05,
+    -37.45
+   ],
+   "size_studs": [
+    38,
+    2.1,
+    0.7
+   ]
+  },
+  {
+   "name": "Col_AlleyWall2_E",
+   "center_studs": [
+    41.0,
+    1.05,
+    -26.55
+   ],
+   "size_studs": [
+    38,
+    2.1,
+    0.7
+   ]
+  },
+  {
+   "name": "Col_AlleyWall3_E",
+   "center_studs": [
+    41.0,
+    1.05,
+    26.55
+   ],
+   "size_studs": [
+    38,
+    2.1,
+    0.7
+   ]
+  },
+  {
+   "name": "Col_AlleyWall4_E",
+   "center_studs": [
+    41.0,
+    1.05,
+    37.45
+   ],
+   "size_studs": [
+    38,
+    2.1,
+    0.7
+   ]
+  },
+  {
+   "name": "Col_LampPost1_E",
+   "center_studs": [
+    16.2,
+    9.25,
+    -92.0
+   ],
+   "size_studs": [
+    0.8,
+    18.5,
+    0.8
+   ]
+  },
+  {
+   "name": "Col_LampPost2_E",
+   "center_studs": [
+    16.2,
+    9.25,
+    -36.0
+   ],
+   "size_studs": [
+    0.8,
+    18.5,
+    0.8
+   ]
+  },
+  {
+   "name": "Col_LampPost3_E",
+   "center_studs": [
+    16.2,
+    9.25,
+    -28.0
+   ],
+   "size_studs": [
+    0.8,
+    18.5,
+    0.8
+   ]
+  },
+  {
+   "name": "Col_LampPost4_E",
+   "center_studs": [
+    16.2,
+    9.25,
+    28.0
+   ],
+   "size_studs": [
+    0.8,
+    18.5,
+    0.8
+   ]
+  },
+  {
+   "name": "Col_LampPost5_E",
+   "center_studs": [
+    16.2,
+    9.25,
+    36.0
+   ],
+   "size_studs": [
+    0.8,
+    18.5,
+    0.8
+   ]
+  },
+  {
+   "name": "Col_LampPost6_E",
+   "center_studs": [
+    16.2,
+    9.25,
+    92.0
+   ],
+   "size_studs": [
+    0.8,
+    18.5,
+    0.8
+   ]
+  },
+  {
+   "name": "Col_Planter1_E",
+   "center_studs": [
+    14.9,
+    1.15,
+    -87.0
+   ],
+   "size_studs": [
+    2.0,
+    1.5,
+    2.0
+   ]
+  },
+  {
+   "name": "Col_Planter2_E",
+   "center_studs": [
+    14.9,
+    1.15,
+    -42.0
+   ],
+   "size_studs": [
+    2.0,
+    1.5,
+    2.0
+   ]
+  },
+  {
+   "name": "Col_Planter3_E",
+   "center_studs": [
+    14.9,
+    1.15,
+    -22.0
+   ],
+   "size_studs": [
+    2.0,
+    1.5,
+    2.0
+   ]
+  },
+  {
+   "name": "Col_Planter4_E",
+   "center_studs": [
+    14.9,
+    1.15,
+    22.0
+   ],
+   "size_studs": [
+    2.0,
+    1.5,
+    2.0
+   ]
+  },
+  {
+   "name": "Col_Planter5_E",
+   "center_studs": [
+    14.9,
+    1.15,
+    42.0
+   ],
+   "size_studs": [
+    2.0,
+    1.5,
+    2.0
+   ]
+  },
+  {
+   "name": "Col_Planter6_E",
+   "center_studs": [
+    14.9,
+    1.15,
+    87.0
+   ],
+   "size_studs": [
+    2.0,
+    1.5,
+    2.0
+   ]
+  },
+  {
+   "name": "Col_Tower_E",
+   "center_studs": [
+    138.3,
+    16.75,
+    100.0
+   ],
+   "size_studs": [
+    3.2,
+    13.5,
+    3.2
+   ]
+  },
+  {
+   "name": "Col_OrbitalPad1_E",
+   "center_studs": [
+    149.6,
+    13.8,
+    -64.0
+   ],
+   "size_studs": [
+    13.0,
+    0.4,
+    13.0
+   ]
+  },
+  {
+   "name": "Col_OrbitalPad2_E",
+   "center_studs": [
+    149.6,
+    13.8,
+    0.0
+   ],
+   "size_studs": [
+    13.0,
+    0.4,
+    13.0
+   ]
+  },
+  {
+   "name": "Col_OrbitalPad3_E",
+   "center_studs": [
+    149.6,
+    13.8,
+    64.0
+   ],
+   "size_studs": [
+    13.0,
+    0.4,
+    13.0
+   ]
+  },
+  {
+   "name": "Col_ArchN1_E",
+   "center_studs": [
+    6.8,
+    8.9,
+    -104.0
+   ],
+   "size_studs": [
+    2.0,
+    17.8,
+    2.0
+   ]
+  },
+  {
+   "name": "Col_ArchN2_E",
+   "center_studs": [
+    15.4,
+    6.8,
+    -104.0
+   ],
+   "size_studs": [
+    1.7,
+    13.6,
+    1.7
+   ]
+  },
+  {
+   "name": "Col_FuLionN_E",
+   "center_studs": [
+    14.3,
+    2.95,
+    -99.3
+   ],
+   "size_studs": [
+    2.9,
+    5.1,
+    3.8
+   ]
+  },
+  {
+   "name": "Col_ArchS1_E",
+   "center_studs": [
+    6.8,
+    8.9,
+    104.0
+   ],
+   "size_studs": [
+    2.0,
+    17.8,
+    2.0
+   ]
+  },
+  {
+   "name": "Col_ArchS2_E",
+   "center_studs": [
+    15.4,
+    6.8,
+    104.0
+   ],
+   "size_studs": [
+    1.7,
+    13.6,
+    1.7
+   ]
+  },
+  {
+   "name": "Col_FuLionS_E",
+   "center_studs": [
+    14.3,
+    2.95,
+    99.3
+   ],
+   "size_studs": [
+    2.9,
+    5.1,
+    3.8
+   ]
+  },
+  {
+   "name": "Col_Kiosk_N",
+   "center_studs": [
+    -24.0,
+    3.5,
+    -96.0
+   ],
+   "size_studs": [
+    6.4,
+    7,
+    7.6
+   ]
+  },
+  {
+   "name": "Col_Kiosk_S",
+   "center_studs": [
+    24.0,
+    3.5,
+    96.0
+   ],
+   "size_studs": [
+    6.4,
+    7,
+    7.6
+   ]
+  },
+  {
+   "name": "Col_Boundary_N",
+   "center_studs": [
+    0.0,
+    27.0,
+    -115.5
+   ],
+   "size_studs": [
+    322,
+    66,
+    1
+   ],
+   "optional_invisible_boundary": true
+  },
+  {
+   "name": "Col_Boundary_S",
+   "center_studs": [
+    0.0,
+    27.0,
+    115.5
+   ],
+   "size_studs": [
+    322,
+    66,
+    1
+   ],
+   "optional_invisible_boundary": true
+  }
+ ],
+ "lods": {
+  "VL": {
+   "file": "Map_NightMarket_VL.glb",
+   "file_bytes": 886872,
+   "total_triangles": 9824,
+   "max_mesh_triangles": 836,
+   "mesh_count": 36,
+   "open_edges": 0,
+   "ground_gap_samples": 0,
+   "ground_samples": 294400,
+   "plot_intrusions_above_0_05": 0,
+   "spawn_plaza_intrusions": 0,
+   "plot_entrance_intrusions": 0,
+   "meshes": [
+    {
+     "name": "Alleys_BambooGardens_E",
+     "triangles": 416,
+     "vertices": 979,
+     "bbox_studs": {
+      "min": [
+       17.0,
+       -3.0,
+       -38.0
+      ],
+      "max": [
+       65.0,
+       10.965,
+       38.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Alleys_BambooGardens_Glow_Orange",
+     "triangles": 48,
+     "vertices": 96,
+     "bbox_studs": {
+      "min": [
+       -41.42,
+       2.05,
+       -35.42
+      ],
+      "max": [
+       41.42,
+       2.85,
+       29.42
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#FF8C24"
+     }
+    },
+    {
+     "name": "Alleys_BambooGardens_W",
+     "triangles": 416,
+     "vertices": 982,
+     "bbox_studs": {
+      "min": [
+       -65.0,
+       -3.0,
+       -38.0
+      ],
+      "max": [
+       -17.0,
+       10.767,
+       38.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Arch_PaifangNorth",
+     "triangles": 732,
+     "vertices": 1613,
+     "bbox_studs": {
+      "min": [
+       -17.58,
+       0.0,
+       -107.78
+      ],
+      "max": [
+       17.58,
+       23.35,
+       -100.22
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Arch_PaifangNorth_Glow_Red",
+     "triangles": 32,
+     "vertices": 96,
+     "bbox_studs": {
+      "min": [
+       -12.2,
+       7.2,
+       -105.0
+      ],
+      "max": [
+       12.2,
+       12.0,
+       -103.0
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#F0452A"
+     }
+    },
+    {
+     "name": "Arch_PaifangSouth",
+     "triangles": 732,
+     "vertices": 1613,
+     "bbox_studs": {
+      "min": [
+       -17.58,
+       0.0,
+       100.22
+      ],
+      "max": [
+       17.58,
+       23.35,
+       107.78
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Arch_PaifangSouth_Glow_Red",
+     "triangles": 32,
+     "vertices": 96,
+     "bbox_studs": {
+      "min": [
+       -12.2,
+       7.2,
+       103.0
+      ],
+      "max": [
+       12.2,
+       12.0,
+       105.0
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#F0452A"
+     }
+    },
+    {
+     "name": "Logistics_CanalAndPiers_E",
+     "triangles": 240,
+     "vertices": 472,
+     "bbox_studs": {
+      "min": [
+       83.0,
+       -6.0,
+       -115.0
+      ],
+      "max": [
+       112.6,
+       9.66,
+       115.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Logistics_CanalAndPiers_W",
+     "triangles": 240,
+     "vertices": 472,
+     "bbox_studs": {
+      "min": [
+       -112.6,
+       -6.0,
+       -115.0
+      ],
+      "max": [
+       -83.0,
+       9.66,
+       115.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Logistics_CanalWater",
+     "triangles": 24,
+     "vertices": 48,
+     "bbox_studs": {
+      "min": [
+       -109.5,
+       -2.6,
+       -114.0
+      ],
+      "max": [
+       109.5,
+       -2.2,
+       114.0
+      ]
+     },
+     "material": "M_NM_Water",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "CanCollide": false,
+      "Transparency": 0.2
+     }
+    },
+    {
+     "name": "Logistics_CliffAirfields_E",
+     "triangles": 372,
+     "vertices": 673,
+     "bbox_studs": {
+      "min": [
+       111.0,
+       -6.0,
+       -115.0
+      ],
+      "max": [
+       141.4,
+       28.0,
+       115.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Logistics_CliffAirfields_Glow_Red",
+     "triangles": 16,
+     "vertices": 48,
+     "bbox_studs": {
+      "min": [
+       -138.65,
+       27.85,
+       -100.35
+      ],
+      "max": [
+       138.65,
+       28.55,
+       100.35
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#F0452A"
+     }
+    },
+    {
+     "name": "Logistics_CliffAirfields_W",
+     "triangles": 372,
+     "vertices": 673,
+     "bbox_studs": {
+      "min": [
+       -141.4,
+       -6.0,
+       -115.0
+      ],
+      "max": [
+       -111.0,
+       28.0,
+       115.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Logistics_OrbitalPads_E",
+     "triangles": 320,
+     "vertices": 578,
+     "bbox_studs": {
+      "min": [
+       139.3,
+       -6.0,
+       -115.0
+      ],
+      "max": [
+       160.0,
+       21.6,
+       115.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Logistics_OrbitalPads_Glow_Cyan",
+     "triangles": 336,
+     "vertices": 576,
+     "bbox_studs": {
+      "min": [
+       -157.7,
+       13.9,
+       -71.015
+      ],
+      "max": [
+       157.7,
+       23.5,
+       71.792
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#3FD8F5"
+     }
+    },
+    {
+     "name": "Logistics_OrbitalPads_Glow_Purple",
+     "triangles": 432,
+     "vertices": 768,
+     "bbox_studs": {
+      "min": [
+       -156.9,
+       13.55,
+       -115.0
+      ],
+      "max": [
+       157.392,
+       23.5,
+       115.0
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#7E3AF2"
+     }
+    },
+    {
+     "name": "Logistics_OrbitalPads_W",
+     "triangles": 320,
+     "vertices": 578,
+     "bbox_studs": {
+      "min": [
+       -160.0,
+       -6.0,
+       -115.0
+      ],
+      "max": [
+       -139.3,
+       21.6,
+       115.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Logistics_ServiceRoads_E",
+     "triangles": 276,
+     "vertices": 536,
+     "bbox_studs": {
+      "min": [
+       65.0,
+       -6.0,
+       -115.0
+      ],
+      "max": [
+       83.0,
+       7.5,
+       115.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Logistics_ServiceRoads_Glow_Orange",
+     "triangles": 96,
+     "vertices": 192,
+     "bbox_studs": {
+      "min": [
+       -80.2,
+       6.8,
+       -96.4
+      ],
+      "max": [
+       80.2,
+       7.2,
+       96.4
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#FF8C24"
+     }
+    },
+    {
+     "name": "Logistics_ServiceRoads_W",
+     "triangles": 276,
+     "vertices": 536,
+     "bbox_studs": {
+      "min": [
+       -83.0,
+       -6.0,
+       -115.0
+      ],
+      "max": [
+       -65.0,
+       7.5,
+       115.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Plots_EmptyPads_1to6",
+     "triangles": 792,
+     "vertices": 1488,
+     "bbox_studs": {
+      "min": [
+       -65.0,
+       -3.0,
+       -90.0
+      ],
+      "max": [
+       65.0,
+       0.045,
+       90.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Street_CobblestoneBase_N",
+     "triangles": 72,
+     "vertices": 144,
+     "bbox_studs": {
+      "min": [
+       -17.0,
+       -3.0,
+       -115.0
+      ],
+      "max": [
+       17.0,
+       0.46,
+       0.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Street_CobblestoneBase_S",
+     "triangles": 72,
+     "vertices": 144,
+     "bbox_studs": {
+      "min": [
+       -17.0,
+       -3.0,
+       0.0
+      ],
+      "max": [
+       17.0,
+       0.46,
+       115.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Street_CornerKiosks",
+     "triangles": 456,
+     "vertices": 998,
+     "bbox_studs": {
+      "min": [
+       -28.62,
+       0.0,
+       -101.25
+      ],
+      "max": [
+       28.62,
+       10.4,
+       101.25
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Street_CornerKiosks_Glow_Red",
+     "triangles": 32,
+     "vertices": 96,
+     "bbox_studs": {
+      "min": [
+       -21.2,
+       4.9,
+       -99.3
+      ],
+      "max": [
+       21.2,
+       6.3,
+       99.3
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#F0452A"
+     }
+    },
+    {
+     "name": "Street_CornerPlazas",
+     "triangles": 240,
+     "vertices": 576,
+     "bbox_studs": {
+      "min": [
+       -65.0,
+       -3.0,
+       -115.0
+      ],
+      "max": [
+       65.0,
+       3.4,
+       115.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Street_FuLions",
+     "triangles": 192,
+     "vertices": 384,
+     "bbox_studs": {
+      "min": [
+       -15.75,
+       0.4,
+       -101.2
+      ],
+      "max": [
+       15.75,
+       5.4,
+       101.2
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Street_LanternGarlands_N",
+     "triangles": 336,
+     "vertices": 870,
+     "bbox_studs": {
+      "min": [
+       -16.62,
+       1.5,
+       -102.957
+      ],
+      "max": [
+       16.62,
+       19.4,
+       0.029
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Street_LanternGarlands_N_Glow_Orange",
+     "triangles": 88,
+     "vertices": 264,
+     "bbox_studs": {
+      "min": [
+       -12.62,
+       15.495,
+       -95.345
+      ],
+      "max": [
+       12.62,
+       17.366,
+       -6.38
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#FF8C24"
+     }
+    },
+    {
+     "name": "Street_LanternGarlands_N_Glow_Red",
+     "triangles": 88,
+     "vertices": 264,
+     "bbox_studs": {
+      "min": [
+       -12.62,
+       14.795,
+       -100.795
+      ],
+      "max": [
+       12.62,
+       17.366,
+       -20.38
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#F0452A"
+     }
+    },
+    {
+     "name": "Street_LanternGarlands_S",
+     "triangles": 336,
+     "vertices": 870,
+     "bbox_studs": {
+      "min": [
+       -16.62,
+       1.5,
+       -0.029
+      ],
+      "max": [
+       16.62,
+       19.4,
+       102.957
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Street_LanternGarlands_S_Glow_Orange",
+     "triangles": 88,
+     "vertices": 264,
+     "bbox_studs": {
+      "min": [
+       -12.62,
+       15.495,
+       20.38
+      ],
+      "max": [
+       12.62,
+       17.366,
+       95.345
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#FF8C24"
+     }
+    },
+    {
+     "name": "Street_LanternGarlands_S_Glow_Red",
+     "triangles": 88,
+     "vertices": 264,
+     "bbox_studs": {
+      "min": [
+       -12.62,
+       14.795,
+       6.38
+      ],
+      "max": [
+       12.62,
+       17.366,
+       100.795
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#F0452A"
+     }
+    },
+    {
+     "name": "Street_SidewalkProps",
+     "triangles": 836,
+     "vertices": 1804,
+     "bbox_studs": {
+      "min": [
+       -16.845,
+       0.4,
+       -108.255
+      ],
+      "max": [
+       16.604,
+       6.6,
+       91.755
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Street_SidewalkProps_Glow_Orange",
+     "triangles": 32,
+     "vertices": 96,
+     "bbox_studs": {
+      "min": [
+       -15.32,
+       6.55,
+       -25.02
+      ],
+      "max": [
+       15.32,
+       7.45,
+       25.02
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#FF8C24"
+     }
+    },
+    {
+     "name": "Street_SpawnPlaza",
+     "triangles": 348,
+     "vertices": 528,
+     "bbox_studs": {
+      "min": [
+       -10.9,
+       -0.1,
+       -28.9
+      ],
+      "max": [
+       10.9,
+       0.08,
+       -7.1
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    }
+   ]
+  },
+  "L": {
+   "file": "Map_NightMarket_L.glb",
+   "file_bytes": 2053708,
+   "total_triangles": 24580,
+   "max_mesh_triangles": 1844,
+   "mesh_count": 38,
+   "open_edges": 0,
+   "ground_gap_samples": 0,
+   "ground_samples": 294400,
+   "plot_intrusions_above_0_05": 0,
+   "spawn_plaza_intrusions": 0,
+   "plot_entrance_intrusions": 0,
+   "meshes": [
+    {
+     "name": "Alleys_BambooGardens_E",
+     "triangles": 1208,
+     "vertices": 2857,
+     "bbox_studs": {
+      "min": [
+       17.0,
+       -3.0,
+       -38.0
+      ],
+      "max": [
+       65.0,
+       10.858,
+       38.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Alleys_BambooGardens_Glow_Orange",
+     "triangles": 144,
+     "vertices": 288,
+     "bbox_studs": {
+      "min": [
+       -58.42,
+       2.05,
+       -35.42
+      ],
+      "max": [
+       58.42,
+       2.85,
+       35.42
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#FF8C24"
+     }
+    },
+    {
+     "name": "Alleys_BambooGardens_W",
+     "triangles": 1208,
+     "vertices": 2859,
+     "bbox_studs": {
+      "min": [
+       -65.0,
+       -3.0,
+       -38.0
+      ],
+      "max": [
+       -17.0,
+       10.681,
+       38.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Arch_PaifangNorth",
+     "triangles": 1444,
+     "vertices": 3193,
+     "bbox_studs": {
+      "min": [
+       -17.58,
+       0.0,
+       -107.78
+      ],
+      "max": [
+       17.58,
+       24.536,
+       -100.22
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Arch_PaifangNorth_Glow_Red",
+     "triangles": 40,
+     "vertices": 120,
+     "bbox_studs": {
+      "min": [
+       -12.009,
+       7.34,
+       -104.951
+      ],
+      "max": [
+       12.2,
+       11.86,
+       -103.049
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#F0452A"
+     }
+    },
+    {
+     "name": "Arch_PaifangSouth",
+     "triangles": 1444,
+     "vertices": 3195,
+     "bbox_studs": {
+      "min": [
+       -17.58,
+       0.0,
+       100.22
+      ],
+      "max": [
+       17.58,
+       24.536,
+       107.78
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Arch_PaifangSouth_Glow_Red",
+     "triangles": 40,
+     "vertices": 120,
+     "bbox_studs": {
+      "min": [
+       -12.009,
+       7.34,
+       103.049
+      ],
+      "max": [
+       12.2,
+       11.86,
+       104.951
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#F0452A"
+     }
+    },
+    {
+     "name": "Logistics_CanalAndPiers_E",
+     "triangles": 864,
+     "vertices": 1528,
+     "bbox_studs": {
+      "min": [
+       83.0,
+       -6.0,
+       -115.0
+      ],
+      "max": [
+       112.6,
+       9.66,
+       115.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Logistics_CanalAndPiers_Glow_Orange",
+     "triangles": 48,
+     "vertices": 144,
+     "bbox_studs": {
+      "min": [
+       -102.0,
+       1.25,
+       -68.9
+      ],
+      "max": [
+       102.0,
+       2.25,
+       59.9
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#FF8C24"
+     }
+    },
+    {
+     "name": "Logistics_CanalAndPiers_W",
+     "triangles": 864,
+     "vertices": 1528,
+     "bbox_studs": {
+      "min": [
+       -112.6,
+       -6.0,
+       -115.0
+      ],
+      "max": [
+       -83.0,
+       9.66,
+       115.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Logistics_CanalWater",
+     "triangles": 24,
+     "vertices": 48,
+     "bbox_studs": {
+      "min": [
+       -109.5,
+       -2.6,
+       -114.0
+      ],
+      "max": [
+       109.5,
+       -2.2,
+       114.0
+      ]
+     },
+     "material": "M_NM_Water",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "CanCollide": false,
+      "Transparency": 0.2
+     }
+    },
+    {
+     "name": "Logistics_CliffAirfields_E",
+     "triangles": 1118,
+     "vertices": 2132,
+     "bbox_studs": {
+      "min": [
+       111.012,
+       -6.0,
+       -115.0
+      ],
+      "max": [
+       141.4,
+       28.0,
+       115.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Logistics_CliffAirfields_Glow_Orange",
+     "triangles": 128,
+     "vertices": 384,
+     "bbox_studs": {
+      "min": [
+       -136.92,
+       10.73,
+       -105.32
+      ],
+      "max": [
+       136.92,
+       11.37,
+       105.32
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#FF8C24"
+     }
+    },
+    {
+     "name": "Logistics_CliffAirfields_Glow_Red",
+     "triangles": 16,
+     "vertices": 48,
+     "bbox_studs": {
+      "min": [
+       -138.65,
+       27.85,
+       -100.35
+      ],
+      "max": [
+       138.65,
+       28.55,
+       100.35
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#F0452A"
+     }
+    },
+    {
+     "name": "Logistics_CliffAirfields_W",
+     "triangles": 1118,
+     "vertices": 2132,
+     "bbox_studs": {
+      "min": [
+       -141.4,
+       -6.0,
+       -115.0
+      ],
+      "max": [
+       -111.104,
+       28.0,
+       115.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Logistics_OrbitalPads_E",
+     "triangles": 858,
+     "vertices": 1486,
+     "bbox_studs": {
+      "min": [
+       139.326,
+       -6.0,
+       -115.0
+      ],
+      "max": [
+       160.0,
+       21.6,
+       115.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Logistics_OrbitalPads_Glow_Cyan",
+     "triangles": 744,
+     "vertices": 1296,
+     "bbox_studs": {
+      "min": [
+       -157.7,
+       13.9,
+       -71.792
+      ],
+      "max": [
+       157.7,
+       23.5,
+       71.792
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#3FD8F5"
+     }
+    },
+    {
+     "name": "Logistics_OrbitalPads_Glow_Purple",
+     "triangles": 672,
+     "vertices": 1200,
+     "bbox_studs": {
+      "min": [
+       -157.392,
+       13.55,
+       -115.0
+      ],
+      "max": [
+       157.392,
+       23.5,
+       115.0
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#7E3AF2"
+     }
+    },
+    {
+     "name": "Logistics_OrbitalPads_W",
+     "triangles": 858,
+     "vertices": 1486,
+     "bbox_studs": {
+      "min": [
+       -160.0,
+       -6.0,
+       -115.0
+      ],
+      "max": [
+       -139.34,
+       21.6,
+       115.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Logistics_ServiceRoads_E",
+     "triangles": 508,
+     "vertices": 992,
+     "bbox_studs": {
+      "min": [
+       65.0,
+       -6.0,
+       -115.0
+      ],
+      "max": [
+       83.0,
+       7.5,
+       115.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Logistics_ServiceRoads_Glow_Orange",
+     "triangles": 96,
+     "vertices": 192,
+     "bbox_studs": {
+      "min": [
+       -80.2,
+       6.8,
+       -96.4
+      ],
+      "max": [
+       80.2,
+       7.2,
+       96.4
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#FF8C24"
+     }
+    },
+    {
+     "name": "Logistics_ServiceRoads_W",
+     "triangles": 508,
+     "vertices": 992,
+     "bbox_studs": {
+      "min": [
+       -83.0,
+       -6.0,
+       -115.0
+      ],
+      "max": [
+       -65.0,
+       7.5,
+       115.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Plots_EmptyPads_1to6",
+     "triangles": 1728,
+     "vertices": 3312,
+     "bbox_studs": {
+      "min": [
+       -65.0,
+       -3.0,
+       -90.0
+      ],
+      "max": [
+       65.0,
+       0.045,
+       90.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Street_CobblestoneBase_N",
+     "triangles": 168,
+     "vertices": 336,
+     "bbox_studs": {
+      "min": [
+       -17.0,
+       -3.0,
+       -115.0
+      ],
+      "max": [
+       17.0,
+       0.46,
+       0.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Street_CobblestoneBase_S",
+     "triangles": 192,
+     "vertices": 384,
+     "bbox_studs": {
+      "min": [
+       -17.0,
+       -3.0,
+       0.0
+      ],
+      "max": [
+       17.0,
+       0.46,
+       115.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Street_CornerKiosks",
+     "triangles": 728,
+     "vertices": 1624,
+     "bbox_studs": {
+      "min": [
+       -28.62,
+       0.0,
+       -101.25
+      ],
+      "max": [
+       28.62,
+       10.4,
+       101.25
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Street_CornerKiosks_Glow_Red",
+     "triangles": 40,
+     "vertices": 120,
+     "bbox_studs": {
+      "min": [
+       -21.066,
+       4.998,
+       -99.266
+      ],
+      "max": [
+       21.2,
+       6.202,
+       99.266
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#F0452A"
+     }
+    },
+    {
+     "name": "Street_CornerPlazas",
+     "triangles": 336,
+     "vertices": 864,
+     "bbox_studs": {
+      "min": [
+       -65.0,
+       -3.0,
+       -115.0
+      ],
+      "max": [
+       65.0,
+       3.65,
+       115.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Street_FuLions",
+     "triangles": 1144,
+     "vertices": 3228,
+     "bbox_studs": {
+      "min": [
+       -15.75,
+       0.4,
+       -101.2
+      ],
+      "max": [
+       15.75,
+       6.135,
+       101.2
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Street_LanternGarlands_N",
+     "triangles": 1320,
+     "vertices": 2784,
+     "bbox_studs": {
+      "min": [
+       -16.82,
+       0.4,
+       -102.958
+      ],
+      "max": [
+       16.702,
+       19.4,
+       0.03
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Street_LanternGarlands_N_Glow_Orange",
+     "triangles": 130,
+     "vertices": 390,
+     "bbox_studs": {
+      "min": [
+       -13.835,
+       15.007,
+       -98.04
+      ],
+      "max": [
+       13.953,
+       17.398,
+       -13.41
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#FF8C24"
+     }
+    },
+    {
+     "name": "Street_LanternGarlands_N_Glow_Red",
+     "triangles": 200,
+     "vertices": 600,
+     "bbox_studs": {
+      "min": [
+       -13.835,
+       14.94,
+       -101.673
+      ],
+      "max": [
+       13.953,
+       17.398,
+       -4.077
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#F0452A"
+     }
+    },
+    {
+     "name": "Street_LanternGarlands_S",
+     "triangles": 1320,
+     "vertices": 2784,
+     "bbox_studs": {
+      "min": [
+       -16.82,
+       0.4,
+       -0.03
+      ],
+      "max": [
+       16.702,
+       19.4,
+       102.958
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Street_LanternGarlands_S_Glow_Orange",
+     "triangles": 150,
+     "vertices": 450,
+     "bbox_studs": {
+      "min": [
+       -13.835,
+       15.007,
+       4.077
+      ],
+      "max": [
+       13.953,
+       17.398,
+       98.04
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#FF8C24"
+     }
+    },
+    {
+     "name": "Street_LanternGarlands_S_Glow_Red",
+     "triangles": 180,
+     "vertices": 540,
+     "bbox_studs": {
+      "min": [
+       -13.835,
+       14.94,
+       13.41
+      ],
+      "max": [
+       13.953,
+       17.398,
+       101.673
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#F0452A"
+     }
+    },
+    {
+     "name": "Street_SidewalkProps",
+     "triangles": 1844,
+     "vertices": 4088,
+     "bbox_studs": {
+      "min": [
+       -16.6,
+       0.4,
+       -108.36
+      ],
+      "max": [
+       16.6,
+       6.6,
+       108.36
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Street_SidewalkProps_Glow_Orange",
+     "triangles": 32,
+     "vertices": 96,
+     "bbox_studs": {
+      "min": [
+       -15.32,
+       6.55,
+       -25.02
+      ],
+      "max": [
+       15.32,
+       7.45,
+       25.02
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#FF8C24"
+     }
+    },
+    {
+     "name": "Street_SpawnPlaza",
+     "triangles": 1116,
+     "vertices": 1728,
+     "bbox_studs": {
+      "min": [
+       -10.9,
+       -0.1,
+       -28.9
+      ],
+      "max": [
+       10.9,
+       0.08,
+       -7.1
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    }
+   ]
+  },
+  "M": {
+   "file": "Map_NightMarket_M.glb",
+   "file_bytes": 5169884,
+   "total_triangles": 63696,
+   "max_mesh_triangles": 4056,
+   "mesh_count": 38,
+   "open_edges": 0,
+   "ground_gap_samples": 0,
+   "ground_samples": 294400,
+   "plot_intrusions_above_0_05": 0,
+   "spawn_plaza_intrusions": 0,
+   "plot_entrance_intrusions": 0,
+   "meshes": [
+    {
+     "name": "Alleys_BambooGardens_E",
+     "triangles": 2524,
+     "vertices": 6189,
+     "bbox_studs": {
+      "min": [
+       17.0,
+       -3.0,
+       -38.0
+      ],
+      "max": [
+       65.0,
+       11.091,
+       38.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Alleys_BambooGardens_Glow_Orange",
+     "triangles": 144,
+     "vertices": 288,
+     "bbox_studs": {
+      "min": [
+       -58.42,
+       2.05,
+       -35.42
+      ],
+      "max": [
+       58.42,
+       2.85,
+       35.42
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#FF8C24"
+     }
+    },
+    {
+     "name": "Alleys_BambooGardens_W",
+     "triangles": 2524,
+     "vertices": 6183,
+     "bbox_studs": {
+      "min": [
+       -65.0,
+       -3.0,
+       -38.0
+      ],
+      "max": [
+       -17.0,
+       10.696,
+       38.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Arch_PaifangNorth",
+     "triangles": 4014,
+     "vertices": 8689,
+     "bbox_studs": {
+      "min": [
+       -17.7,
+       0.0,
+       -107.916
+      ],
+      "max": [
+       17.7,
+       24.536,
+       -100.084
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Arch_PaifangNorth_Glow_Red",
+     "triangles": 96,
+     "vertices": 240,
+     "bbox_studs": {
+      "min": [
+       -12.066,
+       7.34,
+       -104.75
+      ],
+      "max": [
+       12.066,
+       11.86,
+       -103.25
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#F0452A"
+     }
+    },
+    {
+     "name": "Arch_PaifangSouth",
+     "triangles": 4014,
+     "vertices": 8689,
+     "bbox_studs": {
+      "min": [
+       -17.7,
+       0.0,
+       100.084
+      ],
+      "max": [
+       17.7,
+       24.536,
+       107.916
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Arch_PaifangSouth_Glow_Red",
+     "triangles": 96,
+     "vertices": 240,
+     "bbox_studs": {
+      "min": [
+       -12.066,
+       7.34,
+       103.25
+      ],
+      "max": [
+       12.066,
+       11.86,
+       104.75
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#F0452A"
+     }
+    },
+    {
+     "name": "Logistics_CanalAndPiers_E",
+     "triangles": 2784,
+     "vertices": 4994,
+     "bbox_studs": {
+      "min": [
+       83.0,
+       -6.0,
+       -115.0
+      ],
+      "max": [
+       112.6,
+       9.66,
+       115.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Logistics_CanalAndPiers_Glow_Orange",
+     "triangles": 144,
+     "vertices": 360,
+     "bbox_studs": {
+      "min": [
+       -101.946,
+       1.25,
+       -68.8
+      ],
+      "max": [
+       101.946,
+       2.25,
+       59.8
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#FF8C24"
+     }
+    },
+    {
+     "name": "Logistics_CanalAndPiers_W",
+     "triangles": 2784,
+     "vertices": 4994,
+     "bbox_studs": {
+      "min": [
+       -112.6,
+       -6.0,
+       -115.0
+      ],
+      "max": [
+       -83.0,
+       9.66,
+       115.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Logistics_CanalWater",
+     "triangles": 552,
+     "vertices": 1096,
+     "bbox_studs": {
+      "min": [
+       -109.5,
+       -2.7,
+       -114.0
+      ],
+      "max": [
+       109.5,
+       -2.145,
+       114.0
+      ]
+     },
+     "material": "M_NM_Water",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "CanCollide": false,
+      "Transparency": 0.2
+     }
+    },
+    {
+     "name": "Logistics_CliffAirfields_E",
+     "triangles": 2508,
+     "vertices": 5034,
+     "bbox_studs": {
+      "min": [
+       111.012,
+       -6.0,
+       -115.0
+      ],
+      "max": [
+       141.4,
+       28.0,
+       115.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Logistics_CliffAirfields_Glow_Orange",
+     "triangles": 224,
+     "vertices": 672,
+     "bbox_studs": {
+      "min": [
+       -136.92,
+       10.73,
+       -105.32
+      ],
+      "max": [
+       136.92,
+       11.37,
+       105.32
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#FF8C24"
+     }
+    },
+    {
+     "name": "Logistics_CliffAirfields_Glow_Red",
+     "triangles": 96,
+     "vertices": 284,
+     "bbox_studs": {
+      "min": [
+       -138.65,
+       27.85,
+       -100.35
+      ],
+      "max": [
+       138.65,
+       28.55,
+       100.35
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#F0452A"
+     }
+    },
+    {
+     "name": "Logistics_CliffAirfields_W",
+     "triangles": 2508,
+     "vertices": 5035,
+     "bbox_studs": {
+      "min": [
+       -141.4,
+       -6.0,
+       -115.0
+      ],
+      "max": [
+       -111.007,
+       28.0,
+       115.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Logistics_OrbitalPads_E",
+     "triangles": 4056,
+     "vertices": 8758,
+     "bbox_studs": {
+      "min": [
+       139.315,
+       -6.0,
+       -115.0
+      ],
+      "max": [
+       160.0,
+       22.6,
+       115.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Logistics_OrbitalPads_Glow_Cyan",
+     "triangles": 1224,
+     "vertices": 2160,
+     "bbox_studs": {
+      "min": [
+       -157.7,
+       13.9,
+       -72.1
+      ],
+      "max": [
+       157.7,
+       23.5,
+       72.1
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#3FD8F5"
+     }
+    },
+    {
+     "name": "Logistics_OrbitalPads_Glow_Purple",
+     "triangles": 1152,
+     "vertices": 2064,
+     "bbox_studs": {
+      "min": [
+       -157.305,
+       13.55,
+       -115.0
+      ],
+      "max": [
+       157.305,
+       23.5,
+       115.0
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#7E3AF2"
+     }
+    },
+    {
+     "name": "Logistics_OrbitalPads_W",
+     "triangles": 4056,
+     "vertices": 8762,
+     "bbox_studs": {
+      "min": [
+       -160.0,
+       -6.0,
+       -115.0
+      ],
+      "max": [
+       -139.34,
+       22.6,
+       115.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Logistics_ServiceRoads_E",
+     "triangles": 944,
+     "vertices": 1856,
+     "bbox_studs": {
+      "min": [
+       65.0,
+       -6.0,
+       -115.0
+      ],
+      "max": [
+       83.0,
+       7.5,
+       115.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Logistics_ServiceRoads_Glow_Orange",
+     "triangles": 96,
+     "vertices": 192,
+     "bbox_studs": {
+      "min": [
+       -80.2,
+       6.8,
+       -96.4
+      ],
+      "max": [
+       80.2,
+       7.2,
+       96.4
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#FF8C24"
+     }
+    },
+    {
+     "name": "Logistics_ServiceRoads_W",
+     "triangles": 944,
+     "vertices": 1856,
+     "bbox_studs": {
+      "min": [
+       -83.0,
+       -6.0,
+       -115.0
+      ],
+      "max": [
+       -65.0,
+       7.5,
+       115.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Plots_EmptyPads_1to6",
+     "triangles": 3456,
+     "vertices": 6768,
+     "bbox_studs": {
+      "min": [
+       -65.0,
+       -3.0,
+       -90.0
+      ],
+      "max": [
+       65.0,
+       0.045,
+       90.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Street_CobblestoneBase_N",
+     "triangles": 1324,
+     "vertices": 2640,
+     "bbox_studs": {
+      "min": [
+       -17.0,
+       -3.0,
+       -115.0
+      ],
+      "max": [
+       17.0,
+       0.46,
+       0.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Street_CobblestoneBase_S",
+     "triangles": 1380,
+     "vertices": 2760,
+     "bbox_studs": {
+      "min": [
+       -17.0,
+       -3.0,
+       0.0
+      ],
+      "max": [
+       17.0,
+       0.46,
+       115.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Street_CornerKiosks",
+     "triangles": 2836,
+     "vertices": 6156,
+     "bbox_studs": {
+      "min": [
+       -28.62,
+       0.0,
+       -101.25
+      ],
+      "max": [
+       28.62,
+       10.4,
+       101.25
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Street_CornerKiosks_Glow_Red",
+     "triangles": 96,
+     "vertices": 240,
+     "bbox_studs": {
+      "min": [
+       -21.106,
+       4.998,
+       -99.125
+      ],
+      "max": [
+       21.106,
+       6.202,
+       99.125
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#F0452A"
+     }
+    },
+    {
+     "name": "Street_CornerPlazas",
+     "triangles": 1136,
+     "vertices": 2672,
+     "bbox_studs": {
+      "min": [
+       -65.0,
+       -3.0,
+       -115.0
+      ],
+      "max": [
+       65.0,
+       3.65,
+       115.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Street_FuLions",
+     "triangles": 2316,
+     "vertices": 6408,
+     "bbox_studs": {
+      "min": [
+       -15.75,
+       0.4,
+       -101.296
+      ],
+      "max": [
+       15.75,
+       6.208,
+       101.296
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Street_LanternGarlands_N",
+     "triangles": 3228,
+     "vertices": 6334,
+     "bbox_studs": {
+      "min": [
+       -16.737,
+       0.4,
+       -102.958
+      ],
+      "max": [
+       16.737,
+       19.4,
+       0.03
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Street_LanternGarlands_N_Glow_Orange",
+     "triangles": 312,
+     "vertices": 720,
+     "bbox_studs": {
+      "min": [
+       -9.68,
+       15.007,
+       -97.915
+      ],
+      "max": [
+       9.68,
+       17.067,
+       -15.535
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#FF8C24"
+     }
+    },
+    {
+     "name": "Street_LanternGarlands_N_Glow_Red",
+     "triangles": 528,
+     "vertices": 1320,
+     "bbox_studs": {
+      "min": [
+       -14.251,
+       14.94,
+       -101.548
+      ],
+      "max": [
+       14.251,
+       17.434,
+       -7.535
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#F0452A"
+     }
+    },
+    {
+     "name": "Street_LanternGarlands_S",
+     "triangles": 3348,
+     "vertices": 6434,
+     "bbox_studs": {
+      "min": [
+       -16.737,
+       0.4,
+       -0.219
+      ],
+      "max": [
+       16.737,
+       19.4,
+       102.958
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Street_LanternGarlands_S_Glow_Orange",
+     "triangles": 360,
+     "vertices": 780,
+     "bbox_studs": {
+      "min": [
+       -9.68,
+       15.007,
+       -0.465
+      ],
+      "max": [
+       9.68,
+       17.067,
+       97.915
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#FF8C24"
+     }
+    },
+    {
+     "name": "Street_LanternGarlands_S_Glow_Red",
+     "triangles": 528,
+     "vertices": 1320,
+     "bbox_studs": {
+      "min": [
+       -14.251,
+       14.94,
+       7.535
+      ],
+      "max": [
+       14.251,
+       17.434,
+       101.548
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#F0452A"
+     }
+    },
+    {
+     "name": "Street_SidewalkProps",
+     "triangles": 3560,
+     "vertices": 8140,
+     "bbox_studs": {
+      "min": [
+       -16.75,
+       0.4,
+       -108.36
+      ],
+      "max": [
+       16.75,
+       6.6,
+       108.36
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Street_SidewalkProps_Glow_Orange",
+     "triangles": 96,
+     "vertices": 240,
+     "bbox_studs": {
+      "min": [
+       -15.264,
+       6.55,
+       -24.915
+      ],
+      "max": [
+       15.264,
+       7.45,
+       24.915
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#FF8C24"
+     }
+    },
+    {
+     "name": "Street_SpawnPlaza",
+     "triangles": 1708,
+     "vertices": 2688,
+     "bbox_studs": {
+      "min": [
+       -10.9,
+       -0.1,
+       -28.9
+      ],
+      "max": [
+       10.9,
+       0.095,
+       -7.1
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    }
+   ]
+  },
+  "H": {
+   "file": "Map_NightMarket_H.glb",
+   "file_bytes": 11631980,
+   "total_triangles": 138120,
+   "max_mesh_triangles": 8204,
+   "mesh_count": 38,
+   "open_edges": 0,
+   "ground_gap_samples": 0,
+   "ground_samples": 294400,
+   "plot_intrusions_above_0_05": 0,
+   "spawn_plaza_intrusions": 0,
+   "plot_entrance_intrusions": 0,
+   "meshes": [
+    {
+     "name": "Alleys_BambooGardens_E",
+     "triangles": 6456,
+     "vertices": 15426,
+     "bbox_studs": {
+      "min": [
+       17.0,
+       -3.0,
+       -38.0
+      ],
+      "max": [
+       65.0,
+       10.414,
+       38.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Alleys_BambooGardens_Glow_Orange",
+     "triangles": 144,
+     "vertices": 288,
+     "bbox_studs": {
+      "min": [
+       -58.42,
+       2.05,
+       -35.42
+      ],
+      "max": [
+       58.42,
+       2.85,
+       35.42
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#FF8C24"
+     }
+    },
+    {
+     "name": "Alleys_BambooGardens_W",
+     "triangles": 6456,
+     "vertices": 15422,
+     "bbox_studs": {
+      "min": [
+       -65.0,
+       -3.0,
+       -38.0
+      ],
+      "max": [
+       -17.0,
+       10.355,
+       38.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Arch_PaifangNorth",
+     "triangles": 8204,
+     "vertices": 19921,
+     "bbox_studs": {
+      "min": [
+       -17.7,
+       0.0,
+       -107.926
+      ],
+      "max": [
+       17.7,
+       24.532,
+       -100.074
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Arch_PaifangNorth_Glow_Red",
+     "triangles": 144,
+     "vertices": 432,
+     "bbox_studs": {
+      "min": [
+       -12.2,
+       7.34,
+       -104.866
+      ],
+      "max": [
+       12.2,
+       11.86,
+       -103.134
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#F0452A"
+     }
+    },
+    {
+     "name": "Arch_PaifangSouth",
+     "triangles": 8204,
+     "vertices": 19921,
+     "bbox_studs": {
+      "min": [
+       -17.7,
+       0.0,
+       100.074
+      ],
+      "max": [
+       17.7,
+       24.532,
+       107.926
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Arch_PaifangSouth_Glow_Red",
+     "triangles": 144,
+     "vertices": 432,
+     "bbox_studs": {
+      "min": [
+       -12.2,
+       7.34,
+       103.134
+      ],
+      "max": [
+       12.2,
+       11.86,
+       104.866
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#F0452A"
+     }
+    },
+    {
+     "name": "Logistics_CanalAndPiers_E",
+     "triangles": 6312,
+     "vertices": 12516,
+     "bbox_studs": {
+      "min": [
+       83.0,
+       -6.0,
+       -115.0
+      ],
+      "max": [
+       112.6,
+       10.08,
+       115.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Logistics_CanalAndPiers_Glow_Orange",
+     "triangles": 288,
+     "vertices": 864,
+     "bbox_studs": {
+      "min": [
+       -102.0,
+       1.25,
+       -68.9
+      ],
+      "max": [
+       102.0,
+       2.25,
+       59.9
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#FF8C24"
+     }
+    },
+    {
+     "name": "Logistics_CanalAndPiers_W",
+     "triangles": 6312,
+     "vertices": 12510,
+     "bbox_studs": {
+      "min": [
+       -112.6,
+       -6.0,
+       -115.0
+      ],
+      "max": [
+       -83.0,
+       10.08,
+       115.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Logistics_CanalWater",
+     "triangles": 1764,
+     "vertices": 4090,
+     "bbox_studs": {
+      "min": [
+       -109.5,
+       -2.7,
+       -114.0
+      ],
+      "max": [
+       109.5,
+       -2.145,
+       114.0
+      ]
+     },
+     "material": "M_NM_Water",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "CanCollide": false,
+      "Transparency": 0.2
+     }
+    },
+    {
+     "name": "Logistics_CliffAirfields_E",
+     "triangles": 5076,
+     "vertices": 10852,
+     "bbox_studs": {
+      "min": [
+       111.0,
+       -6.0,
+       -115.0
+      ],
+      "max": [
+       141.4,
+       28.0,
+       115.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Logistics_CliffAirfields_Glow_Orange",
+     "triangles": 1152,
+     "vertices": 3440,
+     "bbox_studs": {
+      "min": [
+       -136.92,
+       10.73,
+       -105.277
+      ],
+      "max": [
+       136.92,
+       11.37,
+       105.277
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#FF8C24"
+     }
+    },
+    {
+     "name": "Logistics_CliffAirfields_Glow_Red",
+     "triangles": 96,
+     "vertices": 284,
+     "bbox_studs": {
+      "min": [
+       -138.65,
+       27.85,
+       -100.35
+      ],
+      "max": [
+       138.65,
+       28.55,
+       100.35
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#F0452A"
+     }
+    },
+    {
+     "name": "Logistics_CliffAirfields_W",
+     "triangles": 5076,
+     "vertices": 10863,
+     "bbox_studs": {
+      "min": [
+       -141.4,
+       -6.0,
+       -115.0
+      ],
+      "max": [
+       -111.007,
+       28.0,
+       115.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Logistics_OrbitalPads_E",
+     "triangles": 6208,
+     "vertices": 13608,
+     "bbox_studs": {
+      "min": [
+       139.302,
+       -6.0,
+       -115.0
+      ],
+      "max": [
+       160.0,
+       22.6,
+       115.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Logistics_OrbitalPads_Glow_Cyan",
+     "triangles": 1752,
+     "vertices": 3296,
+     "bbox_studs": {
+      "min": [
+       -157.7,
+       13.9,
+       -72.1
+      ],
+      "max": [
+       157.7,
+       23.5,
+       72.1
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#3FD8F5"
+     }
+    },
+    {
+     "name": "Logistics_OrbitalPads_Glow_Purple",
+     "triangles": 1680,
+     "vertices": 3200,
+     "bbox_studs": {
+      "min": [
+       -157.392,
+       13.55,
+       -115.0
+      ],
+      "max": [
+       157.392,
+       23.5,
+       115.0
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#7E3AF2"
+     }
+    },
+    {
+     "name": "Logistics_OrbitalPads_W",
+     "triangles": 6208,
+     "vertices": 13613,
+     "bbox_studs": {
+      "min": [
+       -160.0,
+       -6.0,
+       -115.0
+      ],
+      "max": [
+       -139.308,
+       22.6,
+       115.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Logistics_ServiceRoads_E",
+     "triangles": 3056,
+     "vertices": 6056,
+     "bbox_studs": {
+      "min": [
+       65.0,
+       -6.0,
+       -115.0
+      ],
+      "max": [
+       83.0,
+       7.5,
+       115.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Logistics_ServiceRoads_Glow_Orange",
+     "triangles": 96,
+     "vertices": 192,
+     "bbox_studs": {
+      "min": [
+       -80.2,
+       6.8,
+       -96.4
+      ],
+      "max": [
+       80.2,
+       7.2,
+       96.4
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#FF8C24"
+     }
+    },
+    {
+     "name": "Logistics_ServiceRoads_W",
+     "triangles": 3056,
+     "vertices": 6056,
+     "bbox_studs": {
+      "min": [
+       -83.0,
+       -6.0,
+       -115.0
+      ],
+      "max": [
+       -65.0,
+       7.5,
+       115.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Plots_EmptyPads_1to6",
+     "triangles": 6480,
+     "vertices": 12816,
+     "bbox_studs": {
+      "min": [
+       -65.0,
+       -3.0,
+       -90.0
+      ],
+      "max": [
+       65.0,
+       0.045,
+       90.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Street_CobblestoneBase_N",
+     "triangles": 4896,
+     "vertices": 9786,
+     "bbox_studs": {
+      "min": [
+       -17.0,
+       -3.0,
+       -115.0
+      ],
+      "max": [
+       17.0,
+       0.5,
+       0.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Street_CobblestoneBase_S",
+     "triangles": 5124,
+     "vertices": 10248,
+     "bbox_studs": {
+      "min": [
+       -17.0,
+       -3.0,
+       0.0
+      ],
+      "max": [
+       17.0,
+       0.5,
+       115.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Street_CornerKiosks",
+     "triangles": 6040,
+     "vertices": 12869,
+     "bbox_studs": {
+      "min": [
+       -28.62,
+       0.0,
+       -101.25
+      ],
+      "max": [
+       28.62,
+       10.4,
+       101.25
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Street_CornerKiosks_Glow_Red",
+     "triangles": 144,
+     "vertices": 428,
+     "bbox_studs": {
+      "min": [
+       -21.2,
+       4.998,
+       -99.206
+      ],
+      "max": [
+       21.2,
+       6.202,
+       99.206
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#F0452A"
+     }
+    },
+    {
+     "name": "Street_CornerPlazas",
+     "triangles": 3840,
+     "vertices": 10616,
+     "bbox_studs": {
+      "min": [
+       -65.0,
+       -3.0,
+       -115.0
+      ],
+      "max": [
+       65.0,
+       3.65,
+       115.0
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Street_FuLions",
+     "triangles": 6276,
+     "vertices": 16396,
+     "bbox_studs": {
+      "min": [
+       -15.75,
+       0.4,
+       -101.303
+      ],
+      "max": [
+       15.75,
+       6.237,
+       101.303
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Street_LanternGarlands_N",
+     "triangles": 6524,
+     "vertices": 14228,
+     "bbox_studs": {
+      "min": [
+       -16.79,
+       0.4,
+       -102.966
+      ],
+      "max": [
+       16.79,
+       19.4,
+       0.035
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Street_LanternGarlands_N_Glow_Orange",
+     "triangles": 684,
+     "vertices": 1978,
+     "bbox_studs": {
+      "min": [
+       -15.1,
+       9.884,
+       -97.987
+      ],
+      "max": [
+       15.1,
+       17.398,
+       -13.463
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#FF8C24"
+     }
+    },
+    {
+     "name": "Street_LanternGarlands_N_Glow_Red",
+     "triangles": 720,
+     "vertices": 2092,
+     "bbox_studs": {
+      "min": [
+       -13.953,
+       14.94,
+       -101.62
+      ],
+      "max": [
+       13.953,
+       17.398,
+       -4.13
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#F0452A"
+     }
+    },
+    {
+     "name": "Street_LanternGarlands_S",
+     "triangles": 6524,
+     "vertices": 14228,
+     "bbox_studs": {
+      "min": [
+       -16.79,
+       0.4,
+       -0.035
+      ],
+      "max": [
+       16.79,
+       19.4,
+       102.966
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Street_LanternGarlands_S_Glow_Orange",
+     "triangles": 756,
+     "vertices": 2182,
+     "bbox_studs": {
+      "min": [
+       -15.1,
+       9.884,
+       4.13
+      ],
+      "max": [
+       15.1,
+       17.398,
+       97.987
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#FF8C24"
+     }
+    },
+    {
+     "name": "Street_LanternGarlands_S_Glow_Red",
+     "triangles": 648,
+     "vertices": 1888,
+     "bbox_studs": {
+      "min": [
+       -13.953,
+       14.94,
+       13.463
+      ],
+      "max": [
+       13.953,
+       17.398,
+       101.62
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#F0452A"
+     }
+    },
+    {
+     "name": "Street_SidewalkProps",
+     "triangles": 7648,
+     "vertices": 18860,
+     "bbox_studs": {
+      "min": [
+       -16.75,
+       0.4,
+       -108.36
+      ],
+      "max": [
+       16.75,
+       6.6,
+       108.36
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    },
+    {
+     "name": "Street_SidewalkProps_Glow_Orange",
+     "triangles": 192,
+     "vertices": 576,
+     "bbox_studs": {
+      "min": [
+       -15.32,
+       6.55,
+       -25.02
+      ],
+      "max": [
+       15.32,
+       7.45,
+       25.02
+      ]
+     },
+     "material": "M_NM_Glow",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true,
+     "roblox_hint": {
+      "Material": "Neon",
+      "Color": "#FF8C24"
+     }
+    },
+    {
+     "name": "Street_SpawnPlaza",
+     "triangles": 3740,
+     "vertices": 5808,
+     "bbox_studs": {
+      "min": [
+       -10.9,
+       -0.1,
+       -28.9
+      ],
+      "max": [
+       10.9,
+       0.095,
+       -7.1
+      ]
+     },
+     "material": "M_NM_Atlas",
+     "open_edges": 0,
+     "unbalanced_edges": 0,
+     "degenerate_tris": 0,
+     "normals_against_winding": 0,
+     "inverted_components": 0,
+     "passes_20k_cap": true
+    }
+   ]
+  }
+ },
+ "audit": {
+  "passed": true,
+  "problems": []
+ }
+}

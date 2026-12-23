@@ -1,0 +1,2217 @@
+{
+ "batch": "D",
+ "generator": "preview_without_blender.py (FBX files need build_batch_d.py in Blender)",
+ "units": "studs (1 stud = 0.28 m in the files)",
+ "axes": "sizes and offsets are [W, D, H] with Blender axes: +Y forward, +Z up",
+ "forward_axis": "all assets, staff included, face Blender +Y = glTF -Z (Roblox forward); character right = +X",
+ "assets": [
+  {
+   "asset_id": "Veh_01_WalkerCart",
+   "lod": "VL",
+   "glb_file": "Veh_01_WalkerCart_VL.glb",
+   "fbx_file": null,
+   "triangles": 364,
+   "vertices": 228,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    2.8,
+    4.2,
+    3.2
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 364,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_01_WalkerCart",
+   "lod": "L",
+   "glb_file": "Veh_01_WalkerCart_L.glb",
+   "fbx_file": null,
+   "triangles": 884,
+   "vertices": 528,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    2.8,
+    4.2,
+    3.2
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 884,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_01_WalkerCart",
+   "lod": "M",
+   "glb_file": "Veh_01_WalkerCart_M.glb",
+   "fbx_file": null,
+   "triangles": 2964,
+   "vertices": 1668,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    2.8,
+    4.2,
+    3.2
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 2964,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_01_WalkerCart",
+   "lod": "H",
+   "glb_file": "Veh_01_WalkerCart_H.glb",
+   "fbx_file": null,
+   "triangles": 10896,
+   "vertices": 5884,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    2.8,
+    4.2,
+    3.2
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 10896,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_02_Bicycle",
+   "lod": "VL",
+   "glb_file": "Veh_02_Bicycle_VL.glb",
+   "fbx_file": null,
+   "triangles": 376,
+   "vertices": 236,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    2.4,
+    5.2,
+    3.4
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 376,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_02_Bicycle",
+   "lod": "L",
+   "glb_file": "Veh_02_Bicycle_L.glb",
+   "fbx_file": null,
+   "triangles": 1158,
+   "vertices": 681,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    2.4,
+    5.2,
+    3.4
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 1158,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_02_Bicycle",
+   "lod": "M",
+   "glb_file": "Veh_02_Bicycle_M.glb",
+   "fbx_file": null,
+   "triangles": 3252,
+   "vertices": 1782,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    2.4,
+    5.2,
+    3.4
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 3252,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_02_Bicycle",
+   "lod": "H",
+   "glb_file": "Veh_02_Bicycle_H.glb",
+   "fbx_file": null,
+   "triangles": 10096,
+   "vertices": 5490,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    2.4,
+    5.2,
+    3.4
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 10096,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_03_Car",
+   "lod": "VL",
+   "glb_file": "Veh_03_Car_VL.glb",
+   "fbx_file": null,
+   "triangles": 396,
+   "vertices": 256,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    4.8,
+    9.2,
+    4.0
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 396,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_03_Car",
+   "lod": "L",
+   "glb_file": "Veh_03_Car_L.glb",
+   "fbx_file": null,
+   "triangles": 844,
+   "vertices": 516,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    4.8,
+    9.2,
+    4.0
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 844,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_03_Car",
+   "lod": "M",
+   "glb_file": "Veh_03_Car_M.glb",
+   "fbx_file": null,
+   "triangles": 3264,
+   "vertices": 1780,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    4.8,
+    9.2,
+    4.0
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 3264,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_03_Car",
+   "lod": "H",
+   "glb_file": "Veh_03_Car_H.glb",
+   "fbx_file": null,
+   "triangles": 11832,
+   "vertices": 6316,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    4.8,
+    9.2,
+    4.0
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 11832,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_04_SmallTruck",
+   "lod": "VL",
+   "glb_file": "Veh_04_SmallTruck_VL.glb",
+   "fbx_file": null,
+   "triangles": 324,
+   "vertices": 208,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    5.6,
+    11.2,
+    5.8
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 324,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_04_SmallTruck",
+   "lod": "L",
+   "glb_file": "Veh_04_SmallTruck_L.glb",
+   "fbx_file": null,
+   "triangles": 876,
+   "vertices": 532,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    5.6,
+    11.2,
+    5.8
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 876,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_04_SmallTruck",
+   "lod": "M",
+   "glb_file": "Veh_04_SmallTruck_M.glb",
+   "fbx_file": null,
+   "triangles": 3244,
+   "vertices": 1772,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    5.6,
+    11.2,
+    5.8
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 3244,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_04_SmallTruck",
+   "lod": "H",
+   "glb_file": "Veh_04_SmallTruck_H.glb",
+   "fbx_file": null,
+   "triangles": 12292,
+   "vertices": 6654,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    5.6,
+    11.2,
+    5.8
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 12292,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_05_RefrigeratedTruck",
+   "lod": "VL",
+   "glb_file": "Veh_05_RefrigeratedTruck_VL.glb",
+   "fbx_file": null,
+   "triangles": 372,
+   "vertices": 240,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    6.2,
+    13.5,
+    6.8
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 372,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_05_RefrigeratedTruck",
+   "lod": "L",
+   "glb_file": "Veh_05_RefrigeratedTruck_L.glb",
+   "fbx_file": null,
+   "triangles": 1000,
+   "vertices": 616,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    6.2,
+    13.5,
+    6.8
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 1000,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_05_RefrigeratedTruck",
+   "lod": "M",
+   "glb_file": "Veh_05_RefrigeratedTruck_M.glb",
+   "fbx_file": null,
+   "triangles": 3444,
+   "vertices": 1930,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    6.2,
+    13.5,
+    6.8
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 3444,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_05_RefrigeratedTruck",
+   "lod": "H",
+   "glb_file": "Veh_05_RefrigeratedTruck_H.glb",
+   "fbx_file": null,
+   "triangles": 14280,
+   "vertices": 7756,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    6.2,
+    13.5,
+    6.8
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 14280,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_06_ContainerTruck",
+   "lod": "VL",
+   "glb_file": "Veh_06_ContainerTruck_VL.glb",
+   "fbx_file": null,
+   "triangles": 340,
+   "vertices": 216,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    6.8,
+    16.5,
+    7.8
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 340,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_06_ContainerTruck",
+   "lod": "L",
+   "glb_file": "Veh_06_ContainerTruck_L.glb",
+   "fbx_file": null,
+   "triangles": 1196,
+   "vertices": 716,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    6.8,
+    16.5,
+    7.8
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 1196,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_06_ContainerTruck",
+   "lod": "M",
+   "glb_file": "Veh_06_ContainerTruck_M.glb",
+   "fbx_file": null,
+   "triangles": 3572,
+   "vertices": 1992,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    6.8,
+    16.5,
+    7.8
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 3572,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_06_ContainerTruck",
+   "lod": "H",
+   "glb_file": "Veh_06_ContainerTruck_H.glb",
+   "fbx_file": null,
+   "triangles": 12664,
+   "vertices": 6870,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    6.8,
+    16.5,
+    7.8
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 12664,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_07_18WheelerRig",
+   "lod": "VL",
+   "glb_file": "Veh_07_18WheelerRig_VL.glb",
+   "fbx_file": null,
+   "triangles": 392,
+   "vertices": 244,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    7.4,
+    22.0,
+    8.6
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 392,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_07_18WheelerRig",
+   "lod": "L",
+   "glb_file": "Veh_07_18WheelerRig_L.glb",
+   "fbx_file": null,
+   "triangles": 1200,
+   "vertices": 736,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    7.4,
+    22.0,
+    8.6
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 1200,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_07_18WheelerRig",
+   "lod": "M",
+   "glb_file": "Veh_07_18WheelerRig_M.glb",
+   "fbx_file": null,
+   "triangles": 4160,
+   "vertices": 2322,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    7.4,
+    22.0,
+    8.6
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 4160,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_07_18WheelerRig",
+   "lod": "H",
+   "glb_file": "Veh_07_18WheelerRig_H.glb",
+   "fbx_file": null,
+   "triangles": 13516,
+   "vertices": 7222,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    7.4,
+    22.0,
+    8.6
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 13516,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_08_RiverBoat",
+   "lod": "VL",
+   "glb_file": "Veh_08_RiverBoat_VL.glb",
+   "fbx_file": null,
+   "triangles": 396,
+   "vertices": 236,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    5.8,
+    12.5,
+    4.6
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 396,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_08_RiverBoat",
+   "lod": "L",
+   "glb_file": "Veh_08_RiverBoat_L.glb",
+   "fbx_file": null,
+   "triangles": 1168,
+   "vertices": 686,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    5.8,
+    12.5,
+    4.6
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 1168,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_08_RiverBoat",
+   "lod": "M",
+   "glb_file": "Veh_08_RiverBoat_M.glb",
+   "fbx_file": null,
+   "triangles": 3992,
+   "vertices": 2224,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    5.8,
+    12.5,
+    4.6
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 3992,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_08_RiverBoat",
+   "lod": "H",
+   "glb_file": "Veh_08_RiverBoat_H.glb",
+   "fbx_file": null,
+   "triangles": 14160,
+   "vertices": 7542,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    5.8,
+    12.5,
+    4.6
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 14160,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_09_CargoTrawler",
+   "lod": "VL",
+   "glb_file": "Veh_09_CargoTrawler_VL.glb",
+   "fbx_file": null,
+   "triangles": 372,
+   "vertices": 218,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    6.8,
+    15.5,
+    8.2
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 372,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_09_CargoTrawler",
+   "lod": "L",
+   "glb_file": "Veh_09_CargoTrawler_L.glb",
+   "fbx_file": null,
+   "triangles": 904,
+   "vertices": 550,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    6.8,
+    15.5,
+    8.2
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 904,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_09_CargoTrawler",
+   "lod": "M",
+   "glb_file": "Veh_09_CargoTrawler_M.glb",
+   "fbx_file": null,
+   "triangles": 3140,
+   "vertices": 1782,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    6.8,
+    15.5,
+    8.2
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 3140,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_09_CargoTrawler",
+   "lod": "H",
+   "glb_file": "Veh_09_CargoTrawler_H.glb",
+   "fbx_file": null,
+   "triangles": 9708,
+   "vertices": 5228,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    6.8,
+    15.5,
+    8.2
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 9708,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_10_OceanContainerShip",
+   "lod": "VL",
+   "glb_file": "Veh_10_OceanContainerShip_VL.glb",
+   "fbx_file": null,
+   "triangles": 380,
+   "vertices": 226,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    8.5,
+    20.0,
+    10.5
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 380,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_10_OceanContainerShip",
+   "lod": "L",
+   "glb_file": "Veh_10_OceanContainerShip_L.glb",
+   "fbx_file": null,
+   "triangles": 1092,
+   "vertices": 676,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    8.5,
+    20.0,
+    10.5
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 1092,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_10_OceanContainerShip",
+   "lod": "M",
+   "glb_file": "Veh_10_OceanContainerShip_M.glb",
+   "fbx_file": null,
+   "triangles": 3976,
+   "vertices": 2360,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    8.5,
+    20.0,
+    10.5
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 3976,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_10_OceanContainerShip",
+   "lod": "H",
+   "glb_file": "Veh_10_OceanContainerShip_H.glb",
+   "fbx_file": null,
+   "triangles": 13644,
+   "vertices": 7760,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    8.5,
+    20.0,
+    10.5
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 13644,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_11_CargoPropPlane",
+   "lod": "VL",
+   "glb_file": "Veh_11_CargoPropPlane_VL.glb",
+   "fbx_file": null,
+   "triangles": 388,
+   "vertices": 230,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    14.5,
+    12.0,
+    5.6
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 388,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_11_CargoPropPlane",
+   "lod": "L",
+   "glb_file": "Veh_11_CargoPropPlane_L.glb",
+   "fbx_file": null,
+   "triangles": 1112,
+   "vertices": 626,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    14.5,
+    12.0,
+    5.6
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 1112,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_11_CargoPropPlane",
+   "lod": "M",
+   "glb_file": "Veh_11_CargoPropPlane_M.glb",
+   "fbx_file": null,
+   "triangles": 3424,
+   "vertices": 1842,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    14.5,
+    12.0,
+    5.6
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 3424,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_11_CargoPropPlane",
+   "lod": "H",
+   "glb_file": "Veh_11_CargoPropPlane_H.glb",
+   "fbx_file": null,
+   "triangles": 13040,
+   "vertices": 6876,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    14.5,
+    12.0,
+    5.6
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 13040,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_12_HeavyAirFreighter",
+   "lod": "VL",
+   "glb_file": "Veh_12_HeavyAirFreighter_VL.glb",
+   "fbx_file": null,
+   "triangles": 380,
+   "vertices": 228,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    17.5,
+    15.5,
+    8.8
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 380,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_12_HeavyAirFreighter",
+   "lod": "L",
+   "glb_file": "Veh_12_HeavyAirFreighter_L.glb",
+   "fbx_file": null,
+   "triangles": 1192,
+   "vertices": 680,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    17.5,
+    15.5,
+    8.8
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 1192,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_12_HeavyAirFreighter",
+   "lod": "M",
+   "glb_file": "Veh_12_HeavyAirFreighter_M.glb",
+   "fbx_file": null,
+   "triangles": 4092,
+   "vertices": 2260,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    17.5,
+    15.5,
+    8.8
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 4092,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_12_HeavyAirFreighter",
+   "lod": "H",
+   "glb_file": "Veh_12_HeavyAirFreighter_H.glb",
+   "fbx_file": null,
+   "triangles": 14572,
+   "vertices": 7798,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    17.5,
+    15.5,
+    8.8
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 14572,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_13_CosmicSpaceship",
+   "lod": "VL",
+   "glb_file": "Veh_13_CosmicSpaceship_VL.glb",
+   "fbx_file": null,
+   "triangles": 374,
+   "vertices": 223,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    14.0,
+    14.0,
+    7.6
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 374,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_13_CosmicSpaceship",
+   "lod": "L",
+   "glb_file": "Veh_13_CosmicSpaceship_L.glb",
+   "fbx_file": null,
+   "triangles": 1196,
+   "vertices": 670,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    14.0,
+    14.0,
+    7.6
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 1196,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_13_CosmicSpaceship",
+   "lod": "M",
+   "glb_file": "Veh_13_CosmicSpaceship_M.glb",
+   "fbx_file": null,
+   "triangles": 4092,
+   "vertices": 2154,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    14.0,
+    14.0,
+    7.6
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 4092,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Veh_13_CosmicSpaceship",
+   "lod": "H",
+   "glb_file": "Veh_13_CosmicSpaceship_H.glb",
+   "fbx_file": null,
+   "triangles": 14910,
+   "vertices": 7745,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    14.0,
+    14.0,
+    7.6
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 14910,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "StaffAnchor_Lv01_Rookie",
+   "lod": "VL",
+   "glb_file": "StaffAnchor_Lv01_Rookie_VL.glb",
+   "fbx_file": null,
+   "triangles": 328,
+   "vertices": 216,
+   "mesh_count": 15,
+   "bone_count": 16,
+   "size_studs": [
+    3.0,
+    2.0,
+    5.4
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 88,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "StaffAnchor_Lv01_Rookie",
+   "lod": "L",
+   "glb_file": "StaffAnchor_Lv01_Rookie_L.glb",
+   "fbx_file": null,
+   "triangles": 700,
+   "vertices": 422,
+   "mesh_count": 15,
+   "bone_count": 16,
+   "size_studs": [
+    3.0,
+    2.0,
+    5.4
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 388,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "StaffAnchor_Lv01_Rookie",
+   "lod": "M",
+   "glb_file": "StaffAnchor_Lv01_Rookie_M.glb",
+   "fbx_file": null,
+   "triangles": 2378,
+   "vertices": 1303,
+   "mesh_count": 15,
+   "bone_count": 16,
+   "size_studs": [
+    3.0,
+    2.0,
+    5.4
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 1086,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "StaffAnchor_Lv01_Rookie",
+   "lod": "H",
+   "glb_file": "StaffAnchor_Lv01_Rookie_H.glb",
+   "fbx_file": null,
+   "triangles": 7146,
+   "vertices": 3751,
+   "mesh_count": 15,
+   "bone_count": 16,
+   "size_studs": [
+    3.0,
+    2.0,
+    5.4
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 3210,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "StaffAnchor_Lv04_ChefExpert",
+   "lod": "VL",
+   "glb_file": "StaffAnchor_Lv04_ChefExpert_VL.glb",
+   "fbx_file": null,
+   "triangles": 384,
+   "vertices": 250,
+   "mesh_count": 15,
+   "bone_count": 16,
+   "size_studs": [
+    3.2,
+    2.2,
+    5.9
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 112,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "StaffAnchor_Lv04_ChefExpert",
+   "lod": "L",
+   "glb_file": "StaffAnchor_Lv04_ChefExpert_L.glb",
+   "fbx_file": null,
+   "triangles": 778,
+   "vertices": 467,
+   "mesh_count": 15,
+   "bone_count": 16,
+   "size_studs": [
+    3.2,
+    2.2,
+    5.9
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 394,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "StaffAnchor_Lv04_ChefExpert",
+   "lod": "M",
+   "glb_file": "StaffAnchor_Lv04_ChefExpert_M.glb",
+   "fbx_file": null,
+   "triangles": 2568,
+   "vertices": 1402,
+   "mesh_count": 15,
+   "bone_count": 16,
+   "size_studs": [
+    3.2,
+    2.2,
+    5.9
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 1144,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "StaffAnchor_Lv04_ChefExpert",
+   "lod": "H",
+   "glb_file": "StaffAnchor_Lv04_ChefExpert_H.glb",
+   "fbx_file": null,
+   "triangles": 7876,
+   "vertices": 4150,
+   "mesh_count": 15,
+   "bone_count": 16,
+   "size_studs": [
+    3.2,
+    2.2,
+    5.9
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 3628,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "StaffAnchor_Lv07_MasterBianLian",
+   "lod": "VL",
+   "glb_file": "StaffAnchor_Lv07_MasterBianLian_VL.glb",
+   "fbx_file": null,
+   "triangles": 396,
+   "vertices": 256,
+   "mesh_count": 15,
+   "bone_count": 16,
+   "size_studs": [
+    3.6,
+    2.4,
+    6.4
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 108,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "StaffAnchor_Lv07_MasterBianLian",
+   "lod": "L",
+   "glb_file": "StaffAnchor_Lv07_MasterBianLian_L.glb",
+   "fbx_file": null,
+   "triangles": 1038,
+   "vertices": 623,
+   "mesh_count": 15,
+   "bone_count": 16,
+   "size_studs": [
+    3.6,
+    2.4,
+    6.4
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 404,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "StaffAnchor_Lv07_MasterBianLian",
+   "lod": "M",
+   "glb_file": "StaffAnchor_Lv07_MasterBianLian_M.glb",
+   "fbx_file": null,
+   "triangles": 3860,
+   "vertices": 2126,
+   "mesh_count": 15,
+   "bone_count": 16,
+   "size_studs": [
+    3.6,
+    2.4,
+    6.4
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 1488,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "StaffAnchor_Lv07_MasterBianLian",
+   "lod": "H",
+   "glb_file": "StaffAnchor_Lv07_MasterBianLian_H.glb",
+   "fbx_file": null,
+   "triangles": 13856,
+   "vertices": 7362,
+   "mesh_count": 15,
+   "bone_count": 16,
+   "size_studs": [
+    3.6,
+    2.4,
+    6.4
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 4888,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "StaffAnchor_Lv10_ImperialEmperor",
+   "lod": "VL",
+   "glb_file": "StaffAnchor_Lv10_ImperialEmperor_VL.glb",
+   "fbx_file": null,
+   "triangles": 398,
+   "vertices": 263,
+   "mesh_count": 15,
+   "bone_count": 16,
+   "size_studs": [
+    4.0,
+    2.8,
+    6.8
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 142,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "StaffAnchor_Lv10_ImperialEmperor",
+   "lod": "L",
+   "glb_file": "StaffAnchor_Lv10_ImperialEmperor_L.glb",
+   "fbx_file": null,
+   "triangles": 1178,
+   "vertices": 719,
+   "mesh_count": 15,
+   "bone_count": 16,
+   "size_studs": [
+    4.0,
+    2.8,
+    6.8
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 520,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "StaffAnchor_Lv10_ImperialEmperor",
+   "lod": "M",
+   "glb_file": "StaffAnchor_Lv10_ImperialEmperor_M.glb",
+   "fbx_file": null,
+   "triangles": 4150,
+   "vertices": 2345,
+   "mesh_count": 15,
+   "bone_count": 16,
+   "size_studs": [
+    4.0,
+    2.8,
+    6.8
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 1606,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "StaffAnchor_Lv10_ImperialEmperor",
+   "lod": "H",
+   "glb_file": "StaffAnchor_Lv10_ImperialEmperor_H.glb",
+   "fbx_file": null,
+   "triangles": 14728,
+   "vertices": 7958,
+   "mesh_count": 15,
+   "bone_count": 16,
+   "size_studs": [
+    4.0,
+    2.8,
+    6.8
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 6170,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Acc_SilverServingTray",
+   "lod": "VL",
+   "glb_file": "Acc_SilverServingTray_VL.glb",
+   "fbx_file": null,
+   "triangles": 132,
+   "vertices": 78,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    2.4,
+    2.4,
+    0.8
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 132,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Acc_SilverServingTray",
+   "lod": "L",
+   "glb_file": "Acc_SilverServingTray_L.glb",
+   "fbx_file": null,
+   "triangles": 856,
+   "vertices": 444,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    2.4,
+    2.4,
+    0.8
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 856,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Acc_SilverServingTray",
+   "lod": "M",
+   "glb_file": "Acc_SilverServingTray_M.glb",
+   "fbx_file": null,
+   "triangles": 2452,
+   "vertices": 1254,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    2.4,
+    2.4,
+    0.8
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 2452,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Acc_SilverServingTray",
+   "lod": "H",
+   "glb_file": "Acc_SilverServingTray_H.glb",
+   "fbx_file": null,
+   "triangles": 6532,
+   "vertices": 3346,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    2.4,
+    2.4,
+    0.8
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 6532,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Acc_GoldenWokLadle",
+   "lod": "VL",
+   "glb_file": "Acc_GoldenWokLadle_VL.glb",
+   "fbx_file": null,
+   "triangles": 188,
+   "vertices": 104,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    1.1,
+    1.1,
+    3.4
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 188,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Acc_GoldenWokLadle",
+   "lod": "L",
+   "glb_file": "Acc_GoldenWokLadle_L.glb",
+   "fbx_file": null,
+   "triangles": 608,
+   "vertices": 316,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    1.1,
+    1.1,
+    3.4
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 608,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Acc_GoldenWokLadle",
+   "lod": "M",
+   "glb_file": "Acc_GoldenWokLadle_M.glb",
+   "fbx_file": null,
+   "triangles": 2280,
+   "vertices": 1158,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    1.1,
+    1.1,
+    3.4
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 2280,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Acc_GoldenWokLadle",
+   "lod": "H",
+   "glb_file": "Acc_GoldenWokLadle_H.glb",
+   "fbx_file": null,
+   "triangles": 5760,
+   "vertices": 2930,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    1.1,
+    1.1,
+    3.4
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 5760,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Acc_VIPClipboard",
+   "lod": "VL",
+   "glb_file": "Acc_VIPClipboard_VL.glb",
+   "fbx_file": null,
+   "triangles": 120,
+   "vertices": 76,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    1.4,
+    0.35,
+    2.0
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 120,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Acc_VIPClipboard",
+   "lod": "L",
+   "glb_file": "Acc_VIPClipboard_L.glb",
+   "fbx_file": null,
+   "triangles": 456,
+   "vertices": 260,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    1.4,
+    0.35,
+    2.0
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 456,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Acc_VIPClipboard",
+   "lod": "M",
+   "glb_file": "Acc_VIPClipboard_M.glb",
+   "fbx_file": null,
+   "triangles": 1328,
+   "vertices": 722,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    1.4,
+    0.35,
+    2.0
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 1328,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Acc_VIPClipboard",
+   "lod": "H",
+   "glb_file": "Acc_VIPClipboard_H.glb",
+   "fbx_file": null,
+   "triangles": 4816,
+   "vertices": 2506,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    1.4,
+    0.35,
+    2.0
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 4816,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Acc_BianLianMask",
+   "lod": "VL",
+   "glb_file": "Acc_BianLianMask_VL.glb",
+   "fbx_file": null,
+   "triangles": 232,
+   "vertices": 136,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    1.8,
+    1.0,
+    2.4
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 232,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Acc_BianLianMask",
+   "lod": "L",
+   "glb_file": "Acc_BianLianMask_L.glb",
+   "fbx_file": null,
+   "triangles": 1088,
+   "vertices": 576,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    1.8,
+    1.0,
+    2.4
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 1088,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Acc_BianLianMask",
+   "lod": "M",
+   "glb_file": "Acc_BianLianMask_M.glb",
+   "fbx_file": null,
+   "triangles": 3312,
+   "vertices": 1710,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    1.8,
+    1.0,
+    2.4
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 3312,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Acc_BianLianMask",
+   "lod": "H",
+   "glb_file": "Acc_BianLianMask_H.glb",
+   "fbx_file": null,
+   "triangles": 12152,
+   "vertices": 6170,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    1.8,
+    1.0,
+    2.4
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 12152,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Acc_FireFan",
+   "lod": "VL",
+   "glb_file": "Acc_FireFan_VL.glb",
+   "fbx_file": null,
+   "triangles": 124,
+   "vertices": 78,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    2.6,
+    0.35,
+    2.2
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 124,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Acc_FireFan",
+   "lod": "L",
+   "glb_file": "Acc_FireFan_L.glb",
+   "fbx_file": null,
+   "triangles": 412,
+   "vertices": 234,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    2.6,
+    0.35,
+    2.2
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 412,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Acc_FireFan",
+   "lod": "M",
+   "glb_file": "Acc_FireFan_M.glb",
+   "fbx_file": null,
+   "triangles": 1756,
+   "vertices": 934,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    2.6,
+    0.35,
+    2.2
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 1756,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Acc_FireFan",
+   "lod": "H",
+   "glb_file": "Acc_FireFan_H.glb",
+   "fbx_file": null,
+   "triangles": 5924,
+   "vertices": 3124,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    2.6,
+    0.35,
+    2.2
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 5924,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Acc_DragonCrownRankBadge",
+   "lod": "VL",
+   "glb_file": "Acc_DragonCrownRankBadge_VL.glb",
+   "fbx_file": null,
+   "triangles": 150,
+   "vertices": 93,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    1.9,
+    1.9,
+    1.1
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 150,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Acc_DragonCrownRankBadge",
+   "lod": "L",
+   "glb_file": "Acc_DragonCrownRankBadge_L.glb",
+   "fbx_file": null,
+   "triangles": 632,
+   "vertices": 346,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    1.9,
+    1.9,
+    1.1
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 632,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Acc_DragonCrownRankBadge",
+   "lod": "M",
+   "glb_file": "Acc_DragonCrownRankBadge_M.glb",
+   "fbx_file": null,
+   "triangles": 2612,
+   "vertices": 1368,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    1.9,
+    1.9,
+    1.1
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 2612,
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Acc_DragonCrownRankBadge",
+   "lod": "H",
+   "glb_file": "Acc_DragonCrownRankBadge_H.glb",
+   "fbx_file": null,
+   "triangles": 7112,
+   "vertices": 3694,
+   "mesh_count": 1,
+   "bone_count": 0,
+   "size_studs": [
+    1.9,
+    1.9,
+    1.1
+   ],
+   "origin_offset_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_edges": 0,
+   "connected_clusters": 1,
+   "max_triangles_in_one_mesh": 7112,
+   "passes_roblox_20k_cap": true
+  }
+ ]
+}

@@ -1,0 +1,2747 @@
+{
+ "batch": "C",
+ "stud_m": 0.28,
+ "generator": "build_standalone.py",
+ "assets": [
+  {
+   "asset_id": "Pot_01_Single",
+   "lod": "VL",
+   "file": "Pot_01_Single_VL.glb",
+   "triangles": 220,
+   "vertices": 128,
+   "mesh_count": 1,
+   "max_mesh_triangles": 220,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Pot_01_Single_VL_Body",
+     "triangles": 220
+    }
+   ],
+   "size_studs": [
+    3.8,
+    3.2,
+    1.6
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 9,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.008,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "asset_id": "Pot_01_Single",
+   "lod": "L",
+   "file": "Pot_01_Single_L.glb",
+   "triangles": 788,
+   "vertices": 414,
+   "mesh_count": 1,
+   "max_mesh_triangles": 788,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Pot_01_Single_L_Body",
+     "triangles": 788
+    }
+   ],
+   "size_studs": [
+    3.8,
+    3.2,
+    1.6
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 16,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    0.9998,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "asset_id": "Pot_01_Single",
+   "lod": "M",
+   "file": "Pot_01_Single_M.glb",
+   "triangles": 2890,
+   "vertices": 1501,
+   "mesh_count": 1,
+   "max_mesh_triangles": 2890,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Pot_01_Single_M_Body",
+     "triangles": 2890
+    }
+   ],
+   "size_studs": [
+    3.8,
+    3.2,
+    1.6
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 39,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0027,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "asset_id": "Pot_01_Single",
+   "lod": "H",
+   "file": "Pot_01_Single_H.glb",
+   "triangles": 9212,
+   "vertices": 4712,
+   "mesh_count": 1,
+   "max_mesh_triangles": 9212,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Pot_01_Single_H_Body",
+     "triangles": 9212
+    }
+   ],
+   "size_studs": [
+    3.8,
+    3.2,
+    1.6
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 69,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    0.9971,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "asset_id": "Pot_02_YinYang",
+   "lod": "VL",
+   "file": "Pot_02_YinYang_VL.glb",
+   "triangles": 332,
+   "vertices": 188,
+   "mesh_count": 2,
+   "max_mesh_triangles": 304,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Pot_02_YinYang_VL_Body",
+     "triangles": 304
+    },
+    {
+     "name": "Pot_02_YinYang_VL_Glow_Mala",
+     "triangles": 28
+    }
+   ],
+   "size_studs": [
+    4.2,
+    3.5,
+    1.7
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 12,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0068,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "asset_id": "Pot_02_YinYang",
+   "lod": "L",
+   "file": "Pot_02_YinYang_L.glb",
+   "triangles": 1084,
+   "vertices": 570,
+   "mesh_count": 2,
+   "max_mesh_triangles": 1028,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Pot_02_YinYang_L_Body",
+     "triangles": 1028
+    },
+    {
+     "name": "Pot_02_YinYang_L_Glow_Mala",
+     "triangles": 56
+    }
+   ],
+   "size_studs": [
+    4.2,
+    3.5,
+    1.7
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 20,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    0.9996,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "asset_id": "Pot_02_YinYang",
+   "lod": "M",
+   "file": "Pot_02_YinYang_M.glb",
+   "triangles": 3794,
+   "vertices": 1999,
+   "mesh_count": 2,
+   "max_mesh_triangles": 3670,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Pot_02_YinYang_M_Body",
+     "triangles": 3670
+    },
+    {
+     "name": "Pot_02_YinYang_M_Glow_Mala",
+     "triangles": 124
+    }
+   ],
+   "size_studs": [
+    4.2,
+    3.5,
+    1.7
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 59,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0018,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "asset_id": "Pot_02_YinYang",
+   "lod": "H",
+   "file": "Pot_02_YinYang_H.glb",
+   "triangles": 9666,
+   "vertices": 4999,
+   "mesh_count": 2,
+   "max_mesh_triangles": 9446,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Pot_02_YinYang_H_Body",
+     "triangles": 9446
+    },
+    {
+     "name": "Pot_02_YinYang_H_Glow_Mala",
+     "triangles": 220
+    }
+   ],
+   "size_studs": [
+    4.2,
+    3.5,
+    1.7
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 96,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    0.9971,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "asset_id": "Pot_03_QuadGrid",
+   "lod": "VL",
+   "file": "Pot_03_QuadGrid_VL.glb",
+   "triangles": 332,
+   "vertices": 196,
+   "mesh_count": 1,
+   "max_mesh_triangles": 332,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Pot_03_QuadGrid_VL_Body",
+     "triangles": 332
+    }
+   ],
+   "size_studs": [
+    4.4,
+    4.4,
+    1.8
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 16,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    0.9979,
+    1.0402,
+    1.0
+   ]
+  },
+  {
+   "asset_id": "Pot_03_QuadGrid",
+   "lod": "L",
+   "file": "Pot_03_QuadGrid_L.glb",
+   "triangles": 1086,
+   "vertices": 589,
+   "mesh_count": 1,
+   "max_mesh_triangles": 1086,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Pot_03_QuadGrid_L_Body",
+     "triangles": 1086
+    }
+   ],
+   "size_studs": [
+    4.4,
+    4.4,
+    1.8
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 26,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    0.9973,
+    1.0233,
+    1.0
+   ]
+  },
+  {
+   "asset_id": "Pot_03_QuadGrid",
+   "lod": "M",
+   "file": "Pot_03_QuadGrid_M.glb",
+   "triangles": 3734,
+   "vertices": 2015,
+   "mesh_count": 1,
+   "max_mesh_triangles": 3734,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Pot_03_QuadGrid_M_Body",
+     "triangles": 3734
+    }
+   ],
+   "size_studs": [
+    4.4,
+    4.4,
+    1.8
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 83,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    0.9992,
+    1.0046,
+    1.0
+   ]
+  },
+  {
+   "asset_id": "Pot_03_QuadGrid",
+   "lod": "H",
+   "file": "Pot_03_QuadGrid_H.glb",
+   "triangles": 10418,
+   "vertices": 5443,
+   "mesh_count": 1,
+   "max_mesh_triangles": 10418,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Pot_03_QuadGrid_H_Body",
+     "triangles": 10418
+    }
+   ],
+   "size_studs": [
+    4.4,
+    4.4,
+    1.8
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 130,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    0.9949,
+    0.9989,
+    1.0
+   ]
+  },
+  {
+   "asset_id": "Pot_04_NineGridButterBear",
+   "lod": "VL",
+   "file": "Pot_04_NineGridButterBear_VL.glb",
+   "triangles": 348,
+   "vertices": 214,
+   "mesh_count": 1,
+   "max_mesh_triangles": 348,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Pot_04_NineGridButterBear_VL_Body",
+     "triangles": 348
+    }
+   ],
+   "size_studs": [
+    4.6,
+    4.6,
+    2.8
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 21,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    0.9871,
+    1.0291,
+    0.9722
+   ]
+  },
+  {
+   "asset_id": "Pot_04_NineGridButterBear",
+   "lod": "L",
+   "file": "Pot_04_NineGridButterBear_L.glb",
+   "triangles": 1094,
+   "vertices": 607,
+   "mesh_count": 1,
+   "max_mesh_triangles": 1094,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Pot_04_NineGridButterBear_L_Body",
+     "triangles": 1094
+    }
+   ],
+   "size_studs": [
+    4.6,
+    4.6,
+    2.8
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 31,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    0.9953,
+    1.0291,
+    0.9756
+   ]
+  },
+  {
+   "asset_id": "Pot_04_NineGridButterBear",
+   "lod": "M",
+   "file": "Pot_04_NineGridButterBear_M.glb",
+   "triangles": 3724,
+   "vertices": 2022,
+   "mesh_count": 1,
+   "max_mesh_triangles": 3724,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Pot_04_NineGridButterBear_M_Body",
+     "triangles": 3724
+    }
+   ],
+   "size_studs": [
+    4.6,
+    4.6,
+    2.8
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 84,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    0.9974,
+    0.9957,
+    0.9756
+   ]
+  },
+  {
+   "asset_id": "Pot_04_NineGridButterBear",
+   "lod": "H",
+   "file": "Pot_04_NineGridButterBear_H.glb",
+   "triangles": 12152,
+   "vertices": 6376,
+   "mesh_count": 1,
+   "max_mesh_triangles": 12152,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Pot_04_NineGridButterBear_H_Body",
+     "triangles": 12152
+    }
+   ],
+   "size_studs": [
+    4.6,
+    4.6,
+    2.8
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 154,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    0.9931,
+    0.9904,
+    0.9756
+   ]
+  },
+  {
+   "asset_id": "Pot_05_RoyalDragonBanquet",
+   "lod": "VL",
+   "file": "Pot_05_RoyalDragonBanquet_VL.glb",
+   "triangles": 344,
+   "vertices": 212,
+   "mesh_count": 3,
+   "max_mesh_triangles": 326,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Pot_05_RoyalDragonBanquet_VL_Body",
+     "triangles": 326
+    },
+    {
+     "name": "Pot_05_RoyalDragonBanquet_VL_Glow_Flame",
+     "triangles": 10
+    },
+    {
+     "name": "Pot_05_RoyalDragonBanquet_VL_Glow_Gold",
+     "triangles": 8
+    }
+   ],
+   "size_studs": [
+    6.0,
+    5.2,
+    4.4
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 21,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0025,
+    1.0404,
+    0.9692
+   ]
+  },
+  {
+   "asset_id": "Pot_05_RoyalDragonBanquet",
+   "lod": "L",
+   "file": "Pot_05_RoyalDragonBanquet_L.glb",
+   "triangles": 1092,
+   "vertices": 638,
+   "mesh_count": 3,
+   "max_mesh_triangles": 1024,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Pot_05_RoyalDragonBanquet_L_Body",
+     "triangles": 1024
+    },
+    {
+     "name": "Pot_05_RoyalDragonBanquet_L_Glow_Flame",
+     "triangles": 20
+    },
+    {
+     "name": "Pot_05_RoyalDragonBanquet_L_Glow_Gold",
+     "triangles": 48
+    }
+   ],
+   "size_studs": [
+    6.0,
+    5.2,
+    4.4
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 47,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0021,
+    1.0266,
+    0.9692
+   ]
+  },
+  {
+   "asset_id": "Pot_05_RoyalDragonBanquet",
+   "lod": "M",
+   "file": "Pot_05_RoyalDragonBanquet_M.glb",
+   "triangles": 3738,
+   "vertices": 2031,
+   "mesh_count": 3,
+   "max_mesh_triangles": 3386,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Pot_05_RoyalDragonBanquet_M_Body",
+     "triangles": 3386
+    },
+    {
+     "name": "Pot_05_RoyalDragonBanquet_M_Glow_Flame",
+     "triangles": 56
+    },
+    {
+     "name": "Pot_05_RoyalDragonBanquet_M_Glow_Gold",
+     "triangles": 296
+    }
+   ],
+   "size_studs": [
+    6.0,
+    5.2,
+    4.4
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 84,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    0.985,
+    1.0251,
+    0.9692
+   ]
+  },
+  {
+   "asset_id": "Pot_05_RoyalDragonBanquet",
+   "lod": "H",
+   "file": "Pot_05_RoyalDragonBanquet_H.glb",
+   "triangles": 13896,
+   "vertices": 7484,
+   "mesh_count": 3,
+   "max_mesh_triangles": 12544,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Pot_05_RoyalDragonBanquet_H_Body",
+     "triangles": 12544
+    },
+    {
+     "name": "Pot_05_RoyalDragonBanquet_H_Glow_Flame",
+     "triangles": 208
+    },
+    {
+     "name": "Pot_05_RoyalDragonBanquet_H_Glow_Gold",
+     "triangles": 1144
+    }
+   ],
+   "size_studs": [
+    6.0,
+    5.2,
+    4.4
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 272,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    0.9764,
+    1.0153,
+    0.9692
+   ]
+  },
+  {
+   "asset_id": "Dish_WagyuBeefRose",
+   "lod": "VL",
+   "file": "Dish_WagyuBeefRose_VL.glb",
+   "triangles": 236,
+   "vertices": 154,
+   "mesh_count": 1,
+   "max_mesh_triangles": 236,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Dish_WagyuBeefRose_VL_Body",
+     "triangles": 236
+    }
+   ],
+   "size_studs": [
+    2.6,
+    2.6,
+    1.2
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 18,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "asset_id": "Dish_WagyuBeefRose",
+   "lod": "L",
+   "file": "Dish_WagyuBeefRose_L.glb",
+   "triangles": 1076,
+   "vertices": 618,
+   "mesh_count": 1,
+   "max_mesh_triangles": 1076,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Dish_WagyuBeefRose_L_Body",
+     "triangles": 1076
+    }
+   ],
+   "size_studs": [
+    2.6,
+    2.6,
+    1.2
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 41,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0,
+    1.0,
+    0.9992
+   ]
+  },
+  {
+   "asset_id": "Dish_WagyuBeefRose",
+   "lod": "M",
+   "file": "Dish_WagyuBeefRose_M.glb",
+   "triangles": 3720,
+   "vertices": 2006,
+   "mesh_count": 1,
+   "max_mesh_triangles": 3720,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Dish_WagyuBeefRose_M_Body",
+     "triangles": 3720
+    }
+   ],
+   "size_studs": [
+    2.6,
+    2.6,
+    1.2
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 75,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0,
+    1.0,
+    1.0018
+   ]
+  },
+  {
+   "asset_id": "Dish_WagyuBeefRose",
+   "lod": "H",
+   "file": "Dish_WagyuBeefRose_H.glb",
+   "triangles": 12516,
+   "vertices": 6470,
+   "mesh_count": 1,
+   "max_mesh_triangles": 12516,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Dish_WagyuBeefRose_H_Body",
+     "triangles": 12516
+    }
+   ],
+   "size_studs": [
+    2.6,
+    2.6,
+    1.2
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 108,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0,
+    1.0,
+    0.9989
+   ]
+  },
+  {
+   "asset_id": "Dish_KingCrabPlatter",
+   "lod": "VL",
+   "file": "Dish_KingCrabPlatter_VL.glb",
+   "triangles": 346,
+   "vertices": 220,
+   "mesh_count": 1,
+   "max_mesh_triangles": 346,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Dish_KingCrabPlatter_VL_Body",
+     "triangles": 346
+    }
+   ],
+   "size_studs": [
+    3.2,
+    2.4,
+    1.3
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 23,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0,
+    1.0,
+    0.9564
+   ]
+  },
+  {
+   "asset_id": "Dish_KingCrabPlatter",
+   "lod": "L",
+   "file": "Dish_KingCrabPlatter_L.glb",
+   "triangles": 1094,
+   "vertices": 638,
+   "mesh_count": 1,
+   "max_mesh_triangles": 1094,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Dish_KingCrabPlatter_L_Body",
+     "triangles": 1094
+    }
+   ],
+   "size_studs": [
+    3.2,
+    2.4,
+    1.3
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 46,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    0.994,
+    0.994,
+    1.0048
+   ]
+  },
+  {
+   "asset_id": "Dish_KingCrabPlatter",
+   "lod": "M",
+   "file": "Dish_KingCrabPlatter_M.glb",
+   "triangles": 3576,
+   "vertices": 2010,
+   "mesh_count": 1,
+   "max_mesh_triangles": 3576,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Dish_KingCrabPlatter_M_Body",
+     "triangles": 3576
+    }
+   ],
+   "size_studs": [
+    3.2,
+    2.4,
+    1.3
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 112,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    0.994,
+    1.0043,
+    1.0039
+   ]
+  },
+  {
+   "asset_id": "Dish_KingCrabPlatter",
+   "lod": "H",
+   "file": "Dish_KingCrabPlatter_H.glb",
+   "triangles": 13062,
+   "vertices": 6893,
+   "mesh_count": 1,
+   "max_mesh_triangles": 13062,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Dish_KingCrabPlatter_H_Body",
+     "triangles": 13062
+    }
+   ],
+   "size_studs": [
+    3.2,
+    2.4,
+    1.3
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 182,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    0.994,
+    0.994,
+    1.0039
+   ]
+  },
+  {
+   "asset_id": "Dish_ImperialDragonTower",
+   "lod": "VL",
+   "file": "Dish_ImperialDragonTower_VL.glb",
+   "triangles": 346,
+   "vertices": 213,
+   "mesh_count": 3,
+   "max_mesh_triangles": 328,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Dish_ImperialDragonTower_VL_Body",
+     "triangles": 328
+    },
+    {
+     "name": "Dish_ImperialDragonTower_VL_Glow_Flame",
+     "triangles": 10
+    },
+    {
+     "name": "Dish_ImperialDragonTower_VL_Glow_Gold",
+     "triangles": 8
+    }
+   ],
+   "size_studs": [
+    3.0,
+    3.0,
+    3.8
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 20,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    0.9819,
+    0.9819,
+    0.9838
+   ]
+  },
+  {
+   "asset_id": "Dish_ImperialDragonTower",
+   "lod": "L",
+   "file": "Dish_ImperialDragonTower_L.glb",
+   "triangles": 1066,
+   "vertices": 605,
+   "mesh_count": 3,
+   "max_mesh_triangles": 1004,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Dish_ImperialDragonTower_L_Body",
+     "triangles": 1004
+    },
+    {
+     "name": "Dish_ImperialDragonTower_L_Glow_Flame",
+     "triangles": 14
+    },
+    {
+     "name": "Dish_ImperialDragonTower_L_Glow_Gold",
+     "triangles": 48
+    }
+   ],
+   "size_studs": [
+    3.0,
+    3.0,
+    3.8
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 36,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0228,
+    1.0421,
+    0.9859
+   ]
+  },
+  {
+   "asset_id": "Dish_ImperialDragonTower",
+   "lod": "M",
+   "file": "Dish_ImperialDragonTower_M.glb",
+   "triangles": 3792,
+   "vertices": 2042,
+   "mesh_count": 3,
+   "max_mesh_triangles": 3530,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Dish_ImperialDragonTower_M_Body",
+     "triangles": 3530
+    },
+    {
+     "name": "Dish_ImperialDragonTower_M_Glow_Flame",
+     "triangles": 66
+    },
+    {
+     "name": "Dish_ImperialDragonTower_M_Glow_Gold",
+     "triangles": 196
+    }
+   ],
+   "size_studs": [
+    3.0,
+    3.0,
+    3.8
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 73,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.001,
+    1.0002,
+    0.9859
+   ]
+  },
+  {
+   "asset_id": "Dish_ImperialDragonTower",
+   "lod": "H",
+   "file": "Dish_ImperialDragonTower_H.glb",
+   "triangles": 13452,
+   "vertices": 7076,
+   "mesh_count": 3,
+   "max_mesh_triangles": 12710,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Dish_ImperialDragonTower_H_Body",
+     "triangles": 12710
+    },
+    {
+     "name": "Dish_ImperialDragonTower_H_Glow_Flame",
+     "triangles": 170
+    },
+    {
+     "name": "Dish_ImperialDragonTower_H_Glow_Gold",
+     "triangles": 572
+    }
+   ],
+   "size_studs": [
+    3.0,
+    3.0,
+    3.8
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 178,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    0.9814,
+    1.0114,
+    0.9859
+   ]
+  },
+  {
+   "asset_id": "Prop_CondimentSet",
+   "lod": "VL",
+   "file": "Prop_CondimentSet_VL.glb",
+   "triangles": 350,
+   "vertices": 209,
+   "mesh_count": 1,
+   "max_mesh_triangles": 350,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Prop_CondimentSet_VL_Body",
+     "triangles": 350
+    }
+   ],
+   "size_studs": [
+    3.8,
+    2.4,
+    1.9
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 18,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0,
+    1.0,
+    0.9977
+   ]
+  },
+  {
+   "asset_id": "Prop_CondimentSet",
+   "lod": "L",
+   "file": "Prop_CondimentSet_L.glb",
+   "triangles": 1058,
+   "vertices": 567,
+   "mesh_count": 1,
+   "max_mesh_triangles": 1058,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Prop_CondimentSet_L_Body",
+     "triangles": 1058
+    }
+   ],
+   "size_studs": [
+    3.8,
+    2.4,
+    1.9
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 22,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0,
+    1.0,
+    0.9975
+   ]
+  },
+  {
+   "asset_id": "Prop_CondimentSet",
+   "lod": "M",
+   "file": "Prop_CondimentSet_M.glb",
+   "triangles": 3342,
+   "vertices": 1757,
+   "mesh_count": 1,
+   "max_mesh_triangles": 3342,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Prop_CondimentSet_M_Body",
+     "triangles": 3342
+    }
+   ],
+   "size_studs": [
+    3.8,
+    2.4,
+    1.9
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 51,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0,
+    1.0,
+    0.9975
+   ]
+  },
+  {
+   "asset_id": "Prop_CondimentSet",
+   "lod": "H",
+   "file": "Prop_CondimentSet_H.glb",
+   "triangles": 8606,
+   "vertices": 4393,
+   "mesh_count": 1,
+   "max_mesh_triangles": 8606,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Prop_CondimentSet_H_Body",
+     "triangles": 8606
+    }
+   ],
+   "size_studs": [
+    3.8,
+    2.4,
+    1.9
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 59,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0,
+    1.0,
+    0.9975
+   ]
+  },
+  {
+   "asset_id": "Prop_RollingCart",
+   "lod": "VL",
+   "file": "Prop_RollingCart_VL.glb",
+   "triangles": 336,
+   "vertices": 204,
+   "mesh_count": 1,
+   "max_mesh_triangles": 336,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Prop_RollingCart_VL_Body",
+     "triangles": 336
+    }
+   ],
+   "size_studs": [
+    3.8,
+    2.4,
+    4.0
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 18,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0284,
+    1.0256,
+    1.0
+   ]
+  },
+  {
+   "asset_id": "Prop_RollingCart",
+   "lod": "L",
+   "file": "Prop_RollingCart_L.glb",
+   "triangles": 1084,
+   "vertices": 610,
+   "mesh_count": 1,
+   "max_mesh_triangles": 1084,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Prop_RollingCart_L_Body",
+     "triangles": 1084
+    }
+   ],
+   "size_studs": [
+    3.8,
+    2.4,
+    4.0
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 35,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0224,
+    1.0256,
+    1.0
+   ]
+  },
+  {
+   "asset_id": "Prop_RollingCart",
+   "lod": "M",
+   "file": "Prop_RollingCart_M.glb",
+   "triangles": 3184,
+   "vertices": 1744,
+   "mesh_count": 1,
+   "max_mesh_triangles": 3184,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Prop_RollingCart_M_Body",
+     "triangles": 3184
+    }
+   ],
+   "size_studs": [
+    3.8,
+    2.4,
+    4.0
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 80,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0201,
+    1.0084,
+    1.0
+   ]
+  },
+  {
+   "asset_id": "Prop_RollingCart",
+   "lod": "H",
+   "file": "Prop_RollingCart_H.glb",
+   "triangles": 13106,
+   "vertices": 6789,
+   "mesh_count": 1,
+   "max_mesh_triangles": 13106,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Prop_RollingCart_H_Body",
+     "triangles": 13106
+    }
+   ],
+   "size_studs": [
+    3.8,
+    2.4,
+    4.0
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 125,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0195,
+    1.0084,
+    1.0
+   ]
+  },
+  {
+   "asset_id": "Prop_DeliveryRobot",
+   "lod": "VL",
+   "file": "Prop_DeliveryRobot_VL.glb",
+   "triangles": 316,
+   "vertices": 190,
+   "mesh_count": 3,
+   "max_mesh_triangles": 244,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Prop_DeliveryRobot_VL_Body",
+     "triangles": 244
+    },
+    {
+     "name": "Prop_DeliveryRobot_VL_Glow_Cyan",
+     "triangles": 48
+    },
+    {
+     "name": "Prop_DeliveryRobot_VL_Glow_Eye",
+     "triangles": 24
+    }
+   ],
+   "size_studs": [
+    2.8,
+    2.8,
+    6.2
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 17,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    0.9859,
+    0.9859,
+    1.0
+   ]
+  },
+  {
+   "asset_id": "Prop_DeliveryRobot",
+   "lod": "L",
+   "file": "Prop_DeliveryRobot_L.glb",
+   "triangles": 1092,
+   "vertices": 602,
+   "mesh_count": 3,
+   "max_mesh_triangles": 884,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Prop_DeliveryRobot_L_Body",
+     "triangles": 884
+    },
+    {
+     "name": "Prop_DeliveryRobot_L_Glow_Cyan",
+     "triangles": 132
+    },
+    {
+     "name": "Prop_DeliveryRobot_L_Glow_Eye",
+     "triangles": 76
+    }
+   ],
+   "size_studs": [
+    2.8,
+    2.8,
+    6.2
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 29,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "asset_id": "Prop_DeliveryRobot",
+   "lod": "M",
+   "file": "Prop_DeliveryRobot_M.glb",
+   "triangles": 3450,
+   "vertices": 1833,
+   "mesh_count": 3,
+   "max_mesh_triangles": 2836,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Prop_DeliveryRobot_M_Body",
+     "triangles": 2836
+    },
+    {
+     "name": "Prop_DeliveryRobot_M_Glow_Cyan",
+     "triangles": 340
+    },
+    {
+     "name": "Prop_DeliveryRobot_M_Glow_Eye",
+     "triangles": 274
+    }
+   ],
+   "size_studs": [
+    2.8,
+    2.8,
+    6.2
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 56,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0,
+    1.0049,
+    1.0
+   ]
+  },
+  {
+   "asset_id": "Prop_DeliveryRobot",
+   "lod": "H",
+   "file": "Prop_DeliveryRobot_H.glb",
+   "triangles": 13854,
+   "vertices": 7065,
+   "mesh_count": 3,
+   "max_mesh_triangles": 11686,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Prop_DeliveryRobot_H_Body",
+     "triangles": 11686
+    },
+    {
+     "name": "Prop_DeliveryRobot_H_Glow_Cyan",
+     "triangles": 1316
+    },
+    {
+     "name": "Prop_DeliveryRobot_H_Glow_Eye",
+     "triangles": 852
+    }
+   ],
+   "size_studs": [
+    2.8,
+    2.8,
+    6.2
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 79,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0,
+    0.9902,
+    1.0
+   ]
+  },
+  {
+   "asset_id": "Prop_CompanionBearPlushie",
+   "lod": "VL",
+   "file": "Prop_CompanionBearPlushie_VL.glb",
+   "triangles": 344,
+   "vertices": 212,
+   "mesh_count": 1,
+   "max_mesh_triangles": 344,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Prop_CompanionBearPlushie_VL_Body",
+     "triangles": 344
+    }
+   ],
+   "size_studs": [
+    2.8,
+    2.5,
+    3.8
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 21,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    0.9929,
+    1.0121,
+    1.0026
+   ]
+  },
+  {
+   "asset_id": "Prop_CompanionBearPlushie",
+   "lod": "L",
+   "file": "Prop_CompanionBearPlushie_L.glb",
+   "triangles": 976,
+   "vertices": 538,
+   "mesh_count": 1,
+   "max_mesh_triangles": 976,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Prop_CompanionBearPlushie_L_Body",
+     "triangles": 976
+    }
+   ],
+   "size_studs": [
+    2.8,
+    2.5,
+    3.8
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 26,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.023,
+    1.0173,
+    1.0026
+   ]
+  },
+  {
+   "asset_id": "Prop_CompanionBearPlushie",
+   "lod": "M",
+   "file": "Prop_CompanionBearPlushie_M.glb",
+   "triangles": 3786,
+   "vertices": 1959,
+   "mesh_count": 1,
+   "max_mesh_triangles": 3786,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Prop_CompanionBearPlushie_M_Body",
+     "triangles": 3786
+    }
+   ],
+   "size_studs": [
+    2.8,
+    2.5,
+    3.8
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 34,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    0.9929,
+    0.9858,
+    1.0026
+   ]
+  },
+  {
+   "asset_id": "Prop_CompanionBearPlushie",
+   "lod": "H",
+   "file": "Prop_CompanionBearPlushie_H.glb",
+   "triangles": 13868,
+   "vertices": 7052,
+   "mesh_count": 1,
+   "max_mesh_triangles": 13868,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Prop_CompanionBearPlushie_H_Body",
+     "triangles": 13868
+    }
+   ],
+   "size_studs": [
+    2.8,
+    2.5,
+    3.8
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 60,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    0.9929,
+    0.9867,
+    1.0026
+   ]
+  },
+  {
+   "asset_id": "Prop_BirthdayCake",
+   "lod": "VL",
+   "file": "Prop_BirthdayCake_VL.glb",
+   "triangles": 348,
+   "vertices": 194,
+   "mesh_count": 3,
+   "max_mesh_triangles": 312,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Prop_BirthdayCake_VL_Body",
+     "triangles": 312
+    },
+    {
+     "name": "Prop_BirthdayCake_VL_Glow_Cyan",
+     "triangles": 12
+    },
+    {
+     "name": "Prop_BirthdayCake_VL_Glow_Flame",
+     "triangles": 24
+    }
+   ],
+   "size_studs": [
+    3.6,
+    3.6,
+    3.8
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 13,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0,
+    1.0,
+    1.0133
+   ]
+  },
+  {
+   "asset_id": "Prop_BirthdayCake",
+   "lod": "L",
+   "file": "Prop_BirthdayCake_L.glb",
+   "triangles": 944,
+   "vertices": 536,
+   "mesh_count": 3,
+   "max_mesh_triangles": 856,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Prop_BirthdayCake_L_Body",
+     "triangles": 856
+    },
+    {
+     "name": "Prop_BirthdayCake_L_Glow_Cyan",
+     "triangles": 16
+    },
+    {
+     "name": "Prop_BirthdayCake_L_Glow_Flame",
+     "triangles": 72
+    }
+   ],
+   "size_studs": [
+    3.6,
+    3.6,
+    3.8
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 35,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0,
+    1.0,
+    1.0133
+   ]
+  },
+  {
+   "asset_id": "Prop_BirthdayCake",
+   "lod": "M",
+   "file": "Prop_BirthdayCake_M.glb",
+   "triangles": 3532,
+   "vertices": 1930,
+   "mesh_count": 4,
+   "max_mesh_triangles": 3060,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Prop_BirthdayCake_M_Body",
+     "triangles": 3060
+    },
+    {
+     "name": "Prop_BirthdayCake_M_Glow_Cyan",
+     "triangles": 56
+    },
+    {
+     "name": "Prop_BirthdayCake_M_Glow_Flame",
+     "triangles": 256
+    },
+    {
+     "name": "Prop_BirthdayCake_M_Glow_Gold",
+     "triangles": 160
+    }
+   ],
+   "size_studs": [
+    3.6,
+    3.6,
+    3.8
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 85,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0,
+    1.0,
+    1.0133
+   ]
+  },
+  {
+   "asset_id": "Prop_BirthdayCake",
+   "lod": "H",
+   "file": "Prop_BirthdayCake_H.glb",
+   "triangles": 12810,
+   "vertices": 6719,
+   "mesh_count": 4,
+   "max_mesh_triangles": 11252,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Prop_BirthdayCake_H_Body",
+     "triangles": 11252
+    },
+    {
+     "name": "Prop_BirthdayCake_H_Glow_Cyan",
+     "triangles": 88
+    },
+    {
+     "name": "Prop_BirthdayCake_H_Glow_Flame",
+     "triangles": 980
+    },
+    {
+     "name": "Prop_BirthdayCake_H_Glow_Gold",
+     "triangles": 490
+    }
+   ],
+   "size_studs": [
+    3.6,
+    3.6,
+    3.8
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 160,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0,
+    1.0,
+    1.0133
+   ]
+  },
+  {
+   "asset_id": "Prop_SupplyCrate_Std",
+   "lod": "VL",
+   "file": "Prop_SupplyCrate_Std_VL.glb",
+   "triangles": 348,
+   "vertices": 232,
+   "mesh_count": 1,
+   "max_mesh_triangles": 348,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Prop_SupplyCrate_Std_VL_Body",
+     "triangles": 348
+    }
+   ],
+   "size_studs": [
+    3.4,
+    3.4,
+    3.2
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 29,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0,
+    1.0,
+    1.003
+   ]
+  },
+  {
+   "asset_id": "Prop_SupplyCrate_Std",
+   "lod": "L",
+   "file": "Prop_SupplyCrate_Std_L.glb",
+   "triangles": 644,
+   "vertices": 426,
+   "mesh_count": 1,
+   "max_mesh_triangles": 644,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Prop_SupplyCrate_Std_L_Body",
+     "triangles": 644
+    }
+   ],
+   "size_studs": [
+    3.4,
+    3.4,
+    3.2
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 52,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0059,
+    0.9985,
+    1.003
+   ]
+  },
+  {
+   "asset_id": "Prop_SupplyCrate_Std",
+   "lod": "M",
+   "file": "Prop_SupplyCrate_Std_M.glb",
+   "triangles": 1868,
+   "vertices": 1118,
+   "mesh_count": 1,
+   "max_mesh_triangles": 1868,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Prop_SupplyCrate_Std_M_Body",
+     "triangles": 1868
+    }
+   ],
+   "size_studs": [
+    3.4,
+    3.4,
+    3.2
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 92,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0059,
+    0.9985,
+    1.003
+   ]
+  },
+  {
+   "asset_id": "Prop_SupplyCrate_Std",
+   "lod": "H",
+   "file": "Prop_SupplyCrate_Std_H.glb",
+   "triangles": 10416,
+   "vertices": 5466,
+   "mesh_count": 1,
+   "max_mesh_triangles": 10416,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Prop_SupplyCrate_Std_H_Body",
+     "triangles": 10416
+    }
+   ],
+   "size_studs": [
+    3.4,
+    3.4,
+    3.2
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 129,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0059,
+    0.9985,
+    1.003
+   ]
+  },
+  {
+   "asset_id": "Prop_SupplyCrate_Gold2x",
+   "lod": "VL",
+   "file": "Prop_SupplyCrate_Gold2x_VL.glb",
+   "triangles": 348,
+   "vertices": 201,
+   "mesh_count": 2,
+   "max_mesh_triangles": 192,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Prop_SupplyCrate_Gold2x_VL_Body",
+     "triangles": 156
+    },
+    {
+     "name": "Prop_SupplyCrate_Gold2x_VL_Glow_Gold",
+     "triangles": 192
+    }
+   ],
+   "size_studs": [
+    3.4,
+    3.4,
+    3.8
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 15,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0,
+    1.0,
+    1.0096
+   ]
+  },
+  {
+   "asset_id": "Prop_SupplyCrate_Gold2x",
+   "lod": "L",
+   "file": "Prop_SupplyCrate_Gold2x_L.glb",
+   "triangles": 1096,
+   "vertices": 628,
+   "mesh_count": 2,
+   "max_mesh_triangles": 880,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Prop_SupplyCrate_Gold2x_L_Body",
+     "triangles": 880
+    },
+    {
+     "name": "Prop_SupplyCrate_Gold2x_L_Glow_Gold",
+     "triangles": 216
+    }
+   ],
+   "size_studs": [
+    3.4,
+    3.4,
+    3.8
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 42,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0059,
+    0.9798,
+    1.0148
+   ]
+  },
+  {
+   "asset_id": "Prop_SupplyCrate_Gold2x",
+   "lod": "M",
+   "file": "Prop_SupplyCrate_Gold2x_M.glb",
+   "triangles": 3688,
+   "vertices": 2032,
+   "mesh_count": 2,
+   "max_mesh_triangles": 3088,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Prop_SupplyCrate_Gold2x_M_Body",
+     "triangles": 3088
+    },
+    {
+     "name": "Prop_SupplyCrate_Gold2x_M_Glow_Gold",
+     "triangles": 600
+    }
+   ],
+   "size_studs": [
+    3.4,
+    3.4,
+    3.8
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 98,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0059,
+    0.9798,
+    1.0118
+   ]
+  },
+  {
+   "asset_id": "Prop_SupplyCrate_Gold2x",
+   "lod": "H",
+   "file": "Prop_SupplyCrate_Gold2x_H.glb",
+   "triangles": 11712,
+   "vertices": 6056,
+   "mesh_count": 2,
+   "max_mesh_triangles": 10344,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Prop_SupplyCrate_Gold2x_H_Body",
+     "triangles": 10344
+    },
+    {
+     "name": "Prop_SupplyCrate_Gold2x_H_Glow_Gold",
+     "triangles": 1368
+    }
+   ],
+   "size_studs": [
+    3.4,
+    3.4,
+    3.8
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 103,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0059,
+    0.9798,
+    1.0097
+   ]
+  },
+  {
+   "asset_id": "Prop_CashStackBundle",
+   "lod": "VL",
+   "file": "Prop_CashStackBundle_VL.glb",
+   "triangles": 100,
+   "vertices": 58,
+   "mesh_count": 2,
+   "max_mesh_triangles": 68,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Prop_CashStackBundle_VL_Body",
+     "triangles": 68
+    },
+    {
+     "name": "Prop_CashStackBundle_VL_Glow_Gold",
+     "triangles": 32
+    }
+   ],
+   "size_studs": [
+    2.2,
+    1.4,
+    0.9
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 5,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0115,
+    0.9722,
+    1.0274
+   ]
+  },
+  {
+   "asset_id": "Prop_CashStackBundle",
+   "lod": "L",
+   "file": "Prop_CashStackBundle_L.glb",
+   "triangles": 656,
+   "vertices": 366,
+   "mesh_count": 1,
+   "max_mesh_triangles": 656,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Prop_CashStackBundle_L_Body",
+     "triangles": 656
+    }
+   ],
+   "size_studs": [
+    2.2,
+    1.4,
+    0.9
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 20,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    0.9916,
+    0.9722,
+    0.9877
+   ]
+  },
+  {
+   "asset_id": "Prop_CashStackBundle",
+   "lod": "M",
+   "file": "Prop_CashStackBundle_M.glb",
+   "triangles": 1880,
+   "vertices": 994,
+   "mesh_count": 1,
+   "max_mesh_triangles": 1880,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Prop_CashStackBundle_M_Body",
+     "triangles": 1880
+    }
+   ],
+   "size_studs": [
+    2.2,
+    1.4,
+    0.9
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 29,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    0.9778,
+    0.9668,
+    0.9877
+   ]
+  },
+  {
+   "asset_id": "Prop_CashStackBundle",
+   "lod": "H",
+   "file": "Prop_CashStackBundle_H.glb",
+   "triangles": 5968,
+   "vertices": 3154,
+   "mesh_count": 1,
+   "max_mesh_triangles": 5968,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Prop_CashStackBundle_H_Body",
+     "triangles": 5968
+    }
+   ],
+   "size_studs": [
+    2.2,
+    1.4,
+    0.9
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 89,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    0.9778,
+    0.9593,
+    0.9877
+   ]
+  },
+  {
+   "asset_id": "Pad_GreenTycoonBase",
+   "lod": "VL",
+   "file": "Pad_GreenTycoonBase_VL.glb",
+   "triangles": 208,
+   "vertices": 110,
+   "mesh_count": 2,
+   "max_mesh_triangles": 180,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Pad_GreenTycoonBase_VL_Body",
+     "triangles": 180
+    },
+    {
+     "name": "Pad_GreenTycoonBase_VL_Glow_NeonGreen",
+     "triangles": 28
+    }
+   ],
+   "size_studs": [
+    4.8,
+    4.8,
+    0.45
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 5,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "asset_id": "Pad_GreenTycoonBase",
+   "lod": "L",
+   "file": "Pad_GreenTycoonBase_L.glb",
+   "triangles": 568,
+   "vertices": 302,
+   "mesh_count": 2,
+   "max_mesh_triangles": 476,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Pad_GreenTycoonBase_L_Body",
+     "triangles": 476
+    },
+    {
+     "name": "Pad_GreenTycoonBase_L_Glow_NeonGreen",
+     "triangles": 92
+    }
+   ],
+   "size_studs": [
+    4.8,
+    4.8,
+    0.45
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 11,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "asset_id": "Pad_GreenTycoonBase",
+   "lod": "M",
+   "file": "Pad_GreenTycoonBase_M.glb",
+   "triangles": 2680,
+   "vertices": 1446,
+   "mesh_count": 2,
+   "max_mesh_triangles": 1468,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Pad_GreenTycoonBase_M_Body",
+     "triangles": 1212
+    },
+    {
+     "name": "Pad_GreenTycoonBase_M_Glow_NeonGreen",
+     "triangles": 1468
+    }
+   ],
+   "size_studs": [
+    4.8,
+    4.8,
+    0.45
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 55,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0,
+    1.0,
+    0.9908
+   ]
+  },
+  {
+   "asset_id": "Pad_GreenTycoonBase",
+   "lod": "H",
+   "file": "Pad_GreenTycoonBase_H.glb",
+   "triangles": 13192,
+   "vertices": 6862,
+   "mesh_count": 2,
+   "max_mesh_triangles": 6668,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Pad_GreenTycoonBase_H_Body",
+     "triangles": 6668
+    },
+    {
+     "name": "Pad_GreenTycoonBase_H_Glow_NeonGreen",
+     "triangles": 6524
+    }
+   ],
+   "size_studs": [
+    4.8,
+    4.8,
+    0.45
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 139,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0,
+    1.0,
+    0.9908
+   ]
+  },
+  {
+   "asset_id": "Pad_DineHerePedestal",
+   "lod": "VL",
+   "file": "Pad_DineHerePedestal_VL.glb",
+   "triangles": 324,
+   "vertices": 196,
+   "mesh_count": 3,
+   "max_mesh_triangles": 272,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Pad_DineHerePedestal_VL_Body",
+     "triangles": 272
+    },
+    {
+     "name": "Pad_DineHerePedestal_VL_Glow_Cyan",
+     "triangles": 28
+    },
+    {
+     "name": "Pad_DineHerePedestal_VL_Glow_Gold",
+     "triangles": 24
+    }
+   ],
+   "size_studs": [
+    3.6,
+    5.2,
+    5.6
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 18,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0,
+    1.0,
+    1.0108
+   ]
+  },
+  {
+   "asset_id": "Pad_DineHerePedestal",
+   "lod": "L",
+   "file": "Pad_DineHerePedestal_L.glb",
+   "triangles": 1080,
+   "vertices": 670,
+   "mesh_count": 3,
+   "max_mesh_triangles": 596,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Pad_DineHerePedestal_L_Body",
+     "triangles": 596
+    },
+    {
+     "name": "Pad_DineHerePedestal_L_Glow_Cyan",
+     "triangles": 44
+    },
+    {
+     "name": "Pad_DineHerePedestal_L_Glow_Gold",
+     "triangles": 440
+    }
+   ],
+   "size_studs": [
+    3.6,
+    5.2,
+    5.6
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 66,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "asset_id": "Pad_DineHerePedestal",
+   "lod": "M",
+   "file": "Pad_DineHerePedestal_M.glb",
+   "triangles": 3744,
+   "vertices": 2056,
+   "mesh_count": 3,
+   "max_mesh_triangles": 3140,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Pad_DineHerePedestal_M_Body",
+     "triangles": 3140
+    },
+    {
+     "name": "Pad_DineHerePedestal_M_Glow_Cyan",
+     "triangles": 124
+    },
+    {
+     "name": "Pad_DineHerePedestal_M_Glow_Gold",
+     "triangles": 480
+    }
+   ],
+   "size_studs": [
+    3.6,
+    5.2,
+    5.6
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 100,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    0.9919,
+    0.9924,
+    1.0
+   ]
+  },
+  {
+   "asset_id": "Pad_DineHerePedestal",
+   "lod": "H",
+   "file": "Pad_DineHerePedestal_H.glb",
+   "triangles": 10108,
+   "vertices": 5334,
+   "mesh_count": 3,
+   "max_mesh_triangles": 9032,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "degenerate": 0,
+   "inverted": 0,
+   "meshes": [
+    {
+     "name": "Pad_DineHerePedestal_H_Body",
+     "triangles": 9032
+    },
+    {
+     "name": "Pad_DineHerePedestal_H_Glow_Cyan",
+     "triangles": 284
+    },
+    {
+     "name": "Pad_DineHerePedestal_H_Glow_Gold",
+     "triangles": 792
+    }
+   ],
+   "size_studs": [
+    3.6,
+    5.2,
+    5.6
+   ],
+   "origin_offset_studs": 0.0,
+   "size_error_studs": 0.0,
+   "shells": 150,
+   "floating_groups": 1,
+   "passes_roblox_20k_cap": true,
+   "fit_scale": [
+    0.9919,
+    0.9924,
+    1.0
+   ]
+  }
+ ]
+}

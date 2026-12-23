@@ -1,0 +1,2557 @@
+{
+ "stud_meters": 0.28,
+ "assets": [
+  {
+   "asset_id": "Carpet_HallRunner",
+   "lod": "VL",
+   "file": "Carpet_HallRunner_VL.glb",
+   "target_size_studs": [
+    6.0,
+    14.0,
+    0.15
+   ],
+   "triangles": 216,
+   "max_mesh_triangles": 216,
+   "vertices": 432,
+   "mesh_count": 1,
+   "size_studs": [
+    6.0,
+    14.0,
+    0.15
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 18,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Carpet_HallRunner",
+   "lod": "L",
+   "file": "Carpet_HallRunner_L.glb",
+   "target_size_studs": [
+    6.0,
+    14.0,
+    0.15
+   ],
+   "triangles": 980,
+   "max_mesh_triangles": 980,
+   "vertices": 1728,
+   "mesh_count": 1,
+   "size_studs": [
+    6.0,
+    14.0,
+    0.15
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 47,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Carpet_HallRunner",
+   "lod": "M",
+   "file": "Carpet_HallRunner_M.glb",
+   "target_size_studs": [
+    6.0,
+    14.0,
+    0.15
+   ],
+   "triangles": 3342,
+   "max_mesh_triangles": 3342,
+   "vertices": 5345,
+   "mesh_count": 1,
+   "size_studs": [
+    6.0,
+    14.0,
+    0.15
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 140,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Carpet_HallRunner",
+   "lod": "H",
+   "file": "Carpet_HallRunner_H.glb",
+   "target_size_studs": [
+    6.0,
+    14.0,
+    0.15
+   ],
+   "triangles": 13282,
+   "max_mesh_triangles": 13282,
+   "vertices": 17351,
+   "mesh_count": 1,
+   "size_studs": [
+    6.0,
+    14.0,
+    0.15
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 238,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Carpet_VIPRoundRug",
+   "lod": "VL",
+   "file": "Carpet_VIPRoundRug_VL.glb",
+   "target_size_studs": [
+    10.0,
+    10.0,
+    0.15
+   ],
+   "triangles": 282,
+   "max_mesh_triangles": 282,
+   "vertices": 457,
+   "mesh_count": 1,
+   "size_studs": [
+    10.0,
+    10.0,
+    0.15
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 12,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Carpet_VIPRoundRug",
+   "lod": "L",
+   "file": "Carpet_VIPRoundRug_L.glb",
+   "target_size_studs": [
+    10.0,
+    10.0,
+    0.15
+   ],
+   "triangles": 758,
+   "max_mesh_triangles": 758,
+   "vertices": 925,
+   "mesh_count": 1,
+   "size_studs": [
+    10.0,
+    10.0,
+    0.15
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 18,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Carpet_VIPRoundRug",
+   "lod": "M",
+   "file": "Carpet_VIPRoundRug_M.glb",
+   "target_size_studs": [
+    10.0,
+    10.0,
+    0.15
+   ],
+   "triangles": 2182,
+   "max_mesh_triangles": 2182,
+   "vertices": 2493,
+   "mesh_count": 1,
+   "size_studs": [
+    10.0,
+    10.0,
+    0.15
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 31,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Carpet_VIPRoundRug",
+   "lod": "H",
+   "file": "Carpet_VIPRoundRug_H.glb",
+   "target_size_studs": [
+    10.0,
+    10.0,
+    0.15
+   ],
+   "triangles": 8710,
+   "max_mesh_triangles": 8710,
+   "vertices": 10457,
+   "mesh_count": 1,
+   "size_studs": [
+    10.0,
+    10.0,
+    0.15
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 176,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Carpet_BanquetDragonRug",
+   "lod": "VL",
+   "file": "Carpet_BanquetDragonRug_VL.glb",
+   "target_size_studs": [
+    15.5,
+    15.5,
+    0.18
+   ],
+   "triangles": 338,
+   "max_mesh_triangles": 338,
+   "vertices": 515,
+   "mesh_count": 1,
+   "size_studs": [
+    15.5,
+    15.5,
+    0.18
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 8,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Carpet_BanquetDragonRug",
+   "lod": "L",
+   "file": "Carpet_BanquetDragonRug_L.glb",
+   "target_size_studs": [
+    15.5,
+    15.5,
+    0.18
+   ],
+   "triangles": 1062,
+   "max_mesh_triangles": 1062,
+   "vertices": 1209,
+   "mesh_count": 1,
+   "size_studs": [
+    15.5,
+    15.5,
+    0.18
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 24,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Carpet_BanquetDragonRug",
+   "lod": "M",
+   "file": "Carpet_BanquetDragonRug_M.glb",
+   "target_size_studs": [
+    15.5,
+    15.5,
+    0.18
+   ],
+   "triangles": 3678,
+   "max_mesh_triangles": 3678,
+   "vertices": 4697,
+   "mesh_count": 1,
+   "size_studs": [
+    15.5,
+    15.5,
+    0.18
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 102,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Carpet_BanquetDragonRug",
+   "lod": "H",
+   "file": "Carpet_BanquetDragonRug_H.glb",
+   "target_size_studs": [
+    15.5,
+    15.5,
+    0.18
+   ],
+   "triangles": 12118,
+   "max_mesh_triangles": 12118,
+   "vertices": 13893,
+   "mesh_count": 1,
+   "size_studs": [
+    15.5,
+    15.5,
+    0.18
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 221,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Screen_CarvedPrivacyShield",
+   "lod": "VL",
+   "file": "Screen_CarvedPrivacyShield_VL.glb",
+   "target_size_studs": [
+    8.4,
+    1.2,
+    6.8
+   ],
+   "triangles": 336,
+   "max_mesh_triangles": 336,
+   "vertices": 656,
+   "mesh_count": 1,
+   "size_studs": [
+    8.4,
+    1.2,
+    6.8
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 28,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Screen_CarvedPrivacyShield",
+   "lod": "L",
+   "file": "Screen_CarvedPrivacyShield_L.glb",
+   "target_size_studs": [
+    8.4,
+    1.2,
+    6.8
+   ],
+   "triangles": 1024,
+   "max_mesh_triangles": 1024,
+   "vertices": 1936,
+   "mesh_count": 1,
+   "size_studs": [
+    8.4,
+    1.2,
+    6.8
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 76,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Screen_CarvedPrivacyShield",
+   "lod": "M",
+   "file": "Screen_CarvedPrivacyShield_M.glb",
+   "target_size_studs": [
+    8.4,
+    1.2,
+    6.8
+   ],
+   "triangles": 3700,
+   "max_mesh_triangles": 3700,
+   "vertices": 5688,
+   "mesh_count": 1,
+   "size_studs": [
+    8.4,
+    1.2,
+    6.8
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 189,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Screen_CarvedPrivacyShield",
+   "lod": "H",
+   "file": "Screen_CarvedPrivacyShield_H.glb",
+   "target_size_studs": [
+    8.4,
+    1.2,
+    6.8
+   ],
+   "triangles": 13700,
+   "max_mesh_triangles": 13700,
+   "vertices": 15896,
+   "mesh_count": 1,
+   "size_studs": [
+    8.4,
+    1.2,
+    6.8
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 379,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Screen_FrostedLatticeDivider",
+   "lod": "VL",
+   "file": "Screen_FrostedLatticeDivider_VL.glb",
+   "target_size_studs": [
+    7.5,
+    0.9,
+    6.5
+   ],
+   "triangles": 284,
+   "max_mesh_triangles": 284,
+   "vertices": 448,
+   "mesh_count": 1,
+   "size_studs": [
+    7.5,
+    0.9,
+    6.5
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 11,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Screen_FrostedLatticeDivider",
+   "lod": "L",
+   "file": "Screen_FrostedLatticeDivider_L.glb",
+   "target_size_studs": [
+    7.5,
+    0.9,
+    6.5
+   ],
+   "triangles": 760,
+   "max_mesh_triangles": 760,
+   "vertices": 882,
+   "mesh_count": 1,
+   "size_studs": [
+    7.5,
+    0.9,
+    6.5
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 17,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Screen_FrostedLatticeDivider",
+   "lod": "M",
+   "file": "Screen_FrostedLatticeDivider_M.glb",
+   "target_size_studs": [
+    7.5,
+    0.9,
+    6.5
+   ],
+   "triangles": 1940,
+   "max_mesh_triangles": 1940,
+   "vertices": 2450,
+   "mesh_count": 1,
+   "size_studs": [
+    7.5,
+    0.9,
+    6.5
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 51,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Screen_FrostedLatticeDivider",
+   "lod": "H",
+   "file": "Screen_FrostedLatticeDivider_H.glb",
+   "target_size_studs": [
+    7.5,
+    0.9,
+    6.5
+   ],
+   "triangles": 9764,
+   "max_mesh_triangles": 9764,
+   "vertices": 12490,
+   "mesh_count": 1,
+   "size_studs": [
+    7.5,
+    0.9,
+    6.5
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 185,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Elev_ShaftTower",
+   "lod": "VL",
+   "file": "Elev_ShaftTower_VL.glb",
+   "target_size_studs": [
+    7.5,
+    7.5,
+    29.0
+   ],
+   "triangles": 276,
+   "max_mesh_triangles": 240,
+   "vertices": 552,
+   "mesh_count": 2,
+   "size_studs": [
+    7.5,
+    7.5,
+    29.0
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 23,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Elev_ShaftTower",
+   "lod": "L",
+   "file": "Elev_ShaftTower_L.glb",
+   "target_size_studs": [
+    7.5,
+    7.5,
+    29.0
+   ],
+   "triangles": 720,
+   "max_mesh_triangles": 648,
+   "vertices": 1440,
+   "mesh_count": 2,
+   "size_studs": [
+    7.5,
+    7.5,
+    29.0
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 60,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Elev_ShaftTower",
+   "lod": "M",
+   "file": "Elev_ShaftTower_M.glb",
+   "target_size_studs": [
+    7.5,
+    7.5,
+    29.0
+   ],
+   "triangles": 3356,
+   "max_mesh_triangles": 3248,
+   "vertices": 5064,
+   "mesh_count": 2,
+   "size_studs": [
+    7.5,
+    7.5,
+    29.0
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 165,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Elev_ShaftTower",
+   "lod": "H",
+   "file": "Elev_ShaftTower_H.glb",
+   "target_size_studs": [
+    7.5,
+    7.5,
+    29.0
+   ],
+   "triangles": 10396,
+   "max_mesh_triangles": 10216,
+   "vertices": 15404,
+   "mesh_count": 2,
+   "size_studs": [
+    7.5,
+    7.5,
+    29.0
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 319,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Elev_SlidingDoors",
+   "lod": "VL",
+   "file": "Elev_SlidingDoors_VL.glb",
+   "target_size_studs": [
+    5.2,
+    0.8,
+    7.6
+   ],
+   "triangles": 320,
+   "max_mesh_triangles": 320,
+   "vertices": 524,
+   "mesh_count": 1,
+   "size_studs": [
+    5.2,
+    0.8,
+    7.6
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 17,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Elev_SlidingDoors",
+   "lod": "L",
+   "file": "Elev_SlidingDoors_L.glb",
+   "target_size_studs": [
+    5.2,
+    0.8,
+    7.6
+   ],
+   "triangles": 1000,
+   "max_mesh_triangles": 1000,
+   "vertices": 1410,
+   "mesh_count": 1,
+   "size_studs": [
+    5.2,
+    0.8,
+    7.6
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 34,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Elev_SlidingDoors",
+   "lod": "M",
+   "file": "Elev_SlidingDoors_M.glb",
+   "target_size_studs": [
+    5.2,
+    0.8,
+    7.6
+   ],
+   "triangles": 2992,
+   "max_mesh_triangles": 2992,
+   "vertices": 3514,
+   "mesh_count": 1,
+   "size_studs": [
+    5.2,
+    0.8,
+    7.6
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 61,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Elev_SlidingDoors",
+   "lod": "H",
+   "file": "Elev_SlidingDoors_H.glb",
+   "target_size_studs": [
+    5.2,
+    0.8,
+    7.6
+   ],
+   "triangles": 11676,
+   "max_mesh_triangles": 11676,
+   "vertices": 14920,
+   "mesh_count": 1,
+   "size_studs": [
+    5.2,
+    0.8,
+    7.6
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 169,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Elev_GoldLanternCab",
+   "lod": "VL",
+   "file": "Elev_GoldLanternCab_VL.glb",
+   "target_size_studs": [
+    6.4,
+    6.4,
+    9.5
+   ],
+   "triangles": 328,
+   "max_mesh_triangles": 328,
+   "vertices": 555,
+   "mesh_count": 1,
+   "size_studs": [
+    6.4,
+    6.4,
+    9.5
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 18,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Elev_GoldLanternCab",
+   "lod": "L",
+   "file": "Elev_GoldLanternCab_L.glb",
+   "target_size_studs": [
+    6.4,
+    6.4,
+    9.5
+   ],
+   "triangles": 1064,
+   "max_mesh_triangles": 1064,
+   "vertices": 1555,
+   "mesh_count": 1,
+   "size_studs": [
+    6.4,
+    6.4,
+    9.5
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 47,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Elev_GoldLanternCab",
+   "lod": "M",
+   "file": "Elev_GoldLanternCab_M.glb",
+   "target_size_studs": [
+    6.4,
+    6.4,
+    9.5
+   ],
+   "triangles": 3468,
+   "max_mesh_triangles": 3468,
+   "vertices": 4456,
+   "mesh_count": 1,
+   "size_studs": [
+    6.4,
+    6.4,
+    9.5
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 102,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Elev_GoldLanternCab",
+   "lod": "H",
+   "file": "Elev_GoldLanternCab_H.glb",
+   "target_size_studs": [
+    6.4,
+    6.4,
+    9.5
+   ],
+   "triangles": 13272,
+   "max_mesh_triangles": 13272,
+   "vertices": 16420,
+   "mesh_count": 1,
+   "size_studs": [
+    6.4,
+    6.4,
+    9.5
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 244,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Arch_WallSolidPanel",
+   "lod": "VL",
+   "file": "Arch_WallSolidPanel_VL.glb",
+   "target_size_studs": [
+    12.0,
+    1.0,
+    13.5
+   ],
+   "triangles": 108,
+   "max_mesh_triangles": 108,
+   "vertices": 216,
+   "mesh_count": 1,
+   "size_studs": [
+    12.0,
+    1.0,
+    13.5
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 9,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Arch_WallSolidPanel",
+   "lod": "L",
+   "file": "Arch_WallSolidPanel_L.glb",
+   "target_size_studs": [
+    12.0,
+    1.0,
+    13.5
+   ],
+   "triangles": 600,
+   "max_mesh_triangles": 600,
+   "vertices": 1200,
+   "mesh_count": 1,
+   "size_studs": [
+    12.0,
+    1.0,
+    13.5
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 50,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Arch_WallSolidPanel",
+   "lod": "M",
+   "file": "Arch_WallSolidPanel_M.glb",
+   "target_size_studs": [
+    12.0,
+    1.0,
+    13.5
+   ],
+   "triangles": 3064,
+   "max_mesh_triangles": 3064,
+   "vertices": 4128,
+   "mesh_count": 1,
+   "size_studs": [
+    12.0,
+    1.0,
+    13.5
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 122,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Arch_WallSolidPanel",
+   "lod": "H",
+   "file": "Arch_WallSolidPanel_H.glb",
+   "target_size_studs": [
+    12.0,
+    1.0,
+    13.5
+   ],
+   "triangles": 13384,
+   "max_mesh_triangles": 13384,
+   "vertices": 17432,
+   "mesh_count": 1,
+   "size_studs": [
+    12.0,
+    1.0,
+    13.5
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 262,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Arch_WallWindowPanel",
+   "lod": "VL",
+   "file": "Arch_WallWindowPanel_VL.glb",
+   "target_size_studs": [
+    12.0,
+    1.0,
+    13.5
+   ],
+   "triangles": 308,
+   "max_mesh_triangles": 308,
+   "vertices": 492,
+   "mesh_count": 1,
+   "size_studs": [
+    12.0,
+    1.0,
+    13.5
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 13,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Arch_WallWindowPanel",
+   "lod": "L",
+   "file": "Arch_WallWindowPanel_L.glb",
+   "target_size_studs": [
+    12.0,
+    1.0,
+    13.5
+   ],
+   "triangles": 1000,
+   "max_mesh_triangles": 1000,
+   "vertices": 1648,
+   "mesh_count": 1,
+   "size_studs": [
+    12.0,
+    1.0,
+    13.5
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 57,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Arch_WallWindowPanel",
+   "lod": "M",
+   "file": "Arch_WallWindowPanel_M.glb",
+   "target_size_studs": [
+    12.0,
+    1.0,
+    13.5
+   ],
+   "triangles": 3792,
+   "max_mesh_triangles": 3792,
+   "vertices": 5152,
+   "mesh_count": 1,
+   "size_studs": [
+    12.0,
+    1.0,
+    13.5
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 141,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Arch_WallWindowPanel",
+   "lod": "H",
+   "file": "Arch_WallWindowPanel_H.glb",
+   "target_size_studs": [
+    12.0,
+    1.0,
+    13.5
+   ],
+   "triangles": 13368,
+   "max_mesh_triangles": 13368,
+   "vertices": 18936,
+   "mesh_count": 1,
+   "size_studs": [
+    12.0,
+    1.0,
+    13.5
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 291,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Arch_WallMoonGateArch",
+   "lod": "VL",
+   "file": "Arch_WallMoonGateArch_VL.glb",
+   "target_size_studs": [
+    12.0,
+    1.4,
+    13.5
+   ],
+   "triangles": 332,
+   "max_mesh_triangles": 332,
+   "vertices": 504,
+   "mesh_count": 1,
+   "size_studs": [
+    12.0,
+    1.4,
+    13.5
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 14,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Arch_WallMoonGateArch",
+   "lod": "L",
+   "file": "Arch_WallMoonGateArch_L.glb",
+   "target_size_studs": [
+    12.0,
+    1.4,
+    13.5
+   ],
+   "triangles": 1060,
+   "max_mesh_triangles": 1060,
+   "vertices": 1688,
+   "mesh_count": 1,
+   "size_studs": [
+    12.0,
+    1.4,
+    13.5
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 52,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Arch_WallMoonGateArch",
+   "lod": "M",
+   "file": "Arch_WallMoonGateArch_M.glb",
+   "target_size_studs": [
+    12.0,
+    1.4,
+    13.5
+   ],
+   "triangles": 3716,
+   "max_mesh_triangles": 3716,
+   "vertices": 5280,
+   "mesh_count": 1,
+   "size_studs": [
+    12.0,
+    1.4,
+    13.5
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 138,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Arch_WallMoonGateArch",
+   "lod": "H",
+   "file": "Arch_WallMoonGateArch_H.glb",
+   "target_size_studs": [
+    12.0,
+    1.4,
+    13.5
+   ],
+   "triangles": 13160,
+   "max_mesh_triangles": 13160,
+   "vertices": 18596,
+   "mesh_count": 1,
+   "size_studs": [
+    12.0,
+    1.4,
+    13.5
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 259,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Arch_MezzanineRailing",
+   "lod": "VL",
+   "file": "Arch_MezzanineRailing_VL.glb",
+   "target_size_studs": [
+    10.0,
+    0.8,
+    3.4
+   ],
+   "triangles": 270,
+   "max_mesh_triangles": 270,
+   "vertices": 552,
+   "mesh_count": 1,
+   "size_studs": [
+    10.0,
+    0.8,
+    3.4
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 20,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Arch_MezzanineRailing",
+   "lod": "L",
+   "file": "Arch_MezzanineRailing_L.glb",
+   "target_size_studs": [
+    10.0,
+    0.8,
+    3.4
+   ],
+   "triangles": 986,
+   "max_mesh_triangles": 986,
+   "vertices": 1200,
+   "mesh_count": 1,
+   "size_studs": [
+    10.0,
+    0.8,
+    3.4
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 27,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Arch_MezzanineRailing",
+   "lod": "M",
+   "file": "Arch_MezzanineRailing_M.glb",
+   "target_size_studs": [
+    10.0,
+    0.8,
+    3.4
+   ],
+   "triangles": 1666,
+   "max_mesh_triangles": 1666,
+   "vertices": 2079,
+   "mesh_count": 1,
+   "size_studs": [
+    10.0,
+    0.8,
+    3.4
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 55,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Arch_MezzanineRailing",
+   "lod": "H",
+   "file": "Arch_MezzanineRailing_H.glb",
+   "target_size_studs": [
+    10.0,
+    0.8,
+    3.4
+   ],
+   "triangles": 9642,
+   "max_mesh_triangles": 9642,
+   "vertices": 12583,
+   "mesh_count": 1,
+   "size_studs": [
+    10.0,
+    0.8,
+    3.4
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 199,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Arch_ImperialColumn",
+   "lod": "VL",
+   "file": "Arch_ImperialColumn_VL.glb",
+   "target_size_studs": [
+    2.0,
+    2.0,
+    13.5
+   ],
+   "triangles": 304,
+   "max_mesh_triangles": 304,
+   "vertices": 576,
+   "mesh_count": 1,
+   "size_studs": [
+    2.0,
+    2.0,
+    13.5
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 20,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Arch_ImperialColumn",
+   "lod": "L",
+   "file": "Arch_ImperialColumn_L.glb",
+   "target_size_studs": [
+    2.0,
+    2.0,
+    13.5
+   ],
+   "triangles": 976,
+   "max_mesh_triangles": 976,
+   "vertices": 1080,
+   "mesh_count": 1,
+   "size_studs": [
+    2.0,
+    2.0,
+    13.5
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 24,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Arch_ImperialColumn",
+   "lod": "M",
+   "file": "Arch_ImperialColumn_M.glb",
+   "target_size_studs": [
+    2.0,
+    2.0,
+    13.5
+   ],
+   "triangles": 2552,
+   "max_mesh_triangles": 2552,
+   "vertices": 2736,
+   "mesh_count": 1,
+   "size_studs": [
+    2.0,
+    2.0,
+    13.5
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 42,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Arch_ImperialColumn",
+   "lod": "H",
+   "file": "Arch_ImperialColumn_H.glb",
+   "target_size_studs": [
+    2.0,
+    2.0,
+    13.5
+   ],
+   "triangles": 13700,
+   "max_mesh_triangles": 13700,
+   "vertices": 12938,
+   "mesh_count": 1,
+   "size_studs": [
+    2.0,
+    2.0,
+    13.5
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 174,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Arch_GrandStaircase",
+   "lod": "VL",
+   "file": "Arch_GrandStaircase_VL.glb",
+   "target_size_studs": [
+    7.0,
+    16.0,
+    null
+   ],
+   "triangles": 264,
+   "max_mesh_triangles": 264,
+   "vertices": 426,
+   "mesh_count": 1,
+   "size_studs": [
+    7.0,
+    16.0,
+    17.751
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 7,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Arch_GrandStaircase",
+   "lod": "L",
+   "file": "Arch_GrandStaircase_L.glb",
+   "target_size_studs": [
+    7.0,
+    16.0,
+    null
+   ],
+   "triangles": 980,
+   "max_mesh_triangles": 980,
+   "vertices": 1622,
+   "mesh_count": 1,
+   "size_studs": [
+    7.0,
+    16.0,
+    18.031
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 27,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Arch_GrandStaircase",
+   "lod": "M",
+   "file": "Arch_GrandStaircase_M.glb",
+   "target_size_studs": [
+    7.0,
+    16.0,
+    null
+   ],
+   "triangles": 3020,
+   "max_mesh_triangles": 3020,
+   "vertices": 4322,
+   "mesh_count": 1,
+   "size_studs": [
+    7.0,
+    16.0,
+    17.831
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 73,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Arch_GrandStaircase",
+   "lod": "H",
+   "file": "Arch_GrandStaircase_H.glb",
+   "target_size_studs": [
+    7.0,
+    16.0,
+    null
+   ],
+   "triangles": 12008,
+   "max_mesh_triangles": 12008,
+   "vertices": 14606,
+   "mesh_count": 1,
+   "size_studs": [
+    7.0,
+    16.0,
+    17.831
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 189,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Light_ImperialChandelier",
+   "lod": "VL",
+   "file": "Light_ImperialChandelier_VL.glb",
+   "target_size_studs": [
+    5.8,
+    5.8,
+    4.6
+   ],
+   "triangles": 320,
+   "max_mesh_triangles": 320,
+   "vertices": 537,
+   "mesh_count": 1,
+   "size_studs": [
+    5.8,
+    5.8,
+    4.6
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 19,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Light_ImperialChandelier",
+   "lod": "L",
+   "file": "Light_ImperialChandelier_L.glb",
+   "target_size_studs": [
+    5.8,
+    5.8,
+    4.6
+   ],
+   "triangles": 1096,
+   "max_mesh_triangles": 1096,
+   "vertices": 1541,
+   "mesh_count": 1,
+   "size_studs": [
+    5.8,
+    5.8,
+    4.6
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 32,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Light_ImperialChandelier",
+   "lod": "M",
+   "file": "Light_ImperialChandelier_M.glb",
+   "target_size_studs": [
+    5.8,
+    5.8,
+    4.6
+   ],
+   "triangles": 3790,
+   "max_mesh_triangles": 3790,
+   "vertices": 4627,
+   "mesh_count": 1,
+   "size_studs": [
+    5.8,
+    5.8,
+    4.6
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 83,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Light_ImperialChandelier",
+   "lod": "H",
+   "file": "Light_ImperialChandelier_H.glb",
+   "target_size_studs": [
+    5.8,
+    5.8,
+    4.6
+   ],
+   "triangles": 13438,
+   "max_mesh_triangles": 13438,
+   "vertices": 14867,
+   "mesh_count": 1,
+   "size_studs": [
+    5.8,
+    5.8,
+    4.6
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 184,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Light_WallLanternSconce",
+   "lod": "VL",
+   "file": "Light_WallLanternSconce_VL.glb",
+   "target_size_studs": [
+    1.8,
+    2.2,
+    3.2
+   ],
+   "triangles": 198,
+   "max_mesh_triangles": 198,
+   "vertices": 306,
+   "mesh_count": 1,
+   "size_studs": [
+    1.8,
+    2.2,
+    3.2
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 8,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Light_WallLanternSconce",
+   "lod": "L",
+   "file": "Light_WallLanternSconce_L.glb",
+   "target_size_studs": [
+    1.8,
+    2.2,
+    3.2
+   ],
+   "triangles": 466,
+   "max_mesh_triangles": 466,
+   "vertices": 608,
+   "mesh_count": 1,
+   "size_studs": [
+    1.8,
+    2.2,
+    3.2
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 11,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Light_WallLanternSconce",
+   "lod": "M",
+   "file": "Light_WallLanternSconce_M.glb",
+   "target_size_studs": [
+    1.8,
+    2.2,
+    3.2
+   ],
+   "triangles": 3280,
+   "max_mesh_triangles": 3280,
+   "vertices": 3028,
+   "mesh_count": 1,
+   "size_studs": [
+    1.8,
+    2.2,
+    3.2
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 35,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Light_WallLanternSconce",
+   "lod": "H",
+   "file": "Light_WallLanternSconce_H.glb",
+   "target_size_studs": [
+    1.8,
+    2.2,
+    3.2
+   ],
+   "triangles": 8348,
+   "max_mesh_triangles": 8348,
+   "vertices": 7796,
+   "mesh_count": 1,
+   "size_studs": [
+    1.8,
+    2.2,
+    3.2
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 57,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Decor_NeonStorefrontSign",
+   "lod": "VL",
+   "file": "Decor_NeonStorefrontSign_VL.glb",
+   "target_size_studs": [
+    14.0,
+    1.4,
+    4.2
+   ],
+   "triangles": 306,
+   "max_mesh_triangles": 306,
+   "vertices": 508,
+   "mesh_count": 1,
+   "size_studs": [
+    14.0,
+    1.4,
+    4.2
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 18,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Decor_NeonStorefrontSign",
+   "lod": "L",
+   "file": "Decor_NeonStorefrontSign_L.glb",
+   "target_size_studs": [
+    14.0,
+    1.4,
+    4.2
+   ],
+   "triangles": 1062,
+   "max_mesh_triangles": 1062,
+   "vertices": 1728,
+   "mesh_count": 1,
+   "size_studs": [
+    14.0,
+    1.4,
+    4.2
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 38,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Decor_NeonStorefrontSign",
+   "lod": "M",
+   "file": "Decor_NeonStorefrontSign_M.glb",
+   "target_size_studs": [
+    14.0,
+    1.4,
+    4.2
+   ],
+   "triangles": 3690,
+   "max_mesh_triangles": 3690,
+   "vertices": 4829,
+   "mesh_count": 1,
+   "size_studs": [
+    14.0,
+    1.4,
+    4.2
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 93,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Decor_NeonStorefrontSign",
+   "lod": "H",
+   "file": "Decor_NeonStorefrontSign_H.glb",
+   "target_size_studs": [
+    14.0,
+    1.4,
+    4.2
+   ],
+   "triangles": 13186,
+   "max_mesh_triangles": 13186,
+   "vertices": 15729,
+   "mesh_count": 1,
+   "size_studs": [
+    14.0,
+    1.4,
+    4.2
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 230,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Decor_OperaWallBanner",
+   "lod": "VL",
+   "file": "Decor_OperaWallBanner_VL.glb",
+   "target_size_studs": [
+    3.2,
+    0.4,
+    7.5
+   ],
+   "triangles": 290,
+   "max_mesh_triangles": 290,
+   "vertices": 516,
+   "mesh_count": 1,
+   "size_studs": [
+    3.2,
+    0.4,
+    7.5
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 15,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Decor_OperaWallBanner",
+   "lod": "L",
+   "file": "Decor_OperaWallBanner_L.glb",
+   "target_size_studs": [
+    3.2,
+    0.4,
+    7.5
+   ],
+   "triangles": 842,
+   "max_mesh_triangles": 842,
+   "vertices": 1180,
+   "mesh_count": 1,
+   "size_studs": [
+    3.2,
+    0.4,
+    7.5
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 22,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Decor_OperaWallBanner",
+   "lod": "M",
+   "file": "Decor_OperaWallBanner_M.glb",
+   "target_size_studs": [
+    3.2,
+    0.4,
+    7.5
+   ],
+   "triangles": 3428,
+   "max_mesh_triangles": 3428,
+   "vertices": 4224,
+   "mesh_count": 1,
+   "size_studs": [
+    3.2,
+    0.4,
+    7.5
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 63,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Decor_OperaWallBanner",
+   "lod": "H",
+   "file": "Decor_OperaWallBanner_H.glb",
+   "target_size_studs": [
+    3.2,
+    0.4,
+    7.5
+   ],
+   "triangles": 13852,
+   "max_mesh_triangles": 13852,
+   "vertices": 15684,
+   "mesh_count": 1,
+   "size_studs": [
+    3.2,
+    0.4,
+    7.5
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 163,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Decor_GuardianFuLion",
+   "lod": "VL",
+   "file": "Decor_GuardianFuLion_VL.glb",
+   "target_size_studs": [
+    3.0,
+    4.2,
+    4.8
+   ],
+   "triangles": 326,
+   "max_mesh_triangles": 326,
+   "vertices": 564,
+   "mesh_count": 1,
+   "size_studs": [
+    3.0,
+    4.2,
+    4.8
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 19,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Decor_GuardianFuLion",
+   "lod": "L",
+   "file": "Decor_GuardianFuLion_L.glb",
+   "target_size_studs": [
+    3.0,
+    4.2,
+    4.8
+   ],
+   "triangles": 1084,
+   "max_mesh_triangles": 1084,
+   "vertices": 1737,
+   "mesh_count": 1,
+   "size_studs": [
+    3.0,
+    4.2,
+    4.8
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 37,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Decor_GuardianFuLion",
+   "lod": "M",
+   "file": "Decor_GuardianFuLion_M.glb",
+   "target_size_studs": [
+    3.0,
+    4.2,
+    4.8
+   ],
+   "triangles": 3618,
+   "max_mesh_triangles": 3618,
+   "vertices": 3821,
+   "mesh_count": 1,
+   "size_studs": [
+    3.0,
+    4.2,
+    4.8
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 58,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Decor_GuardianFuLion",
+   "lod": "H",
+   "file": "Decor_GuardianFuLion_H.glb",
+   "target_size_studs": [
+    3.0,
+    4.2,
+    4.8
+   ],
+   "triangles": 13662,
+   "max_mesh_triangles": 13662,
+   "vertices": 10431,
+   "mesh_count": 1,
+   "size_studs": [
+    3.0,
+    4.2,
+    4.8
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 162,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Roof_KoiPondBasin",
+   "lod": "VL",
+   "file": "Roof_KoiPondBasin_VL.glb",
+   "target_size_studs": [
+    14.0,
+    10.0,
+    1.8
+   ],
+   "triangles": 350,
+   "max_mesh_triangles": 350,
+   "vertices": 612,
+   "mesh_count": 1,
+   "size_studs": [
+    14.0,
+    10.0,
+    1.8
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 18,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Roof_KoiPondBasin",
+   "lod": "L",
+   "file": "Roof_KoiPondBasin_L.glb",
+   "target_size_studs": [
+    14.0,
+    10.0,
+    1.8
+   ],
+   "triangles": 1100,
+   "max_mesh_triangles": 1100,
+   "vertices": 1612,
+   "mesh_count": 1,
+   "size_studs": [
+    14.0,
+    10.0,
+    1.8
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 32,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Roof_KoiPondBasin",
+   "lod": "M",
+   "file": "Roof_KoiPondBasin_M.glb",
+   "target_size_studs": [
+    14.0,
+    10.0,
+    1.8
+   ],
+   "triangles": 3630,
+   "max_mesh_triangles": 3630,
+   "vertices": 4902,
+   "mesh_count": 1,
+   "size_studs": [
+    14.0,
+    10.0,
+    1.8
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 100,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Roof_KoiPondBasin",
+   "lod": "H",
+   "file": "Roof_KoiPondBasin_H.glb",
+   "target_size_studs": [
+    14.0,
+    10.0,
+    1.8
+   ],
+   "triangles": 12846,
+   "max_mesh_triangles": 12846,
+   "vertices": 14445,
+   "mesh_count": 1,
+   "size_studs": [
+    14.0,
+    10.0,
+    1.8
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 276,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Roof_ArchedKoiBridge",
+   "lod": "VL",
+   "file": "Roof_ArchedKoiBridge_VL.glb",
+   "target_size_studs": [
+    12.0,
+    4.2,
+    3.6
+   ],
+   "triangles": 264,
+   "max_mesh_triangles": 264,
+   "vertices": 432,
+   "mesh_count": 1,
+   "size_studs": [
+    12.0,
+    4.2,
+    3.6
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 15,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Roof_ArchedKoiBridge",
+   "lod": "L",
+   "file": "Roof_ArchedKoiBridge_L.glb",
+   "target_size_studs": [
+    12.0,
+    4.2,
+    3.6
+   ],
+   "triangles": 1096,
+   "max_mesh_triangles": 1096,
+   "vertices": 1728,
+   "mesh_count": 1,
+   "size_studs": [
+    12.0,
+    4.2,
+    3.6
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 41,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Roof_ArchedKoiBridge",
+   "lod": "M",
+   "file": "Roof_ArchedKoiBridge_M.glb",
+   "target_size_studs": [
+    12.0,
+    4.2,
+    3.6
+   ],
+   "triangles": 3620,
+   "max_mesh_triangles": 3620,
+   "vertices": 4654,
+   "mesh_count": 1,
+   "size_studs": [
+    12.0,
+    4.2,
+    3.6
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 86,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Roof_ArchedKoiBridge",
+   "lod": "H",
+   "file": "Roof_ArchedKoiBridge_H.glb",
+   "target_size_studs": [
+    12.0,
+    4.2,
+    3.6
+   ],
+   "triangles": 12396,
+   "max_mesh_triangles": 12396,
+   "vertices": 14382,
+   "mesh_count": 1,
+   "size_studs": [
+    12.0,
+    4.2,
+    3.6
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 216,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Roof_PagodaGazebo",
+   "lod": "VL",
+   "file": "Roof_PagodaGazebo_VL.glb",
+   "target_size_studs": [
+    13.5,
+    13.5,
+    11.5
+   ],
+   "triangles": 330,
+   "max_mesh_triangles": 330,
+   "vertices": 530,
+   "mesh_count": 1,
+   "size_studs": [
+    13.5,
+    13.5,
+    11.5
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 17,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Roof_PagodaGazebo",
+   "lod": "L",
+   "file": "Roof_PagodaGazebo_L.glb",
+   "target_size_studs": [
+    13.5,
+    13.5,
+    11.5
+   ],
+   "triangles": 1082,
+   "max_mesh_triangles": 1082,
+   "vertices": 1558,
+   "mesh_count": 1,
+   "size_studs": [
+    13.5,
+    13.5,
+    11.5
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 42,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Roof_PagodaGazebo",
+   "lod": "M",
+   "file": "Roof_PagodaGazebo_M.glb",
+   "target_size_studs": [
+    13.5,
+    13.5,
+    11.5
+   ],
+   "triangles": 3782,
+   "max_mesh_triangles": 3782,
+   "vertices": 5162,
+   "mesh_count": 1,
+   "size_studs": [
+    13.5,
+    13.5,
+    11.5
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 141,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  },
+  {
+   "asset_id": "Roof_PagodaGazebo",
+   "lod": "H",
+   "file": "Roof_PagodaGazebo_H.glb",
+   "target_size_studs": [
+    13.5,
+    13.5,
+    11.5
+   ],
+   "triangles": 13546,
+   "max_mesh_triangles": 13546,
+   "vertices": 15989,
+   "mesh_count": 1,
+   "size_studs": [
+    13.5,
+    13.5,
+    11.5
+   ],
+   "origin_offset_studs": 0.0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "winding_errors": 0,
+   "inverted_shells": 0,
+   "degenerate_triangles": 0,
+   "shells": 291,
+   "floating_parts": 0,
+   "floating_at": [],
+   "passes_roblox_20k_cap": true
+  }
+ ]
+}

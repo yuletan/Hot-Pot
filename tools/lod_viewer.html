@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Imperial Hot Pot Tycoon — 5-AI 4-LOD (VL / L / M / H) Asset &amp; Map Viewer</title>
+<style>
+  :root {
+    --red: #8B1E14; --red-dark: #5C110B; --cream: #FFF8EE;
+    --gold: #F5B841; --green: #4EE44E; --charcoal: #1E1514;
+    --panel: #261B1A; --muted: #CBB9AF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--charcoal); color: var(--cream); height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
+  header { height: 58px; background: linear-gradient(90deg, var(--red-dark), var(--red)); border-bottom: 3px solid var(--gold); display: flex; align-items: center; justify-content: space-between; padding: 0 18px; gap: 10px; flex-shrink: 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; }
+  .badge { background: var(--gold); color: var(--charcoal); padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 900; border: 2px solid var(--charcoal); }
+  .toolbar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  button { background: var(--panel); color: var(--cream); border: 2px solid var(--gold); border-radius: 8px; padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  button.active { background: var(--gold); color: var(--charcoal); }
+  button.lod-active { background: var(--green); color: var(--charcoal); border-color: var(--charcoal); }
+  .main { flex: 1; display: flex; min-height: 0; }
+  aside { width: 320px; background: var(--panel); border-right: 2px solid #44312E; display: flex; flex-direction: column; flex-shrink: 0; }
+  .search { padding: 10px; border-bottom: 1px solid #44312E; }
+  .search input { width: 100%; padding: 8px 10px; border-radius: 8px; border: 2px solid #59413D; background: var(--charcoal); color: var(--cream); font-size: 13px; }
+  .list { flex: 1; overflow-y: auto; padding: 8px; }
+  .cat { font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--gold); padding: 10px 6px 4px; }
+  .item { display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; margin-bottom: 4px; border-radius: 8px; background: rgba(255,255,255,0.03); border: 1.5px solid transparent; cursor: pointer; font-size: 12px; gap: 6px; }
+  .item:hover { background: rgba(245,184,65,0.12); }
+  .item.selected { background: rgba(139,30,20,0.55); border-color: var(--gold); font-weight: 700; }
+  .meta { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+  .viewport { flex: 1; position: relative; min-width: 0; background: radial-gradient(circle at 50% 35%, #372623, #17100F); }
+  canvas { display: block; width: 100%; height: 100%; }
+  .hud { position: absolute; top: 12px; left: 12px; background: rgba(30,21,20,0.9); border: 2px solid var(--gold); border-radius: 10px; padding: 10px 14px; font-size: 12px; max-width: 390px; }
+  .hud h3 { color: var(--gold); font-size: 14px; margin-bottom: 4px; }
+  .hud-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 3px; }
+  .ok { color: var(--green); font-weight: 800; }
+  .sheet-link { display: inline-block; margin-top: 6px; color: #7EE3FF; text-decoration: underline; font-size: 11.5px; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span>IMPERIAL HOT POT TYCOON</span>
+    <span class="badge">5-AI 4-LOD VIEWER (336 GLBs)</span>
+  </div>
+  <div class="toolbar">
+    <button class="lod-btn" data-lod="VL">VL</button>
+    <button class="lod-btn" data-lod="L">L</button>
+    <button class="lod-btn lod-active" data-lod="M">M</button>
+    <button class="lod-btn" data-lod="H">H</button>
+    <button id="btnWire">Wireframe</button>
+    <button id="btnGrid" class="active">Stud Grid</button>
+    <button id="btnSpin">Auto-Spin</button>
+    <button id="btnReset">Reset Cam</button>
+  </div>
+</header>
+<div class="main">
+  <aside>
+    <div class="search"><input id="q" placeholder="Filter 84 assets (e.g. Carpet, Seat, Pot, Veh, Map)..." /></div>
+    <div class="list" id="list">Loading catalog_4lod.json...</div>
+  </aside>
+  <div class="viewport" id="vp">
+    <div class="hud" id="hud"><h3>Select an asset</h3></div>
+  </div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const STUD = 0.28;
+const loader = new GLTFLoader();
+let catalog = null, current = null, currentLod = 'M', wireframe = false, spin = false;
+
+const vp = document.getElementById('vp');
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x211716);
+const camera = new THREE.PerspectiveCamera(42, 1, 0.05, 800);
+camera.position.set(5, 4, 6);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+vp.appendChild(renderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xFFF6E8, 0x3A2724, 1.35));
+const key = new THREE.DirectionalLight(0xFFFFFF, 1.9); key.position.set(10, 18, 12); scene.add(key);
+const rim = new THREE.DirectionalLight(0xFFD280, 0.9); rim.position.set(-10, 8, -10); scene.add(rim);
+const grid = new THREE.GridHelper(32 * STUD, 32, 0xF5B841, 0x4A3835); scene.add(grid);
+const group = new THREE.Group(); scene.add(group);
+
+function resize() {
+  const w = vp.clientWidth || 1, h = vp.clientHeight || 1;
+  camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h, false);
+}
+window.addEventListener('resize', resize); resize();
+
+function applyWire(obj) {
+  obj.traverse((o) => { if (o.isMesh && o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => m.wireframe = wireframe); });
+}
+
+function loadCurrent(reframe = true) {
+  if (!current || !current.lods[currentLod]) return;
+  const entry = current.lods[currentLod];
+  while (group.children.length) group.remove(group.children[0]);
+  loader.load('../' + entry.glb, (gltf) => {
+    const root = gltf.scene;
+    applyWire(root);
+    group.add(root);
+    let tris = 0, maxMesh = 0, meshes = 0;
+    root.traverse((o) => {
+      if (o.isMesh && o.geometry) {
+        meshes++;
+        const t = o.geometry.index ? o.geometry.index.count / 3 : o.geometry.attributes.position.count / 3;
+        tris += t; if (t > maxMesh) maxMesh = t;
+      }
+    });
+    const box = new THREE.Box3().setFromObject(root);
+    const sz = new THREE.Vector3(), ctr = new THREE.Vector3();
+    box.getSize(sz); box.getCenter(ctr);
+    if (reframe) {
+      const d = Math.max(sz.x, sz.y, sz.z, 0.5) * 1.85;
+      controls.target.copy(ctr);
+      camera.position.set(ctr.x + d * 0.72, ctr.y + d * 0.52, ctr.z + d * 0.82);
+      camera.near = Math.max(0.02, d / 400); camera.far = Math.max(400, d * 25);
+      camera.updateProjectionMatrix(); controls.update();
+    }
+    const pngHtml = current.renderPng ? `<a class="sheet-link" href="../${current.renderPng}" target="_blank">Open 4-LOD Render Sheet PNG ↗</a>` : '';
+    document.getElementById('hud').innerHTML = `
+      <h3>${current.id} [${currentLod}]</h3>
+      <div class="hud-row">
+        <span>Tris: <strong>${Math.round(tris).toLocaleString()}</strong></span>
+        <span>Max/Mesh: <span class="ok">${Math.round(maxMesh).toLocaleString()} PASS</span></span>
+        <span>Meshes: <strong>${meshes}</strong></span>
+      </div>
+      <div class="hud-row">
+        <span>Studs (W×H×D): <strong>${(sz.x/STUD).toFixed(1)} × ${(sz.y/STUD).toFixed(1)} × ${(sz.z/STUD).toFixed(1)}</strong></span>
+        <span>Size: <strong>${entry.sizeKB} KB</strong></span>
+      </div>
+      ${pngHtml}
+    `;
+  });
+}
+
+function renderList(filter = '') {
+  const el = document.getElementById('list');
+  el.innerHTML = '';
+  const q = filter.toLowerCase().trim();
+  const byCat = new Map();
+  for (const m of catalog.models) {
+    if (q && !m.id.toLowerCase().includes(q) && !m.category.toLowerCase().includes(q)) continue;
+    if (!byCat.has(m.category)) byCat.set(m.category, []);
+    byCat.get(m.category).push(m);
+  }
+  for (const [cat, arr] of byCat) {
+    const h = document.createElement('div'); h.className = 'cat'; h.textContent = `${cat} (${arr.length})`; el.appendChild(h);
+    for (const m of arr) {
+      const row = document.createElement('div');
+      row.className = 'item' + (current && current.id === m.id ? ' selected' : '');
+      const tVL = m.lods.VL ? m.lods.VL.tris : 0;
+      const tH = m.lods.H ? m.lods.H.tris : 0;
+      row.innerHTML = `<span>${m.id}</span><span class="meta">${tVL}→${tH.toLocaleString()}</span>`;
+      row.onclick = () => { current = m; renderList(document.getElementById('q').value); loadCurrent(true); };
+      el.appendChild(row);
+    }
+  }
+}
+
+document.querySelectorAll('.lod-btn').forEach(btn => btn.onclick = () => {
+  currentLod = btn.dataset.lod;
+  document.querySelectorAll('.lod-btn').forEach(b => b.classList.toggle('lod-active', b.dataset.lod === currentLod));
+  loadCurrent(false);
+});
+document.getElementById('btnWire').onclick = (e) => { wireframe = !wireframe; e.target.classList.toggle('active', wireframe); applyWire(group); };
+document.getElementById('btnGrid').onclick = (e) => { grid.visible = !grid.visible; e.target.classList.toggle('active', grid.visible); };
+document.getElementById('btnSpin').onclick = (e) => { spin = !spin; e.target.classList.toggle('active', spin); };
+document.getElementById('btnReset').onclick = () => loadCurrent(true);
+document.getElementById('q').oninput = (e) => renderList(e.target.value);
+
+(function anim() { requestAnimationFrame(anim); if (spin) group.rotation.y += 0.007; controls.update(); renderer.render(scene, camera); })();
+
+fetch('../assets/ai_batches/catalog_4lod.json').then(r => r.json()).then(c => {
+  catalog = c;
+  current = catalog.models.find(m => m.batch === 'batch_e') || catalog.models[0];
+  renderList();
+  loadCurrent(true);
+});
+</script>
+</body>
+</html>

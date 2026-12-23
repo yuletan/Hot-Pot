@@ -1,0 +1,2253 @@
+{
+ "stud_in_metres": 0.28,
+ "summary": {
+  "glb_count": 80,
+  "failures": 0,
+  "render_count": 20,
+  "render_sizes": [
+   "854x480"
+  ]
+ },
+ "assets": [
+  {
+   "asset_id": "Table_StarterSquare",
+   "lod": "VL",
+   "file": "exports/batch_b/Table_StarterSquare_VL.glb",
+   "target_size_studs": [
+    5.2,
+    5.2,
+    3.0
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 236,
+   "vertices": 382,
+   "mesh_count": 5,
+   "max_mesh_triangles": 64,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    5.2,
+    5.2,
+    3.0
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 9,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Table_StarterSquare",
+   "lod": "L",
+   "file": "exports/batch_b/Table_StarterSquare_L.glb",
+   "target_size_studs": [
+    5.2,
+    5.2,
+    3.0
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 932,
+   "vertices": 1020,
+   "mesh_count": 5,
+   "max_mesh_triangles": 336,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    5.2,
+    5.2,
+    3.0
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 15,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Table_StarterSquare",
+   "lod": "M",
+   "file": "exports/batch_b/Table_StarterSquare_M.glb",
+   "target_size_studs": [
+    5.2,
+    5.2,
+    3.0
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 3020,
+   "vertices": 3468,
+   "mesh_count": 10,
+   "max_mesh_triangles": 1168,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    5.2,
+    5.2,
+    3.0
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 39,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Table_StarterSquare",
+   "lod": "H",
+   "file": "exports/batch_b/Table_StarterSquare_H.glb",
+   "target_size_studs": [
+    5.2,
+    5.2,
+    3.0
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 11052,
+   "vertices": 8752,
+   "mesh_count": 11,
+   "max_mesh_triangles": 5520,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    5.2,
+    5.2,
+    3.0
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 81,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Table_BoothRect",
+   "lod": "VL",
+   "file": "exports/batch_b/Table_BoothRect_VL.glb",
+   "target_size_studs": [
+    4.2,
+    5.8,
+    3.0
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 272,
+   "vertices": 440,
+   "mesh_count": 6,
+   "max_mesh_triangles": 128,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    4.2,
+    5.8,
+    3.0
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 10,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Table_BoothRect",
+   "lod": "L",
+   "file": "exports/batch_b/Table_BoothRect_L.glb",
+   "target_size_studs": [
+    4.2,
+    5.8,
+    3.0
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 1064,
+   "vertices": 1272,
+   "mesh_count": 6,
+   "max_mesh_triangles": 448,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    4.2,
+    5.8,
+    3.0
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 19,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Table_BoothRect",
+   "lod": "M",
+   "file": "exports/batch_b/Table_BoothRect_M.glb",
+   "target_size_studs": [
+    4.2,
+    5.8,
+    3.0
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 3472,
+   "vertices": 3644,
+   "mesh_count": 12,
+   "max_mesh_triangles": 1568,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    4.2,
+    5.8,
+    3.0
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 39,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Table_BoothRect",
+   "lod": "H",
+   "file": "exports/batch_b/Table_BoothRect_H.glb",
+   "target_size_studs": [
+    4.2,
+    5.8,
+    3.0
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 10420,
+   "vertices": 9682,
+   "mesh_count": 13,
+   "max_mesh_triangles": 4880,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    4.2,
+    5.8,
+    3.0
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 65,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Table_VIPRound",
+   "lod": "VL",
+   "file": "exports/batch_b/Table_VIPRound_VL.glb",
+   "target_size_studs": [
+    7.2,
+    7.2,
+    3.1
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 336,
+   "vertices": 448,
+   "mesh_count": 5,
+   "max_mesh_triangles": 160,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    7.2,
+    7.2,
+    3.1
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 6,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Table_VIPRound",
+   "lod": "L",
+   "file": "exports/batch_b/Table_VIPRound_L.glb",
+   "target_size_studs": [
+    7.2,
+    7.2,
+    3.1
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 920,
+   "vertices": 1014,
+   "mesh_count": 5,
+   "max_mesh_triangles": 416,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    7.2,
+    7.2,
+    3.1
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 13,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Table_VIPRound",
+   "lod": "M",
+   "file": "exports/batch_b/Table_VIPRound_M.glb",
+   "target_size_studs": [
+    7.2,
+    7.2,
+    3.1
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 3120,
+   "vertices": 3322,
+   "mesh_count": 10,
+   "max_mesh_triangles": 1008,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    7.2,
+    7.2,
+    3.1
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 43,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Table_VIPRound",
+   "lod": "H",
+   "file": "exports/batch_b/Table_VIPRound_H.glb",
+   "target_size_studs": [
+    7.2,
+    7.2,
+    3.1
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 10376,
+   "vertices": 10054,
+   "mesh_count": 12,
+   "max_mesh_triangles": 3840,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    7.2,
+    7.2,
+    3.1
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 95,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Table_LazySusanBanquet",
+   "lod": "VL",
+   "file": "exports/batch_b/Table_LazySusanBanquet_VL.glb",
+   "target_size_studs": [
+    11.5,
+    11.5,
+    3.4
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 336,
+   "vertices": 496,
+   "mesh_count": 6,
+   "max_mesh_triangles": 112,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    11.5,
+    11.5,
+    3.4
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 7,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Table_LazySusanBanquet",
+   "lod": "L",
+   "file": "exports/batch_b/Table_LazySusanBanquet_L.glb",
+   "target_size_studs": [
+    11.5,
+    11.5,
+    3.4
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 1060,
+   "vertices": 1090,
+   "mesh_count": 6,
+   "max_mesh_triangles": 496,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    11.5,
+    11.5,
+    3.4
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 14,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Table_LazySusanBanquet",
+   "lod": "M",
+   "file": "exports/batch_b/Table_LazySusanBanquet_M.glb",
+   "target_size_studs": [
+    11.5,
+    11.5,
+    3.4
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 3536,
+   "vertices": 3896,
+   "mesh_count": 11,
+   "max_mesh_triangles": 1024,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    11.5,
+    11.5,
+    3.4
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 54,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Table_LazySusanBanquet",
+   "lod": "H",
+   "file": "exports/batch_b/Table_LazySusanBanquet_H.glb",
+   "target_size_studs": [
+    11.5,
+    11.5,
+    3.4
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 12264,
+   "vertices": 11708,
+   "mesh_count": 16,
+   "max_mesh_triangles": 4576,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    11.5,
+    11.5,
+    3.4
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 116,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Table_RooftopGardenStone",
+   "lod": "VL",
+   "file": "exports/batch_b/Table_RooftopGardenStone_VL.glb",
+   "target_size_studs": [
+    6.8,
+    6.8,
+    3.0
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 336,
+   "vertices": 496,
+   "mesh_count": 5,
+   "max_mesh_triangles": 160,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    6.8,
+    6.8,
+    3.0
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 6,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Table_RooftopGardenStone",
+   "lod": "L",
+   "file": "exports/batch_b/Table_RooftopGardenStone_L.glb",
+   "target_size_studs": [
+    6.8,
+    6.8,
+    3.0
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 920,
+   "vertices": 1166,
+   "mesh_count": 5,
+   "max_mesh_triangles": 512,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    6.8,
+    6.8,
+    3.0
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 16,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Table_RooftopGardenStone",
+   "lod": "M",
+   "file": "exports/batch_b/Table_RooftopGardenStone_M.glb",
+   "target_size_studs": [
+    6.8,
+    6.8,
+    3.0
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 3488,
+   "vertices": 3990,
+   "mesh_count": 10,
+   "max_mesh_triangles": 1120,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    6.8,
+    6.8,
+    3.0
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 41,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Table_RooftopGardenStone",
+   "lod": "H",
+   "file": "exports/batch_b/Table_RooftopGardenStone_H.glb",
+   "target_size_studs": [
+    6.8,
+    6.8,
+    3.0
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 11120,
+   "vertices": 9966,
+   "mesh_count": 11,
+   "max_mesh_triangles": 4320,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    6.8,
+    6.8,
+    3.0
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 91,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Seat_StarterStool",
+   "lod": "VL",
+   "file": "exports/batch_b/Seat_StarterStool_VL.glb",
+   "target_size_studs": [
+    1.9,
+    1.9,
+    2.0
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 224,
+   "vertices": 364,
+   "mesh_count": 3,
+   "max_mesh_triangles": 112,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    1.9,
+    1.9,
+    2.0
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 11,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Seat_StarterStool",
+   "lod": "L",
+   "file": "exports/batch_b/Seat_StarterStool_L.glb",
+   "target_size_studs": [
+    1.9,
+    1.9,
+    2.0
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 640,
+   "vertices": 772,
+   "mesh_count": 3,
+   "max_mesh_triangles": 320,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    1.9,
+    1.9,
+    2.0
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 12,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Seat_StarterStool",
+   "lod": "M",
+   "file": "exports/batch_b/Seat_StarterStool_M.glb",
+   "target_size_studs": [
+    1.9,
+    1.9,
+    2.0
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 2128,
+   "vertices": 2020,
+   "mesh_count": 3,
+   "max_mesh_triangles": 1296,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    1.9,
+    1.9,
+    2.0
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 17,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Seat_StarterStool",
+   "lod": "H",
+   "file": "exports/batch_b/Seat_StarterStool_H.glb",
+   "target_size_studs": [
+    1.9,
+    1.9,
+    2.0
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 7840,
+   "vertices": 5318,
+   "mesh_count": 3,
+   "max_mesh_triangles": 4960,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    1.9,
+    1.9,
+    2.0
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 38,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Seat_LacquerDiningChair",
+   "lod": "VL",
+   "file": "exports/batch_b/Seat_LacquerDiningChair_VL.glb",
+   "target_size_studs": [
+    2.2,
+    2.3,
+    3.8
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 216,
+   "vertices": 330,
+   "mesh_count": 3,
+   "max_mesh_triangles": 180,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    2.2,
+    2.3,
+    3.8
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 9,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Seat_LacquerDiningChair",
+   "lod": "L",
+   "file": "exports/batch_b/Seat_LacquerDiningChair_L.glb",
+   "target_size_studs": [
+    2.2,
+    2.3,
+    3.8
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 506,
+   "vertices": 675,
+   "mesh_count": 5,
+   "max_mesh_triangles": 304,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    2.2,
+    2.3,
+    3.8
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 13,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Seat_LacquerDiningChair",
+   "lod": "M",
+   "file": "exports/batch_b/Seat_LacquerDiningChair_M.glb",
+   "target_size_studs": [
+    2.2,
+    2.3,
+    3.8
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 2540,
+   "vertices": 2194,
+   "mesh_count": 5,
+   "max_mesh_triangles": 992,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    2.2,
+    2.3,
+    3.8
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 21,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Seat_LacquerDiningChair",
+   "lod": "H",
+   "file": "exports/batch_b/Seat_LacquerDiningChair_H.glb",
+   "target_size_studs": [
+    2.2,
+    2.3,
+    3.8
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 9224,
+   "vertices": 6412,
+   "mesh_count": 6,
+   "max_mesh_triangles": 4124,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    2.2,
+    2.3,
+    3.8
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 41,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Seat_RedVelvetBoothBench",
+   "lod": "VL",
+   "file": "exports/batch_b/Seat_RedVelvetBoothBench_VL.glb",
+   "target_size_studs": [
+    6.2,
+    2.8,
+    4.6
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 96,
+   "vertices": 192,
+   "mesh_count": 4,
+   "max_mesh_triangles": 36,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    6.2,
+    2.8,
+    4.6
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 8,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Seat_RedVelvetBoothBench",
+   "lod": "L",
+   "file": "exports/batch_b/Seat_RedVelvetBoothBench_L.glb",
+   "target_size_studs": [
+    6.2,
+    2.8,
+    4.6
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 508,
+   "vertices": 588,
+   "mesh_count": 4,
+   "max_mesh_triangles": 400,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    6.2,
+    2.8,
+    4.6
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 13,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Seat_RedVelvetBoothBench",
+   "lod": "M",
+   "file": "exports/batch_b/Seat_RedVelvetBoothBench_M.glb",
+   "target_size_studs": [
+    6.2,
+    2.8,
+    4.6
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 2300,
+   "vertices": 1806,
+   "mesh_count": 4,
+   "max_mesh_triangles": 1272,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    6.2,
+    2.8,
+    4.6
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 22,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Seat_RedVelvetBoothBench",
+   "lod": "H",
+   "file": "exports/batch_b/Seat_RedVelvetBoothBench_H.glb",
+   "target_size_studs": [
+    6.2,
+    2.8,
+    4.6
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 9376,
+   "vertices": 5724,
+   "mesh_count": 4,
+   "max_mesh_triangles": 6124,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    6.2,
+    2.8,
+    4.6
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 58,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Seat_VIPVelvetChair",
+   "lod": "VL",
+   "file": "exports/batch_b/Seat_VIPVelvetChair_VL.glb",
+   "target_size_studs": [
+    2.5,
+    2.6,
+    4.4
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 326,
+   "vertices": 482,
+   "mesh_count": 3,
+   "max_mesh_triangles": 278,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    2.5,
+    2.6,
+    4.4
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 13,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Seat_VIPVelvetChair",
+   "lod": "L",
+   "file": "exports/batch_b/Seat_VIPVelvetChair_L.glb",
+   "target_size_studs": [
+    2.5,
+    2.6,
+    4.4
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 946,
+   "vertices": 1259,
+   "mesh_count": 3,
+   "max_mesh_triangles": 488,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    2.5,
+    2.6,
+    4.4
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 19,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Seat_VIPVelvetChair",
+   "lod": "M",
+   "file": "exports/batch_b/Seat_VIPVelvetChair_M.glb",
+   "target_size_studs": [
+    2.5,
+    2.6,
+    4.4
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 3252,
+   "vertices": 2664,
+   "mesh_count": 4,
+   "max_mesh_triangles": 1708,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    2.5,
+    2.6,
+    4.4
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 27,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Seat_VIPVelvetChair",
+   "lod": "H",
+   "file": "exports/batch_b/Seat_VIPVelvetChair_H.glb",
+   "target_size_studs": [
+    2.5,
+    2.6,
+    4.4
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 12076,
+   "vertices": 7702,
+   "mesh_count": 4,
+   "max_mesh_triangles": 6468,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    2.5,
+    2.6,
+    4.4
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 39,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Seat_BanquetDragonChair",
+   "lod": "VL",
+   "file": "exports/batch_b/Seat_BanquetDragonChair_VL.glb",
+   "target_size_studs": [
+    2.7,
+    2.8,
+    4.8
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 344,
+   "vertices": 574,
+   "mesh_count": 4,
+   "max_mesh_triangles": 180,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    2.7,
+    2.8,
+    4.8
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 18,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Seat_BanquetDragonChair",
+   "lod": "L",
+   "file": "exports/batch_b/Seat_BanquetDragonChair_L.glb",
+   "target_size_studs": [
+    2.7,
+    2.8,
+    4.8
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 1086,
+   "vertices": 1429,
+   "mesh_count": 5,
+   "max_mesh_triangles": 440,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    2.7,
+    2.8,
+    4.8
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 25,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Seat_BanquetDragonChair",
+   "lod": "M",
+   "file": "exports/batch_b/Seat_BanquetDragonChair_M.glb",
+   "target_size_studs": [
+    2.7,
+    2.8,
+    4.8
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 3632,
+   "vertices": 3548,
+   "mesh_count": 5,
+   "max_mesh_triangles": 1716,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    2.7,
+    2.8,
+    4.8
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 43,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Seat_BanquetDragonChair",
+   "lod": "H",
+   "file": "exports/batch_b/Seat_BanquetDragonChair_H.glb",
+   "target_size_studs": [
+    2.7,
+    2.8,
+    4.8
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 13188,
+   "vertices": 9545,
+   "mesh_count": 5,
+   "max_mesh_triangles": 5672,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    2.7,
+    2.8,
+    4.8
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 53,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Station_CashierCounter",
+   "lod": "VL",
+   "file": "exports/batch_b/Station_CashierCounter_VL.glb",
+   "target_size_studs": [
+    7.6,
+    3.4,
+    4.6
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 296,
+   "vertices": 514,
+   "mesh_count": 8,
+   "max_mesh_triangles": 132,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    7.6,
+    3.4,
+    4.6
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 16,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Station_CashierCounter",
+   "lod": "L",
+   "file": "exports/batch_b/Station_CashierCounter_L.glb",
+   "target_size_studs": [
+    7.6,
+    3.4,
+    4.6
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 676,
+   "vertices": 1070,
+   "mesh_count": 12,
+   "max_mesh_triangles": 372,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    7.6,
+    3.4,
+    4.6
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 36,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Station_CashierCounter",
+   "lod": "M",
+   "file": "exports/batch_b/Station_CashierCounter_M.glb",
+   "target_size_studs": [
+    7.6,
+    3.4,
+    4.6
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 3696,
+   "vertices": 4206,
+   "mesh_count": 12,
+   "max_mesh_triangles": 1864,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    7.6,
+    3.4,
+    4.6
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 75,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Station_CashierCounter",
+   "lod": "H",
+   "file": "exports/batch_b/Station_CashierCounter_H.glb",
+   "target_size_studs": [
+    7.6,
+    3.4,
+    4.6
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 11048,
+   "vertices": 9552,
+   "mesh_count": 12,
+   "max_mesh_triangles": 4928,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    7.6,
+    3.4,
+    4.6
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 109,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Station_KitchenPassRange",
+   "lod": "VL",
+   "file": "exports/batch_b/Station_KitchenPassRange_VL.glb",
+   "target_size_studs": [
+    9.2,
+    4.0,
+    9.2
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 344,
+   "vertices": 630,
+   "mesh_count": 5,
+   "max_mesh_triangles": 164,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    9.2,
+    4.0,
+    9.2
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 24,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Station_KitchenPassRange",
+   "lod": "L",
+   "file": "exports/batch_b/Station_KitchenPassRange_L.glb",
+   "target_size_studs": [
+    9.2,
+    4.0,
+    9.2
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 1088,
+   "vertices": 1784,
+   "mesh_count": 9,
+   "max_mesh_triangles": 312,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    9.2,
+    4.0,
+    9.2
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 47,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Station_KitchenPassRange",
+   "lod": "M",
+   "file": "exports/batch_b/Station_KitchenPassRange_M.glb",
+   "target_size_studs": [
+    9.2,
+    4.0,
+    9.2
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 3732,
+   "vertices": 4394,
+   "mesh_count": 13,
+   "max_mesh_triangles": 956,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    9.2,
+    4.0,
+    9.2
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 82,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Station_KitchenPassRange",
+   "lod": "H",
+   "file": "exports/batch_b/Station_KitchenPassRange_H.glb",
+   "target_size_studs": [
+    9.2,
+    4.0,
+    9.2
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 12808,
+   "vertices": 12510,
+   "mesh_count": 13,
+   "max_mesh_triangles": 2644,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    9.2,
+    4.0,
+    9.2
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 139,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Station_DIYSauceBar",
+   "lod": "VL",
+   "file": "exports/batch_b/Station_DIYSauceBar_VL.glb",
+   "target_size_studs": [
+    8.2,
+    3.8,
+    7.6
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 328,
+   "vertices": 572,
+   "mesh_count": 10,
+   "max_mesh_triangles": 136,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    8.2,
+    3.8,
+    7.6
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 22,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Station_DIYSauceBar",
+   "lod": "L",
+   "file": "exports/batch_b/Station_DIYSauceBar_L.glb",
+   "target_size_studs": [
+    8.2,
+    3.8,
+    7.6
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 1020,
+   "vertices": 1524,
+   "mesh_count": 13,
+   "max_mesh_triangles": 320,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    8.2,
+    3.8,
+    7.6
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 41,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Station_DIYSauceBar",
+   "lod": "M",
+   "file": "exports/batch_b/Station_DIYSauceBar_M.glb",
+   "target_size_studs": [
+    8.2,
+    3.8,
+    7.6
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 3652,
+   "vertices": 4186,
+   "mesh_count": 14,
+   "max_mesh_triangles": 1064,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    8.2,
+    3.8,
+    7.6
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 69,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Station_DIYSauceBar",
+   "lod": "H",
+   "file": "exports/batch_b/Station_DIYSauceBar_H.glb",
+   "target_size_studs": [
+    8.2,
+    3.8,
+    7.6
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 13968,
+   "vertices": 14258,
+   "mesh_count": 16,
+   "max_mesh_triangles": 3768,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    8.2,
+    3.8,
+    7.6
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 148,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Station_WaitingLoungeBench",
+   "lod": "VL",
+   "file": "exports/batch_b/Station_WaitingLoungeBench_VL.glb",
+   "target_size_studs": [
+    7.2,
+    2.8,
+    3.4
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 184,
+   "vertices": 344,
+   "mesh_count": 5,
+   "max_mesh_triangles": 136,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    7.2,
+    2.8,
+    3.4
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 14,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Station_WaitingLoungeBench",
+   "lod": "L",
+   "file": "exports/batch_b/Station_WaitingLoungeBench_L.glb",
+   "target_size_studs": [
+    7.2,
+    2.8,
+    3.4
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 1020,
+   "vertices": 1398,
+   "mesh_count": 6,
+   "max_mesh_triangles": 264,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    7.2,
+    2.8,
+    3.4
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 32,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Station_WaitingLoungeBench",
+   "lod": "M",
+   "file": "exports/batch_b/Station_WaitingLoungeBench_M.glb",
+   "target_size_studs": [
+    7.2,
+    2.8,
+    3.4
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 3784,
+   "vertices": 3284,
+   "mesh_count": 7,
+   "max_mesh_triangles": 1256,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    7.2,
+    2.8,
+    3.4
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 39,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Station_WaitingLoungeBench",
+   "lod": "H",
+   "file": "exports/batch_b/Station_WaitingLoungeBench_H.glb",
+   "target_size_studs": [
+    7.2,
+    2.8,
+    3.4
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 10008,
+   "vertices": 8695,
+   "mesh_count": 7,
+   "max_mesh_triangles": 3616,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    7.2,
+    2.8,
+    3.4
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 70,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Station_WaitingSnackCart",
+   "lod": "VL",
+   "file": "exports/batch_b/Station_WaitingSnackCart_VL.glb",
+   "target_size_studs": [
+    4.4,
+    2.6,
+    4.4
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 336,
+   "vertices": 582,
+   "mesh_count": 8,
+   "max_mesh_triangles": 100,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    4.4,
+    2.6,
+    4.4
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 19,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Station_WaitingSnackCart",
+   "lod": "L",
+   "file": "exports/batch_b/Station_WaitingSnackCart_L.glb",
+   "target_size_studs": [
+    4.4,
+    2.6,
+    4.4
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 1072,
+   "vertices": 1684,
+   "mesh_count": 12,
+   "max_mesh_triangles": 364,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    4.4,
+    2.6,
+    4.4
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 41,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Station_WaitingSnackCart",
+   "lod": "M",
+   "file": "exports/batch_b/Station_WaitingSnackCart_M.glb",
+   "target_size_studs": [
+    4.4,
+    2.6,
+    4.4
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 3780,
+   "vertices": 4528,
+   "mesh_count": 14,
+   "max_mesh_triangles": 1156,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    4.4,
+    2.6,
+    4.4
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 74,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Station_WaitingSnackCart",
+   "lod": "H",
+   "file": "exports/batch_b/Station_WaitingSnackCart_H.glb",
+   "target_size_studs": [
+    4.4,
+    2.6,
+    4.4
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 12536,
+   "vertices": 13026,
+   "mesh_count": 14,
+   "max_mesh_triangles": 3620,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    4.4,
+    2.6,
+    4.4
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 134,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Station_NailSalonDesk",
+   "lod": "VL",
+   "file": "exports/batch_b/Station_NailSalonDesk_VL.glb",
+   "target_size_studs": [
+    5.8,
+    3.2,
+    4.8
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 328,
+   "vertices": 562,
+   "mesh_count": 7,
+   "max_mesh_triangles": 162,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    5.8,
+    3.2,
+    4.8
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 19,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Station_NailSalonDesk",
+   "lod": "L",
+   "file": "exports/batch_b/Station_NailSalonDesk_L.glb",
+   "target_size_studs": [
+    5.8,
+    3.2,
+    4.8
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 1046,
+   "vertices": 1493,
+   "mesh_count": 11,
+   "max_mesh_triangles": 512,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    5.8,
+    3.2,
+    4.8
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 36,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Station_NailSalonDesk",
+   "lod": "M",
+   "file": "exports/batch_b/Station_NailSalonDesk_M.glb",
+   "target_size_studs": [
+    5.8,
+    3.2,
+    4.8
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 3776,
+   "vertices": 3944,
+   "mesh_count": 13,
+   "max_mesh_triangles": 1264,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    5.8,
+    3.2,
+    4.8
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 59,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Station_NailSalonDesk",
+   "lod": "H",
+   "file": "exports/batch_b/Station_NailSalonDesk_H.glb",
+   "target_size_studs": [
+    5.8,
+    3.2,
+    4.8
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 12488,
+   "vertices": 10664,
+   "mesh_count": 15,
+   "max_mesh_triangles": 5056,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    5.8,
+    3.2,
+    4.8
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 84,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Station_TeaLoungeSet",
+   "lod": "VL",
+   "file": "exports/batch_b/Station_TeaLoungeSet_VL.glb",
+   "target_size_studs": [
+    5.6,
+    4.0,
+    2.0
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 298,
+   "vertices": 542,
+   "mesh_count": 6,
+   "max_mesh_triangles": 106,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    5.6,
+    4.0,
+    2.0
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 16,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Station_TeaLoungeSet",
+   "lod": "L",
+   "file": "exports/batch_b/Station_TeaLoungeSet_L.glb",
+   "target_size_studs": [
+    5.6,
+    4.0,
+    2.0
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 928,
+   "vertices": 1450,
+   "mesh_count": 9,
+   "max_mesh_triangles": 268,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    5.6,
+    4.0,
+    2.0
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 32,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Station_TeaLoungeSet",
+   "lod": "M",
+   "file": "exports/batch_b/Station_TeaLoungeSet_M.glb",
+   "target_size_studs": [
+    5.6,
+    4.0,
+    2.0
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 3008,
+   "vertices": 2942,
+   "mesh_count": 11,
+   "max_mesh_triangles": 824,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    5.6,
+    4.0,
+    2.0
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 53,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Station_TeaLoungeSet",
+   "lod": "H",
+   "file": "exports/batch_b/Station_TeaLoungeSet_H.glb",
+   "target_size_studs": [
+    5.6,
+    4.0,
+    2.0
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 9904,
+   "vertices": 7794,
+   "mesh_count": 12,
+   "max_mesh_triangles": 2528,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    5.6,
+    4.0,
+    2.0
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 76,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Station_BianLianStage",
+   "lod": "VL",
+   "file": "exports/batch_b/Station_BianLianStage_VL.glb",
+   "target_size_studs": [
+    13.5,
+    8.5,
+    11.0
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 340,
+   "vertices": 590,
+   "mesh_count": 6,
+   "max_mesh_triangles": 160,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    13.5,
+    8.5,
+    11.0
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 21,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Station_BianLianStage",
+   "lod": "L",
+   "file": "exports/batch_b/Station_BianLianStage_L.glb",
+   "target_size_studs": [
+    13.5,
+    8.5,
+    11.0
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 1076,
+   "vertices": 1528,
+   "mesh_count": 8,
+   "max_mesh_triangles": 388,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    13.5,
+    8.5,
+    11.0
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 34,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Station_BianLianStage",
+   "lod": "M",
+   "file": "exports/batch_b/Station_BianLianStage_M.glb",
+   "target_size_studs": [
+    13.5,
+    8.5,
+    11.0
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 3716,
+   "vertices": 4354,
+   "mesh_count": 8,
+   "max_mesh_triangles": 1808,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    13.5,
+    8.5,
+    11.0
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 71,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Station_BianLianStage",
+   "lod": "H",
+   "file": "exports/batch_b/Station_BianLianStage_H.glb",
+   "target_size_studs": [
+    13.5,
+    8.5,
+    11.0
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 13860,
+   "vertices": 14170,
+   "mesh_count": 11,
+   "max_mesh_triangles": 6160,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    13.5,
+    8.5,
+    11.0
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 147,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Station_IntakeConveyor",
+   "lod": "VL",
+   "file": "exports/batch_b/Station_IntakeConveyor_VL.glb",
+   "target_size_studs": [
+    10.5,
+    3.4,
+    5.2
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 318,
+   "vertices": 562,
+   "mesh_count": 5,
+   "max_mesh_triangles": 96,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    10.5,
+    3.4,
+    5.2
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 19,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Station_IntakeConveyor",
+   "lod": "L",
+   "file": "exports/batch_b/Station_IntakeConveyor_L.glb",
+   "target_size_studs": [
+    10.5,
+    3.4,
+    5.2
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 1036,
+   "vertices": 1644,
+   "mesh_count": 5,
+   "max_mesh_triangles": 312,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    10.5,
+    3.4,
+    5.2
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 48,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Station_IntakeConveyor",
+   "lod": "M",
+   "file": "exports/batch_b/Station_IntakeConveyor_M.glb",
+   "target_size_studs": [
+    10.5,
+    3.4,
+    5.2
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 3416,
+   "vertices": 4012,
+   "mesh_count": 6,
+   "max_mesh_triangles": 1196,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    10.5,
+    3.4,
+    5.2
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 72,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Station_IntakeConveyor",
+   "lod": "H",
+   "file": "exports/batch_b/Station_IntakeConveyor_H.glb",
+   "target_size_studs": [
+    10.5,
+    3.4,
+    5.2
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 12008,
+   "vertices": 11962,
+   "mesh_count": 7,
+   "max_mesh_triangles": 3948,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    10.5,
+    3.4,
+    5.2
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 123,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Station_RobotChargingDock",
+   "lod": "VL",
+   "file": "exports/batch_b/Station_RobotChargingDock_VL.glb",
+   "target_size_studs": [
+    4.2,
+    3.6,
+    4.5
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 324,
+   "vertices": 476,
+   "mesh_count": 6,
+   "max_mesh_triangles": 80,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    4.2,
+    3.6,
+    4.5
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 12,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Station_RobotChargingDock",
+   "lod": "L",
+   "file": "exports/batch_b/Station_RobotChargingDock_L.glb",
+   "target_size_studs": [
+    4.2,
+    3.6,
+    4.5
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 756,
+   "vertices": 944,
+   "mesh_count": 6,
+   "max_mesh_triangles": 268,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    4.2,
+    3.6,
+    4.5
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 18,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Station_RobotChargingDock",
+   "lod": "M",
+   "file": "exports/batch_b/Station_RobotChargingDock_M.glb",
+   "target_size_studs": [
+    4.2,
+    3.6,
+    4.5
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 3468,
+   "vertices": 3264,
+   "mesh_count": 7,
+   "max_mesh_triangles": 1484,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    4.2,
+    3.6,
+    4.5
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 32,
+   "connected_groups": 1
+  },
+  {
+   "asset_id": "Station_RobotChargingDock",
+   "lod": "H",
+   "file": "exports/batch_b/Station_RobotChargingDock_H.glb",
+   "target_size_studs": [
+    4.2,
+    3.6,
+    4.5
+   ],
+   "passes_roblox_20k_cap": true,
+   "triangles": 10716,
+   "vertices": 8134,
+   "mesh_count": 8,
+   "max_mesh_triangles": 3436,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "inverted_shells": 0,
+   "inconsistent_edges": 0,
+   "degenerate_triangles": 0,
+   "size_studs": [
+    4.2,
+    3.6,
+    4.5
+   ],
+   "origin_offset_studs": 0.0,
+   "shell_count": 49,
+   "connected_groups": 1
+  }
+ ]
+}

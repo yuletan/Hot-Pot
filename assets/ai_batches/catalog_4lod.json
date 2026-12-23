@@ -1,0 +1,2443 @@
+{
+  "project": "Imperial Hot Pot Tycoon (v1.0) \u2014 5-AI Modular 4-LOD Asset Library",
+  "totalAssets": 84,
+  "totalGlbs": 336,
+  "models": [
+    {
+      "id": "Arch_GrandStaircase",
+      "batch": "batch_a",
+      "category": "Batch A: Interior Arch, Carpets, Screens & Elevators",
+      "categoryOrder": 1,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Arch_GrandStaircase_H.glb",
+          "tris": 12008,
+          "sizeKB": 530.5
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Arch_GrandStaircase_L.glb",
+          "tris": 980,
+          "sizeKB": 60.1
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Arch_GrandStaircase_M.glb",
+          "tris": 3020,
+          "sizeKB": 156.4
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Arch_GrandStaircase_VL.glb",
+          "tris": 264,
+          "sizeKB": 18.5
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_a/renders/batch_a/Arch_GrandStaircase_4LOD_1080p.png"
+    },
+    {
+      "id": "Arch_ImperialColumn",
+      "batch": "batch_a",
+      "category": "Batch A: Interior Arch, Carpets, Screens & Elevators",
+      "categoryOrder": 1,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Arch_ImperialColumn_H.glb",
+          "tris": 13700,
+          "sizeKB": 488.3
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Arch_ImperialColumn_L.glb",
+          "tris": 976,
+          "sizeKB": 43.1
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Arch_ImperialColumn_M.glb",
+          "tris": 2552,
+          "sizeKB": 104.1
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Arch_ImperialColumn_VL.glb",
+          "tris": 304,
+          "sizeKB": 23.5
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_a/renders/batch_a/Arch_ImperialColumn_4LOD_1080p.png"
+    },
+    {
+      "id": "Arch_MezzanineRailing",
+      "batch": "batch_a",
+      "category": "Batch A: Interior Arch, Carpets, Screens & Elevators",
+      "categoryOrder": 1,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Arch_MezzanineRailing_H.glb",
+          "tris": 9642,
+          "sizeKB": 453.4
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Arch_MezzanineRailing_L.glb",
+          "tris": 986,
+          "sizeKB": 47.0
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Arch_MezzanineRailing_M.glb",
+          "tris": 1666,
+          "sizeKB": 78.4
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Arch_MezzanineRailing_VL.glb",
+          "tris": 270,
+          "sizeKB": 22.5
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_a/renders/batch_a/Arch_MezzanineRailing_4LOD_1080p.png"
+    },
+    {
+      "id": "Arch_WallMoonGateArch",
+      "batch": "batch_a",
+      "category": "Batch A: Interior Arch, Carpets, Screens & Elevators",
+      "categoryOrder": 1,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Arch_WallMoonGateArch_H.glb",
+          "tris": 13160,
+          "sizeKB": 661.9
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Arch_WallMoonGateArch_L.glb",
+          "tris": 1060,
+          "sizeKB": 62.6
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Arch_WallMoonGateArch_M.glb",
+          "tris": 3716,
+          "sizeKB": 190.5
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Arch_WallMoonGateArch_VL.glb",
+          "tris": 332,
+          "sizeKB": 21.4
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_a/renders/batch_a/Arch_WallMoonGateArch_4LOD_1080p.png"
+    },
+    {
+      "id": "Arch_WallSolidPanel",
+      "batch": "batch_a",
+      "category": "Batch A: Interior Arch, Carpets, Screens & Elevators",
+      "categoryOrder": 1,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Arch_WallSolidPanel_H.glb",
+          "tris": 13384,
+          "sizeKB": 626.9
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Arch_WallSolidPanel_L.glb",
+          "tris": 600,
+          "sizeKB": 44.7
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Arch_WallSolidPanel_M.glb",
+          "tris": 3064,
+          "sizeKB": 150.6
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Arch_WallSolidPanel_VL.glb",
+          "tris": 108,
+          "sizeKB": 11.1
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_a/renders/batch_a/Arch_WallSolidPanel_4LOD_1080p.png"
+    },
+    {
+      "id": "Arch_WallWindowPanel",
+      "batch": "batch_a",
+      "category": "Batch A: Interior Arch, Carpets, Screens & Elevators",
+      "categoryOrder": 1,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Arch_WallWindowPanel_H.glb",
+          "tris": 13368,
+          "sizeKB": 673.8
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Arch_WallWindowPanel_L.glb",
+          "tris": 1000,
+          "sizeKB": 61.0
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Arch_WallWindowPanel_M.glb",
+          "tris": 3792,
+          "sizeKB": 186.9
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Arch_WallWindowPanel_VL.glb",
+          "tris": 308,
+          "sizeKB": 20.9
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_a/renders/batch_a/Arch_WallWindowPanel_4LOD_1080p.png"
+    },
+    {
+      "id": "Carpet_BanquetDragonRug",
+      "batch": "batch_a",
+      "category": "Batch A: Interior Arch, Carpets, Screens & Elevators",
+      "categoryOrder": 1,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Carpet_BanquetDragonRug_H.glb",
+          "tris": 12118,
+          "sizeKB": 508.9
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Carpet_BanquetDragonRug_L.glb",
+          "tris": 1062,
+          "sizeKB": 47.7
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Carpet_BanquetDragonRug_M.glb",
+          "tris": 3678,
+          "sizeKB": 172.0
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Carpet_BanquetDragonRug_VL.glb",
+          "tris": 338,
+          "sizeKB": 21.8
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_a/renders/batch_a/Carpet_BanquetDragonRug_4LOD_1080p.png"
+    },
+    {
+      "id": "Carpet_HallRunner",
+      "batch": "batch_a",
+      "category": "Batch A: Interior Arch, Carpets, Screens & Elevators",
+      "categoryOrder": 1,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Carpet_HallRunner_H.glb",
+          "tris": 13282,
+          "sizeKB": 623.7
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Carpet_HallRunner_L.glb",
+          "tris": 980,
+          "sizeKB": 63.4
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Carpet_HallRunner_M.glb",
+          "tris": 3342,
+          "sizeKB": 190.3
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Carpet_HallRunner_VL.glb",
+          "tris": 216,
+          "sizeKB": 18.4
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_a/renders/batch_a/Carpet_HallRunner_4LOD_1080p.png"
+    },
+    {
+      "id": "Carpet_VIPRoundRug",
+      "batch": "batch_a",
+      "category": "Batch A: Interior Arch, Carpets, Screens & Elevators",
+      "categoryOrder": 1,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Carpet_VIPRoundRug_H.glb",
+          "tris": 8710,
+          "sizeKB": 381.5
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Carpet_VIPRoundRug_L.glb",
+          "tris": 758,
+          "sizeKB": 37.0
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Carpet_VIPRoundRug_M.glb",
+          "tris": 2182,
+          "sizeKB": 94.4
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Carpet_VIPRoundRug_VL.glb",
+          "tris": 282,
+          "sizeKB": 19.6
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_a/renders/batch_a/Carpet_VIPRoundRug_4LOD_1080p.png"
+    },
+    {
+      "id": "Decor_GuardianFuLion",
+      "batch": "batch_a",
+      "category": "Batch A: Interior Arch, Carpets, Screens & Elevators",
+      "categoryOrder": 1,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Decor_GuardianFuLion_H.glb",
+          "tris": 13662,
+          "sizeKB": 409.7
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Decor_GuardianFuLion_L.glb",
+          "tris": 1084,
+          "sizeKB": 64.3
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Decor_GuardianFuLion_M.glb",
+          "tris": 3618,
+          "sizeKB": 144.3
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Decor_GuardianFuLion_VL.glb",
+          "tris": 326,
+          "sizeKB": 23.2
+        }
+      },
+      "renderPng": null
+    },
+    {
+      "id": "Decor_NeonStorefrontSign",
+      "batch": "batch_a",
+      "category": "Batch A: Interior Arch, Carpets, Screens & Elevators",
+      "categoryOrder": 1,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Decor_NeonStorefrontSign_H.glb",
+          "tris": 13186,
+          "sizeKB": 572.5
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Decor_NeonStorefrontSign_L.glb",
+          "tris": 1062,
+          "sizeKB": 63.9
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Decor_NeonStorefrontSign_M.glb",
+          "tris": 3690,
+          "sizeKB": 176.2
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Decor_NeonStorefrontSign_VL.glb",
+          "tris": 306,
+          "sizeKB": 21.4
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_a/renders/batch_a/Decor_NeonStorefrontSign_4LOD_1080p.png"
+    },
+    {
+      "id": "Decor_OperaWallBanner",
+      "batch": "batch_a",
+      "category": "Batch A: Interior Arch, Carpets, Screens & Elevators",
+      "categoryOrder": 1,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Decor_OperaWallBanner_H.glb",
+          "tris": 13852,
+          "sizeKB": 575.0
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Decor_OperaWallBanner_L.glb",
+          "tris": 842,
+          "sizeKB": 45.5
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Decor_OperaWallBanner_M.glb",
+          "tris": 3428,
+          "sizeKB": 155.8
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Decor_OperaWallBanner_VL.glb",
+          "tris": 290,
+          "sizeKB": 21.5
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_a/renders/batch_a/Decor_OperaWallBanner_4LOD_1080p.png"
+    },
+    {
+      "id": "Elev_GoldLanternCab",
+      "batch": "batch_a",
+      "category": "Batch A: Interior Arch, Carpets, Screens & Elevators",
+      "categoryOrder": 1,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Elev_GoldLanternCab_H.glb",
+          "tris": 13272,
+          "sizeKB": 594.6
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Elev_GoldLanternCab_L.glb",
+          "tris": 1064,
+          "sizeKB": 58.5
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Elev_GoldLanternCab_M.glb",
+          "tris": 3468,
+          "sizeKB": 163.3
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Elev_GoldLanternCab_VL.glb",
+          "tris": 328,
+          "sizeKB": 22.9
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_a/renders/batch_a/Elev_GoldLanternCab_4LOD_1080p.png"
+    },
+    {
+      "id": "Elev_ShaftTower",
+      "batch": "batch_a",
+      "category": "Batch A: Interior Arch, Carpets, Screens & Elevators",
+      "categoryOrder": 1,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Elev_ShaftTower_H.glb",
+          "tris": 10396,
+          "sizeKB": 547.0
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Elev_ShaftTower_L.glb",
+          "tris": 720,
+          "sizeKB": 53.9
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Elev_ShaftTower_M.glb",
+          "tris": 3356,
+          "sizeKB": 182.6
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Elev_ShaftTower_VL.glb",
+          "tris": 276,
+          "sizeKB": 23.6
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_a/renders/batch_a/Elev_ShaftTower_4LOD_1080p.png"
+    },
+    {
+      "id": "Elev_SlidingDoors",
+      "batch": "batch_a",
+      "category": "Batch A: Interior Arch, Carpets, Screens & Elevators",
+      "categoryOrder": 1,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Elev_SlidingDoors_H.glb",
+          "tris": 11676,
+          "sizeKB": 538.4
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Elev_SlidingDoors_L.glb",
+          "tris": 1000,
+          "sizeKB": 53.6
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Elev_SlidingDoors_M.glb",
+          "tris": 2992,
+          "sizeKB": 131.0
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Elev_SlidingDoors_VL.glb",
+          "tris": 320,
+          "sizeKB": 21.9
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_a/renders/batch_a/Elev_SlidingDoors_4LOD_1080p.png"
+    },
+    {
+      "id": "Light_ImperialChandelier",
+      "batch": "batch_a",
+      "category": "Batch A: Interior Arch, Carpets, Screens & Elevators",
+      "categoryOrder": 1,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Light_ImperialChandelier_H.glb",
+          "tris": 13438,
+          "sizeKB": 547.0
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Light_ImperialChandelier_L.glb",
+          "tris": 1096,
+          "sizeKB": 58.3
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Light_ImperialChandelier_M.glb",
+          "tris": 3790,
+          "sizeKB": 170.5
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Light_ImperialChandelier_VL.glb",
+          "tris": 320,
+          "sizeKB": 22.3
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_a/renders/batch_a/Light_ImperialChandelier_4LOD_1080p.png"
+    },
+    {
+      "id": "Light_WallLanternSconce",
+      "batch": "batch_a",
+      "category": "Batch A: Interior Arch, Carpets, Screens & Elevators",
+      "categoryOrder": 1,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Light_WallLanternSconce_H.glb",
+          "tris": 8348,
+          "sizeKB": 296.2
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Light_WallLanternSconce_L.glb",
+          "tris": 466,
+          "sizeKB": 25.4
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Light_WallLanternSconce_M.glb",
+          "tris": 3280,
+          "sizeKB": 117.5
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Light_WallLanternSconce_VL.glb",
+          "tris": 198,
+          "sizeKB": 14.4
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_a/renders/batch_a/Light_WallLanternSconce_4LOD_1080p.png"
+    },
+    {
+      "id": "Roof_ArchedKoiBridge",
+      "batch": "batch_a",
+      "category": "Batch A: Interior Arch, Carpets, Screens & Elevators",
+      "categoryOrder": 1,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Roof_ArchedKoiBridge_H.glb",
+          "tris": 12396,
+          "sizeKB": 525.8
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Roof_ArchedKoiBridge_L.glb",
+          "tris": 1096,
+          "sizeKB": 64.1
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Roof_ArchedKoiBridge_M.glb",
+          "tris": 3620,
+          "sizeKB": 170.3
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Roof_ArchedKoiBridge_VL.glb",
+          "tris": 264,
+          "sizeKB": 18.7
+        }
+      },
+      "renderPng": null
+    },
+    {
+      "id": "Roof_KoiPondBasin",
+      "batch": "batch_a",
+      "category": "Batch A: Interior Arch, Carpets, Screens & Elevators",
+      "categoryOrder": 1,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Roof_KoiPondBasin_H.glb",
+          "tris": 12846,
+          "sizeKB": 530.4
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Roof_KoiPondBasin_L.glb",
+          "tris": 1100,
+          "sizeKB": 60.5
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Roof_KoiPondBasin_M.glb",
+          "tris": 3630,
+          "sizeKB": 178.1
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Roof_KoiPondBasin_VL.glb",
+          "tris": 350,
+          "sizeKB": 24.8
+        }
+      },
+      "renderPng": null
+    },
+    {
+      "id": "Roof_PagodaGazebo",
+      "batch": "batch_a",
+      "category": "Batch A: Interior Arch, Carpets, Screens & Elevators",
+      "categoryOrder": 1,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Roof_PagodaGazebo_H.glb",
+          "tris": 13546,
+          "sizeKB": 582.7
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Roof_PagodaGazebo_L.glb",
+          "tris": 1082,
+          "sizeKB": 58.7
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Roof_PagodaGazebo_M.glb",
+          "tris": 3782,
+          "sizeKB": 187.2
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Roof_PagodaGazebo_VL.glb",
+          "tris": 330,
+          "sizeKB": 22.2
+        }
+      },
+      "renderPng": null
+    },
+    {
+      "id": "Screen_CarvedPrivacyShield",
+      "batch": "batch_a",
+      "category": "Batch A: Interior Arch, Carpets, Screens & Elevators",
+      "categoryOrder": 1,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Screen_CarvedPrivacyShield_H.glb",
+          "tris": 13700,
+          "sizeKB": 580.7
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Screen_CarvedPrivacyShield_L.glb",
+          "tris": 1024,
+          "sizeKB": 70.2
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Screen_CarvedPrivacyShield_M.glb",
+          "tris": 3700,
+          "sizeKB": 203.1
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Screen_CarvedPrivacyShield_VL.glb",
+          "tris": 336,
+          "sizeKB": 26.2
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_a/renders/batch_a/Screen_CarvedPrivacyShield_4LOD_1080p.png"
+    },
+    {
+      "id": "Screen_FrostedLatticeDivider",
+      "batch": "batch_a",
+      "category": "Batch A: Interior Arch, Carpets, Screens & Elevators",
+      "categoryOrder": 1,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Screen_FrostedLatticeDivider_H.glb",
+          "tris": 9764,
+          "sizeKB": 451.2
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Screen_FrostedLatticeDivider_L.glb",
+          "tris": 760,
+          "sizeKB": 35.7
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Screen_FrostedLatticeDivider_M.glb",
+          "tris": 1940,
+          "sizeKB": 91.6
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_a/exports/batch_a/Screen_FrostedLatticeDivider_VL.glb",
+          "tris": 284,
+          "sizeKB": 19.4
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_a/renders/batch_a/Screen_FrostedLatticeDivider_4LOD_1080p.png"
+    },
+    {
+      "id": "Seat_BanquetDragonChair",
+      "batch": "batch_b",
+      "category": "Batch B: Tables, Individual Chairs & Service Stations",
+      "categoryOrder": 2,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Seat_BanquetDragonChair_H.glb",
+          "tris": 13188,
+          "sizeKB": 305.7
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Seat_BanquetDragonChair_L.glb",
+          "tris": 1086,
+          "sizeKB": 44.5
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Seat_BanquetDragonChair_M.glb",
+          "tris": 3632,
+          "sizeKB": 109.1
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Seat_BanquetDragonChair_VL.glb",
+          "tris": 344,
+          "sizeKB": 19.3
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_b/renders/batch_b/Seat_BanquetDragonChair_4LOD_480p.png"
+    },
+    {
+      "id": "Seat_LacquerDiningChair",
+      "batch": "batch_b",
+      "category": "Batch B: Tables, Individual Chairs & Service Stations",
+      "categoryOrder": 2,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Seat_LacquerDiningChair_H.glb",
+          "tris": 9224,
+          "sizeKB": 210.0
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Seat_LacquerDiningChair_L.glb",
+          "tris": 506,
+          "sizeKB": 23.5
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Seat_LacquerDiningChair_M.glb",
+          "tris": 2540,
+          "sizeKB": 71.0
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Seat_LacquerDiningChair_VL.glb",
+          "tris": 216,
+          "sizeKB": 11.9
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_b/renders/batch_b/Seat_LacquerDiningChair_4LOD_480p.png"
+    },
+    {
+      "id": "Seat_RedVelvetBoothBench",
+      "batch": "batch_b",
+      "category": "Batch B: Tables, Individual Chairs & Service Stations",
+      "categoryOrder": 2,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Seat_RedVelvetBoothBench_H.glb",
+          "tris": 9376,
+          "sizeKB": 192.9
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Seat_RedVelvetBoothBench_L.glb",
+          "tris": 508,
+          "sizeKB": 20.5
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Seat_RedVelvetBoothBench_M.glb",
+          "tris": 2300,
+          "sizeKB": 59.6
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Seat_RedVelvetBoothBench_VL.glb",
+          "tris": 96,
+          "sizeKB": 8.6
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_b/renders/batch_b/Seat_RedVelvetBoothBench_4LOD_480p.png"
+    },
+    {
+      "id": "Seat_StarterStool",
+      "batch": "batch_b",
+      "category": "Batch B: Tables, Individual Chairs & Service Stations",
+      "categoryOrder": 2,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Seat_StarterStool_H.glb",
+          "tris": 7840,
+          "sizeKB": 173.5
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Seat_StarterStool_L.glb",
+          "tris": 640,
+          "sizeKB": 24.7
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Seat_StarterStool_M.glb",
+          "tris": 2128,
+          "sizeKB": 62.7
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Seat_StarterStool_VL.glb",
+          "tris": 224,
+          "sizeKB": 12.7
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_b/renders/batch_b/Seat_StarterStool_4LOD_480p.png"
+    },
+    {
+      "id": "Seat_VIPVelvetChair",
+      "batch": "batch_b",
+      "category": "Batch B: Tables, Individual Chairs & Service Stations",
+      "categoryOrder": 2,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Seat_VIPVelvetChair_H.glb",
+          "tris": 12076,
+          "sizeKB": 255.1
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Seat_VIPVelvetChair_L.glb",
+          "tris": 946,
+          "sizeKB": 37.9
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Seat_VIPVelvetChair_M.glb",
+          "tris": 3252,
+          "sizeKB": 85.2
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Seat_VIPVelvetChair_VL.glb",
+          "tris": 326,
+          "sizeKB": 16.1
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_b/renders/batch_b/Seat_VIPVelvetChair_4LOD_480p.png"
+    },
+    {
+      "id": "Station_BianLianStage",
+      "batch": "batch_b",
+      "category": "Batch B: Tables, Individual Chairs & Service Stations",
+      "categoryOrder": 2,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Station_BianLianStage_H.glb",
+          "tris": 13860,
+          "sizeKB": 421.3
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Station_BianLianStage_L.glb",
+          "tris": 1076,
+          "sizeKB": 49.7
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Station_BianLianStage_M.glb",
+          "tris": 3716,
+          "sizeKB": 131.4
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Station_BianLianStage_VL.glb",
+          "tris": 340,
+          "sizeKB": 21.3
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_b/renders/batch_b/Station_BianLianStage_4LOD_480p.png"
+    },
+    {
+      "id": "Station_CashierCounter",
+      "batch": "batch_b",
+      "category": "Batch B: Tables, Individual Chairs & Service Stations",
+      "categoryOrder": 2,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Station_CashierCounter_H.glb",
+          "tris": 11048,
+          "sizeKB": 299.8
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Station_CashierCounter_L.glb",
+          "tris": 676,
+          "sizeKB": 39.1
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Station_CashierCounter_M.glb",
+          "tris": 3696,
+          "sizeKB": 130.1
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Station_CashierCounter_VL.glb",
+          "tris": 296,
+          "sizeKB": 20.7
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_b/renders/batch_b/Station_CashierCounter_4LOD_480p.png"
+    },
+    {
+      "id": "Station_DIYSauceBar",
+      "batch": "batch_b",
+      "category": "Batch B: Tables, Individual Chairs & Service Stations",
+      "categoryOrder": 2,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Station_DIYSauceBar_H.glb",
+          "tris": 13968,
+          "sizeKB": 430.6
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Station_DIYSauceBar_L.glb",
+          "tris": 1020,
+          "sizeKB": 52.0
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Station_DIYSauceBar_M.glb",
+          "tris": 3652,
+          "sizeKB": 132.2
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Station_DIYSauceBar_VL.glb",
+          "tris": 328,
+          "sizeKB": 23.0
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_b/renders/batch_b/Station_DIYSauceBar_4LOD_480p.png"
+    },
+    {
+      "id": "Station_IntakeConveyor",
+      "batch": "batch_b",
+      "category": "Batch B: Tables, Individual Chairs & Service Stations",
+      "categoryOrder": 2,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Station_IntakeConveyor_H.glb",
+          "tris": 12008,
+          "sizeKB": 357.6
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Station_IntakeConveyor_L.glb",
+          "tris": 1036,
+          "sizeKB": 49.5
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Station_IntakeConveyor_M.glb",
+          "tris": 3416,
+          "sizeKB": 119.8
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Station_IntakeConveyor_VL.glb",
+          "tris": 318,
+          "sizeKB": 19.9
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_b/renders/batch_b/Station_IntakeConveyor_4LOD_480p.png"
+    },
+    {
+      "id": "Station_KitchenPassRange",
+      "batch": "batch_b",
+      "category": "Batch B: Tables, Individual Chairs & Service Stations",
+      "categoryOrder": 2,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Station_KitchenPassRange_H.glb",
+          "tris": 12808,
+          "sizeKB": 380.4
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Station_KitchenPassRange_L.glb",
+          "tris": 1088,
+          "sizeKB": 56.5
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Station_KitchenPassRange_M.glb",
+          "tris": 3732,
+          "sizeKB": 137.0
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Station_KitchenPassRange_VL.glb",
+          "tris": 344,
+          "sizeKB": 21.2
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_b/renders/batch_b/Station_KitchenPassRange_4LOD_480p.png"
+    },
+    {
+      "id": "Station_NailSalonDesk",
+      "batch": "batch_b",
+      "category": "Batch B: Tables, Individual Chairs & Service Stations",
+      "categoryOrder": 2,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Station_NailSalonDesk_H.glb",
+          "tris": 12488,
+          "sizeKB": 333.7
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Station_NailSalonDesk_L.glb",
+          "tris": 1046,
+          "sizeKB": 50.3
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Station_NailSalonDesk_M.glb",
+          "tris": 3776,
+          "sizeKB": 125.1
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Station_NailSalonDesk_VL.glb",
+          "tris": 328,
+          "sizeKB": 21.0
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_b/renders/batch_b/Station_NailSalonDesk_4LOD_480p.png"
+    },
+    {
+      "id": "Station_RobotChargingDock",
+      "batch": "batch_b",
+      "category": "Batch B: Tables, Individual Chairs & Service Stations",
+      "categoryOrder": 2,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Station_RobotChargingDock_H.glb",
+          "tris": 10716,
+          "sizeKB": 261.3
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Station_RobotChargingDock_L.glb",
+          "tris": 756,
+          "sizeKB": 32.5
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Station_RobotChargingDock_M.glb",
+          "tris": 3468,
+          "sizeKB": 103.8
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Station_RobotChargingDock_VL.glb",
+          "tris": 324,
+          "sizeKB": 18.9
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_b/renders/batch_b/Station_RobotChargingDock_4LOD_480p.png"
+    },
+    {
+      "id": "Station_TeaLoungeSet",
+      "batch": "batch_b",
+      "category": "Batch B: Tables, Individual Chairs & Service Stations",
+      "categoryOrder": 2,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Station_TeaLoungeSet_H.glb",
+          "tris": 9904,
+          "sizeKB": 251.6
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Station_TeaLoungeSet_L.glb",
+          "tris": 928,
+          "sizeKB": 47.5
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Station_TeaLoungeSet_M.glb",
+          "tris": 3008,
+          "sizeKB": 96.5
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Station_TeaLoungeSet_VL.glb",
+          "tris": 298,
+          "sizeKB": 19.7
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_b/renders/batch_b/Station_TeaLoungeSet_4LOD_480p.png"
+    },
+    {
+      "id": "Station_WaitingLoungeBench",
+      "batch": "batch_b",
+      "category": "Batch B: Tables, Individual Chairs & Service Stations",
+      "categoryOrder": 2,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Station_WaitingLoungeBench_H.glb",
+          "tris": 10008,
+          "sizeKB": 268.9
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Station_WaitingLoungeBench_L.glb",
+          "tris": 1020,
+          "sizeKB": 44.1
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Station_WaitingLoungeBench_M.glb",
+          "tris": 3784,
+          "sizeKB": 105.2
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Station_WaitingLoungeBench_VL.glb",
+          "tris": 184,
+          "sizeKB": 13.2
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_b/renders/batch_b/Station_WaitingLoungeBench_4LOD_480p.png"
+    },
+    {
+      "id": "Station_WaitingSnackCart",
+      "batch": "batch_b",
+      "category": "Batch B: Tables, Individual Chairs & Service Stations",
+      "categoryOrder": 2,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Station_WaitingSnackCart_H.glb",
+          "tris": 12536,
+          "sizeKB": 391.5
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Station_WaitingSnackCart_L.glb",
+          "tris": 1072,
+          "sizeKB": 56.2
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Station_WaitingSnackCart_M.glb",
+          "tris": 3780,
+          "sizeKB": 140.2
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Station_WaitingSnackCart_VL.glb",
+          "tris": 336,
+          "sizeKB": 22.7
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_b/renders/batch_b/Station_WaitingSnackCart_4LOD_480p.png"
+    },
+    {
+      "id": "Table_BoothRect",
+      "batch": "batch_b",
+      "category": "Batch B: Tables, Individual Chairs & Service Stations",
+      "categoryOrder": 2,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Table_BoothRect_H.glb",
+          "tris": 10420,
+          "sizeKB": 298.7
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Table_BoothRect_L.glb",
+          "tris": 1064,
+          "sizeKB": 41.7
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Table_BoothRect_M.glb",
+          "tris": 3472,
+          "sizeKB": 115.8
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Table_BoothRect_VL.glb",
+          "tris": 272,
+          "sizeKB": 16.9
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_b/renders/batch_b/Table_BoothRect_4LOD_480p.png"
+    },
+    {
+      "id": "Table_LazySusanBanquet",
+      "batch": "batch_b",
+      "category": "Batch B: Tables, Individual Chairs & Service Stations",
+      "categoryOrder": 2,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Table_LazySusanBanquet_H.glb",
+          "tris": 12264,
+          "sizeKB": 360.8
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Table_LazySusanBanquet_L.glb",
+          "tris": 1060,
+          "sizeKB": 37.4
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Table_LazySusanBanquet_M.glb",
+          "tris": 3536,
+          "sizeKB": 121.6
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Table_LazySusanBanquet_VL.glb",
+          "tris": 336,
+          "sizeKB": 19.0
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_b/renders/batch_b/Table_LazySusanBanquet_4LOD_480p.png"
+    },
+    {
+      "id": "Table_RooftopGardenStone",
+      "batch": "batch_b",
+      "category": "Batch B: Tables, Individual Chairs & Service Stations",
+      "categoryOrder": 2,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Table_RooftopGardenStone_H.glb",
+          "tris": 11120,
+          "sizeKB": 307.8
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Table_RooftopGardenStone_L.glb",
+          "tris": 920,
+          "sizeKB": 37.5
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Table_RooftopGardenStone_M.glb",
+          "tris": 3488,
+          "sizeKB": 122.4
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Table_RooftopGardenStone_VL.glb",
+          "tris": 336,
+          "sizeKB": 18.2
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_b/renders/batch_b/Table_RooftopGardenStone_4LOD_480p.png"
+    },
+    {
+      "id": "Table_StarterSquare",
+      "batch": "batch_b",
+      "category": "Batch B: Tables, Individual Chairs & Service Stations",
+      "categoryOrder": 2,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Table_StarterSquare_H.glb",
+          "tris": 11052,
+          "sizeKB": 278.9
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Table_StarterSquare_L.glb",
+          "tris": 932,
+          "sizeKB": 34.1
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Table_StarterSquare_M.glb",
+          "tris": 3020,
+          "sizeKB": 107.3
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Table_StarterSquare_VL.glb",
+          "tris": 236,
+          "sizeKB": 14.8
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_b/renders/batch_b/Table_StarterSquare_4LOD_480p.png"
+    },
+    {
+      "id": "Table_VIPRound",
+      "batch": "batch_b",
+      "category": "Batch B: Tables, Individual Chairs & Service Stations",
+      "categoryOrder": 2,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Table_VIPRound_H.glb",
+          "tris": 10376,
+          "sizeKB": 306.5
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Table_VIPRound_L.glb",
+          "tris": 920,
+          "sizeKB": 33.9
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Table_VIPRound_M.glb",
+          "tris": 3120,
+          "sizeKB": 104.4
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_b/exports/batch_b/Table_VIPRound_VL.glb",
+          "tris": 336,
+          "sizeKB": 16.9
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_b/renders/batch_b/Table_VIPRound_4LOD_480p.png"
+    },
+    {
+      "id": "Dish_ImperialDragonTower",
+      "batch": "batch_c",
+      "category": "Batch C: 5 Pots, Hero Dishes, Props, Crates & Pads",
+      "categoryOrder": 3,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Dish_ImperialDragonTower_H.glb",
+          "tris": 13452,
+          "sizeKB": 543.0
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Dish_ImperialDragonTower_L.glb",
+          "tris": 1066,
+          "sizeKB": 60.9
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Dish_ImperialDragonTower_M.glb",
+          "tris": 3792,
+          "sizeKB": 176.4
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Dish_ImperialDragonTower_VL.glb",
+          "tris": 346,
+          "sizeKB": 24.3
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_c/renders/batch_c/Dish_ImperialDragonTower_4LOD_1080p.png"
+    },
+    {
+      "id": "Dish_KingCrabPlatter",
+      "batch": "batch_c",
+      "category": "Batch C: 5 Pots, Hero Dishes, Props, Crates & Pads",
+      "categoryOrder": 3,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Dish_KingCrabPlatter_H.glb",
+          "tris": 13062,
+          "sizeKB": 547.4
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Dish_KingCrabPlatter_L.glb",
+          "tris": 1094,
+          "sizeKB": 64.2
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Dish_KingCrabPlatter_M.glb",
+          "tris": 3576,
+          "sizeKB": 184.0
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Dish_KingCrabPlatter_VL.glb",
+          "tris": 346,
+          "sizeKB": 23.3
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_c/renders/batch_c/Dish_KingCrabPlatter_4LOD_1080p.png"
+    },
+    {
+      "id": "Dish_WagyuBeefRose",
+      "batch": "batch_c",
+      "category": "Batch C: 5 Pots, Hero Dishes, Props, Crates & Pads",
+      "categoryOrder": 3,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Dish_WagyuBeefRose_H.glb",
+          "tris": 12516,
+          "sizeKB": 485.2
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Dish_WagyuBeefRose_L.glb",
+          "tris": 1076,
+          "sizeKB": 60.9
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Dish_WagyuBeefRose_M.glb",
+          "tris": 3720,
+          "sizeKB": 168.9
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Dish_WagyuBeefRose_VL.glb",
+          "tris": 236,
+          "sizeKB": 17.1
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_c/renders/batch_c/Dish_WagyuBeefRose_4LOD_1080p.png"
+    },
+    {
+      "id": "Pad_DineHerePedestal",
+      "batch": "batch_c",
+      "category": "Batch C: 5 Pots, Hero Dishes, Props, Crates & Pads",
+      "categoryOrder": 3,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Pad_DineHerePedestal_H.glb",
+          "tris": 10108,
+          "sizeKB": 384.7
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Pad_DineHerePedestal_L.glb",
+          "tris": 1080,
+          "sizeKB": 63.8
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Pad_DineHerePedestal_M.glb",
+          "tris": 3744,
+          "sizeKB": 169.6
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Pad_DineHerePedestal_VL.glb",
+          "tris": 324,
+          "sizeKB": 23.9
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_c/renders/batch_c/Pad_DineHerePedestal_4LOD_1080p.png"
+    },
+    {
+      "id": "Pad_GreenTycoonBase",
+      "batch": "batch_c",
+      "category": "Batch C: 5 Pots, Hero Dishes, Props, Crates & Pads",
+      "categoryOrder": 3,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Pad_GreenTycoonBase_H.glb",
+          "tris": 13192,
+          "sizeKB": 449.0
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Pad_GreenTycoonBase_L.glb",
+          "tris": 568,
+          "sizeKB": 29.0
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Pad_GreenTycoonBase_M.glb",
+          "tris": 2680,
+          "sizeKB": 100.5
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Pad_GreenTycoonBase_VL.glb",
+          "tris": 208,
+          "sizeKB": 14.3
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_c/renders/batch_c/Pad_GreenTycoonBase_4LOD_1080p.png"
+    },
+    {
+      "id": "Pot_01_Single",
+      "batch": "batch_c",
+      "category": "Batch C: 5 Pots, Hero Dishes, Props, Crates & Pads",
+      "categoryOrder": 3,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Pot_01_Single_H.glb",
+          "tris": 9212,
+          "sizeKB": 322.1
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Pot_01_Single_L.glb",
+          "tris": 788,
+          "sizeKB": 39.6
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Pot_01_Single_M.glb",
+          "tris": 2890,
+          "sizeKB": 131.3
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Pot_01_Single_VL.glb",
+          "tris": 220,
+          "sizeKB": 15.8
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_c/renders/batch_c/Pot_01_Single_4LOD_1080p.png"
+    },
+    {
+      "id": "Pot_02_YinYang",
+      "batch": "batch_c",
+      "category": "Batch C: 5 Pots, Hero Dishes, Props, Crates & Pads",
+      "categoryOrder": 3,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Pot_02_YinYang_H.glb",
+          "tris": 9666,
+          "sizeKB": 370.8
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Pot_02_YinYang_L.glb",
+          "tris": 1084,
+          "sizeKB": 50.7
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Pot_02_YinYang_M.glb",
+          "tris": 3794,
+          "sizeKB": 176.2
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Pot_02_YinYang_VL.glb",
+          "tris": 332,
+          "sizeKB": 22.0
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_c/renders/batch_c/Pot_02_YinYang_4LOD_1080p.png"
+    },
+    {
+      "id": "Pot_03_QuadGrid",
+      "batch": "batch_c",
+      "category": "Batch C: 5 Pots, Hero Dishes, Props, Crates & Pads",
+      "categoryOrder": 3,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Pot_03_QuadGrid_H.glb",
+          "tris": 10418,
+          "sizeKB": 410.3
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Pot_03_QuadGrid_L.glb",
+          "tris": 1086,
+          "sizeKB": 54.8
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Pot_03_QuadGrid_M.glb",
+          "tris": 3734,
+          "sizeKB": 179.7
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Pot_03_QuadGrid_VL.glb",
+          "tris": 332,
+          "sizeKB": 20.9
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_c/renders/batch_c/Pot_03_QuadGrid_4LOD_1080p.png"
+    },
+    {
+      "id": "Pot_04_NineGridButterBear",
+      "batch": "batch_c",
+      "category": "Batch C: 5 Pots, Hero Dishes, Props, Crates & Pads",
+      "categoryOrder": 3,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Pot_04_NineGridButterBear_H.glb",
+          "tris": 12152,
+          "sizeKB": 514.4
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Pot_04_NineGridButterBear_L.glb",
+          "tris": 1094,
+          "sizeKB": 61.9
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Pot_04_NineGridButterBear_M.glb",
+          "tris": 3724,
+          "sizeKB": 191.7
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Pot_04_NineGridButterBear_VL.glb",
+          "tris": 348,
+          "sizeKB": 25.1
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_c/renders/batch_c/Pot_04_NineGridButterBear_4LOD_1080p.png"
+    },
+    {
+      "id": "Pot_05_RoyalDragonBanquet",
+      "batch": "batch_c",
+      "category": "Batch C: 5 Pots, Hero Dishes, Props, Crates & Pads",
+      "categoryOrder": 3,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Pot_05_RoyalDragonBanquet_H.glb",
+          "tris": 13896,
+          "sizeKB": 598.4
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Pot_05_RoyalDragonBanquet_L.glb",
+          "tris": 1092,
+          "sizeKB": 62.4
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Pot_05_RoyalDragonBanquet_M.glb",
+          "tris": 3738,
+          "sizeKB": 176.8
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Pot_05_RoyalDragonBanquet_VL.glb",
+          "tris": 344,
+          "sizeKB": 25.2
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_c/renders/batch_c/Pot_05_RoyalDragonBanquet_4LOD_1080p.png"
+    },
+    {
+      "id": "Prop_BirthdayCake",
+      "batch": "batch_c",
+      "category": "Batch C: 5 Pots, Hero Dishes, Props, Crates & Pads",
+      "categoryOrder": 3,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Prop_BirthdayCake_H.glb",
+          "tris": 12810,
+          "sizeKB": 449.0
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Prop_BirthdayCake_L.glb",
+          "tris": 944,
+          "sizeKB": 52.9
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Prop_BirthdayCake_M.glb",
+          "tris": 3532,
+          "sizeKB": 187.9
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Prop_BirthdayCake_VL.glb",
+          "tris": 348,
+          "sizeKB": 23.3
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_c/renders/batch_c/Prop_BirthdayCake_4LOD_1080p.png"
+    },
+    {
+      "id": "Prop_CashStackBundle",
+      "batch": "batch_c",
+      "category": "Batch C: 5 Pots, Hero Dishes, Props, Crates & Pads",
+      "categoryOrder": 3,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Prop_CashStackBundle_H.glb",
+          "tris": 5968,
+          "sizeKB": 220.4
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Prop_CashStackBundle_L.glb",
+          "tris": 656,
+          "sizeKB": 38.5
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Prop_CashStackBundle_M.glb",
+          "tris": 1880,
+          "sizeKB": 77.7
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Prop_CashStackBundle_VL.glb",
+          "tris": 100,
+          "sizeKB": 8.6
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_c/renders/batch_c/Prop_CashStackBundle_4LOD_1080p.png"
+    },
+    {
+      "id": "Prop_CompanionBearPlushie",
+      "batch": "batch_c",
+      "category": "Batch C: 5 Pots, Hero Dishes, Props, Crates & Pads",
+      "categoryOrder": 3,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Prop_CompanionBearPlushie_H.glb",
+          "tris": 13868,
+          "sizeKB": 365.9
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Prop_CompanionBearPlushie_L.glb",
+          "tris": 976,
+          "sizeKB": 57.2
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Prop_CompanionBearPlushie_M.glb",
+          "tris": 3786,
+          "sizeKB": 136.6
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Prop_CompanionBearPlushie_VL.glb",
+          "tris": 344,
+          "sizeKB": 26.5
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_c/renders/batch_c/Prop_CompanionBearPlushie_4LOD_1080p.png"
+    },
+    {
+      "id": "Prop_CondimentSet",
+      "batch": "batch_c",
+      "category": "Batch C: 5 Pots, Hero Dishes, Props, Crates & Pads",
+      "categoryOrder": 3,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Prop_CondimentSet_H.glb",
+          "tris": 8606,
+          "sizeKB": 297.8
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Prop_CondimentSet_L.glb",
+          "tris": 1058,
+          "sizeKB": 54.5
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Prop_CondimentSet_M.glb",
+          "tris": 3342,
+          "sizeKB": 146.6
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Prop_CondimentSet_VL.glb",
+          "tris": 350,
+          "sizeKB": 22.4
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_c/renders/batch_c/Prop_CondimentSet_4LOD_1080p.png"
+    },
+    {
+      "id": "Prop_DeliveryRobot",
+      "batch": "batch_c",
+      "category": "Batch C: 5 Pots, Hero Dishes, Props, Crates & Pads",
+      "categoryOrder": 3,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Prop_DeliveryRobot_H.glb",
+          "tris": 13854,
+          "sizeKB": 430.4
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Prop_DeliveryRobot_L.glb",
+          "tris": 1092,
+          "sizeKB": 52.2
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Prop_DeliveryRobot_M.glb",
+          "tris": 3450,
+          "sizeKB": 143.6
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Prop_DeliveryRobot_VL.glb",
+          "tris": 316,
+          "sizeKB": 22.1
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_c/renders/batch_c/Prop_DeliveryRobot_4LOD_1080p.png"
+    },
+    {
+      "id": "Prop_RollingCart",
+      "batch": "batch_c",
+      "category": "Batch C: 5 Pots, Hero Dishes, Props, Crates & Pads",
+      "categoryOrder": 3,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Prop_RollingCart_H.glb",
+          "tris": 13106,
+          "sizeKB": 457.6
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Prop_RollingCart_L.glb",
+          "tris": 1084,
+          "sizeKB": 55.6
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Prop_RollingCart_M.glb",
+          "tris": 3184,
+          "sizeKB": 152.0
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Prop_RollingCart_VL.glb",
+          "tris": 336,
+          "sizeKB": 21.6
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_c/renders/batch_c/Prop_RollingCart_4LOD_1080p.png"
+    },
+    {
+      "id": "Prop_SupplyCrate_Gold2x",
+      "batch": "batch_c",
+      "category": "Batch C: 5 Pots, Hero Dishes, Props, Crates & Pads",
+      "categoryOrder": 3,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Prop_SupplyCrate_Gold2x_H.glb",
+          "tris": 11712,
+          "sizeKB": 433.9
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Prop_SupplyCrate_Gold2x_L.glb",
+          "tris": 1096,
+          "sizeKB": 61.8
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Prop_SupplyCrate_Gold2x_M.glb",
+          "tris": 3688,
+          "sizeKB": 179.1
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Prop_SupplyCrate_Gold2x_VL.glb",
+          "tris": 348,
+          "sizeKB": 22.3
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_c/renders/batch_c/Prop_SupplyCrate_Gold2x_4LOD_1080p.png"
+    },
+    {
+      "id": "Prop_SupplyCrate_Std",
+      "batch": "batch_c",
+      "category": "Batch C: 5 Pots, Hero Dishes, Props, Crates & Pads",
+      "categoryOrder": 3,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Prop_SupplyCrate_Std_H.glb",
+          "tris": 10416,
+          "sizeKB": 441.0
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Prop_SupplyCrate_Std_L.glb",
+          "tris": 644,
+          "sizeKB": 45.7
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Prop_SupplyCrate_Std_M.glb",
+          "tris": 1868,
+          "sizeKB": 114.9
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_c/exports/batch_c/Prop_SupplyCrate_Std_VL.glb",
+          "tris": 348,
+          "sizeKB": 25.9
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_c/renders/batch_c/Prop_SupplyCrate_Std_4LOD_1080p.png"
+    },
+    {
+      "id": "Acc_BianLianMask",
+      "batch": "batch_d",
+      "category": "Batch D: 13 Supplier Vehicles & 4 Staff Rigs + Accessories",
+      "categoryOrder": 4,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Acc_BianLianMask_H.glb",
+          "tris": 12152,
+          "sizeKB": 375.0
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Acc_BianLianMask_L.glb",
+          "tris": 1088,
+          "sizeKB": 43.7
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Acc_BianLianMask_M.glb",
+          "tris": 3312,
+          "sizeKB": 119.8
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Acc_BianLianMask_VL.glb",
+          "tris": 232,
+          "sizeKB": 14.4
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_d/renders/batch_d_preview/Acc_BianLianMask_4LOD_1080p.png"
+    },
+    {
+      "id": "Acc_DragonCrownRankBadge",
+      "batch": "batch_d",
+      "category": "Batch D: 13 Supplier Vehicles & 4 Staff Rigs + Accessories",
+      "categoryOrder": 4,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Acc_DragonCrownRankBadge_H.glb",
+          "tris": 7112,
+          "sizeKB": 300.8
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Acc_DragonCrownRankBadge_L.glb",
+          "tris": 632,
+          "sizeKB": 35.5
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Acc_DragonCrownRankBadge_M.glb",
+          "tris": 2612,
+          "sizeKB": 112.7
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Acc_DragonCrownRankBadge_VL.glb",
+          "tris": 150,
+          "sizeKB": 12.6
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_d/renders/batch_d_preview/Acc_DragonCrownRankBadge_4LOD_1080p.png"
+    },
+    {
+      "id": "Acc_FireFan",
+      "batch": "batch_d",
+      "category": "Batch D: 13 Supplier Vehicles & 4 Staff Rigs + Accessories",
+      "categoryOrder": 4,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Acc_FireFan_H.glb",
+          "tris": 5924,
+          "sizeKB": 300.2
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Acc_FireFan_L.glb",
+          "tris": 412,
+          "sizeKB": 26.5
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Acc_FireFan_M.glb",
+          "tris": 1756,
+          "sizeKB": 95.0
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Acc_FireFan_VL.glb",
+          "tris": 124,
+          "sizeKB": 10.4
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_d/renders/batch_d_preview/Acc_FireFan_4LOD_1080p.png"
+    },
+    {
+      "id": "Acc_GoldenWokLadle",
+      "batch": "batch_d",
+      "category": "Batch D: 13 Supplier Vehicles & 4 Staff Rigs + Accessories",
+      "categoryOrder": 4,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Acc_GoldenWokLadle_H.glb",
+          "tris": 5760,
+          "sizeKB": 211.2
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Acc_GoldenWokLadle_L.glb",
+          "tris": 608,
+          "sizeKB": 26.6
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Acc_GoldenWokLadle_M.glb",
+          "tris": 2280,
+          "sizeKB": 81.8
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Acc_GoldenWokLadle_VL.glb",
+          "tris": 188,
+          "sizeKB": 12.9
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_d/renders/batch_d_preview/Acc_GoldenWokLadle_4LOD_1080p.png"
+    },
+    {
+      "id": "Acc_SilverServingTray",
+      "batch": "batch_d",
+      "category": "Batch D: 13 Supplier Vehicles & 4 Staff Rigs + Accessories",
+      "categoryOrder": 4,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Acc_SilverServingTray_H.glb",
+          "tris": 6532,
+          "sizeKB": 240.5
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Acc_SilverServingTray_L.glb",
+          "tris": 856,
+          "sizeKB": 35.9
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Acc_SilverServingTray_M.glb",
+          "tris": 2452,
+          "sizeKB": 92.4
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Acc_SilverServingTray_VL.glb",
+          "tris": 132,
+          "sizeKB": 10.2
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_d/renders/batch_d_preview/Acc_SilverServingTray_4LOD_1080p.png"
+    },
+    {
+      "id": "Acc_VIPClipboard",
+      "batch": "batch_d",
+      "category": "Batch D: 13 Supplier Vehicles & 4 Staff Rigs + Accessories",
+      "categoryOrder": 4,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Acc_VIPClipboard_H.glb",
+          "tris": 4816,
+          "sizeKB": 203.1
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Acc_VIPClipboard_L.glb",
+          "tris": 456,
+          "sizeKB": 26.7
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Acc_VIPClipboard_M.glb",
+          "tris": 1328,
+          "sizeKB": 59.6
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Acc_VIPClipboard_VL.glb",
+          "tris": 120,
+          "sizeKB": 10.4
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_d/renders/batch_d_preview/Acc_VIPClipboard_4LOD_1080p.png"
+    },
+    {
+      "id": "StaffAnchor_Lv01_Rookie",
+      "batch": "batch_d",
+      "category": "Batch D: 13 Supplier Vehicles & 4 Staff Rigs + Accessories",
+      "categoryOrder": 4,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/StaffAnchor_Lv01_Rookie_H.glb",
+          "tris": 7146,
+          "sizeKB": 488.2
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/StaffAnchor_Lv01_Rookie_L.glb",
+          "tris": 700,
+          "sizeKB": 87.9
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/StaffAnchor_Lv01_Rookie_M.glb",
+          "tris": 2378,
+          "sizeKB": 229.3
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/StaffAnchor_Lv01_Rookie_VL.glb",
+          "tris": 328,
+          "sizeKB": 55.1
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_d/renders/batch_d_preview/StaffAnchor_Lv01_Rookie_4LOD_1080p.png"
+    },
+    {
+      "id": "StaffAnchor_Lv04_ChefExpert",
+      "batch": "batch_d",
+      "category": "Batch D: 13 Supplier Vehicles & 4 Staff Rigs + Accessories",
+      "categoryOrder": 4,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/StaffAnchor_Lv04_ChefExpert_H.glb",
+          "tris": 7876,
+          "sizeKB": 544.7
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/StaffAnchor_Lv04_ChefExpert_L.glb",
+          "tris": 778,
+          "sizeKB": 91.6
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/StaffAnchor_Lv04_ChefExpert_M.glb",
+          "tris": 2568,
+          "sizeKB": 233.6
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/StaffAnchor_Lv04_ChefExpert_VL.glb",
+          "tris": 384,
+          "sizeKB": 59.7
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_d/renders/batch_d_preview/StaffAnchor_Lv04_ChefExpert_4LOD_1080p.png"
+    },
+    {
+      "id": "StaffAnchor_Lv07_MasterBianLian",
+      "batch": "batch_d",
+      "category": "Batch D: 13 Supplier Vehicles & 4 Staff Rigs + Accessories",
+      "categoryOrder": 4,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/StaffAnchor_Lv07_MasterBianLian_H.glb",
+          "tris": 13856,
+          "sizeKB": 968.1
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/StaffAnchor_Lv07_MasterBianLian_L.glb",
+          "tris": 1038,
+          "sizeKB": 115.2
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/StaffAnchor_Lv07_MasterBianLian_M.glb",
+          "tris": 3860,
+          "sizeKB": 368.2
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/StaffAnchor_Lv07_MasterBianLian_VL.glb",
+          "tris": 396,
+          "sizeKB": 60.6
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_d/renders/batch_d_preview/StaffAnchor_Lv07_MasterBianLian_4LOD_1080p.png"
+    },
+    {
+      "id": "StaffAnchor_Lv10_ImperialEmperor",
+      "batch": "batch_d",
+      "category": "Batch D: 13 Supplier Vehicles & 4 Staff Rigs + Accessories",
+      "categoryOrder": 4,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/StaffAnchor_Lv10_ImperialEmperor_H.glb",
+          "tris": 14728,
+          "sizeKB": 1169.8
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/StaffAnchor_Lv10_ImperialEmperor_L.glb",
+          "tris": 1178,
+          "sizeKB": 138.6
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/StaffAnchor_Lv10_ImperialEmperor_M.glb",
+          "tris": 4150,
+          "sizeKB": 415.0
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/StaffAnchor_Lv10_ImperialEmperor_VL.glb",
+          "tris": 398,
+          "sizeKB": 62.4
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_d/renders/batch_d_preview/StaffAnchor_Lv10_ImperialEmperor_4LOD_1080p.png"
+    },
+    {
+      "id": "Veh_01_WalkerCart",
+      "batch": "batch_d",
+      "category": "Batch D: 13 Supplier Vehicles & 4 Staff Rigs + Accessories",
+      "categoryOrder": 4,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_01_WalkerCart_H.glb",
+          "tris": 10896,
+          "sizeKB": 546.8
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_01_WalkerCart_L.glb",
+          "tris": 884,
+          "sizeKB": 55.0
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_01_WalkerCart_M.glb",
+          "tris": 2964,
+          "sizeKB": 165.2
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_01_WalkerCart_VL.glb",
+          "tris": 364,
+          "sizeKB": 25.6
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_d/renders/batch_d_preview/Veh_01_WalkerCart_4LOD_1080p.png"
+    },
+    {
+      "id": "Veh_02_Bicycle",
+      "batch": "batch_d",
+      "category": "Batch D: 13 Supplier Vehicles & 4 Staff Rigs + Accessories",
+      "categoryOrder": 4,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_02_Bicycle_H.glb",
+          "tris": 10096,
+          "sizeKB": 511.8
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_02_Bicycle_L.glb",
+          "tris": 1158,
+          "sizeKB": 67.7
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_02_Bicycle_M.glb",
+          "tris": 3252,
+          "sizeKB": 159.0
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_02_Bicycle_VL.glb",
+          "tris": 376,
+          "sizeKB": 26.5
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_d/renders/batch_d_preview/Veh_02_Bicycle_4LOD_1080p.png"
+    },
+    {
+      "id": "Veh_03_Car",
+      "batch": "batch_d",
+      "category": "Batch D: 13 Supplier Vehicles & 4 Staff Rigs + Accessories",
+      "categoryOrder": 4,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_03_Car_H.glb",
+          "tris": 11832,
+          "sizeKB": 530.0
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_03_Car_L.glb",
+          "tris": 844,
+          "sizeKB": 52.9
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_03_Car_M.glb",
+          "tris": 3264,
+          "sizeKB": 161.8
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_03_Car_VL.glb",
+          "tris": 396,
+          "sizeKB": 28.9
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_d/renders/batch_d_preview/Veh_03_Car_4LOD_1080p.png"
+    },
+    {
+      "id": "Veh_04_SmallTruck",
+      "batch": "batch_d",
+      "category": "Batch D: 13 Supplier Vehicles & 4 Staff Rigs + Accessories",
+      "categoryOrder": 4,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_04_SmallTruck_H.glb",
+          "tris": 12292,
+          "sizeKB": 596.2
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_04_SmallTruck_L.glb",
+          "tris": 876,
+          "sizeKB": 54.6
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_04_SmallTruck_M.glb",
+          "tris": 3244,
+          "sizeKB": 160.2
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_04_SmallTruck_VL.glb",
+          "tris": 324,
+          "sizeKB": 24.0
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_d/renders/batch_d_preview/Veh_04_SmallTruck_4LOD_1080p.png"
+    },
+    {
+      "id": "Veh_05_RefrigeratedTruck",
+      "batch": "batch_d",
+      "category": "Batch D: 13 Supplier Vehicles & 4 Staff Rigs + Accessories",
+      "categoryOrder": 4,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_05_RefrigeratedTruck_H.glb",
+          "tris": 14280,
+          "sizeKB": 678.1
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_05_RefrigeratedTruck_L.glb",
+          "tris": 1000,
+          "sizeKB": 61.7
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_05_RefrigeratedTruck_M.glb",
+          "tris": 3444,
+          "sizeKB": 172.5
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_05_RefrigeratedTruck_VL.glb",
+          "tris": 372,
+          "sizeKB": 27.3
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_d/renders/batch_d_preview/Veh_05_RefrigeratedTruck_4LOD_1080p.png"
+    },
+    {
+      "id": "Veh_06_ContainerTruck",
+      "batch": "batch_d",
+      "category": "Batch D: 13 Supplier Vehicles & 4 Staff Rigs + Accessories",
+      "categoryOrder": 4,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_06_ContainerTruck_H.glb",
+          "tris": 12664,
+          "sizeKB": 572.5
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_06_ContainerTruck_L.glb",
+          "tris": 1196,
+          "sizeKB": 70.7
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_06_ContainerTruck_M.glb",
+          "tris": 3572,
+          "sizeKB": 167.8
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_06_ContainerTruck_VL.glb",
+          "tris": 340,
+          "sizeKB": 24.8
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_d/renders/batch_d_preview/Veh_06_ContainerTruck_4LOD_1080p.png"
+    },
+    {
+      "id": "Veh_07_18WheelerRig",
+      "batch": "batch_d",
+      "category": "Batch D: 13 Supplier Vehicles & 4 Staff Rigs + Accessories",
+      "categoryOrder": 4,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_07_18WheelerRig_H.glb",
+          "tris": 13516,
+          "sizeKB": 567.0
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_07_18WheelerRig_L.glb",
+          "tris": 1200,
+          "sizeKB": 71.1
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_07_18WheelerRig_M.glb",
+          "tris": 4160,
+          "sizeKB": 205.3
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_07_18WheelerRig_VL.glb",
+          "tris": 392,
+          "sizeKB": 27.7
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_d/renders/batch_d_preview/Veh_07_18WheelerRig_4LOD_1080p.png"
+    },
+    {
+      "id": "Veh_08_RiverBoat",
+      "batch": "batch_d",
+      "category": "Batch D: 13 Supplier Vehicles & 4 Staff Rigs + Accessories",
+      "categoryOrder": 4,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_08_RiverBoat_H.glb",
+          "tris": 14160,
+          "sizeKB": 661.8
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_08_RiverBoat_L.glb",
+          "tris": 1168,
+          "sizeKB": 71.0
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_08_RiverBoat_M.glb",
+          "tris": 3992,
+          "sizeKB": 209.9
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_08_RiverBoat_VL.glb",
+          "tris": 396,
+          "sizeKB": 26.0
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_d/renders/batch_d_preview/Veh_08_RiverBoat_4LOD_1080p.png"
+    },
+    {
+      "id": "Veh_09_CargoTrawler",
+      "batch": "batch_d",
+      "category": "Batch D: 13 Supplier Vehicles & 4 Staff Rigs + Accessories",
+      "categoryOrder": 4,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_09_CargoTrawler_H.glb",
+          "tris": 9708,
+          "sizeKB": 442.0
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_09_CargoTrawler_L.glb",
+          "tris": 904,
+          "sizeKB": 55.4
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_09_CargoTrawler_M.glb",
+          "tris": 3140,
+          "sizeKB": 172.8
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_09_CargoTrawler_VL.glb",
+          "tris": 372,
+          "sizeKB": 22.6
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_d/renders/batch_d_preview/Veh_09_CargoTrawler_4LOD_1080p.png"
+    },
+    {
+      "id": "Veh_10_OceanContainerShip",
+      "batch": "batch_d",
+      "category": "Batch D: 13 Supplier Vehicles & 4 Staff Rigs + Accessories",
+      "categoryOrder": 4,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_10_OceanContainerShip_H.glb",
+          "tris": 13644,
+          "sizeKB": 695.3
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_10_OceanContainerShip_L.glb",
+          "tris": 1092,
+          "sizeKB": 68.3
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_10_OceanContainerShip_M.glb",
+          "tris": 3976,
+          "sizeKB": 227.7
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_10_OceanContainerShip_VL.glb",
+          "tris": 380,
+          "sizeKB": 23.2
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_d/renders/batch_d_preview/Veh_10_OceanContainerShip_4LOD_1080p.png"
+    },
+    {
+      "id": "Veh_11_CargoPropPlane",
+      "batch": "batch_d",
+      "category": "Batch D: 13 Supplier Vehicles & 4 Staff Rigs + Accessories",
+      "categoryOrder": 4,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_11_CargoPropPlane_H.glb",
+          "tris": 13040,
+          "sizeKB": 550.7
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_11_CargoPropPlane_L.glb",
+          "tris": 1112,
+          "sizeKB": 56.8
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_11_CargoPropPlane_M.glb",
+          "tris": 3424,
+          "sizeKB": 143.6
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_11_CargoPropPlane_VL.glb",
+          "tris": 388,
+          "sizeKB": 24.9
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_d/renders/batch_d_preview/Veh_11_CargoPropPlane_4LOD_1080p.png"
+    },
+    {
+      "id": "Veh_12_HeavyAirFreighter",
+      "batch": "batch_d",
+      "category": "Batch D: 13 Supplier Vehicles & 4 Staff Rigs + Accessories",
+      "categoryOrder": 4,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_12_HeavyAirFreighter_H.glb",
+          "tris": 14572,
+          "sizeKB": 604.3
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_12_HeavyAirFreighter_L.glb",
+          "tris": 1192,
+          "sizeKB": 66.2
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_12_HeavyAirFreighter_M.glb",
+          "tris": 4092,
+          "sizeKB": 188.3
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_12_HeavyAirFreighter_VL.glb",
+          "tris": 380,
+          "sizeKB": 25.3
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_d/renders/batch_d_preview/Veh_12_HeavyAirFreighter_4LOD_1080p.png"
+    },
+    {
+      "id": "Veh_13_CosmicSpaceship",
+      "batch": "batch_d",
+      "category": "Batch D: 13 Supplier Vehicles & 4 Staff Rigs + Accessories",
+      "categoryOrder": 4,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_13_CosmicSpaceship_H.glb",
+          "tris": 14910,
+          "sizeKB": 541.3
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_13_CosmicSpaceship_L.glb",
+          "tris": 1196,
+          "sizeKB": 60.9
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_13_CosmicSpaceship_M.glb",
+          "tris": 4092,
+          "sizeKB": 157.9
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_d/exports/batch_d/Veh_13_CosmicSpaceship_VL.glb",
+          "tris": 374,
+          "sizeKB": 23.6
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_d/renders/batch_d_preview/Veh_13_CosmicSpaceship_4LOD_1080p.png"
+    },
+    {
+      "id": "Map_NightMarket",
+      "batch": "batch_e",
+      "category": "Batch E: Full Night-Market Street & Logistics World Map",
+      "categoryOrder": 5,
+      "lods": {
+        "H": {
+          "glb": "assets/ai_batches/batch_e/exports/batch_e/Map_NightMarket_H.glb",
+          "tris": 138120,
+          "sizeKB": 11359.4
+        },
+        "L": {
+          "glb": "assets/ai_batches/batch_e/exports/batch_e/Map_NightMarket_L.glb",
+          "tris": 24580,
+          "sizeKB": 2005.6
+        },
+        "M": {
+          "glb": "assets/ai_batches/batch_e/exports/batch_e/Map_NightMarket_M.glb",
+          "tris": 63696,
+          "sizeKB": 5048.7
+        },
+        "VL": {
+          "glb": "assets/ai_batches/batch_e/exports/batch_e/Map_NightMarket_VL.glb",
+          "tris": 9824,
+          "sizeKB": 866.1
+        }
+      },
+      "renderPng": "assets/ai_batches/batch_e/renders/batch_e/Map_4LOD_SideBySide_1080p.png"
+    }
+  ]
+}
