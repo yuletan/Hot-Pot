@@ -66,7 +66,7 @@
 
 ### A. Build, Test & Tooling Entry Points
 - `default.project.json` — Rojo v7 tree mapping `ReplicatedStorage.Shared`, `ServerScriptService.Server`, `StarterPlayer.StarterPlayerScripts.Client`, `Workspace`, `SoundService`.
-- `build/ImperialHotPotTycoon.rbxl` — Compiled Rojo place file (`102 KB`, verified clean build with Rojo 7.8.1).
+- `build/ImperialHotPotTycoon.rbxl` — Compiled Rojo place file (`103 KB`, verified clean build with Rojo 7.8.1).
 - `tests/run_tests.luau` — Pure Luau unit test suite (`17/17 PASS` via `lune run tests/run_tests.luau`).
 - `tests/audit_repro.luau` — External Audit AI end-to-end server reproduction suite (`8/8 ok`).
 - `tools/lod_viewer.html` + `tools/README.md` — Interactive Three.js 4-LOD Inspector for all 84 models (`VL / L / M / H`).
