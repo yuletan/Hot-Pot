@@ -1,0 +1,523 @@
+{
+  "project": "Imperial Hot Pot Tycoon v2 \u2014 Cinematic Sichuan/Xiangxi Greybox Masterplan",
+  "batch": {
+    "batch_id": "batch_06",
+    "title": "10 Functional Restaurant Stations & Counter Props",
+    "color_hex": "#DC2626",
+    "references": [
+      "ref_04_courtyard_atrium_mezzanine.jpg",
+      "ref_05_lattice_booth_interior.jpg",
+      "ref_07_shudaxia_booths_sidecarts.jpg",
+      "ref_08_grand_beamed_hall.jpg"
+    ],
+    "prompt_file": "prompts/v2_batches/BATCH_06_FUNCTIONAL_STATIONS.md",
+    "art_theme": "Cohesive aged dark timber, lacquer red, brushed brass & warm parchment stations blending traditional Sichuan craftsmanship with playful Roblox tycoon readability (Cashier desk, open kitchen pass, DIY sauce pavilion, waiting lounge, snack cart, nail salon alcove, Bian Lian opera stage, intake conveyor, robot dock, courtyard tea set)."
+  },
+  "global_units_and_axes": {
+    "units": {
+      "stud_meters": 0.28,
+      "glb_units": "meters",
+      "tolerance_studs": 0.02
+    },
+    "axes": {
+      "gltf": "+Y up, -Z forward/front, +X right",
+      "blender": "+Z up, +Y forward/front, +X right",
+      "roblox_to_blender": "bx = rx*0.28, by = -rz*0.28, bz = ry*0.28, rot_z = +yaw_deg",
+      "plot_front_rule": "Inside plot local space, -X faces the street (so front-facing asset has yaw=+90 deg); +X faces rear lanes (yaw=-90 deg)."
+    }
+  },
+  "lod_policy": {
+    "VL": {
+      "target_hardware": "Ultra-low-end mobile (Samsung Galaxy A10s / PowerVR GE8320 / 2GB RAM)",
+      "draw_calls": "1 single merged mesh (zero split sub-meshes)",
+      "texture_budget": "Max 256x256 shared atlas or vertex colors only (no normal/roughness maps)",
+      "geometry_rules": "Crisp recognizable silhouette, flat or baked-gradient shading, no tiny bevels/spindles/carvings"
+    },
+    "L": {
+      "target_hardware": "Budget phones & older tablets",
+      "draw_calls": "1-2 merged meshes",
+      "texture_budget": "Max 512x512 packed PBR atlas",
+      "geometry_rules": "Low-poly chamfered silhouettes, alpha-card or simplified lattice screens"
+    },
+    "M": {
+      "target_hardware": "Standard PC, tablets & mid-range mobile (default balanced preset)",
+      "draw_calls": "2-5 logical material/part sub-meshes (each <= 19,500 tris)",
+      "texture_budget": "512-1024px PBR (BaseColor + Roughness + Metallic + Normal + Emissive where lit)",
+      "geometry_rules": "Rich carved timber silhouettes, beveled roof ridges, hollow lattices, clean UVs"
+    },
+    "H": {
+      "target_hardware": "Gaming PC & high-end laptops (ultra-detailed flagship visuals)",
+      "draw_calls": "As many logical sub-meshes as needed \u2014 EVERY individual sub-mesh MUST be <= 19,500 tris for Roblox Studio import",
+      "texture_budget": "1024-2048px PBR (full BaseColor, Normal, Roughness, Metallic, Emissive, AO baked)",
+      "geometry_rules": "NO TOTAL VERTEX OR TRIANGLE LIMIT! Full sculptural detail: individual Qingwa clay roof tiles, carved dragon scales, beveled mortar bricks, hollow lattice fretwork, layered fabric creases, realistic stone weathering."
+    }
+  },
+  "palette": {
+    "AgedDarkTimber": "#3B2418",
+    "RosewoodLacquer": "#6B1C14",
+    "ImperialCrimson": "#8B1E14",
+    "QingwaClayTile": "#2F353B",
+    "LimePlaster": "#EAE0CE",
+    "ChiseledGranite": "#74787B",
+    "AntiqueBrassGold": "#D4A036",
+    "WarmLanternGlow": "#FFB84D",
+    "VibrantGreenPad": "#4EE44E",
+    "CustomerCyan": "#3FD8F5",
+    "OrbitalViolet": "#7E3AF2",
+    "OutlineCharcoal": "#1E1514"
+  },
+  "no_render_rule": "DO NOT render preview PNGs. Output PURE 4-LOD .glb files (<AssetId>_VL.glb, _L.glb, _M.glb, _H.glb) + batch_XX_manifest.json ONLY.",
+  "model_count": 12,
+  "assets": [
+    {
+      "asset_id": "Station_TimberCashierDesk",
+      "batch_id": "batch_06",
+      "category": "Station",
+      "size_studs": {
+        "W": 7.8,
+        "H": 4.8,
+        "D": 3.4
+      },
+      "size_meters": {
+        "W": 2.184,
+        "H": 1.344,
+        "D": 0.952
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Guest-facing carved front faces -Z; staff counter top at Y=3.6",
+      "lod_budgets": {
+        "VL": "240-420 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "900-1750 tris (1-2 meshes, 512px atlas)",
+        "M": "3400-6400 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "240-420",
+        "L": "900-1750",
+        "M": "3400-6400",
+        "H": null
+      },
+      "references": [
+        "ref_04_courtyard_atrium_mezzanine.jpg",
+        "ref_08_grand_beamed_hall.jpg"
+      ],
+      "materials": "Dark lacquer rosewood, crimson recessed panels, veined marble top, brass bell, crisp glowing POS screen",
+      "visual_brief": "Heritage timber-and-marble Unified Level 1 Cashier Desk (from ref_04!): rich carved front coin-medallion panels, white veined marble counter, modern retro-styled POS touch terminal, brass service bell, wooden abacus, and neat payment tray.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 1
+    },
+    {
+      "asset_id": "Station_OpenKitchenPass",
+      "batch_id": "batch_06",
+      "category": "Station",
+      "size_studs": {
+        "W": 9.6,
+        "H": 9.6,
+        "D": 4.2
+      },
+      "size_meters": {
+        "W": 2.688,
+        "H": 2.688,
+        "D": 1.176
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Serving pass window faces -Z (toward Dining Hall); rear wall edge at +Z",
+      "lod_budgets": {
+        "VL": "280-520 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "1150-2200 tris (1-2 meshes, 512px atlas)",
+        "M": "4400-8200 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "280-520",
+        "L": "1150-2200",
+        "M": "4400-8200",
+        "H": null
+      },
+      "references": [
+        "ref_08_grand_beamed_hall.jpg",
+        "ref_04_courtyard_atrium_mezzanine.jpg"
+      ],
+      "materials": "Brushed stainless steel, hammered copper pots, dark timber hood wrap, warm amber heat lamps",
+      "visual_brief": "Authentic theatrical open hot-pot kitchen pass station: brushed stainless steel boiling broth vats & copper stock pots, heavy overhead timber-clad exhaust hood with riveted steel risers, hung cleavers & skimmers, prep shelf, and warm heat lamps.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 1
+    },
+    {
+      "asset_id": "Station_DIYSaucePavilion",
+      "batch_id": "batch_06",
+      "category": "Station",
+      "size_studs": {
+        "W": 8.4,
+        "H": 8.2,
+        "D": 4.0
+      },
+      "size_meters": {
+        "W": 2.352,
+        "H": 2.296,
+        "D": 1.12
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Guest front faces -Z; counter top at Y=3.5",
+      "lod_budgets": {
+        "VL": "260-480 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "1050-2000 tris (1-2 meshes, 512px atlas)",
+        "M": "4000-7600 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "260-480",
+        "L": "1050-2000",
+        "M": "4000-7600",
+        "H": null
+      },
+      "references": [
+        "ref_07_shudaxia_booths_sidecarts.jpg",
+        "ref_08_grand_beamed_hall.jpg"
+      ],
+      "materials": "Dark carved wood, marble counter, glossy vivid sauce bowls, clear glass guard, Qingwa roof trim",
+      "visual_brief": "Mini Qingwa-roofed DIY Hot Pot Sauce Mixing Bar pavilion! 8 recessed ceramic condiment bowls (chili oil, sesame paste, garlic, scallions, cilantro, satay, vinegar, soy) with tiny brass ladles, sneeze-guard glass canopy, soy bottles, and wood cabinet doors.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 1
+    },
+    {
+      "asset_id": "Station_WaitingLoungeBench",
+      "batch_id": "batch_06",
+      "category": "Station",
+      "size_studs": {
+        "W": 7.4,
+        "H": 3.6,
+        "D": 2.8
+      },
+      "size_meters": {
+        "W": 2.072,
+        "H": 1.008,
+        "D": 0.784
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Seat front faces -Z; pairs beside Station_NailSalonAlcove",
+      "lod_budgets": {
+        "VL": "180-320 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "750-1450 tris (1-2 meshes, 512px atlas)",
+        "M": "2800-5200 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "180-320",
+        "L": "750-1450",
+        "M": "2800-5200",
+        "H": null
+      },
+      "references": [
+        "ref_04_courtyard_atrium_mezzanine.jpg"
+      ],
+      "materials": "Tufted velvet crimson, gold piping, dark stained walnut legs",
+      "visual_brief": "Tufted crimson-and-gold courtyard waiting bench with rolled bolsters, carved dark wood armrests, turned legs, and brass corner accents for guests queued outside.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 1
+    },
+    {
+      "asset_id": "Station_WaitingSnackCart",
+      "batch_id": "batch_06",
+      "category": "Station",
+      "size_studs": {
+        "W": 4.4,
+        "H": 4.6,
+        "D": 2.6
+      },
+      "size_meters": {
+        "W": 1.232,
+        "H": 1.288,
+        "D": 0.728
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Push handle at +X, front display faces -Z; wheels touch Y=0.0",
+      "lod_budgets": {
+        "VL": "220-400 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "900-1700 tris (1-2 meshes, 512px atlas)",
+        "M": "3400-6400 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "220-400",
+        "L": "900-1700",
+        "M": "3400-6400",
+        "H": null
+      },
+      "references": [
+        "ref_04_courtyard_atrium_mezzanine.jpg"
+      ],
+      "materials": "Lacquer wood, antique brass trim, clear glass dome, colorful glossy snack treats",
+      "visual_brief": "Playful Haidilao-inspired complimentary waiting snack cart in heritage wood & brass: glass pastry dome, tiny ceramic trays of watermelon/peanuts/plum candies, sour plum juice dispenser jar, slatted lower shelf, and spoked brass wheels.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 1
+    },
+    {
+      "asset_id": "Station_NailSalonAlcove",
+      "batch_id": "batch_06",
+      "category": "Station",
+      "size_studs": {
+        "W": 6.0,
+        "H": 5.0,
+        "D": 3.4
+      },
+      "size_meters": {
+        "W": 1.68,
+        "H": 1.4,
+        "D": 0.952
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Guest front faces -Z; table height Y=3.0",
+      "lod_budgets": {
+        "VL": "240-440 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "950-1850 tris (1-2 meshes, 512px atlas)",
+        "M": "3600-6800 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "240-440",
+        "L": "950-1850",
+        "M": "3600-6800",
+        "H": null
+      },
+      "references": [
+        "ref_04_courtyard_atrium_mezzanine.jpg"
+      ],
+      "materials": "Soft blush-cream marble, brushed rose-gold, dark walnut accents, glossy miniature polish bottles",
+      "visual_brief": "Famous hot-pot waiting perk! Heritage-chic manicure desk in cream marble, rose-gold & dark walnut wood trim, lit vanity mirror arch, tiny lined-up nail polish bottle racks, soft hand rest cushion, and warm desk lamp.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 1
+    },
+    {
+      "asset_id": "Station_BianLianOperaStage",
+      "batch_id": "batch_06",
+      "category": "Station",
+      "size_studs": {
+        "W": 14.0,
+        "H": 11.5,
+        "D": 8.5
+      },
+      "size_meters": {
+        "W": 3.92,
+        "H": 3.22,
+        "D": 2.38
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Audience-facing front apron at -Z; stage deck top flush at Y=1.2 (for Performer rig)",
+      "lod_budgets": {
+        "VL": "350-650 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "1400-2600 tris (1-2 meshes, 512px atlas)",
+        "M": "5200-9800 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "350-650",
+        "L": "1400-2600",
+        "M": "5200-9800",
+        "H": null
+      },
+      "references": [
+        "ref_03_xiangxi_night_skybridge.jpg",
+        "ref_08_grand_beamed_hall.jpg"
+      ],
+      "materials": "Deep velvet crimson curtains, gilded sun backdrop, dark teakwood deck, Qingwa roof, warm glowing lanterns",
+      "visual_brief": "Raised Sichuan Bian Lian face-changing opera stage: sweeping crimson-and-gold Qingwa roof canopy, carved raised platform steps, draped velvet proscenium curtains, glowing golden sunburst backdrop gong, and 4 festive glowing stage lanterns.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 1
+    },
+    {
+      "asset_id": "Station_IntakeConveyor",
+      "batch_id": "batch_06",
+      "category": "Station",
+      "size_studs": {
+        "W": 10.5,
+        "H": 5.2,
+        "D": 3.6
+      },
+      "size_meters": {
+        "W": 2.94,
+        "H": 1.456,
+        "D": 1.008
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Long belt axis runs along X (-5.25 -> +5.25); belt top surface at Y=2.8",
+      "lod_budgets": {
+        "VL": "240-420 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "950-1800 tris (1-2 meshes, 512px atlas)",
+        "M": "3600-6600 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "240-420",
+        "L": "950-1800",
+        "M": "3600-6600",
+        "H": null
+      },
+      "references": [
+        "ref_02_service_alley_trikes.jpg"
+      ],
+      "materials": "Dark ribbed rubber belt, gunmetal riveted frame, brushed brass arrows, emissive green LED",
+      "visual_brief": "100% AFK rear dock intake conveyor belt combining heritage industrial charm with crisp gameplay readability: riveted charcoal steel rollers, rubberized segmented belt, brass directional arrow decals, wooden guide rails, scanner gate arch, and glowing green status LED.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 1
+    },
+    {
+      "asset_id": "Station_RobotChargingDock",
+      "batch_id": "batch_06",
+      "category": "Station",
+      "size_studs": {
+        "W": 4.4,
+        "H": 4.8,
+        "D": 3.6
+      },
+      "size_meters": {
+        "W": 1.232,
+        "H": 1.344,
+        "D": 1.008
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Robot docking bay faces -Z; floor contact ring flush at Y=0.25",
+      "lod_budgets": {
+        "VL": "220-400 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "850-1650 tris (1-2 meshes, 512px atlas)",
+        "M": "3200-6000 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "220-400",
+        "L": "850-1650",
+        "M": "3200-6000",
+        "H": null
+      },
+      "references": [
+        "ref_03_xiangxi_night_skybridge.jpg"
+      ],
+      "materials": "Matte dark charcoal, lacquer-wood trim, emissive cyan LED bar & floor pad",
+      "visual_brief": "Sleek low-profile charging alcove styled to harmonize with Sichuan wood interiors: curved dark-lacquer & charcoal dock housing, glowing cyan #3FD8F5 induction ring pad, vertical backlit charge bar meter, and brass trim.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 1
+    },
+    {
+      "asset_id": "Station_CourtyardTeaSet",
+      "batch_id": "batch_06",
+      "category": "Station",
+      "size_studs": {
+        "W": 5.8,
+        "H": 2.2,
+        "D": 4.2
+      },
+      "size_meters": {
+        "W": 1.624,
+        "H": 0.616,
+        "D": 1.176
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Low tea table rests flat at Y=0.0; cushions included tightly flanking X sides",
+      "lod_budgets": {
+        "VL": "180-340 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "750-1450 tris (1-2 meshes, 512px atlas)",
+        "M": "2800-5400 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "180-340",
+        "L": "750-1450",
+        "M": "2800-5400",
+        "H": null
+      },
+      "references": [
+        "ref_04_courtyard_atrium_mezzanine.jpg",
+        "ref_05_lattice_booth_interior.jpg"
+      ],
+      "materials": "Dark carved rootwood, celadon jade glaze ceramic, brushed brass kettle, woven bamboo tray",
+      "visual_brief": "Serene Mezzanine gongfu tea lounge set: low carved dark-wood slatted table, celadon ceramic teapot, 4 tiny tea cups on bamboo draining tray, brass kettle, and 2 flat embroidered crimson floor cushions.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 1
+    },
+    {
+      "asset_id": "Prop_CashStackBundle",
+      "batch_id": "batch_06",
+      "category": "Prop",
+      "size_studs": {
+        "W": 2.2,
+        "H": 0.9,
+        "D": 1.4
+      },
+      "size_meters": {
+        "W": 0.616,
+        "H": 0.252,
+        "D": 0.392
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Rest flat on Cashier Desk or Collect Cash Pad (Y=0.0)",
+      "lod_budgets": {
+        "VL": "60-120 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "320-650 tris (1-2 meshes, 512px atlas)",
+        "M": "1200-2400 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "60-120",
+        "L": "320-650",
+        "M": "1200-2400",
+        "H": null
+      },
+      "references": [
+        "ref_04_courtyard_atrium_mezzanine.jpg"
+      ],
+      "materials": "Vibrant money green #4EE44E bills, satin gold bands, shiny brass/gold coins",
+      "visual_brief": "Chunky Roblox-readable bundle of bound crisp green cash stacks held by imperial gold paper bands with scattered shiny gold coins beside it.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 1
+    },
+    {
+      "asset_id": "Prop_CondimentSet",
+      "batch_id": "batch_06",
+      "category": "Prop",
+      "size_studs": {
+        "W": 3.6,
+        "H": 1.9,
+        "D": 2.4
+      },
+      "size_meters": {
+        "W": 1.008,
+        "H": 0.532,
+        "D": 0.672
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Rest flat on tabletop (Y=3.0..3.4)",
+      "lod_budgets": {
+        "VL": "120-240 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "550-1100 tris (1-2 meshes, 512px atlas)",
+        "M": "2100-4000 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "120-240",
+        "L": "550-1100",
+        "M": "2100-4000",
+        "H": null
+      },
+      "references": [
+        "ref_05_lattice_booth_interior.jpg",
+        "ref_07_shudaxia_booths_sidecarts.jpg"
+      ],
+      "materials": "Warm teak tray, glossy dark-amber glass bottles, white porcelain, crisp wood chopsticks",
+      "visual_brief": "Authentic Sichuan hot pot table condiment caddy (from ref_05 & ref_07!): carved miniature wooden tray holding chili oil jar, vinegar bottle, wooden chopstick bucket packed with sticks, small porcelain dipping bowls, and folded tissue box.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 6
+    }
+  ]
+}

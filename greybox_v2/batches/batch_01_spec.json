@@ -1,0 +1,521 @@
+{
+  "project": "Imperial Hot Pot Tycoon v2 \u2014 Cinematic Sichuan/Xiangxi Greybox Masterplan",
+  "batch": {
+    "batch_id": "batch_01",
+    "title": "Night-Market Street Promenade & Landmarks",
+    "color_hex": "#D97706",
+    "references": [
+      "ref_01_ancient_street_day.jpg",
+      "ref_03_xiangxi_night_skybridge.jpg"
+    ],
+    "prompt_file": "prompts/v2_batches/BATCH_01_STREET_PROMENADE.md",
+    "art_theme": "Ancient Sichuan/Xiangxi cobblestone street, dark weathered timber & layered Qingwa upturned clay roofs, glowing sculptural Koi silk lanterns, dragon lamp posts, and the towering Diaojiaolou Sky-Bridge portal."
+  },
+  "global_units_and_axes": {
+    "units": {
+      "stud_meters": 0.28,
+      "glb_units": "meters",
+      "tolerance_studs": 0.02
+    },
+    "axes": {
+      "gltf": "+Y up, -Z forward/front, +X right",
+      "blender": "+Z up, +Y forward/front, +X right",
+      "roblox_to_blender": "bx = rx*0.28, by = -rz*0.28, bz = ry*0.28, rot_z = +yaw_deg",
+      "plot_front_rule": "Inside plot local space, -X faces the street (so front-facing asset has yaw=+90 deg); +X faces rear lanes (yaw=-90 deg)."
+    }
+  },
+  "lod_policy": {
+    "VL": {
+      "target_hardware": "Ultra-low-end mobile (Samsung Galaxy A10s / PowerVR GE8320 / 2GB RAM)",
+      "draw_calls": "1 single merged mesh (zero split sub-meshes)",
+      "texture_budget": "Max 256x256 shared atlas or vertex colors only (no normal/roughness maps)",
+      "geometry_rules": "Crisp recognizable silhouette, flat or baked-gradient shading, no tiny bevels/spindles/carvings"
+    },
+    "L": {
+      "target_hardware": "Budget phones & older tablets",
+      "draw_calls": "1-2 merged meshes",
+      "texture_budget": "Max 512x512 packed PBR atlas",
+      "geometry_rules": "Low-poly chamfered silhouettes, alpha-card or simplified lattice screens"
+    },
+    "M": {
+      "target_hardware": "Standard PC, tablets & mid-range mobile (default balanced preset)",
+      "draw_calls": "2-5 logical material/part sub-meshes (each <= 19,500 tris)",
+      "texture_budget": "512-1024px PBR (BaseColor + Roughness + Metallic + Normal + Emissive where lit)",
+      "geometry_rules": "Rich carved timber silhouettes, beveled roof ridges, hollow lattices, clean UVs"
+    },
+    "H": {
+      "target_hardware": "Gaming PC & high-end laptops (ultra-detailed flagship visuals)",
+      "draw_calls": "As many logical sub-meshes as needed \u2014 EVERY individual sub-mesh MUST be <= 19,500 tris for Roblox Studio import",
+      "texture_budget": "1024-2048px PBR (full BaseColor, Normal, Roughness, Metallic, Emissive, AO baked)",
+      "geometry_rules": "NO TOTAL VERTEX OR TRIANGLE LIMIT! Full sculptural detail: individual Qingwa clay roof tiles, carved dragon scales, beveled mortar bricks, hollow lattice fretwork, layered fabric creases, realistic stone weathering."
+    }
+  },
+  "palette": {
+    "AgedDarkTimber": "#3B2418",
+    "RosewoodLacquer": "#6B1C14",
+    "ImperialCrimson": "#8B1E14",
+    "QingwaClayTile": "#2F353B",
+    "LimePlaster": "#EAE0CE",
+    "ChiseledGranite": "#74787B",
+    "AntiqueBrassGold": "#D4A036",
+    "WarmLanternGlow": "#FFB84D",
+    "VibrantGreenPad": "#4EE44E",
+    "CustomerCyan": "#3FD8F5",
+    "OrbitalViolet": "#7E3AF2",
+    "OutlineCharcoal": "#1E1514"
+  },
+  "no_render_rule": "DO NOT render preview PNGs. Output PURE 4-LOD .glb files (<AssetId>_VL.glb, _L.glb, _M.glb, _H.glb) + batch_XX_manifest.json ONLY.",
+  "model_count": 12,
+  "assets": [
+    {
+      "asset_id": "Street_CobbleAvenueTile_24",
+      "batch_id": "batch_01",
+      "category": "TerrainTile",
+      "size_studs": {
+        "W": 22.0,
+        "H": 0.6,
+        "D": 24.0
+      },
+      "size_meters": {
+        "W": 6.16,
+        "H": 0.168,
+        "D": 6.72
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Seamless tile edges along Z=\u00b112.0; top walkable face sits flush at Y=0.6 (place slab at Y=-0.6 so top=0.0)",
+      "lod_budgets": {
+        "VL": "12-40 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "180-400 tris (1-2 meshes, 512px atlas)",
+        "M": "1200-3200 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "12-40",
+        "L": "180-400",
+        "M": "1200-3200",
+        "H": null
+      },
+      "references": [
+        "ref_01_ancient_street_day.jpg",
+        "ref_03_xiangxi_night_skybridge.jpg"
+      ],
+      "materials": "Wet stone PBR (roughness 0.25-0.65), moss crevices, recessed mortar grooves (H models real relief stones)",
+      "visual_brief": "Weathered ancient Sichuan grey-blue granite flagstones & mossy cobblestone avenue, subtly crowned drainage seams, damp evening specular sheen for lantern reflections.",
+      "instance_count_world": 11,
+      "instance_count_per_maxed_plot": 0
+    },
+    {
+      "asset_id": "Street_SteppedSidewalk_24",
+      "batch_id": "batch_01",
+      "category": "TerrainTile",
+      "size_studs": {
+        "W": 6.0,
+        "H": 0.5,
+        "D": 24.0
+      },
+      "size_meters": {
+        "W": 1.68,
+        "H": 0.14,
+        "D": 6.72
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Seamless Z=\u00b112.0; beveled curb along local +X or -X edge; top at Y=0.5 above road",
+      "lod_budgets": {
+        "VL": "24-60 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "220-500 tris (1-2 meshes, 512px atlas)",
+        "M": "1400-3500 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "24-60",
+        "L": "220-500",
+        "M": "1400-3500",
+        "H": null
+      },
+      "references": [
+        "ref_01_ancient_street_day.jpg",
+        "ref_02_service_alley_trikes.jpg"
+      ],
+      "materials": "Aged grey granite, weathered curb moss, subtle stone chisel normals",
+      "visual_brief": "Raised chiseled granite sidewalk curb strip with dark stone tactile edge, mossy step seam, and subtle carved drain grating.",
+      "instance_count_world": 22,
+      "instance_count_per_maxed_plot": 0
+    },
+    {
+      "asset_id": "Street_AlleyCurbFiller_12",
+      "batch_id": "batch_01",
+      "category": "TerrainFiller",
+      "size_studs": {
+        "W": 48.0,
+        "H": 1.2,
+        "D": 12.0
+      },
+      "size_meters": {
+        "W": 13.44,
+        "H": 0.336,
+        "D": 3.36
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Fills the 12-stud north-south gap between adjacent 48x52 player plots (local X spans plot depth, Z=12.0)",
+      "lod_budgets": {
+        "VL": "30-80 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "260-600 tris (1-2 meshes, 512px atlas)",
+        "M": "1500-3500 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "30-80",
+        "L": "260-600",
+        "M": "1500-3500",
+        "H": null
+      },
+      "references": [
+        "ref_01_ancient_street_day.jpg",
+        "ref_02_service_alley_trikes.jpg"
+      ],
+      "materials": "Dark brick, cobblestone, damp moss, muted green bamboo",
+      "visual_brief": "Narrow cobblestone side-alley ground pad bordered by low mossy brick curb walls, decorative drain stones, bamboo planter corner, and subtle stone stepping pads.",
+      "instance_count_world": 8,
+      "instance_count_per_maxed_plot": 0
+    },
+    {
+      "asset_id": "Street_PaifangSouthGate",
+      "batch_id": "batch_01",
+      "category": "Landmark",
+      "size_studs": {
+        "W": 38.0,
+        "H": 26.0,
+        "D": 8.0
+      },
+      "size_meters": {
+        "W": 10.64,
+        "H": 7.28,
+        "D": 2.24
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Centered over avenue at Z=-114; clear central walk-through opening MUST be >= 22.0 W x 15.0 H",
+      "lod_budgets": {
+        "VL": "550-950 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "1800-3400 tris (1-2 meshes, 512px atlas)",
+        "M": "6500-12500 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "550-950",
+        "L": "1800-3400",
+        "M": "6500-12500",
+        "H": null
+      },
+      "references": [
+        "ref_01_ancient_street_day.jpg",
+        "ref_03_xiangxi_night_skybridge.jpg"
+      ],
+      "materials": "Lacquer dark wood (#3B2418), aged crimson (#7D1B14), Qingwa clay (#2F353B), antique brass (#C9973E), warm emissive lanterns",
+      "visual_brief": "Grand Sichuan triple-bay Paifang entrance gate with upturned dark-grey Qingwa clay tiled roofs, carved dougong bracket clusters, gold plaque framing, red silk lanterns hanging beneath eaves, and stone drum pillar plinths.",
+      "instance_count_world": 1,
+      "instance_count_per_maxed_plot": 0
+    },
+    {
+      "asset_id": "Street_DiaojiaolouSkyBridge",
+      "batch_id": "batch_01",
+      "category": "MonumentLandmark",
+      "size_studs": {
+        "W": 52.0,
+        "H": 72.0,
+        "D": 18.0
+      },
+      "size_meters": {
+        "W": 14.56,
+        "H": 20.16,
+        "D": 5.04
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Iconic North backdrop centerpiece at Z=+114; lower central arch opening MUST be >= 22.0 W x 24.0 H",
+      "lod_budgets": {
+        "VL": "900-1400 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "2600-4000 tris (1-2 meshes, 512px atlas)",
+        "M": "8500-14000 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "900-1400",
+        "L": "2600-4000",
+        "M": "8500-14000",
+        "H": null
+      },
+      "references": [
+        "ref_03_xiangxi_night_skybridge.jpg"
+      ],
+      "materials": "Warm honey-amber emissive timber windows, dark cedar stilt beams, layered charcoal Qingwa tiles, subtle uplight gold accents",
+      "visual_brief": "Monumental Xiangxi/Chongqing multi-tier stilt-house (Diaojiaolou) Sky-Bridge towering over the street! Asymmetric cantilevered cliffside towers on left/right joined by a warm backlit lattice sky-bridge, sweeping upturned Qingwa roofs, golden glowing window rows, and spotlight beams under the bridge soffit.",
+      "instance_count_world": 1,
+      "instance_count_per_maxed_plot": 0
+    },
+    {
+      "asset_id": "Street_AmbientShopFacade_24",
+      "batch_id": "batch_01",
+      "category": "BackgroundArch",
+      "size_studs": {
+        "W": 10.0,
+        "H": 20.0,
+        "D": 24.0
+      },
+      "size_meters": {
+        "W": 2.8,
+        "H": 5.6,
+        "D": 6.72
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Front facade faces -Z; sits at end-plazas & street corners; flat back wall at Z=+12.0",
+      "lod_budgets": {
+        "VL": "300-550 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "1200-2200 tris (1-2 meshes, 512px atlas)",
+        "M": "4500-7800 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "300-550",
+        "L": "1200-2200",
+        "M": "4500-7800",
+        "H": null
+      },
+      "references": [
+        "ref_01_ancient_street_day.jpg",
+        "ref_03_xiangxi_night_skybridge.jpg"
+      ],
+      "materials": "Aged cedar planks, whitewashed lime plaster panels, dark grey brick plinth, warm window glow",
+      "visual_brief": "2-story weathered Sichuan timber shopfront filling street corners: carved lattice shutters, glowing amber shop window interior backing, layered dark Qingwa eave overhang, hanging woven reed/paper lanterns, and stone foundation skirt.",
+      "instance_count_world": 4,
+      "instance_count_per_maxed_plot": 0
+    },
+    {
+      "asset_id": "Street_MarketAwningStall",
+      "batch_id": "batch_01",
+      "category": "StreetProp",
+      "size_studs": {
+        "W": 6.5,
+        "H": 8.5,
+        "D": 9.0
+      },
+      "size_meters": {
+        "W": 1.82,
+        "H": 2.38,
+        "D": 2.52
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Front serving counter faces -Z; rests flat at Y=0.5 on sidewalk",
+      "lod_budgets": {
+        "VL": "220-400 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "850-1600 tris (1-2 meshes, 512px atlas)",
+        "M": "3000-5500 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "220-400",
+        "L": "850-1600",
+        "M": "3000-5500",
+        "H": null
+      },
+      "references": [
+        "ref_03_xiangxi_night_skybridge.jpg"
+      ],
+      "materials": "Canvas olive/cream fabric, dark stained pine wood, ceramic jars, warm bulb emissive",
+      "visual_brief": "Cozy Sichuan night-market canvas awning snack/souvenir stall with dark timber corner posts, angled canvas canopy, warm string lamp bulb under eave, wooden counter loaded with jars/trays/baskets, and hanging fabric pennant.",
+      "instance_count_world": 4,
+      "instance_count_per_maxed_plot": 0
+    },
+    {
+      "asset_id": "Street_FloatingKoiLanterns",
+      "batch_id": "batch_01",
+      "category": "OverheadDecor",
+      "size_studs": {
+        "W": 24.0,
+        "H": 8.0,
+        "D": 10.0
+      },
+      "size_meters": {
+        "W": 6.72,
+        "H": 2.24,
+        "D": 2.8
+      },
+      "pivot": "wire_center",
+      "is_circular": false,
+      "snap_points": "Origin centered on catenary wire spanning X=-12..+12 across central avenue at Y=16.5..22.0",
+      "lod_budgets": {
+        "VL": "240-500 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "1100-2100 tris (1-2 meshes, 512px atlas)",
+        "M": "4000-7600 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "240-500",
+        "L": "1100-2100",
+        "M": "4000-7600",
+        "H": null
+      },
+      "references": [
+        "ref_03_xiangxi_night_skybridge.jpg"
+      ],
+      "materials": "Translucent amber-gold silk emissive texture with painted carp scales, dark wire rigging, warm rim gradient",
+      "visual_brief": "Cluster of 5 translucent glowing golden-orange silk Koi fish lanterns suspended mid-air above the avenue on thin braided steel cables (modeled from ref_03!), gracefully curved fins, sweeping tails, internal warm amber glow.",
+      "instance_count_world": 6,
+      "instance_count_per_maxed_plot": 0
+    },
+    {
+      "asset_id": "Street_DragonLampPost",
+      "batch_id": "batch_01",
+      "category": "StreetLighting",
+      "size_studs": {
+        "W": 3.5,
+        "H": 15.0,
+        "D": 3.5
+      },
+      "size_meters": {
+        "W": 0.98,
+        "H": 4.2,
+        "D": 0.98
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Base plinth centered at Y=0; sculpted bracket arm projects toward -Z (over street)",
+      "lod_budgets": {
+        "VL": "180-340 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "750-1450 tris (1-2 meshes, 512px atlas)",
+        "M": "2800-5200 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "180-340",
+        "L": "750-1450",
+        "M": "2800-5200",
+        "H": null
+      },
+      "references": [
+        "ref_03_xiangxi_night_skybridge.jpg"
+      ],
+      "materials": "Dark carved teakwood, antique bronze collar, warm frosted paper emissive lantern",
+      "visual_brief": "Ornamental Xiangxi wooden street lamp post with stone lotus footing, rising octagonal timber shaft, carved swooping dragon/phoenix rooflet arm, warm hexagonal hanging lantern, and crossbar bracket ready for silk calligraphy banner.",
+      "instance_count_world": 12,
+      "instance_count_per_maxed_plot": 0
+    },
+    {
+      "asset_id": "Street_CalligraphyBanner",
+      "batch_id": "batch_01",
+      "category": "StreetDecor",
+      "size_studs": {
+        "W": 2.2,
+        "H": 8.0,
+        "D": 0.4
+      },
+      "size_meters": {
+        "W": 0.616,
+        "H": 2.24,
+        "D": 0.112
+      },
+      "pivot": "wall_back_center",
+      "is_circular": false,
+      "snap_points": "Top hanger rod touches Y=+4.0, back face Z=0.0, front graphic faces -Z",
+      "lod_budgets": {
+        "VL": "40-90 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "240-500 tris (1-2 meshes, 512px atlas)",
+        "M": "900-1900 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "40-90",
+        "L": "240-500",
+        "M": "900-1900",
+        "H": null
+      },
+      "references": [
+        "ref_03_xiangxi_night_skybridge.jpg"
+      ],
+      "materials": "Backlit parchment/silk saffron emissive, dark charcoal brush calligraphy motif, crimson tassel",
+      "visual_brief": "Vertical glowing saffron-amber silk street banner framed in dark wood trim with painted bold traditional calligraphy silhouette & bottom fringe tassel.",
+      "instance_count_world": 12,
+      "instance_count_per_maxed_plot": 0
+    },
+    {
+      "asset_id": "Street_PlanterTrellisBox",
+      "batch_id": "batch_01",
+      "category": "StreetDecor",
+      "size_studs": {
+        "W": 4.2,
+        "H": 5.5,
+        "D": 2.0
+      },
+      "size_meters": {
+        "W": 1.176,
+        "H": 1.54,
+        "D": 0.56
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Back edge sits flush against shopfronts (+Z); foliage rises naturally from wooden trough",
+      "lod_budgets": {
+        "VL": "140-280 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "700-1300 tris (1-2 meshes, 512px atlas)",
+        "M": "2600-5000 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "140-280",
+        "L": "700-1300",
+        "M": "2600-5000",
+        "H": null
+      },
+      "references": [
+        "ref_01_ancient_street_day.jpg"
+      ],
+      "materials": "Weathered slatted cedar, natural green leaf cards (M/L) or sculpted leaves (H), red camellia accents",
+      "visual_brief": "Rustic Sichuan wooden street planter trough with diagonal bamboo lattice trellis panel, dark soil, trailing leafy vines, potted red blooms, and small mossy corner stones (from ref_01!).",
+      "instance_count_world": 4,
+      "instance_count_per_maxed_plot": 0
+    },
+    {
+      "asset_id": "Pad_DineHerePedestal",
+      "batch_id": "batch_01",
+      "category": "GameplayPad",
+      "size_studs": {
+        "W": 3.6,
+        "H": 5.8,
+        "D": 4.8
+      },
+      "size_meters": {
+        "W": 1.008,
+        "H": 1.624,
+        "D": 1.344
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Front cyan step-pad faces -Z (into avenue); pedestal holds glowing menu podium",
+      "lod_budgets": {
+        "VL": "220-380 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "900-1650 tris (1-2 meshes, 512px atlas)",
+        "M": "3200-5800 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "220-380",
+        "L": "900-1650",
+        "M": "3200-5800",
+        "H": null
+      },
+      "references": [
+        "ref_01_ancient_street_day.jpg",
+        "ref_03_xiangxi_night_skybridge.jpg"
+      ],
+      "materials": "Dark rosewood, lacquer crimson, antique gold, emissive cyan #3FD8F5 step pad, warm ivory parchment menu",
+      "visual_brief": "Playable Customer Mode entry arch & pedestal outside each plot: dark timber miniature Qingwa roofed arch reading 'DINE HERE!' in warm gold, red hanging mini-lanterns, lectern menu book, and glowing cyan chevron floor step pad.",
+      "instance_count_world": 6,
+      "instance_count_per_maxed_plot": 0
+    }
+  ]
+}

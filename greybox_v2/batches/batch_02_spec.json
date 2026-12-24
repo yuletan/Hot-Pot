@@ -1,0 +1,479 @@
+{
+  "project": "Imperial Hot Pot Tycoon v2 \u2014 Cinematic Sichuan/Xiangxi Greybox Masterplan",
+  "batch": {
+    "batch_id": "batch_02",
+    "title": "Rear 4-Lane Logistics Terrain & Harbor/Cliff Props",
+    "color_hex": "#0284C7",
+    "references": [
+      "ref_02_service_alley_trikes.jpg",
+      "ref_03_xiangxi_night_skybridge.jpg"
+    ],
+    "prompt_file": "prompts/v2_batches/BATCH_02_LOGISTICS_TERRAIN.md",
+    "art_theme": "Seamless old-town rear service road, recessed stone-walled harbor canal with timber cargo piers & red steel cranes, terraced green Sichuan cliff hills supporting an airfield runway, pagoda ATC tower, and glowing orbital beam pads."
+  },
+  "global_units_and_axes": {
+    "units": {
+      "stud_meters": 0.28,
+      "glb_units": "meters",
+      "tolerance_studs": 0.02
+    },
+    "axes": {
+      "gltf": "+Y up, -Z forward/front, +X right",
+      "blender": "+Z up, +Y forward/front, +X right",
+      "roblox_to_blender": "bx = rx*0.28, by = -rz*0.28, bz = ry*0.28, rot_z = +yaw_deg",
+      "plot_front_rule": "Inside plot local space, -X faces the street (so front-facing asset has yaw=+90 deg); +X faces rear lanes (yaw=-90 deg)."
+    }
+  },
+  "lod_policy": {
+    "VL": {
+      "target_hardware": "Ultra-low-end mobile (Samsung Galaxy A10s / PowerVR GE8320 / 2GB RAM)",
+      "draw_calls": "1 single merged mesh (zero split sub-meshes)",
+      "texture_budget": "Max 256x256 shared atlas or vertex colors only (no normal/roughness maps)",
+      "geometry_rules": "Crisp recognizable silhouette, flat or baked-gradient shading, no tiny bevels/spindles/carvings"
+    },
+    "L": {
+      "target_hardware": "Budget phones & older tablets",
+      "draw_calls": "1-2 merged meshes",
+      "texture_budget": "Max 512x512 packed PBR atlas",
+      "geometry_rules": "Low-poly chamfered silhouettes, alpha-card or simplified lattice screens"
+    },
+    "M": {
+      "target_hardware": "Standard PC, tablets & mid-range mobile (default balanced preset)",
+      "draw_calls": "2-5 logical material/part sub-meshes (each <= 19,500 tris)",
+      "texture_budget": "512-1024px PBR (BaseColor + Roughness + Metallic + Normal + Emissive where lit)",
+      "geometry_rules": "Rich carved timber silhouettes, beveled roof ridges, hollow lattices, clean UVs"
+    },
+    "H": {
+      "target_hardware": "Gaming PC & high-end laptops (ultra-detailed flagship visuals)",
+      "draw_calls": "As many logical sub-meshes as needed \u2014 EVERY individual sub-mesh MUST be <= 19,500 tris for Roblox Studio import",
+      "texture_budget": "1024-2048px PBR (full BaseColor, Normal, Roughness, Metallic, Emissive, AO baked)",
+      "geometry_rules": "NO TOTAL VERTEX OR TRIANGLE LIMIT! Full sculptural detail: individual Qingwa clay roof tiles, carved dragon scales, beveled mortar bricks, hollow lattice fretwork, layered fabric creases, realistic stone weathering."
+    }
+  },
+  "palette": {
+    "AgedDarkTimber": "#3B2418",
+    "RosewoodLacquer": "#6B1C14",
+    "ImperialCrimson": "#8B1E14",
+    "QingwaClayTile": "#2F353B",
+    "LimePlaster": "#EAE0CE",
+    "ChiseledGranite": "#74787B",
+    "AntiqueBrassGold": "#D4A036",
+    "WarmLanternGlow": "#FFB84D",
+    "VibrantGreenPad": "#4EE44E",
+    "CustomerCyan": "#3FD8F5",
+    "OrbitalViolet": "#7E3AF2",
+    "OutlineCharcoal": "#1E1514"
+  },
+  "no_render_rule": "DO NOT render preview PNGs. Output PURE 4-LOD .glb files (<AssetId>_VL.glb, _L.glb, _M.glb, _H.glb) + batch_XX_manifest.json ONLY.",
+  "model_count": 11,
+  "assets": [
+    {
+      "asset_id": "Logi_ServiceRoadTile_24",
+      "batch_id": "batch_02",
+      "category": "TerrainTile",
+      "size_studs": {
+        "W": 18.0,
+        "H": 0.6,
+        "D": 24.0
+      },
+      "size_meters": {
+        "W": 5.04,
+        "H": 0.168,
+        "D": 6.72
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Seamless Z=\u00b112.0; top asphalt/concrete road surface flush at Y=0.6 (place at Y=-0.6 so top=0.0)",
+      "lod_budgets": {
+        "VL": "12-40 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "160-360 tris (1-2 meshes, 512px atlas)",
+        "M": "900-2400 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "12-40",
+        "L": "160-360",
+        "M": "900-2400",
+        "H": null
+      },
+      "references": [
+        "ref_02_service_alley_trikes.jpg"
+      ],
+      "materials": "Worn matte asphalt PBR, subtle oil/dust variation, moss edge strips, muted ochre lane markings",
+      "visual_brief": "Weathered Sichuan old-town service road tile (from ref_02): worn grey asphalt/concrete with faded ochre dashed center line, dusty wheel wear, mossy kerbstone shoulders, and cast-iron drainage grates.",
+      "instance_count_world": 22,
+      "instance_count_per_maxed_plot": 0
+    },
+    {
+      "asset_id": "Logi_CanalWaterSegment_24",
+      "batch_id": "batch_02",
+      "category": "TerrainTile",
+      "size_studs": {
+        "W": 26.0,
+        "H": 1.0,
+        "D": 24.0
+      },
+      "size_meters": {
+        "W": 7.28,
+        "H": 0.28,
+        "D": 6.72
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Seamless Z=\u00b112.0; top water plane sits at Y=-2.4 relative to Y=0 road level",
+      "lod_budgets": {
+        "VL": "16-40 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "200-450 tris (1-2 meshes, 512px atlas)",
+        "M": "1200-2800 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "16-40",
+        "L": "200-450",
+        "M": "1200-2800",
+        "H": null
+      },
+      "references": [
+        "ref_02_service_alley_trikes.jpg"
+      ],
+      "materials": "Deep teal river water (roughness 0.08-0.18), animated-ready normal ripples, subtle depth gradient",
+      "visual_brief": "Deep emerald-teal harbor canal water tile with subtle directional current ripples, soft stone-edge foam line, and deep river-bed color gradient (looks great both static and with scrolling normals).",
+      "instance_count_world": 22,
+      "instance_count_per_maxed_plot": 0
+    },
+    {
+      "asset_id": "Logi_StoneQuayWall_24",
+      "batch_id": "batch_02",
+      "category": "TerrainWall",
+      "size_studs": {
+        "W": 2.5,
+        "H": 6.0,
+        "D": 24.0
+      },
+      "size_meters": {
+        "W": 0.7,
+        "H": 1.68,
+        "D": 6.72
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Seamless Z=\u00b112.0; spans Y=-6.0 (canal bed) up to Y=0.0 (road lip); wet algae line near Y=-2.4",
+      "lod_budgets": {
+        "VL": "40-90 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "320-680 tris (1-2 meshes, 512px atlas)",
+        "M": "1800-3600 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "40-90",
+        "L": "320-680",
+        "M": "1800-3600",
+        "H": null
+      },
+      "references": [
+        "ref_02_service_alley_trikes.jpg"
+      ],
+      "materials": "Wet granite masonry, dark algae waterline band, oxidized iron mooring rings",
+      "visual_brief": "Heavy masonry river quay retaining wall with dressed grey granite blocks, wet dark tidal waterline band, hanging iron mooring rings, and stone coping rail.",
+      "instance_count_world": 22,
+      "instance_count_per_maxed_plot": 0
+    },
+    {
+      "asset_id": "Logi_TimberCargoPier",
+      "batch_id": "batch_02",
+      "category": "HarborProp",
+      "size_studs": {
+        "W": 16.0,
+        "H": 3.2,
+        "D": 10.0
+      },
+      "size_meters": {
+        "W": 4.48,
+        "H": 0.896,
+        "D": 2.8
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Attaches flush to quay edge along local -X/+X, deck top at Y=0.0 (pilings extend down to Y=-3.2)",
+      "lod_budgets": {
+        "VL": "180-360 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "850-1600 tris (1-2 meshes, 512px atlas)",
+        "M": "3200-6000 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "180-360",
+        "L": "850-1600",
+        "M": "3200-6000",
+        "H": null
+      },
+      "references": [
+        "ref_02_service_alley_trikes.jpg"
+      ],
+      "materials": "Weathered plank timber, wet dark pilings, rusted iron bolts, hemp rope",
+      "visual_brief": "Sturdy weathered timber cargo loading pier projecting over the canal: heavy soaked pilings with iron straps, plank deck with wheel bumper curbs, coiled hemp rope, timber bollards, and corner lantern post.",
+      "instance_count_world": 6,
+      "instance_count_per_maxed_plot": 0
+    },
+    {
+      "asset_id": "Logi_HarborJibCrane",
+      "batch_id": "batch_02",
+      "category": "HarborProp",
+      "size_studs": {
+        "W": 9.0,
+        "H": 16.0,
+        "D": 6.0
+      },
+      "size_meters": {
+        "W": 2.52,
+        "H": 4.48,
+        "D": 1.68
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Bolted base plate at Y=0.0 on cargo pier; boom projects toward -Z (over canal boats)",
+      "lod_budgets": {
+        "VL": "240-440 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "950-1750 tris (1-2 meshes, 512px atlas)",
+        "M": "3600-6500 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "240-440",
+        "L": "950-1750",
+        "M": "3600-6500",
+        "H": null
+      },
+      "references": [
+        "ref_02_service_alley_trikes.jpg"
+      ],
+      "materials": "Weathered lacquer-red steel, scratched gunmetal pulleys, yellow/black hazard collar, dark cable",
+      "visual_brief": "Industrial-meets-heritage Sichuan red-painted steel harbor jib crane with concrete base collar, truss boom arm, riveted pulley head, braided steel cable hook, and subtle brass safety plaque.",
+      "instance_count_world": 6,
+      "instance_count_per_maxed_plot": 0
+    },
+    {
+      "asset_id": "Logi_CliffHillsideTier_24",
+      "batch_id": "batch_02",
+      "category": "TerrainWall",
+      "size_studs": {
+        "W": 12.0,
+        "H": 12.5,
+        "D": 24.0
+      },
+      "size_meters": {
+        "W": 3.36,
+        "H": 3.5,
+        "D": 6.72
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Seamless Z=\u00b112.0; rises from canal wall Y=-2.5 up to airfield plateau Y=+10.0",
+      "lod_budgets": {
+        "VL": "120-260 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "700-1400 tris (1-2 meshes, 512px atlas)",
+        "M": "3000-6200 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "120-260",
+        "L": "700-1400",
+        "M": "3000-6200",
+        "H": null
+      },
+      "references": [
+        "ref_02_service_alley_trikes.jpg"
+      ],
+      "materials": "Layered grey limestone, lush hillside moss & foliage, damp shadow crevices",
+      "visual_brief": "Stepped Sichuan karst/mountain cliffside retaining bank (inspired by lush green hillside in ref_02): stratified grey limestone rock face, mossy ledges, stone buttress bands, and dense green shrubs/fern tufts.",
+      "instance_count_world": 22,
+      "instance_count_per_maxed_plot": 0
+    },
+    {
+      "asset_id": "Logi_RunwayStripTile_24",
+      "batch_id": "batch_02",
+      "category": "TerrainTile",
+      "size_studs": {
+        "W": 20.0,
+        "H": 1.0,
+        "D": 24.0
+      },
+      "size_meters": {
+        "W": 5.6,
+        "H": 0.28,
+        "D": 6.72
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Seamless Z=\u00b112.0; top tarmac surface sits at Y=+10.0 cliff airfield plateau",
+      "lod_budgets": {
+        "VL": "16-40 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "180-380 tris (1-2 meshes, 512px atlas)",
+        "M": "1000-2600 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "16-40",
+        "L": "180-380",
+        "M": "1000-2600",
+        "H": null
+      },
+      "references": [
+        "ref_02_service_alley_trikes.jpg"
+      ],
+      "materials": "Gritty concrete tarmac, faded aviation markings, warm amber edge beacons",
+      "visual_brief": "Cliffside airfield concrete runway strip tile with weathered expansion joints, crisp white centerline dashes, subtle rubber tire marks, amber edge shoulder lines, and low recessed LED edge lights.",
+      "instance_count_world": 22,
+      "instance_count_per_maxed_plot": 0
+    },
+    {
+      "asset_id": "Logi_PagodaControlTower",
+      "batch_id": "batch_02",
+      "category": "Landmark",
+      "size_studs": {
+        "W": 12.0,
+        "H": 28.0,
+        "D": 12.0
+      },
+      "size_meters": {
+        "W": 3.36,
+        "H": 7.84,
+        "D": 3.36
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Mounts at North/South runway ends at Y=+10.0 plateau",
+      "lod_budgets": {
+        "VL": "420-760 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "1500-2800 tris (1-2 meshes, 512px atlas)",
+        "M": "5500-10500 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "420-760",
+        "L": "1500-2800",
+        "M": "5500-10500",
+        "H": null
+      },
+      "references": [
+        "ref_03_xiangxi_night_skybridge.jpg"
+      ],
+      "materials": "Aged brick shaft, crimson timber mullions, tinted reflective glass, Qingwa roof tiles, red/amber aviation beacon",
+      "visual_brief": "Signature blend of heritage & aviation: tapered stone-and-red-timber air traffic control tower topped by an octagonal glass observation deck and upturned dark-grey Qingwa pagoda roof with glowing beacon spire and radar dish.",
+      "instance_count_world": 2,
+      "instance_count_per_maxed_plot": 0
+    },
+    {
+      "asset_id": "Logi_OrbitalBeamPad",
+      "batch_id": "batch_02",
+      "category": "SciFiLandmark",
+      "size_studs": {
+        "W": 18.0,
+        "H": 12.0,
+        "D": 18.0
+      },
+      "size_meters": {
+        "W": 5.04,
+        "H": 3.36,
+        "D": 5.04
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Mounts centered on Orbital Deck at Y=+14.0; touchdown ring sits flush at +0.6 above pad base",
+      "lod_budgets": {
+        "VL": "350-600 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "1400-2600 tris (1-2 meshes, 512px atlas)",
+        "M": "4800-9000 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "350-600",
+        "L": "1400-2600",
+        "M": "4800-9000",
+        "H": null
+      },
+      "references": [
+        "ref_03_xiangxi_night_skybridge.jpg"
+      ],
+      "materials": "Dark basalt metal, antique brushed gold inlays, emissive cyan #3FD8F5 & violet #7E3AF2 energy rings",
+      "visual_brief": "Royal sci-fi landing pad uniting imperial motifs with cosmic Tier-13 delivery: octagonal gold-trimmed basalt deck with inlaid glowing cyan/violet concentric beam rings, 4 carved dragon-coil energy pylons, and holographic guide chevrons.",
+      "instance_count_world": 6,
+      "instance_count_per_maxed_plot": 0
+    },
+    {
+      "asset_id": "Logi_RearDockGateArch",
+      "batch_id": "batch_02",
+      "category": "Architecture",
+      "size_studs": {
+        "W": 2.5,
+        "H": 11.0,
+        "D": 16.0
+      },
+      "size_meters": {
+        "W": 0.7,
+        "H": 3.08,
+        "D": 4.48
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Frames rear plot supply portal at local X=+23.3, Z=0.0; clear pass-through opening >= 12.0 W x 8.5 H",
+      "lod_budgets": {
+        "VL": "200-360 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "850-1600 tris (1-2 meshes, 512px atlas)",
+        "M": "3200-5800 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "200-360",
+        "L": "850-1600",
+        "M": "3200-5800",
+        "H": null
+      },
+      "references": [
+        "ref_01_ancient_street_day.jpg",
+        "ref_02_service_alley_trikes.jpg"
+      ],
+      "materials": "Aged red/dark cedar, grey brick piers, wrought iron brackets, amber safety beacon",
+      "visual_brief": "Heavy timber-and-brick rear delivery archway linking plot Intake Conveyor to the Service Road: rolled Qingwa rain hood, iron-studded open lintel beam, hanging amber loading lantern, and painted clearance stripe.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 1
+    },
+    {
+      "asset_id": "Pad_GreenTycoonBase",
+      "batch_id": "batch_02",
+      "category": "GameplayPad",
+      "size_studs": {
+        "W": 4.8,
+        "H": 0.45,
+        "D": 4.8
+      },
+      "size_meters": {
+        "W": 1.344,
+        "H": 0.126,
+        "D": 1.344
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Flat floor-mounted buy pad; rests flush at Y=0.0/14.5/28.5",
+      "lod_budgets": {
+        "VL": "140-260 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "550-1050 tris (1-2 meshes, 512px atlas)",
+        "M": "2200-4200 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "140-260",
+        "L": "550-1050",
+        "M": "2200-4200",
+        "H": null
+      },
+      "references": [
+        "ref_01_ancient_street_day.jpg"
+      ],
+      "materials": "Dark bronze charcoal #1E1514, antique gold rivets, emissive vibrant green #4EE44E, warm cream chevron",
+      "visual_brief": "Tactile glowing Roblox tycoon upgrade pad styled to fit Sichuan night-market luxury: beveled charcoal-bronze frame with tiny corner rivets, inlaid vibrant emerald-green #4EE44E glowing center panel, and raised cream upward chevron arrow.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 1
+    }
+  ]
+}

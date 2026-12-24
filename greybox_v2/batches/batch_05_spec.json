@@ -1,0 +1,599 @@
+{
+  "project": "Imperial Hot Pot Tycoon v2 \u2014 Cinematic Sichuan/Xiangxi Greybox Masterplan",
+  "batch": {
+    "batch_id": "batch_05",
+    "title": "Rooftop Koi Courtyard, 5 Modular Tables & 5 Separate Seats",
+    "color_hex": "#16A34A",
+    "references": [
+      "ref_04_courtyard_atrium_mezzanine.jpg",
+      "ref_05_lattice_booth_interior.jpg",
+      "ref_07_shudaxia_booths_sidecarts.jpg",
+      "ref_08_grand_beamed_hall.jpg",
+      "ref_09_koi_courtyard_veranda.jpg"
+    ],
+    "prompt_file": "prompts/v2_batches/BATCH_05_COURTYARD_TABLES_SEATS.md",
+    "art_theme": "Natural mossy rock-rimmed rooftop Koi pond with lily pads & darting koi, arched timber-and-lacquer bridge, double-eave Qingwa pagoda pavilion, banana/maple courtyard trees, plus heavy carved Sichuan rosewood tables and separate benches/chairs/velvet booths/dragon banquet chairs."
+  },
+  "global_units_and_axes": {
+    "units": {
+      "stud_meters": 0.28,
+      "glb_units": "meters",
+      "tolerance_studs": 0.02
+    },
+    "axes": {
+      "gltf": "+Y up, -Z forward/front, +X right",
+      "blender": "+Z up, +Y forward/front, +X right",
+      "roblox_to_blender": "bx = rx*0.28, by = -rz*0.28, bz = ry*0.28, rot_z = +yaw_deg",
+      "plot_front_rule": "Inside plot local space, -X faces the street (so front-facing asset has yaw=+90 deg); +X faces rear lanes (yaw=-90 deg)."
+    }
+  },
+  "lod_policy": {
+    "VL": {
+      "target_hardware": "Ultra-low-end mobile (Samsung Galaxy A10s / PowerVR GE8320 / 2GB RAM)",
+      "draw_calls": "1 single merged mesh (zero split sub-meshes)",
+      "texture_budget": "Max 256x256 shared atlas or vertex colors only (no normal/roughness maps)",
+      "geometry_rules": "Crisp recognizable silhouette, flat or baked-gradient shading, no tiny bevels/spindles/carvings"
+    },
+    "L": {
+      "target_hardware": "Budget phones & older tablets",
+      "draw_calls": "1-2 merged meshes",
+      "texture_budget": "Max 512x512 packed PBR atlas",
+      "geometry_rules": "Low-poly chamfered silhouettes, alpha-card or simplified lattice screens"
+    },
+    "M": {
+      "target_hardware": "Standard PC, tablets & mid-range mobile (default balanced preset)",
+      "draw_calls": "2-5 logical material/part sub-meshes (each <= 19,500 tris)",
+      "texture_budget": "512-1024px PBR (BaseColor + Roughness + Metallic + Normal + Emissive where lit)",
+      "geometry_rules": "Rich carved timber silhouettes, beveled roof ridges, hollow lattices, clean UVs"
+    },
+    "H": {
+      "target_hardware": "Gaming PC & high-end laptops (ultra-detailed flagship visuals)",
+      "draw_calls": "As many logical sub-meshes as needed \u2014 EVERY individual sub-mesh MUST be <= 19,500 tris for Roblox Studio import",
+      "texture_budget": "1024-2048px PBR (full BaseColor, Normal, Roughness, Metallic, Emissive, AO baked)",
+      "geometry_rules": "NO TOTAL VERTEX OR TRIANGLE LIMIT! Full sculptural detail: individual Qingwa clay roof tiles, carved dragon scales, beveled mortar bricks, hollow lattice fretwork, layered fabric creases, realistic stone weathering."
+    }
+  },
+  "palette": {
+    "AgedDarkTimber": "#3B2418",
+    "RosewoodLacquer": "#6B1C14",
+    "ImperialCrimson": "#8B1E14",
+    "QingwaClayTile": "#2F353B",
+    "LimePlaster": "#EAE0CE",
+    "ChiseledGranite": "#74787B",
+    "AntiqueBrassGold": "#D4A036",
+    "WarmLanternGlow": "#FFB84D",
+    "VibrantGreenPad": "#4EE44E",
+    "CustomerCyan": "#3FD8F5",
+    "OrbitalViolet": "#7E3AF2",
+    "OutlineCharcoal": "#1E1514"
+  },
+  "no_render_rule": "DO NOT render preview PNGs. Output PURE 4-LOD .glb files (<AssetId>_VL.glb, _L.glb, _M.glb, _H.glb) + batch_XX_manifest.json ONLY.",
+  "model_count": 14,
+  "assets": [
+    {
+      "asset_id": "Roof_NaturalKoiPond",
+      "batch_id": "batch_05",
+      "category": "Rooftop",
+      "size_studs": {
+        "W": 15.0,
+        "H": 2.2,
+        "D": 11.0
+      },
+      "size_meters": {
+        "W": 4.2,
+        "H": 0.616,
+        "D": 3.08
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Rests flat on Floor 3 slab at Y=28.5; rim top at +2.2; water surface at +1.4",
+      "lod_budgets": {
+        "VL": "320-580 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "1250-2400 tris (1-2 meshes, 512px atlas)",
+        "M": "4600-8800 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "320-580",
+        "L": "1250-2400",
+        "M": "4600-8800",
+        "H": null
+      },
+      "references": [
+        "ref_09_koi_courtyard_veranda.jpg"
+      ],
+      "materials": "Mossy natural limestone, dark river pebbles, reflective green-teal water, vibrant orange/white Koi",
+      "visual_brief": "Naturalistic Chinese courtyard Koi pond basin (directly inspired by ref_09!!): irregular mossy limestone boulders framing the rim, lush green water-plant tufts, dark pebble floor visible under reflective emerald water, floating lily pads, lotus flowers, and swimming orange/white/gold Koi fish.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 1
+    },
+    {
+      "asset_id": "Roof_ArchedKoiBridge",
+      "batch_id": "batch_05",
+      "category": "Rooftop",
+      "size_studs": {
+        "W": 12.5,
+        "H": 3.8,
+        "D": 4.4
+      },
+      "size_meters": {
+        "W": 3.5,
+        "H": 1.064,
+        "D": 1.232
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Spans over Roof_NaturalKoiPond lengthwise along X; approach steps sit at Y=0.0",
+      "lod_budgets": {
+        "VL": "260-480 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "1050-1950 tris (1-2 meshes, 512px atlas)",
+        "M": "3800-7200 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "260-480",
+        "L": "1050-1950",
+        "M": "3800-7200",
+        "H": null
+      },
+      "references": [
+        "ref_09_koi_courtyard_veranda.jpg"
+      ],
+      "materials": "Aged crimson lacquer rail, dark non-slip plank treads, gold finial caps, carved stone feet",
+      "visual_brief": "Gracefully arched red-lacquer and dark-timber moon bridge spanning the rooftop Koi pond, featuring curved planked deck with non-slip ribs, turned spindle railings, golden ball post caps, and stone abutment plinths.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 1
+    },
+    {
+      "asset_id": "Roof_DoubleEavePagoda",
+      "batch_id": "batch_05",
+      "category": "MonumentLandmark",
+      "size_studs": {
+        "W": 15.5,
+        "H": 14.0,
+        "D": 15.5
+      },
+      "size_meters": {
+        "W": 4.34,
+        "H": 3.92,
+        "D": 4.34
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Covers Presidential Banquet table; 4 corner columns frame clear interior diameter >= 12.2 W x 8.5 H",
+      "lod_budgets": {
+        "VL": "650-1100 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "2200-3800 tris (1-2 meshes, 512px atlas)",
+        "M": "7500-13500 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "650-1100",
+        "L": "2200-3800",
+        "M": "7500-13500",
+        "H": null
+      },
+      "references": [
+        "ref_09_koi_courtyard_veranda.jpg",
+        "ref_01_ancient_street_day.jpg"
+      ],
+      "materials": "Dark rosewood columns, Qingwa clay & jade-green glazed roof ridges, antique gold finial, glowing corner lanterns",
+      "visual_brief": "Majestic double-eave open courtyard pagoda pavilion sheltering the Presidential Suite: stone octagon/square plinth edges, 4 carved dark rosewood columns, sweeping double-tiered upturned dark Qingwa clay tiled roofs with emerald-glazed ridge accents, golden lotus finial spire, and hanging corner lanterns.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 1
+    },
+    {
+      "asset_id": "Roof_CourtyardTreeCluster",
+      "batch_id": "batch_05",
+      "category": "Rooftop",
+      "size_studs": {
+        "W": 8.0,
+        "H": 11.5,
+        "D": 8.0
+      },
+      "size_meters": {
+        "W": 2.24,
+        "H": 3.22,
+        "D": 2.24
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Planter rock base flat at Y=0.0; canopy rises above head height (>= 6.5 clear)",
+      "lod_budgets": {
+        "VL": "280-520 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "1100-2100 tris (1-2 meshes, 512px atlas)",
+        "M": "4000-7600 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "280-520",
+        "L": "1100-2100",
+        "M": "4000-7600",
+        "H": null
+      },
+      "references": [
+        "ref_09_koi_courtyard_veranda.jpg"
+      ],
+      "materials": "Natural bark, broad glossy banana leaves, airy leafy canopy cards (L/M) or sculpted leaves (H), mossy rocks",
+      "visual_brief": "Scenic courtyard planter cluster directly inspired by ref_09: low wooden-rimmed planter filled with mossy boulders, broad tropical green banana-leaf palms, delicate twisting ornamental tree trunk, and lush layered foliage canopy.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 1
+    },
+    {
+      "asset_id": "Table_CarvedTimber4Seat",
+      "batch_id": "batch_05",
+      "category": "Table",
+      "size_studs": {
+        "W": 5.4,
+        "H": 3.0,
+        "D": 5.4
+      },
+      "size_meters": {
+        "W": 1.512,
+        "H": 0.84,
+        "D": 1.512
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Tabletop flush at Y=3.0 (hosts Pot_01..02); XZ centered; open underside for bench/chair tuck",
+      "lod_budgets": {
+        "VL": "180-320 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "750-1400 tris (1-2 meshes, 512px atlas)",
+        "M": "2800-5200 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "180-320",
+        "L": "750-1400",
+        "M": "2800-5200",
+        "H": null
+      },
+      "references": [
+        "ref_07_shudaxia_booths_sidecarts.jpg",
+        "ref_08_grand_beamed_hall.jpg"
+      ],
+      "materials": "Rich dark rosewood / cherry lacquer, brushed dark steel burner ring, warm satin varnish",
+      "visual_brief": "Heavy authentic carved Sichuan square rosewood hot pot dining table (directly from ref_07 & ref_08!): recessed inlaid induction burner ring, intricate scroll-carved skirt apron, thick molded legs with cross stretchers, and rich lacquered wood grain.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 4
+    },
+    {
+      "asset_id": "Table_BoothTimberRect",
+      "batch_id": "batch_05",
+      "category": "Table",
+      "size_studs": {
+        "W": 4.2,
+        "H": 3.0,
+        "D": 6.0
+      },
+      "size_meters": {
+        "W": 1.176,
+        "H": 0.84,
+        "D": 1.68
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Tabletop flush at Y=3.0; long axis along Z so benches sit flush on Z=\u00b14.4 or X=\u00b13.5",
+      "lod_budgets": {
+        "VL": "180-320 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "700-1350 tris (1-2 meshes, 512px atlas)",
+        "M": "2600-5000 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "180-320",
+        "L": "700-1350",
+        "M": "2600-5000",
+        "H": null
+      },
+      "references": [
+        "ref_05_lattice_booth_interior.jpg",
+        "ref_07_shudaxia_booths_sidecarts.jpg"
+      ],
+      "materials": "Warm dark walnut, recessed black glass burner, brass corner mounts",
+      "visual_brief": "Rectangular carved walnut hot pot booth table with beveled protective brass corner trims, central induction burner inset, carved lattice side apron, and sturdy double-pedestal base.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 2
+    },
+    {
+      "asset_id": "Table_VIPRoundLacquer",
+      "batch_id": "batch_05",
+      "category": "Table",
+      "size_studs": {
+        "W": 7.2,
+        "H": 3.1,
+        "D": 7.2
+      },
+      "size_meters": {
+        "W": 2.016,
+        "H": 0.868,
+        "D": 2.016
+      },
+      "pivot": "base_center",
+      "is_circular": true,
+      "snap_points": "Circular diameter 7.2, tabletop flush at Y=3.1 (hosts Pot_03_QuadGrid + dish)",
+      "lod_budgets": {
+        "VL": "220-400 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "900-1700 tris (1-2 meshes, 512px atlas)",
+        "M": "3200-6000 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "220-400",
+        "L": "900-1700",
+        "M": "3200-6000",
+        "H": null
+      },
+      "references": [
+        "ref_04_courtyard_atrium_mezzanine.jpg"
+      ],
+      "materials": "Rich crimson woven cloth, subtle satin sheen glass top, carved mahogany base, gold piping",
+      "visual_brief": "Refined round red-cloth-draped banquet table (inspired by ref_04!) resting over dark carved pedestal legs, pleated deep crimson tablecloth, inlaid glass protective top plate, subtle gold cord piping, and central burner ring.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 1
+    },
+    {
+      "asset_id": "Table_LazySusanBanquet",
+      "batch_id": "batch_05",
+      "category": "Table",
+      "size_studs": {
+        "W": 11.5,
+        "H": 3.4,
+        "D": 11.5
+      },
+      "size_meters": {
+        "W": 3.22,
+        "H": 0.952,
+        "D": 3.22
+      },
+      "pivot": "base_center",
+      "is_circular": true,
+      "snap_points": "Circular diameter 11.5, tabletop flush at Y=3.4; raised central Lazy Susan ring top at Y=3.55",
+      "lod_budgets": {
+        "VL": "280-500 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "1100-2100 tris (1-2 meshes, 512px atlas)",
+        "M": "4000-7600 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "280-500",
+        "L": "1100-2100",
+        "M": "4000-7600",
+        "H": null
+      },
+      "references": [
+        "ref_04_courtyard_atrium_mezzanine.jpg",
+        "ref_08_grand_beamed_hall.jpg"
+      ],
+      "materials": "Cream veined marble, jade-tinted tempered glass turntable, crimson silk drape, brushed brass rim",
+      "visual_brief": "Grand 10-seat imperial banquet round table: draped deep crimson & gold-brocade cloth, beveled white marble outer rim, gleaming rotating jade-green/gold inner Lazy Susan turntable ring, brass rim trim, and carved dragon pedestal.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 2
+    },
+    {
+      "asset_id": "Table_VerandaGardenStone",
+      "batch_id": "batch_05",
+      "category": "Table",
+      "size_studs": {
+        "W": 6.6,
+        "H": 3.0,
+        "D": 6.6
+      },
+      "size_meters": {
+        "W": 1.848,
+        "H": 0.84,
+        "D": 1.848
+      },
+      "pivot": "base_center",
+      "is_circular": true,
+      "snap_points": "Octagonal stone garden table, top flush at Y=3.0 (hosts Pot_04_NineGridButterBear)",
+      "lod_budgets": {
+        "VL": "200-360 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "850-1600 tris (1-2 meshes, 512px atlas)",
+        "M": "3200-5800 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "200-360",
+        "L": "850-1600",
+        "M": "3200-5800",
+        "H": null
+      },
+      "references": [
+        "ref_09_koi_courtyard_veranda.jpg"
+      ],
+      "materials": "Pale weathered granite, moss accents, inlaid dark celadon jade ring, brushed brass",
+      "visual_brief": "Courtyard lakeside veranda stone dining table inspired by ref_09: chiseled pale mossy granite octagonal slab with inlaid dark jade lotus center border, carved stone drum pedestal base, and brass induction plate.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 2
+    },
+    {
+      "asset_id": "Seat_CarvedWoodBench",
+      "batch_id": "batch_05",
+      "category": "Seat",
+      "size_studs": {
+        "W": 4.6,
+        "H": 2.0,
+        "D": 1.8
+      },
+      "size_meters": {
+        "W": 1.288,
+        "H": 0.56,
+        "D": 0.504
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Seat surface top at Y=1.8..2.0; long axis along X (tucks neatly beside Table_CarvedTimber4Seat)",
+      "lod_budgets": {
+        "VL": "140-260 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "550-1050 tris (1-2 meshes, 512px atlas)",
+        "M": "2000-3800 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "140-260",
+        "L": "550-1050",
+        "M": "2000-3800",
+        "H": null
+      },
+      "references": [
+        "ref_08_grand_beamed_hall.jpg"
+      ],
+      "materials": "Warm cherry-red lacquered elm wood, satin clearcoat, worn foot-rail edges",
+      "visual_brief": "Authentic Sichuan long wooden hot pot dining bench (directly from ref_08!!): thick beveled crimson-stained plank seat, angled splayed mortise-and-tenon legs, lower stretcher rails, and subtle edge carving.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 4
+    },
+    {
+      "asset_id": "Seat_SichuanTimberChair",
+      "batch_id": "batch_05",
+      "category": "Seat",
+      "size_studs": {
+        "W": 2.2,
+        "H": 4.0,
+        "D": 2.3
+      },
+      "size_meters": {
+        "W": 0.616,
+        "H": 1.12,
+        "D": 0.644
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Seat front faces -Z; seat height Y=1.9, backrest rises to Y=4.0",
+      "lod_budgets": {
+        "VL": "150-280 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "650-1250 tris (1-2 meshes, 512px atlas)",
+        "M": "2400-4600 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "150-280",
+        "L": "650-1250",
+        "M": "2400-4600",
+        "H": null
+      },
+      "references": [
+        "ref_04_courtyard_atrium_mezzanine.jpg",
+        "ref_05_lattice_booth_interior.jpg"
+      ],
+      "materials": "Dark walnut timber, muted crimson cushion fabric, antique brass feet",
+      "visual_brief": "Traditional straight-backed carved wooden Sichuan dining chair (from ref_04 & ref_05!): curved yoke crest rail, pierced central medallion back splat, warm wood frame, subtle crimson silk seat cushion, and brass foot ferrules.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 12
+    },
+    {
+      "asset_id": "Seat_VelvetBoothBench",
+      "batch_id": "batch_05",
+      "category": "Seat",
+      "size_studs": {
+        "W": 6.2,
+        "H": 4.6,
+        "D": 2.8
+      },
+      "size_meters": {
+        "W": 1.736,
+        "H": 1.288,
+        "D": 0.784
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Seat front faces -Z; back panel sits flush at +Z (matches Table_BoothTimberRect)",
+      "lod_budgets": {
+        "VL": "140-260 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "600-1150 tris (1-2 meshes, 512px atlas)",
+        "M": "2300-4400 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "140-260",
+        "L": "600-1150",
+        "M": "2300-4400",
+        "H": null
+      },
+      "references": [
+        "ref_07_shudaxia_booths_sidecarts.jpg"
+      ],
+      "materials": "Deep tufted crimson velvet, brass studs, dark rosewood outer shell",
+      "visual_brief": "Plush tufted red velvet booth sofa framed in carved dark rosewood: high vertical diamond-tufted backrest, brass nailhead stud trim, gold crest cap molding, dark wood plinth toe-kick, and thick padded seat cushion.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 4
+    },
+    {
+      "asset_id": "Seat_VIPVelvetArmchair",
+      "batch_id": "batch_05",
+      "category": "Seat",
+      "size_studs": {
+        "W": 2.6,
+        "H": 4.6,
+        "D": 2.6
+      },
+      "size_meters": {
+        "W": 0.728,
+        "H": 1.288,
+        "D": 0.728
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Seat front faces -Z; arched backrest reaches Y=4.6",
+      "lod_budgets": {
+        "VL": "200-360 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "850-1650 tris (1-2 meshes, 512px atlas)",
+        "M": "3200-6000 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "200-360",
+        "L": "850-1650",
+        "M": "3200-6000",
+        "H": null
+      },
+      "references": [
+        "ref_04_courtyard_atrium_mezzanine.jpg",
+        "ref_09_koi_courtyard_veranda.jpg"
+      ],
+      "materials": "Ruby velvet, carved rosewood, antique gold leaf trim, brass feet",
+      "visual_brief": "High-back imperial VIP dining armchair: sweeping carved gilded wood frame wrapping deep ruby velvet upholstery, button-tufted back, padded scroll armrests, and cabriole dark wood legs with brass sabots.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 6
+    },
+    {
+      "asset_id": "Seat_BanquetDragonChair",
+      "batch_id": "batch_05",
+      "category": "Seat",
+      "size_studs": {
+        "W": 2.8,
+        "H": 5.0,
+        "D": 2.8
+      },
+      "size_meters": {
+        "W": 0.784,
+        "H": 1.4,
+        "D": 0.784
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Seat front faces -Z; ornate dragon crest reaches Y=5.0",
+      "lod_budgets": {
+        "VL": "240-440 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "1050-2000 tris (1-2 meshes, 512px atlas)",
+        "M": "3800-7400 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "240-440",
+        "L": "1050-2000",
+        "M": "3800-7400",
+        "H": null
+      },
+      "references": [
+        "ref_06_dragon_grand_staircase.jpg",
+        "ref_08_grand_beamed_hall.jpg"
+      ],
+      "materials": "Dark rosewood lacquer, sculpted antique gold dragon crest, rich crimson damask cushion",
+      "visual_brief": "Flagship royal banquet throne dining chair: towering carved horseshoe backrest crowned with twin gilded dragon-head finials, embossed central golden coin medallion, plush crimson silk seat, and lion-claw carved legs.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 16
+    }
+  ]
+}

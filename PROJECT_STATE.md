@@ -6,20 +6,24 @@
 
 ## 1. Current Status & Active Gate
 
-- **Active Phase:** **FULL 6-PLOT WORLD ASSEMBLED, ZERO-OVERLAP VERIFIED & 480p RENDERED — READY FOR ROBLOX STUDIO IMPORT & PUBLISH**
+- **Active Phase:** **v2 SICHUAN/XIANGXI GREYBOX MASTERPLAN & 8 EXTERNAL BATCH PROMPTS COMPLETE & PUSHED — v1.0 (`c855894`) UNTOUCHED FOR AUDIT AI**
 - **Completed:**
   - **APPROVAL GATE A (UI Icons) — APPROVED, LOCKED & PUSHED:** 70 real AI-generated raster transparent `512×512` PNG icons with thick `#1E1514` black sticker outlines (`0` SVGs; 31 dishes = `>= 3` dishes per Chef Lv 1–10).
-  - **5-AI MODULAR 4-LOD ASSET LIBRARY (Batches A–E) — COLLAGED, WIRED, ZERO-OVERLAP & FULL-MAP RENDERED:**
+  - **5-AI MODULAR 4-LOD ASSET LIBRARY (Batches A–E, v1.0) — COLLAGED, WIRED, ZERO-OVERLAP & FULL-MAP RENDERED:**
     - Rendered **11 crisp 480p (`854×480`) contact collages** (`assets/collages_480p/`) showcasing all **84 models** (`336` verified `.glb` meshes across `VL/L/M/H`).
     - Eliminated all spatial overlaps across all 3 floors (**`0` unintended overlaps** via OBB-vs-circle audit across 179 pieces/maxed plot), flipped `Decor_NeonStorefrontSign` (`YawDeg: 90 → -90`) so neon faces the street, aligned elevator/cashier/staff anchors (`(-17.5, y, 19.5)` / `(-11.0, y, -8.5)`), and sized `NightMarketBaseFloor` invisibly to `166×2×230` when `Map_NightMarket` is mounted so recessed Canals remain open.
     - Assembled the full live 6-plot server + 24 logistics vehicles + 24 staff rigs verbatim from `PadConfig.luau` via `tools/render_full_map_480p.py` and rendered **8 multi-angle 480p (`854×480`) Cycles shots** (`assets/renders_full_map/`).
-  - **APPROVAL GATE C + AUDIT REMEDIATION — ALL CHECKS GREEN:**
+  - **APPROVAL GATE C + AUDIT REMEDIATION (v1.0 @ `c855894`, UNTOUCHED) — ALL CHECKS GREEN:**
     - **33 / 33** Luau files compile with **0 syntax errors**.
     - Pure Luau unit test suite (`tests/run_tests.luau`): **17 / 17 PASS**.
     - External Audit AI reproduction suite (`tests/audit_repro.luau`): **8 / 8 `ok`**.
     - Rojo (`7.8.1`) compiled **`build/ImperialHotPotTycoon.rbxl`** (`103 KB`).
-- **Blockers:** None — only the **4 Roblox Studio / Creator Hub manual steps** remain (import chosen LOD `.glb` tiers into `ReplicatedStorage.ModelAssets`, upload the 70 approved PNG icons & paste `IconAssetId`s, create & paste the 4 live Gamepass IDs in `GamepassConfig.luau`, and enable Studio API Services / publish).
-- **Exact Next Action:** Open `build/ImperialHotPotTycoon.rbxl` in Roblox Studio, complete the 4 Creator Hub / import steps above, run a quick live Studio playtest, and publish.
+  - **v2 SICHUAN/XIANGXI GREYBOX MASTERPLAN & 8 BATCH PROMPTS (2026-12-24):**
+    - Staged 9 user real-world reference photos (`greybox_v2/references/ref_01..ref_09.jpg`), generated `greybox_v2/master_placement_manifest.json` (`102` modular assets, `244` world placements, `189` maxed-plot placements, **`0` unintended overlaps**) + 8 machine-readable specs (`greybox_v2/batches/batch_01..08_spec.json`).
+    - Exported 2 loadable greybox bounding `.glb`s (`Greybox_FullWorld_Street_and_Logistics.glb` `417 KB`, `Greybox_SinglePlot_3Floor_Restaurant.glb` `186 KB`) + 6 crisp 720p Cycles diagrams (`greybox_v2/diagrams/gb_01..gb_06.png`, unobstructed `gb_04_floor1_cutaway.png`).
+    - Compiled **16-page A4 Landscape PDF** (`greybox_v2/IMPERIAL_HOT_POT_V2_GREYBOX_MASTERPLAN.pdf`, `13.0 MB`, zero overflow / zero browser print headers) and authored **8 copy-paste-ready prompts** (`prompts/v2_batches/BATCH_01..08_*.md` + `README.md`).
+- **Blockers:** None — awaiting external **Audit AI** review of `c855894` (`src/`, `tests/`, `assets/ai_batches/` kept untouched) and external **Batch AIs 01–08** producing pure 4-LOD `.glb` models.
+- **Exact Next Action:** Hand `prompts/v2_batches/BATCH_01..08_*.md` (plus repo link & PDF) to 8 separate model-generation AIs; once their `exports/v2_batch_XX/` packs return and Audit AI wraps up `c855894`, integrate v2 `.glb`s into Roblox code and proceed to the 4 Studio / Creator Hub publish steps.
 
 ---
 
@@ -36,6 +40,9 @@
 | 2026-12-22 | Late-Game Payout Compression | Uncapped `SupplierTierMult` (`300,000×`) + `$85K` dishes pushed max bills past `2^53` when buffed | Compressed `FoodConfig.BaseValue` (`$15`–`$2,500`) & `SupplierConfig.ValueMult` (`1×`–`120×`, preserving exact 10× supply drops `10`–`10T`) so max buffed bills cap safely in **billions (`~$282B << 2^53`)** | User approved post-audit economy compression |
 | 2026-12-22 | `EXP-07_SupplyConsumption` + 2-Layer Mutual Exclusion | 6 experiments ran simultaneously per player; flat `1` supply/serving | Added **`EXP-07_SupplyConsumption`** (A: Flat `1` vs. B: Room-Scaled `1/10/250/2.5K/50K/500K`) + **2-Layer Mutual-Exclusion Router**: every player enrolls in **strictly 2 non-conflicting experiments** (`1` from `L1_Exclusive`: EXP-01/02/03/07 + `1` from `L2_Orthogonal`: EXP-04/05/06); non-enrolled tests stay Control | User approved testing supply consumption and capping concurrency to 1–2 per player |
 | 2026-12-23 | 5-AI Modular 4-LOD Asset Replacement | Single-LOD grouped scene models (`assets/exports/`) | Replaced ALL legacy 3D models/scripts with the **5-AI 84-Asset 4-LOD (`VL/L/M/H`) Modular Library** (`assets/ai_batches/batch_a..e`, 336 `.glb`s) assembled piece-by-piece in `PadConfig` + `PlotService` + client controllers via `AssetCatalog.luau` | User requested separate modular pieces, 4 performance LOD tiers, and removal of old prototype models |
+| 2026-12-24 | v2 Visual Overhaul & 8-Batch Modular Greybox | v1.0 5-AI stylized street/interior (`assets/ai_batches/`, 84 models) | New **v2 Sichuan/Xiangxi/Shu Daxia/Koi Courtyard Greybox Masterplan** (`greybox_v2/`, **102 assets** across **8 small batches**, `340×260` world, `0` plot overlaps, 9 real-world ref photos); `src/`, `tests/`, `assets/ai_batches/` untouched during Audit AI review | User requested richer street & restaurant interior matching 9 real-world photos, split into tiny modeling-only batches |
+| 2026-12-24 | Updated v2 4-LOD Policy | Capped `_H` tri budgets (`12K–15K` per asset) | **`_H` (PC / high-end laptop): NO total vertex or triangle limit** — split logical sub-meshes strictly **`≤ 19,500` tris each** for lossless Roblox Studio import. **`_VL` (Samsung Galaxy A10s / 2 GB RAM): 1 merged mesh**, `≤ 256×256` atlas or vertex colors, no normal/roughness maps | Explicit user override for maximum PC fidelity + Galaxy A10s mobile playability |
+| 2026-12-24 | Pure-`.glb` Batch Delivery | v1.0 prompts requested 1080p PNG renders per model | **NO PNG preview renders required from Batch AIs** — deliver pure `<AssetId>_{VL,L,M,H}.glb` + `batch_XX_manifest.json` ONLY | Explicit user override to keep external batch AI runs fast |
 
 ---
 
@@ -60,6 +67,20 @@
 | Batch E (1) | Full Night-Market Street & 4-Lane Rear Logistics Map (`320×230` studs, 6 empty `48×52` plot pads, Spawn `(0,0,-18)`) | `assets/ai_batches/batch_e/exports/batch_e/world_manifest.json` | `assets/ai_batches/batch_e/exports/batch_e/Map_NightMarket_*.glb` (4 GLBs) | `9,824 → 138,120` (max mesh `8,204`) | **Mounted in `PlotService.Init` & lane-synced in `VisualFleetController`** | TBD (Studio Import) |
 | 480p Collages & Viewer | 11 480p (`854×480`) contact collages + Unified JSON Catalog + Interactive Three.js 4-LOD Viewer | `tools/lod_viewer.html` | `assets/collages_480p/*.png`, `assets/ai_batches/catalog_4lod.json` | 84 models / 336 GLBs | **Built, Verified & Pushed** | N/A |
 
+### C. v2 Sichuan/Xiangxi Greybox Masterplan & 8-Batch Spec (102 Models × 4 LODs = 408 `.glb`s Target)
+- **Master Deliverables:** `greybox_v2/IMPERIAL_HOT_POT_V2_GREYBOX_MASTERPLAN.pdf` (**16-page** A4 Landscape, `13.0 MB`), `greybox_v2/master_placement_manifest.json` (`102` assets, `244` world placements on `340×260` studs, `189` maxed-plot placements, `0` overlaps), `greybox_v2/references/ref_01..ref_09.jpg`, `greybox_v2/diagrams/gb_01..gb_06.png` (720p Cycles), `greybox_v2/greybox_models/Greybox_FullWorld_Street_and_Logistics.glb` (`417 KB`), `greybox_v2/greybox_models/Greybox_SinglePlot_3Floor_Restaurant.glb` (`186 KB`), and `prompts/v2_batches/README.md`.
+
+| Batch | Count | `.glb`s (×4) | Scope | Spec JSON | Prompt File | Status |
+| :--- | :---: | :---: | :--- | :--- | :--- | :--- |
+| `batch_01` | 12 | 48 | Night-Market Street Promenade & Landmarks (`Paifang`, `Diaojiaolou Sky-Bridge`, Koi Lanterns) | `greybox_v2/batches/batch_01_spec.json` | `prompts/v2_batches/BATCH_01_STREET_PROMENADE.md` | Spec & Prompt Ready |
+| `batch_02` | 11 | 44 | Rear 4-Lane Logistics Terrain & Harbor/Cliff Props | `greybox_v2/batches/batch_02_spec.json` | `prompts/v2_batches/BATCH_02_LOGISTICS_TERRAIN.md` | Spec & Prompt Ready |
+| `batch_03` | 12 | 48 | Restaurant Timber Shell, Qingwa Eaves, Atrium & Dragon Staircase | `greybox_v2/batches/batch_03_spec.json` | `prompts/v2_batches/BATCH_03_ARCHITECTURE_SHELL.md` | Spec & Prompt Ready |
+| `batch_04` | 14 | 56 | Interior Screens, Lighting, Signage, Carpets & Giant Roof Koi | `greybox_v2/batches/batch_04_spec.json` | `prompts/v2_batches/BATCH_04_SCREENS_LIGHTING_SIGNAGE.md` | Spec & Prompt Ready |
+| `batch_05` | 14 | 56 | Rooftop Koi Courtyard, 5 Modular Tables & 5 Separate Seats | `greybox_v2/batches/batch_05_spec.json` | `prompts/v2_batches/BATCH_05_COURTYARD_TABLES_SEATS.md` | Spec & Prompt Ready |
+| `batch_06` | 12 | 48 | 10 Functional Restaurant Stations & Counter Props | `greybox_v2/batches/batch_06_spec.json` | `prompts/v2_batches/BATCH_06_FUNCTIONAL_STATIONS.md` | Spec & Prompt Ready |
+| `batch_07` | 14 | 56 | 5 Hot Pot Vessels, 3 Hero Dishes & 6 Side-Cart / Perk Props | `greybox_v2/batches/batch_07_spec.json` | `prompts/v2_batches/BATCH_07_POTS_DISHES_PROPS.md` | Spec & Prompt Ready |
+| `batch_08` | 13 | 52 | All 13 Supplier Vehicles (Handcart & Red Cargo Trike → Cosmic Spaceship) | `greybox_v2/batches/batch_08_spec.json` | `prompts/v2_batches/BATCH_08_SUPPLIER_VEHICLES.md` | Spec & Prompt Ready |
+
 ---
 
 ## 4. Architecture & Module Index
@@ -69,8 +90,12 @@
 - `build/ImperialHotPotTycoon.rbxl` — Compiled Rojo place file (`103 KB`, verified clean build with Rojo 7.8.1).
 - `tests/run_tests.luau` — Pure Luau unit test suite (`17/17 PASS` via `lune run tests/run_tests.luau`).
 - `tests/audit_repro.luau` — External Audit AI end-to-end server reproduction suite (`8/8 ok`).
-- `tools/lod_viewer.html` + `tools/README.md` — Interactive Three.js 4-LOD Inspector for all 84 models (`VL / L / M / H`).
-- `prompts/ai_prompts/` — 5 self-contained multi-AI 4-LOD production prompts (`AI_01`..`AI_05` + `README.md`).
+- `tools/lod_viewer.html` + `tools/README.md` — Interactive Three.js 4-LOD Inspector for all 84 v1.0 models (`VL / L / M / H`).
+- `tools/generate_v2_manifest.py` — Builds `greybox_v2/master_placement_manifest.json` + `batch_01..08_spec.json` and runs OBB/circle overlap validator (`0` unintended overlaps).
+- `tools/build_greybox_v2.py` — Headless Blender 4.0.2 greybox exporter (`2` `.glb`s) & 720p Cycles renderer (`gb_01..gb_06.png`, `--only-gb04` quick flag).
+- `tools/build_greybox_pdf.py` — Compiles 16-page Landscape A4 PDF blueprint binder (`greybox_v2/IMPERIAL_HOT_POT_V2_GREYBOX_MASTERPLAN.pdf`) via headless Chrome (`--no-pdf-header-footer`).
+- `tools/generate_v2_prompts.py` — Generates `prompts/v2_batches/BATCH_01..08_*.md` + `README.md` verbatim from `master_placement_manifest.json`.
+- `prompts/ai_prompts/` — Legacy v1.0 5-AI multi-LOD prompts (`AI_01`..`AI_05` + `README.md`).
 
 ### B. Shared Modules (`src/shared/` → `ReplicatedStorage.Shared`)
 - `Types/ProfileTypes.luau` — Strict Luau schemas for `PlayerProfile` (v1), `MergeEventPayload`, `OfflineBankSummary`, and `AICohortReport`.
@@ -131,6 +156,7 @@
 
 ## 6. Reverse-Chronological Changelog
 
+- **2026-12-24 (Step 14 — v2 Sichuan/Xiangxi Greybox Masterplan PDF & 8 External Batch Prompts):** Staged 9 user real-world reference photos (`greybox_v2/references/ref_01..ref_09.jpg`), built `tools/generate_v2_manifest.py` → `greybox_v2/master_placement_manifest.json` (`102` modular assets, `244` world placements, `189` maxed-plot placements, `0` unintended overlaps) + `batch_01..08_spec.json`; built `tools/build_greybox_v2.py` → 2 loadable greybox `.glb`s (`417 KB`, `186 KB`) + 6 720p Cycles diagrams (`gb_01..gb_06.png`, unobstructed `gb_04_floor1_cutaway.png`); compiled crisp **16-page Landscape A4 PDF** (`greybox_v2/IMPERIAL_HOT_POT_V2_GREYBOX_MASTERPLAN.pdf`, `13.0 MB`, zero overflow/print headers/SVG collisions); generated 8 copy-paste-ready prompts (`prompts/v2_batches/BATCH_01..08_*.md` + `README.md`) with unlimited-vert `_H` (`≤ 19,500`/sub-mesh), Samsung Galaxy A10s `_VL` single-mesh, and pure-`.glb` NO-RENDER rules; verified existing v1.0 tests (`17/17 PASS`, `8/8 ok`) with `src/`, `tests/`, and `assets/ai_batches/` untouched for Audit AI.
 - **2026-12-23 (Step 13 — Full 6-Plot World Assembly, Zero-Overlap Floorplan & 8 Multi-Angle 480p Previews):** Fixed all modular spatial overlaps across Floors 1–3 (`0` unintended overlaps via OBB-vs-circle audit on 179 pieces/maxed plot), flipped `Decor_NeonStorefrontSign` (`YawDeg: 90 → -90`) to face the avenue, relocated elevator core to front-north `(-17.5, y, 19.5)` and updated `PlotService` & `NPCAnimatorController` cashier/staff/elevator anchors, sized `NightMarketBaseFloor` invisibly to `166×2×230` when `Map_NightMarket` is mounted so recessed Canals remain open, built `tools/render_full_map_480p.py`, rendered 8 multi-angle 480p (`854×480`) Cycles shots (`assets/renders_full_map/`), verified **17/17** unit tests & **8/8** `audit_repro` & **33/33** syntax OK, rebuilt `build/ImperialHotPotTycoon.rbxl` (`103 KB`), and pushed to `origin/main`.
 - **2026-12-23 (Step 12 — 480p Collages, Legacy Cleanup & Full 84-Model 4-LOD Code Integration):** Rendered 4 missing Batch A hero tiles and generated 11 480p (`854×480`) collages (`assets/collages_480p/`); deleted all old prototype models, Blender scripts, renders, and legacy viewer (`assets/exports/`, `assets/blender_scripts/`, `assets/renders/`, `tools/model_viewer.html`); created `src/shared/Config/AssetCatalog.luau` and wired all **84/84** canonical 4-LOD models modularly across `PadConfig`, `PlotService`, `DiningService`, `VisualFleetController`, `NPCAnimatorController`, `TableVFXController`, and `init.client.luau`; verified **17/17** unit tests, **8/8** `audit_repro`, **33/33** Luau syntax compile, rebuilt `build/ImperialHotPotTycoon.rbxl` (`102 KB`), and pushed to `origin/main`.
 - **2026-12-23 (Step 11 — 5-AI Modular 4-LOD Batches Downloaded, Unzipped, Audited & Pushed):** Downloaded all 5 batch `.zip` archives from Google Drive into `assets/ai_batches/batch_a..batch_e` (84 assets, 336 `.glb`s, 0 errors), built `catalog_4lod.json` & `tools/lod_viewer.html`, and pushed to `origin/main`.

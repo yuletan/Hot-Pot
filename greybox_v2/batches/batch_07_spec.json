@@ -1,0 +1,595 @@
+{
+  "project": "Imperial Hot Pot Tycoon v2 \u2014 Cinematic Sichuan/Xiangxi Greybox Masterplan",
+  "batch": {
+    "batch_id": "batch_07",
+    "title": "5 Hot Pot Vessels, 3 Hero Dishes & 6 Side-Cart / Perk Props",
+    "color_hex": "#EAB308",
+    "references": [
+      "ref_05_lattice_booth_interior.jpg",
+      "ref_07_shudaxia_booths_sidecarts.jpg",
+      "ref_08_grand_beamed_hall.jpg"
+    ],
+    "prompt_file": "prompts/v2_batches/BATCH_07_POTS_DISHES_PROPS.md",
+    "art_theme": "Appetizing glossy hot pot vessels with rich sculpted chili/bone/mushroom broths (Single -> Yin-Yang -> Quad-Grid -> 9-Grid Butter Bear -> Royal Dragon Banquet), tiered hero platters, Shu Daxia 2-tier wooden side ingredient caddy cart, sleek delivery robot, standard & 2x gold supply crates, bear plushie, and birthday cake."
+  },
+  "global_units_and_axes": {
+    "units": {
+      "stud_meters": 0.28,
+      "glb_units": "meters",
+      "tolerance_studs": 0.02
+    },
+    "axes": {
+      "gltf": "+Y up, -Z forward/front, +X right",
+      "blender": "+Z up, +Y forward/front, +X right",
+      "roblox_to_blender": "bx = rx*0.28, by = -rz*0.28, bz = ry*0.28, rot_z = +yaw_deg",
+      "plot_front_rule": "Inside plot local space, -X faces the street (so front-facing asset has yaw=+90 deg); +X faces rear lanes (yaw=-90 deg)."
+    }
+  },
+  "lod_policy": {
+    "VL": {
+      "target_hardware": "Ultra-low-end mobile (Samsung Galaxy A10s / PowerVR GE8320 / 2GB RAM)",
+      "draw_calls": "1 single merged mesh (zero split sub-meshes)",
+      "texture_budget": "Max 256x256 shared atlas or vertex colors only (no normal/roughness maps)",
+      "geometry_rules": "Crisp recognizable silhouette, flat or baked-gradient shading, no tiny bevels/spindles/carvings"
+    },
+    "L": {
+      "target_hardware": "Budget phones & older tablets",
+      "draw_calls": "1-2 merged meshes",
+      "texture_budget": "Max 512x512 packed PBR atlas",
+      "geometry_rules": "Low-poly chamfered silhouettes, alpha-card or simplified lattice screens"
+    },
+    "M": {
+      "target_hardware": "Standard PC, tablets & mid-range mobile (default balanced preset)",
+      "draw_calls": "2-5 logical material/part sub-meshes (each <= 19,500 tris)",
+      "texture_budget": "512-1024px PBR (BaseColor + Roughness + Metallic + Normal + Emissive where lit)",
+      "geometry_rules": "Rich carved timber silhouettes, beveled roof ridges, hollow lattices, clean UVs"
+    },
+    "H": {
+      "target_hardware": "Gaming PC & high-end laptops (ultra-detailed flagship visuals)",
+      "draw_calls": "As many logical sub-meshes as needed \u2014 EVERY individual sub-mesh MUST be <= 19,500 tris for Roblox Studio import",
+      "texture_budget": "1024-2048px PBR (full BaseColor, Normal, Roughness, Metallic, Emissive, AO baked)",
+      "geometry_rules": "NO TOTAL VERTEX OR TRIANGLE LIMIT! Full sculptural detail: individual Qingwa clay roof tiles, carved dragon scales, beveled mortar bricks, hollow lattice fretwork, layered fabric creases, realistic stone weathering."
+    }
+  },
+  "palette": {
+    "AgedDarkTimber": "#3B2418",
+    "RosewoodLacquer": "#6B1C14",
+    "ImperialCrimson": "#8B1E14",
+    "QingwaClayTile": "#2F353B",
+    "LimePlaster": "#EAE0CE",
+    "ChiseledGranite": "#74787B",
+    "AntiqueBrassGold": "#D4A036",
+    "WarmLanternGlow": "#FFB84D",
+    "VibrantGreenPad": "#4EE44E",
+    "CustomerCyan": "#3FD8F5",
+    "OrbitalViolet": "#7E3AF2",
+    "OutlineCharcoal": "#1E1514"
+  },
+  "no_render_rule": "DO NOT render preview PNGs. Output PURE 4-LOD .glb files (<AssetId>_VL.glb, _L.glb, _M.glb, _H.glb) + batch_XX_manifest.json ONLY.",
+  "model_count": 14,
+  "assets": [
+    {
+      "asset_id": "Pot_01_Single",
+      "batch_id": "batch_07",
+      "category": "Pot",
+      "size_studs": {
+        "W": 3.8,
+        "H": 1.6,
+        "D": 3.2
+      },
+      "size_meters": {
+        "W": 1.064,
+        "H": 0.448,
+        "D": 0.896
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Tabletop flush at Y=0.0; broth surface fully visible from above (NO lid!)",
+      "lod_budgets": {
+        "VL": "120-240 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "550-1100 tris (1-2 meshes, 512px atlas)",
+        "M": "2200-4200 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "120-240",
+        "L": "550-1100",
+        "M": "2200-4200",
+        "H": null
+      },
+      "references": [
+        "ref_05_lattice_booth_interior.jpg",
+        "ref_07_shudaxia_booths_sidecarts.jpg"
+      ],
+      "materials": "Brushed stainless steel, glossy creamy broth, vibrant fresh herb/goji toppings",
+      "visual_brief": "Tier 1 Common Single Hot Pot vessel: hammered stainless steel pot with twin black heat-safe ear handles filled with steaming creamy bone broth, sliced scallions, goji berries, mushrooms, and tofu cubes.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 2
+    },
+    {
+      "asset_id": "Pot_02_YinYang",
+      "batch_id": "batch_07",
+      "category": "Pot",
+      "size_studs": {
+        "W": 4.2,
+        "H": 1.7,
+        "D": 3.5
+      },
+      "size_meters": {
+        "W": 1.176,
+        "H": 0.476,
+        "D": 0.98
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Tabletop flush at Y=0.0; open S-curved divider showing both broths cleanly",
+      "lod_budgets": {
+        "VL": "160-300 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "700-1350 tris (1-2 meshes, 512px atlas)",
+        "M": "2800-5200 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "160-300",
+        "L": "700-1350",
+        "M": "2800-5200",
+        "H": null
+      },
+      "references": [
+        "ref_05_lattice_booth_interior.jpg",
+        "ref_07_shudaxia_booths_sidecarts.jpg"
+      ],
+      "materials": "Hammered warm copper, glossy oil chili broth with whole dried chilies/peppercorns, creamy white bone broth",
+      "visual_brief": "Tier 2 Rare Yin-Yang Dual Hot Pot (Yuanyang): hammered warm antique copper pot split by crisp S-curve divider \u2014 blazing glossy crimson Sichuan Mala chili broth on left, silky ivory tomato/bone broth with mushrooms & greens on right.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 3
+    },
+    {
+      "asset_id": "Pot_03_QuadGrid",
+      "batch_id": "batch_07",
+      "category": "Pot",
+      "size_studs": {
+        "W": 4.4,
+        "H": 1.8,
+        "D": 4.4
+      },
+      "size_meters": {
+        "W": 1.232,
+        "H": 0.504,
+        "D": 1.232
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Tabletop flush at Y=0.0; square brass pot divided cleanly into 4 quadrants",
+      "lod_budgets": {
+        "VL": "180-320 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "750-1450 tris (1-2 meshes, 512px atlas)",
+        "M": "3000-5600 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "180-320",
+        "L": "750-1450",
+        "M": "3000-5600",
+        "H": null
+      },
+      "references": [
+        "ref_07_shudaxia_booths_sidecarts.jpg"
+      ],
+      "materials": "Brushed antique brass, 4 glossy distinct colored broth shaders with miniature floating garnish",
+      "visual_brief": "Tier 3 Epic Quad-Grid 4-Flavor Pot: sculpted brushed bronze-gold square pot with rounded corners & side ring handles containing 4 distinct broths: Mala chili, rich tomato, wild forest mushroom, and golden chicken broth.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 2
+    },
+    {
+      "asset_id": "Pot_04_NineGridButterBear",
+      "batch_id": "batch_07",
+      "category": "Pot",
+      "size_studs": {
+        "W": 4.6,
+        "H": 2.8,
+        "D": 4.6
+      },
+      "size_meters": {
+        "W": 1.288,
+        "H": 0.784,
+        "D": 1.288
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Tabletop flush at Y=0.0; sculpted cute butter bear sits right in the center grid cell!",
+      "lod_budgets": {
+        "VL": "220-400 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "950-1850 tris (1-2 meshes, 512px atlas)",
+        "M": "3600-7000 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "220-400",
+        "L": "950-1850",
+        "M": "3600-7000",
+        "H": null
+      },
+      "references": [
+        "ref_07_shudaxia_booths_sidecarts.jpg",
+        "ref_08_grand_beamed_hall.jpg"
+      ],
+      "materials": "Lacquer crimson rim, brushed gold bands, glossy fiery chili oil, creamy golden butter bear sculpt",
+      "visual_brief": "Tier 4 Legendary 9-Grid Chongqing Spicy Hot Pot! Iconic deep crimson-and-brass 3x3 grid iron pot brimming with bubbling fiery Mala chili oil, dried chilies, and an adorable sculpted golden beef-tallow Butter Bear perched proudly in the center compartment.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 3
+    },
+    {
+      "asset_id": "Pot_05_RoyalDragonBanquet",
+      "batch_id": "batch_07",
+      "category": "Pot",
+      "size_studs": {
+        "W": 6.0,
+        "H": 4.4,
+        "D": 5.2
+      },
+      "size_meters": {
+        "W": 1.68,
+        "H": 1.232,
+        "D": 1.456
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Tabletop flush at Y=0.0; twin arching dragons frame an open clear view of bubbling broth!",
+      "lod_budgets": {
+        "VL": "260-480 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "1100-2100 tris (1-2 meshes, 512px atlas)",
+        "M": "4200-8200 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "260-480",
+        "L": "1100-2100",
+        "M": "4200-8200",
+        "H": null
+      },
+      "references": [
+        "ref_06_dragon_grand_staircase.jpg",
+        "ref_08_grand_beamed_hall.jpg"
+      ],
+      "materials": "Gleaming imperial gold, crimson lacquer enamel, glossy broth surface, tiny jade medallion inlays",
+      "visual_brief": "Tier 5 Mythic Royal Dragon Banquet centerpiece vessel: pedestal-raised burnished imperial gold cauldron, twin ornate sculpted dragons arching upward to meet over a glowing pearl crest, open rim brimming with golden-crimson royal broth.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 1
+    },
+    {
+      "asset_id": "Dish_WagyuBeefRose",
+      "batch_id": "batch_07",
+      "category": "Dish",
+      "size_studs": {
+        "W": 2.6,
+        "H": 1.2,
+        "D": 2.6
+      },
+      "size_meters": {
+        "W": 0.728,
+        "H": 0.336,
+        "D": 0.728
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Flat ceramic platter bottom at Y=0.0",
+      "lod_budgets": {
+        "VL": "120-240 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "600-1200 tris (1-2 meshes, 512px atlas)",
+        "M": "2400-4800 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "120-240",
+        "L": "600-1200",
+        "M": "2400-4800",
+        "H": null
+      },
+      "references": [
+        "ref_05_lattice_booth_interior.jpg",
+        "ref_07_shudaxia_booths_sidecarts.jpg"
+      ],
+      "materials": "Matte black lacquer, gold rim, rich marbled beef shader, fresh green leaf garnish",
+      "visual_brief": "Luxury A5 Wagyu Beef Rose hero dish: square matte-black gold-rimmed lacquer plate displaying spiraled ribbons of marbled crimson-and-ivory A5 beef sculpted into a blooming rose over dark green perilla leaves.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 2
+    },
+    {
+      "asset_id": "Dish_KingCrabPlatter",
+      "batch_id": "batch_07",
+      "category": "Dish",
+      "size_studs": {
+        "W": 3.2,
+        "H": 1.3,
+        "D": 2.4
+      },
+      "size_meters": {
+        "W": 0.896,
+        "H": 0.364,
+        "D": 0.672
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Oval brass-trimmed platter bottom at Y=0.0",
+      "lod_budgets": {
+        "VL": "160-300 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "700-1400 tris (1-2 meshes, 512px atlas)",
+        "M": "2800-5400 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "160-300",
+        "L": "700-1400",
+        "M": "2800-5400",
+        "H": null
+      },
+      "references": [
+        "ref_07_shudaxia_booths_sidecarts.jpg"
+      ],
+      "materials": "Translucent icy crystals, glossy vivid coral-red crab shell, antique gold rim, lemon yellow",
+      "visual_brief": "Fresh King Crab hero platter: oval golden-edged tray heaped with translucent glistening crushed ice cubes supporting vivid coral-red king crab legs, bright lemon wedges, and a tiny green dipping sauce bowl.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 2
+    },
+    {
+      "asset_id": "Dish_ImperialDragonTower",
+      "batch_id": "batch_07",
+      "category": "Dish",
+      "size_studs": {
+        "W": 3.0,
+        "H": 3.8,
+        "D": 3.0
+      },
+      "size_meters": {
+        "W": 0.84,
+        "H": 1.064,
+        "D": 0.84
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Dry-ice cloud base flat at Y=0.0; 3 vertical tiers topped by golden flame/pearl",
+      "lod_budgets": {
+        "VL": "200-360 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "900-1750 tris (1-2 meshes, 512px atlas)",
+        "M": "3400-6800 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "200-360",
+        "L": "900-1750",
+        "M": "3400-6800",
+        "H": null
+      },
+      "references": [
+        "ref_08_grand_beamed_hall.jpg"
+      ],
+      "materials": "Fluffy frosted vapor base, glossy crimson lobster, brushed brass stand, warm glowing crest",
+      "visual_brief": "Mythic 3-tier Imperial Dragon seafood & wagyu tasting tower rising from sculpted white dry-ice vapor puffs: stacked gold-edged round platters holding spiny lobster, dumplings, rolled meats, and topped by a glowing golden garnish finial.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 1
+    },
+    {
+      "asset_id": "Prop_SideCaddyCart",
+      "batch_id": "batch_07",
+      "category": "Prop",
+      "size_studs": {
+        "W": 3.4,
+        "H": 3.6,
+        "D": 2.2
+      },
+      "size_meters": {
+        "W": 0.952,
+        "H": 1.008,
+        "D": 0.616
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Rests flat beside dining tables at Y=0.0 (signature prop directly from ref_07!!)",
+      "lod_budgets": {
+        "VL": "140-260 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "650-1250 tris (1-2 meshes, 512px atlas)",
+        "M": "2400-4600 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "140-260",
+        "L": "650-1250",
+        "M": "2400-4600",
+        "H": null
+      },
+      "references": [
+        "ref_07_shudaxia_booths_sidecarts.jpg"
+      ],
+      "materials": "Warm satin walnut timber, cream porcelain plate, wooden tissue box, dark steel casters",
+      "visual_brief": "AUTHENTIC SHU DAXIA 2-TIER WOODEN SIDE INGREDIENT CADDY CART (directly modeled from ref_07!): square warm walnut wooden rolling side table placed right beside hot pot booths, slotted upper shelf holding extra meat plate & tissue box, lower shelf holding folded menu/napkins, and 4 tiny caster wheels.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 4
+    },
+    {
+      "asset_id": "Prop_DeliveryRobot",
+      "batch_id": "batch_07",
+      "category": "Prop",
+      "size_studs": {
+        "W": 2.8,
+        "H": 6.2,
+        "D": 2.8
+      },
+      "size_meters": {
+        "W": 0.784,
+        "H": 1.736,
+        "D": 0.784
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Wheels flat at Y=0.0; cute cat-ear face screen points -Z",
+      "lod_budgets": {
+        "VL": "220-380 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "950-1800 tris (1-2 meshes, 512px atlas)",
+        "M": "3400-6400 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "220-380",
+        "L": "950-1800",
+        "M": "3400-6400",
+        "H": null
+      },
+      "references": [
+        "ref_07_shudaxia_booths_sidecarts.jpg"
+      ],
+      "materials": "Glossy pearl white shell, charcoal screen w/ glowing cyan eyes, lacquer red collar trim, brushed gold badge",
+      "visual_brief": "Adorable high-tech restaurant delivery robot (BellaBot / Pudu style dressed in subtle imperial red/gold stripes!): rounded pearl-white body, glowing cyan LED smiling face screen, 3 stacked open serving trays, tiny red neckerchief collar, and stable circular base.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 1
+    },
+    {
+      "asset_id": "Prop_SupplyCrate_Std",
+      "batch_id": "batch_07",
+      "category": "Prop",
+      "size_studs": {
+        "W": 3.4,
+        "H": 3.2,
+        "D": 3.4
+      },
+      "size_meters": {
+        "W": 0.952,
+        "H": 0.896,
+        "D": 0.952
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Flat bottom at Y=0.0; stacks cleanly on conveyor Y=2.8 or rear dock",
+      "lod_budgets": {
+        "VL": "100-180 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "450-850 tris (1-2 meshes, 512px atlas)",
+        "M": "1700-3400 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "100-180",
+        "L": "450-850",
+        "M": "1700-3400",
+        "H": null
+      },
+      "references": [
+        "ref_02_service_alley_trikes.jpg"
+      ],
+      "materials": "Raw slatted pine wood, dark stamped stencil logo, matte iron corner braces",
+      "visual_brief": "Sturdy slatted pine wooden ingredient delivery crate reinforced with iron corner brackets, diagonal braces, and a stamped crimson 'IMPERIAL' shipping emblem on each side.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 1
+    },
+    {
+      "asset_id": "Prop_SupplyCrate_Gold2x",
+      "batch_id": "batch_07",
+      "category": "Prop",
+      "size_studs": {
+        "W": 3.4,
+        "H": 3.8,
+        "D": 3.4
+      },
+      "size_meters": {
+        "W": 0.952,
+        "H": 1.064,
+        "D": 0.952
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Flat bottom at Y=0.0; embossed 3D '2X' badge faces outward on all 4 sides",
+      "lod_budgets": {
+        "VL": "160-300 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "700-1350 tris (1-2 meshes, 512px atlas)",
+        "M": "2600-5000 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "160-300",
+        "L": "700-1350",
+        "M": "2600-5000",
+        "H": null
+      },
+      "references": [
+        "ref_03_xiangxi_night_skybridge.jpg"
+      ],
+      "materials": "Gleaming imperial gold, crimson silk bow, crisp raised 3D '2X' emblem, subtle emissive trim",
+      "visual_brief": "Rare sparkling Golden Parcel supply crate (optional 2x burst reward): ornate brushed gold metal-bound lacquer chest with raised 3D cream-and-red '2X' emblem plates, silk ribbon cross-straps, and top golden bow knot.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 1
+    },
+    {
+      "asset_id": "Prop_CompanionBearPlushie",
+      "batch_id": "batch_07",
+      "category": "Prop",
+      "size_studs": {
+        "W": 2.8,
+        "H": 3.8,
+        "D": 2.5
+      },
+      "size_meters": {
+        "W": 0.784,
+        "H": 1.064,
+        "D": 0.7
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Seated plushie base flat at Y=0.0; cute face points -Z",
+      "lod_budgets": {
+        "VL": "180-340 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "750-1450 tris (1-2 meshes, 512px atlas)",
+        "M": "2900-5600 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "180-340",
+        "L": "750-1450",
+        "M": "2900-5600",
+        "H": null
+      },
+      "references": [
+        "ref_05_lattice_booth_interior.jpg"
+      ],
+      "materials": "Soft warm caramel faux-fur matte shading (roughness 0.9), crimson silk scarf, tiny shiny gold bell",
+      "visual_brief": "Plump cuddly hot-pot companion teddy bear plushie seated on a chair/tabletop wearing a tiny crimson imperial silk scarf with golden bell \u2014 soft sculpted ears, rounded snout, stitched paws.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 1
+    },
+    {
+      "asset_id": "Prop_BirthdayCake",
+      "batch_id": "batch_07",
+      "category": "Prop",
+      "size_studs": {
+        "W": 3.6,
+        "H": 3.8,
+        "D": 3.6
+      },
+      "size_meters": {
+        "W": 1.008,
+        "H": 1.064,
+        "D": 1.008
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Round brass cake stand flat at Y=0.0",
+      "lod_budgets": {
+        "VL": "200-360 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "850-1650 tris (1-2 meshes, 512px atlas)",
+        "M": "3200-6000 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "200-360",
+        "L": "850-1650",
+        "M": "3200-6000",
+        "H": null
+      },
+      "references": [
+        "ref_05_lattice_booth_interior.jpg"
+      ],
+      "materials": "Matte cream frosting, glossy red berry/strawberry glaze, brushed brass stand, warm emissive candle flames",
+      "visual_brief": "Festive 2-tier Birthday Swarm celebration cake on a golden pedestal stand: smooth cream frosting, glossy strawberry-pink drip glaze, piped whipped rosettes, fresh red berries, and 5 glowing lit birthday candles.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 1
+    }
+  ]
+}

@@ -1,0 +1,599 @@
+{
+  "project": "Imperial Hot Pot Tycoon v2 \u2014 Cinematic Sichuan/Xiangxi Greybox Masterplan",
+  "batch": {
+    "batch_id": "batch_04",
+    "title": "Interior Screens, Lighting, Signage, Carpets & Giant Roof Koi",
+    "color_hex": "#9333EA",
+    "references": [
+      "ref_03_xiangxi_night_skybridge.jpg",
+      "ref_04_courtyard_atrium_mezzanine.jpg",
+      "ref_05_lattice_booth_interior.jpg",
+      "ref_07_shudaxia_booths_sidecarts.jpg",
+      "ref_08_grand_beamed_hall.jpg",
+      "ref_09_koi_courtyard_veranda.jpg"
+    ],
+    "prompt_file": "prompts/v2_batches/BATCH_04_SCREENS_LIGHTING_SIGNAGE.md",
+    "art_theme": "Carved hollow sliding doors & folding screens, woven hexagonal palace chandeliers, calligraphy lanterns, red Chinese-knot lantern pairs, red paper-cut door valances, backlit horizontal/vertical plaques, guardian stone Fu Lions, and the giant glowing roof Koi sculpture."
+  },
+  "global_units_and_axes": {
+    "units": {
+      "stud_meters": 0.28,
+      "glb_units": "meters",
+      "tolerance_studs": 0.02
+    },
+    "axes": {
+      "gltf": "+Y up, -Z forward/front, +X right",
+      "blender": "+Z up, +Y forward/front, +X right",
+      "roblox_to_blender": "bx = rx*0.28, by = -rz*0.28, bz = ry*0.28, rot_z = +yaw_deg",
+      "plot_front_rule": "Inside plot local space, -X faces the street (so front-facing asset has yaw=+90 deg); +X faces rear lanes (yaw=-90 deg)."
+    }
+  },
+  "lod_policy": {
+    "VL": {
+      "target_hardware": "Ultra-low-end mobile (Samsung Galaxy A10s / PowerVR GE8320 / 2GB RAM)",
+      "draw_calls": "1 single merged mesh (zero split sub-meshes)",
+      "texture_budget": "Max 256x256 shared atlas or vertex colors only (no normal/roughness maps)",
+      "geometry_rules": "Crisp recognizable silhouette, flat or baked-gradient shading, no tiny bevels/spindles/carvings"
+    },
+    "L": {
+      "target_hardware": "Budget phones & older tablets",
+      "draw_calls": "1-2 merged meshes",
+      "texture_budget": "Max 512x512 packed PBR atlas",
+      "geometry_rules": "Low-poly chamfered silhouettes, alpha-card or simplified lattice screens"
+    },
+    "M": {
+      "target_hardware": "Standard PC, tablets & mid-range mobile (default balanced preset)",
+      "draw_calls": "2-5 logical material/part sub-meshes (each <= 19,500 tris)",
+      "texture_budget": "512-1024px PBR (BaseColor + Roughness + Metallic + Normal + Emissive where lit)",
+      "geometry_rules": "Rich carved timber silhouettes, beveled roof ridges, hollow lattices, clean UVs"
+    },
+    "H": {
+      "target_hardware": "Gaming PC & high-end laptops (ultra-detailed flagship visuals)",
+      "draw_calls": "As many logical sub-meshes as needed \u2014 EVERY individual sub-mesh MUST be <= 19,500 tris for Roblox Studio import",
+      "texture_budget": "1024-2048px PBR (full BaseColor, Normal, Roughness, Metallic, Emissive, AO baked)",
+      "geometry_rules": "NO TOTAL VERTEX OR TRIANGLE LIMIT! Full sculptural detail: individual Qingwa clay roof tiles, carved dragon scales, beveled mortar bricks, hollow lattice fretwork, layered fabric creases, realistic stone weathering."
+    }
+  },
+  "palette": {
+    "AgedDarkTimber": "#3B2418",
+    "RosewoodLacquer": "#6B1C14",
+    "ImperialCrimson": "#8B1E14",
+    "QingwaClayTile": "#2F353B",
+    "LimePlaster": "#EAE0CE",
+    "ChiseledGranite": "#74787B",
+    "AntiqueBrassGold": "#D4A036",
+    "WarmLanternGlow": "#FFB84D",
+    "VibrantGreenPad": "#4EE44E",
+    "CustomerCyan": "#3FD8F5",
+    "OrbitalViolet": "#7E3AF2",
+    "OutlineCharcoal": "#1E1514"
+  },
+  "no_render_rule": "DO NOT render preview PNGs. Output PURE 4-LOD .glb files (<AssetId>_VL.glb, _L.glb, _M.glb, _H.glb) + batch_XX_manifest.json ONLY.",
+  "model_count": 14,
+  "assets": [
+    {
+      "asset_id": "Elev_CarvedSlidingDoors",
+      "batch_id": "batch_04",
+      "category": "Elevator",
+      "size_studs": {
+        "W": 5.2,
+        "H": 8.0,
+        "D": 0.9
+      },
+      "size_meters": {
+        "W": 1.456,
+        "H": 2.24,
+        "D": 0.252
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Snaps onto Elev_TimberGoldShaft front opening (-Z face) on Floors 1, 2 & 3",
+      "lod_budgets": {
+        "VL": "200-360 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "850-1600 tris (1-2 meshes, 512px atlas)",
+        "M": "3200-5800 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "200-360",
+        "L": "850-1600",
+        "M": "3200-5800",
+        "H": null
+      },
+      "references": [
+        "ref_04_courtyard_atrium_mezzanine.jpg",
+        "ref_06_dragon_grand_staircase.jpg"
+      ],
+      "materials": "Lacquer crimson #8B1E14, burnished gold medallion, dark bronze frame track",
+      "visual_brief": "Pair of intricately carved double sliding elevator doors in deep lacquer red and antique gold, central circular longevity/dragon medallion split cleanly down the center seam, flanked by tiny golden floor lights.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 3
+    },
+    {
+      "asset_id": "Screen_LatticeSlidingDoor",
+      "batch_id": "batch_04",
+      "category": "Screen",
+      "size_studs": {
+        "W": 8.0,
+        "H": 8.8,
+        "D": 0.8
+      },
+      "size_meters": {
+        "W": 2.24,
+        "H": 2.464,
+        "D": 0.224
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Rest on floor at Y=0.0; front ornate carving faces -Z; hollow cutouts in M/H",
+      "lod_budgets": {
+        "VL": "220-400 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "950-1850 tris (1-2 meshes, 512px atlas)",
+        "M": "3600-7200 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "220-400",
+        "L": "950-1850",
+        "M": "3600-7200",
+        "H": null
+      },
+      "references": [
+        "ref_05_lattice_booth_interior.jpg",
+        "ref_07_shudaxia_booths_sidecarts.jpg"
+      ],
+      "materials": "Aged walnut/rosewood timber, dark gold carved relief medallions, crisp hollow lattice openings",
+      "visual_brief": "Authentic Chinese carved hollow lattice room partition / sliding door frame (directly from ref_05 & ref_07!): aged warm walnut wood frame featuring geometric hexagonal & ice-crack lattice cutouts, lower solid recessed carved panel, and gilded corner medallions.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 1
+    },
+    {
+      "asset_id": "Screen_CarvedPrivacyFold",
+      "batch_id": "batch_04",
+      "category": "Screen",
+      "size_studs": {
+        "W": 8.4,
+        "H": 7.0,
+        "D": 1.2
+      },
+      "size_meters": {
+        "W": 2.352,
+        "H": 1.96,
+        "D": 0.336
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Free-standing zigzag 4-panel folding screen resting flat on floor Y=0.0",
+      "lod_budgets": {
+        "VL": "240-440 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "1050-2000 tris (1-2 meshes, 512px atlas)",
+        "M": "4000-7600 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "240-440",
+        "L": "1050-2000",
+        "M": "4000-7600",
+        "H": null
+      },
+      "references": [
+        "ref_05_lattice_booth_interior.jpg",
+        "ref_07_shudaxia_booths_sidecarts.jpg"
+      ],
+      "materials": "Dark rosewood, warm translucent parchment silk panes, antique brass hinges",
+      "visual_brief": "Luxury 4-panel folding privacy screen for booths & VIP suites: hinged dark rosewood frames, backlit rice-paper lattice upper sections, brass hinge barrels, and carved imperial cloud/medallion lower wainscot panels.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 2
+    },
+    {
+      "asset_id": "Carpet_HallRunner",
+      "batch_id": "batch_04",
+      "category": "Carpet",
+      "size_studs": {
+        "W": 6.0,
+        "H": 0.12,
+        "D": 14.0
+      },
+      "size_meters": {
+        "W": 1.68,
+        "H": 0.034,
+        "D": 3.92
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Flat floor rug (0.12 stud bevel prevents Z-fighting on floor slabs)",
+      "lod_budgets": {
+        "VL": "24-60 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "180-400 tris (1-2 meshes, 512px atlas)",
+        "M": "850-2000 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "24-60",
+        "L": "180-400",
+        "M": "850-2000",
+        "H": null
+      },
+      "references": [
+        "ref_04_courtyard_atrium_mezzanine.jpg"
+      ],
+      "materials": "Matte woven wool/silk texture (roughness 0.85), crimson #8B1E14, gold #D9A73E",
+      "visual_brief": "Woven imperial crimson silk hallway runner carpet with ornate antique-gold Greek-key border, central peony/compass medallion, and short fringed ends.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 1
+    },
+    {
+      "asset_id": "Carpet_VIPRoundRug",
+      "batch_id": "batch_04",
+      "category": "Carpet",
+      "size_studs": {
+        "W": 11.0,
+        "H": 0.12,
+        "D": 11.0
+      },
+      "size_meters": {
+        "W": 3.08,
+        "H": 0.034,
+        "D": 3.08
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Circular 11.0-stud diameter flat rug centered under Table_VIPRound",
+      "lod_budgets": {
+        "VL": "40-90 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "280-600 tris (1-2 meshes, 512px atlas)",
+        "M": "1200-2800 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "40-90",
+        "L": "280-600",
+        "M": "1200-2800",
+        "H": null
+      },
+      "references": [
+        "ref_04_courtyard_atrium_mezzanine.jpg"
+      ],
+      "materials": "Deep velvet-crimson woven fabric, soft gold thread embroidery normals",
+      "visual_brief": "Plush circular burgundy-and-gold woven rug featuring concentric lotus rings, auspicious cloud scrolls, and subtle velvety nap shading.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 1
+    },
+    {
+      "asset_id": "Carpet_BanquetDragonRug",
+      "batch_id": "batch_04",
+      "category": "Carpet",
+      "size_studs": {
+        "W": 16.0,
+        "H": 0.15,
+        "D": 16.0
+      },
+      "size_meters": {
+        "W": 4.48,
+        "H": 0.042,
+        "D": 4.48
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Grand 16.0-stud octagonal/circular rug under Table_LazySusanBanquet & Presidential Suite",
+      "lod_budgets": {
+        "VL": "50-120 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "320-700 tris (1-2 meshes, 512px atlas)",
+        "M": "1400-3400 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "50-120",
+        "L": "320-700",
+        "M": "1400-3400",
+        "H": null
+      },
+      "references": [
+        "ref_08_grand_beamed_hall.jpg"
+      ],
+      "materials": "Dense woven tapestry PBR, rich crimson lacquer base, gleaming muted gold dragon motif",
+      "visual_brief": "Monumental royal banquet carpet depicting twin circling golden dragons chasing a flaming pearl around a rich crimson woven field with ornate imperial corner borders.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 2
+    },
+    {
+      "asset_id": "Light_PalaceHexChandelier",
+      "batch_id": "batch_04",
+      "category": "Lighting",
+      "size_studs": {
+        "W": 6.2,
+        "H": 4.8,
+        "D": 6.2
+      },
+      "size_meters": {
+        "W": 1.736,
+        "H": 1.344,
+        "D": 1.736
+      },
+      "pivot": "ceiling_top_center",
+      "is_circular": false,
+      "snap_points": "Top chain anchor touches Y=0.0 (hangs down to -4.8 from Struct_CofferedCeilingBay_12 or slab underside)",
+      "lod_budgets": {
+        "VL": "240-440 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "1050-2000 tris (1-2 meshes, 512px atlas)",
+        "M": "3800-7400 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "240-440",
+        "L": "1050-2000",
+        "M": "3800-7400",
+        "H": null
+      },
+      "references": [
+        "ref_08_grand_beamed_hall.jpg",
+        "ref_07_shudaxia_booths_sidecarts.jpg"
+      ],
+      "materials": "Dark carved teakwood, warm ivory emissive parchment, crimson silk tassels, antique brass hanger chain",
+      "visual_brief": "Iconic giant hexagonal palace wood-and-parchment lantern chandelier (directly from ref_08!!): tiered dark carved timber lattice frame, glowing warm frosted parchment panels, delicate crimson silk tassels hanging from all 6 upturned corners, and carved top rosette.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 5
+    },
+    {
+      "asset_id": "Light_WovenCalligraphyLamp",
+      "batch_id": "batch_04",
+      "category": "Lighting",
+      "size_studs": {
+        "W": 2.2,
+        "H": 3.6,
+        "D": 2.2
+      },
+      "size_meters": {
+        "W": 0.616,
+        "H": 1.008,
+        "D": 0.616
+      },
+      "pivot": "ceiling_top_center",
+      "is_circular": false,
+      "snap_points": "Top cord anchor at Y=0.0 (hangs down to -3.6); ideal above booth tables",
+      "lod_budgets": {
+        "VL": "120-240 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "550-1050 tris (1-2 meshes, 512px atlas)",
+        "M": "2200-4400 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "120-240",
+        "L": "550-1050",
+        "M": "2200-4400",
+        "H": null
+      },
+      "references": [
+        "ref_05_lattice_booth_interior.jpg"
+      ],
+      "materials": "Warm yellow-amber glowing rice paper, bamboo rib cage, brushed red calligraphy motif",
+      "visual_brief": "Warm glowing cylindrical woven-bamboo/paper pendant lantern with bold painted crimson calligraphy characters & slatted dark timber ribs (directly from ref_05!).",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 4
+    },
+    {
+      "asset_id": "Light_LanternKnotPair",
+      "batch_id": "batch_04",
+      "category": "Lighting",
+      "size_studs": {
+        "W": 2.0,
+        "H": 4.0,
+        "D": 2.0
+      },
+      "size_meters": {
+        "W": 0.56,
+        "H": 1.12,
+        "D": 0.56
+      },
+      "pivot": "ceiling_top_center",
+      "is_circular": false,
+      "snap_points": "Top hanging ring at Y=0.0; hangs under Floor 2 balcony edge beams",
+      "lod_budgets": {
+        "VL": "140-260 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "650-1250 tris (1-2 meshes, 512px atlas)",
+        "M": "2600-5000 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "140-260",
+        "L": "650-1250",
+        "M": "2600-5000",
+        "H": null
+      },
+      "references": [
+        "ref_04_courtyard_atrium_mezzanine.jpg"
+      ],
+      "materials": "Glowing red-orange ribbed silk lantern, vibrant crimson braided cord knot, golden cap rims",
+      "visual_brief": "Classic Chinese courtyard hanging lantern paired beside a crimson braided Chinese endless-knot charm with long silk tassel (directly from ref_04!).",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 6
+    },
+    {
+      "asset_id": "Sign_ImperialHorizPlaque",
+      "batch_id": "batch_04",
+      "category": "Signage",
+      "size_studs": {
+        "W": 13.5,
+        "H": 4.2,
+        "D": 1.4
+      },
+      "size_meters": {
+        "W": 3.78,
+        "H": 1.176,
+        "D": 0.392
+      },
+      "pivot": "wall_back_center",
+      "is_circular": false,
+      "snap_points": "Back mount plate sits flush at Z=0.0; ornate gilded sign FRONT faces -Z (toward street!)",
+      "lod_budgets": {
+        "VL": "180-320 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "750-1450 tris (1-2 meshes, 512px atlas)",
+        "M": "2800-5200 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "180-320",
+        "L": "750-1450",
+        "M": "2800-5200",
+        "H": null
+      },
+      "references": [
+        "ref_01_ancient_street_day.jpg",
+        "ref_03_xiangxi_night_skybridge.jpg"
+      ],
+      "materials": "Lacquer crimson, dark walnut frame, brushed antique gold, warm amber backlit glow",
+      "visual_brief": "Grand horizontal Imperial Hot Pot storefront signboard with carved rolling-cloud dark timber frame, burnished gold edge trim, deep crimson lacquered field, and glowing backlit golden emblem/calligraphy centerpiece.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 1
+    },
+    {
+      "asset_id": "Sign_VerticalCalligraphyBox",
+      "batch_id": "batch_04",
+      "category": "Signage",
+      "size_studs": {
+        "W": 2.2,
+        "H": 7.5,
+        "D": 1.2
+      },
+      "size_meters": {
+        "W": 0.616,
+        "H": 2.1,
+        "D": 0.336
+      },
+      "pivot": "wall_back_center",
+      "is_circular": false,
+      "snap_points": "Back mounting bracket at Z=0.0; backlit face points -Z",
+      "lod_budgets": {
+        "VL": "100-200 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "450-850 tris (1-2 meshes, 512px atlas)",
+        "M": "1700-3400 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "100-200",
+        "L": "450-850",
+        "M": "1700-3400",
+        "H": null
+      },
+      "references": [
+        "ref_03_xiangxi_night_skybridge.jpg"
+      ],
+      "materials": "Dark wood bracket, warm cream emissive acrylic/paper, crisp vermilion lettering",
+      "visual_brief": "Retro-Xiangxi vertical glowing lightbox shop sign (directly inspired by ref_03!) with carved dark wood frame, warm cream glowing face, and crisp red traditional calligraphy stripe.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 1
+    },
+    {
+      "asset_id": "Decor_StoneFuLion",
+      "batch_id": "batch_04",
+      "category": "Decor",
+      "size_studs": {
+        "W": 3.2,
+        "H": 5.2,
+        "D": 4.2
+      },
+      "size_meters": {
+        "W": 0.896,
+        "H": 1.456,
+        "D": 1.176
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Pedestal base centered at Y=0.0; lion face looks forward toward -Z",
+      "lod_budgets": {
+        "VL": "260-480 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "1050-2000 tris (1-2 meshes, 512px atlas)",
+        "M": "4200-8200 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "260-480",
+        "L": "1050-2000",
+        "M": "4200-8200",
+        "H": null
+      },
+      "references": [
+        "ref_01_ancient_street_day.jpg"
+      ],
+      "materials": "Weathered carved sandstone/granite, muted mossy crevices, subtle bronze collar & brocade sphere",
+      "visual_brief": "Guardian imperial stone Fu Lion (Shishi) seated majestically on a chiseled rectangular granite pedestal with carved relief border, curled mane, bronze bell collar, and paw resting atop a carved brocade ball.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 4
+    },
+    {
+      "asset_id": "Decor_PaperCutValance",
+      "batch_id": "batch_04",
+      "category": "Decor",
+      "size_studs": {
+        "W": 7.8,
+        "H": 2.4,
+        "D": 0.3
+      },
+      "size_meters": {
+        "W": 2.184,
+        "H": 0.672,
+        "D": 0.084
+      },
+      "pivot": "ceiling_top_center",
+      "is_circular": false,
+      "snap_points": "Top hanging line at Y=0.0 spanning doorway lintels; front faces -Z",
+      "lod_budgets": {
+        "VL": "80-160 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "420-850 tris (1-2 meshes, 512px atlas)",
+        "M": "1600-3400 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "80-160",
+        "L": "420-850",
+        "M": "1600-3400",
+        "H": null
+      },
+      "references": [
+        "ref_05_lattice_booth_interior.jpg"
+      ],
+      "materials": "Translucent matte crimson paper, crisp cutout/alpha patterns (VL/L uses clean texture alpha)",
+      "visual_brief": "Festive row of 7 red Chinese paper-cut pennant flags (Jianzhi banners directly from ref_05!) strung across booth doorways with delicate scalloped bottoms and lattice cutout patterns.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 1
+    },
+    {
+      "asset_id": "Decor_GiantRoofKoiSculpture",
+      "batch_id": "batch_04",
+      "category": "Landmark",
+      "size_studs": {
+        "W": 14.0,
+        "H": 7.5,
+        "D": 5.0
+      },
+      "size_meters": {
+        "W": 3.92,
+        "H": 2.1,
+        "D": 1.4
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Mounts prominently on Floor 3 courtyard gallery / eave crest; graceful arc faces -Z",
+      "lod_budgets": {
+        "VL": "350-620 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "1300-2500 tris (1-2 meshes, 512px atlas)",
+        "M": "4800-9000 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "350-620",
+        "L": "1300-2500",
+        "M": "4800-9000",
+        "H": null
+      },
+      "references": [
+        "ref_09_koi_courtyard_veranda.jpg",
+        "ref_03_xiangxi_night_skybridge.jpg"
+      ],
+      "materials": "Translucent vermilion-orange silk/resin emissive gradient, pale pearl belly, subtle ribbed scale normals",
+      "visual_brief": "SHOWSTOPPING GIANT ILLUMINATED RED-ORANGE KOI SCULPTURE (directly inspired by ref_09!!): massive arched festive silk-and-wire carp leaping gracefully along the rooftop railing, translucent fiery orange-red body with sweeping ribbed translucent fins and gentle internal glow.",
+      "instance_count_world": 0,
+      "instance_count_per_maxed_plot": 1
+    }
+  ]
+}

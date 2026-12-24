@@ -1,0 +1,1630 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Imperial Hot Pot Tycoon v2 Greybox Masterplan</title><style>
+    @page { size: A4 landscape; margin: 7mm 8mm; }
+    * { box-sizing: border-box; }
+    body { font-family: "DejaVu Sans", "Liberation Sans", Arial, sans-serif; margin: 0; color: #1E1514; background: #FFF8EE; font-size: 9.2px; line-height: 1.32; }
+    .page { page-break-after: always; break-after: page; padding: 2px 0; }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+    .hdr { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 3px solid #8B1E14; padding-bottom: 4px; margin-bottom: 8px; }
+    .hdr h1, .hdr h2 { margin: 0; color: #8B1E14; font-size: 13px; letter-spacing: 0.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hdr .tag { background: #1E1514; color: #F5B841; font-weight: 800; padding: 3px 9px; border-radius: 4px; font-size: 8.5px; white-space: nowrap; flex-shrink: 0; }
+    .hdr .badge { white-space: nowrap; flex-shrink: 0; }
+    .cover { background: linear-gradient(135deg, #1E1514 0%, #4A1510 60%, #8B1E14 100%); color: #FFF8EE; padding: 18px 24px; border-radius: 10px; border: 3px solid #F5B841; }
+    .cover h1 { margin: 0; font-size: 28px; color: #F5B841; letter-spacing: 0.5px; }
+    .cover .sub { font-size: 13px; color: #FDE68A; margin: 4px 0 12px; }
+    .ref-grid-9 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+    .ref-card { background: #1E1514; border: 1.5px solid #D4A036; border-radius: 5px; overflow: hidden; }
+    .ref-card img { width: 100%; height: 92px; object-fit: cover; display: block; }
+    .ref-card span { display: block; padding: 2px 5px; font-size: 7.5px; color: #FDE68A; font-weight: 700; }
+    .swatch-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 8px; }
+    .swatch { border: 1.5px solid #1E1514; border-radius: 5px; overflow: hidden; background: #FFF; }
+    .swatch .box { height: 22px; }
+    .swatch .lbl { padding: 2px 4px; font-size: 7.2px; font-weight: 700; text-align: center; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
+    .blueprint-svg, .floor-svg { width: 100%; height: auto; display: block; border: 1.5px solid #1E1514; border-radius: 8px; }
+    .gb-img { width: 100%; height: auto; border-radius: 8px; border: 2px solid #1E1514; display: block; }
+    .card { background: #FFFFFF; border: 1.5px solid #1E1514; border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; }
+    .card h3 { margin: 0 0 4px; color: #8B1E14; font-size: 11px; }
+    table { width: 100%; border-collapse: collapse; font-size: 7.4px; }
+    th { background: #1E1514; color: #F5B841; padding: 3.5px 4px; text-align: left; border: 1px solid #1E1514; }
+    td { padding: 3px 4px; border: 1px solid #CBD5E1; vertical-align: top; }
+    tr:nth-child(even) td { background: #FAF3E8; }
+    .mono { font-family: "DejaVu Sans Mono", monospace; font-size: 7px; }
+    .badge { display: inline-block; padding: 1px 5px; border-radius: 3px; font-size: 7px; font-weight: 800; color: #FFF; }
+    .ref-strip { display: flex; gap: 6px; margin-bottom: 6px; }
+    .ref-strip img { height: 74px; width: auto; border-radius: 4px; border: 1.5px solid #1E1514; object-fit: cover; }
+    .batch-page .hdr { margin-bottom: 5px; padding-bottom: 3px; }
+    .batch-page .ref-strip { margin-bottom: 4px; }
+    .batch-page .ref-strip img { height: 50px; }
+    .batch-page .card { padding: 4px 8px; }
+    .batch-page .card h3 { font-size: 9.5px; margin-bottom: 2px; }
+    .batch-page table { font-size: 6.7px; line-height: 1.18; }
+    .batch-page .mono { font-size: 6.4px; }
+    .batch-page th { padding: 2.5px 3.5px; }
+    .batch-page td { padding: 1.8px 3.5px; }
+    .rule-box { background: #FEF3C7; border: 2px solid #D97706; border-radius: 6px; padding: 7px 10px; margin-top: 6px; font-size: 8.4px; }
+    </style></head><body>
+    <div class="page">
+      <div class="cover">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+          <div>
+            <h1>IMPERIAL HOT POT TYCOON v2 — GREYBOX MASTERPLAN</h1>
+            <div class="sub">102 Modular 4-LOD Assets • 8 Small Production Batches • Authentic Sichuan / Xiangxi Architecture + Roblox Readability</div>
+          </div>
+          <div style="text-align:right;font-size:9px;color:#FDE68A;"><b>REPO:</b> github.com/yuletan/Hot-Pot<br><b>SCALE:</b> 1 stud = 0.28 m<br><b>NO PNG RENDERS REQUIRED</b></div>
+        </div>
+        <div class="ref-grid-9"><div class="ref-card"><img src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/references/ref_01_ancient_street_day.jpg"/><span>REF 01: Sichuan Timber &amp; Qingwa Street</span></div><div class="ref-card"><img src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/references/ref_02_service_alley_trikes.jpg"/><span>REF 02: Old-Town Service Alley &amp; Red Trikes</span></div><div class="ref-card"><img src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/references/ref_03_xiangxi_night_skybridge.jpg"/><span>REF 03: Xiangxi Koi Lanterns &amp; Sky-Bridge</span></div><div class="ref-card"><img src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/references/ref_04_courtyard_atrium_mezzanine.jpg"/><span>REF 04: Open Courtyard Atrium &amp; Mezzanine</span></div><div class="ref-card"><img src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/references/ref_05_lattice_booth_interior.jpg"/><span>REF 05: Hollow Lattice Screens &amp; Paper-Cut Banners</span></div><div class="ref-card"><img src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/references/ref_06_dragon_grand_staircase.jpg"/><span>REF 06: Sculpted Dragon Grand Staircase</span></div><div class="ref-card"><img src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/references/ref_07_shudaxia_booths_sidecarts.jpg"/><span>REF 07: Wuxia Mural, Booths &amp; 2-Tier Side Carts</span></div><div class="ref-card"><img src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/references/ref_08_grand_beamed_hall.jpg"/><span>REF 08: Vaulted Timber Hall &amp; Hex Chandeliers</span></div><div class="ref-card"><img src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/references/ref_09_koi_courtyard_veranda.jpg"/><span>REF 09: Koi Courtyard, Veranda &amp; Roof Koi</span></div></div>
+      </div>
+      <div class="swatch-row"><div class="swatch"><div class="box" style="background:#3B2418"></div><div class="lbl">AgedDarkTimber<br>#3B2418</div></div><div class="swatch"><div class="box" style="background:#6B1C14"></div><div class="lbl">RosewoodLacquer<br>#6B1C14</div></div><div class="swatch"><div class="box" style="background:#8B1E14"></div><div class="lbl">ImperialCrimson<br>#8B1E14</div></div><div class="swatch"><div class="box" style="background:#2F353B"></div><div class="lbl">QingwaClayTile<br>#2F353B</div></div><div class="swatch"><div class="box" style="background:#EAE0CE"></div><div class="lbl">LimePlaster<br>#EAE0CE</div></div><div class="swatch"><div class="box" style="background:#74787B"></div><div class="lbl">ChiseledGranite<br>#74787B</div></div><div class="swatch"><div class="box" style="background:#D4A036"></div><div class="lbl">AntiqueBrassGold<br>#D4A036</div></div><div class="swatch"><div class="box" style="background:#FFB84D"></div><div class="lbl">WarmLanternGlow<br>#FFB84D</div></div><div class="swatch"><div class="box" style="background:#4EE44E"></div><div class="lbl">VibrantGreenPad<br>#4EE44E</div></div><div class="swatch"><div class="box" style="background:#3FD8F5"></div><div class="lbl">CustomerCyan<br>#3FD8F5</div></div><div class="swatch"><div class="box" style="background:#7E3AF2"></div><div class="lbl">OrbitalViolet<br>#7E3AF2</div></div><div class="swatch"><div class="box" style="background:#1E1514"></div><div class="lbl">OutlineCharcoal<br>#1E1514</div></div></div>
+    </div>
+    
+    <div class="page">
+      <div class="hdr"><h2>01. GLOBAL TECHNICAL CONTRACT — SCALE, AXES, PIVOTS &amp; 4-LOD BUDGETS</h2><span class="tag">MANDATORY FOR ALL 8 BATCH AIs</span></div>
+      <div class="two-col">
+        <div class="card">
+          <h3>Units, Coordinate Axes &amp; Modular Snap Tolerance</h3>
+          <table>
+            <tr><th style="width:32%">Rule</th><th>Exact Specification</th></tr>
+            <tr><td><b>Linear Scale</b></td><td><b>1 Roblox stud = 0.28 meters.</b> Export ALL <code>.glb</code> meshes in meters. Modular walls/tiles snap within <b>±0.02 studs</b>.</td></tr>
+            <tr><td><b>glTF Export Axes</b></td><td>Standard glTF Binary (<code>.glb</code>): <b>+Y Up, -Z Forward/Front, +X Right</b> (Blender Z-up: +Z Up, +Y Front, +X Right).</td></tr>
+            <tr><td><b>Plot Front Rule</b></td><td>Inside each 48×52 plot, local <code>-X</code> faces the street. Every front-facing asset has its hero face pointing <b>-Z</b> in glTF (so Plot placement uses <code>yaw=+90°</code>).</td></tr>
+            <tr><td><b>Per-Asset Pivot Rule</b></td><td><code>base_center</code>: min Y = 0.0, XZ centered.<br><code>ceiling_top_center</code>: max Y = 0.0 (hangs downward).<br><code>wall_back_center</code>: max Z = 0.0 (front faces -Z).<br><code>wire_center</code>: centered on catenary wire.</td></tr>
+            <tr><td><b>Avatar Clearance</b></td><td>Roblox R15 avatar ≈ 2×5.5×2 studs. Keep all walkways <b>≥ 4.0 studs</b>, Moon-Gate portal <b>≥ 6.8×9.2</b>, Street Paifang arch <b>≥ 22×15</b>, Rear Dock arch <b>≥ 12×8.5</b>.</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <h3>8 Small Batch Roster (102 Models • Pure GLB Delivery)</h3>
+          <table>
+            <tr><th>Batch</th><th>Count</th><th>Scope</th><th>Badge</th></tr>
+            <tr><td class="mono"><b>batch_01</b></td><td>12</td><td>Night-Market Street Promenade &amp; Landmarks</td><td><span class="badge" style="background:#D97706">#D97706</span></td></tr><tr><td class="mono"><b>batch_02</b></td><td>11</td><td>Rear 4-Lane Logistics Terrain &amp; Harbor/Cliff Props</td><td><span class="badge" style="background:#0284C7">#0284C7</span></td></tr><tr><td class="mono"><b>batch_03</b></td><td>12</td><td>Restaurant Timber Shell, Qingwa Eaves, Atrium &amp; Dragon Staircase</td><td><span class="badge" style="background:#8B1E14">#8B1E14</span></td></tr><tr><td class="mono"><b>batch_04</b></td><td>14</td><td>Interior Screens, Lighting, Signage, Carpets &amp; Giant Roof Koi</td><td><span class="badge" style="background:#9333EA">#9333EA</span></td></tr><tr><td class="mono"><b>batch_05</b></td><td>14</td><td>Rooftop Koi Courtyard, 5 Modular Tables &amp; 5 Separate Seats</td><td><span class="badge" style="background:#16A34A">#16A34A</span></td></tr><tr><td class="mono"><b>batch_06</b></td><td>12</td><td>10 Functional Restaurant Stations &amp; Counter Props</td><td><span class="badge" style="background:#DC2626">#DC2626</span></td></tr><tr><td class="mono"><b>batch_07</b></td><td>14</td><td>5 Hot Pot Vessels, 3 Hero Dishes &amp; 6 Side-Cart / Perk Props</td><td><span class="badge" style="background:#EAB308">#EAB308</span></td></tr><tr><td class="mono"><b>batch_08</b></td><td>13</td><td>All 13 Supplier Vehicles (Cart &amp; Red Trike -&gt; Cosmic Spaceship)</td><td><span class="badge" style="background:#0D9488">#0D9488</span></td></tr>
+          </table>
+          <div class="rule-box"><b>⚠ CRITICAL — PURE .GLB DELIVERY (NO RENDERS):</b> Batch AIs are <b>ONLY</b> modeling the 4-LOD <code>.glb</code> assets listed in their assigned <code>batch_XX_spec.json</code>. <b>Do NOT plan placement, and do NOT render PNG previews.</b> Output <code>&lt;AssetId&gt;_VL.glb</code>, <code>_L.glb</code>, <code>_M.glb</code>, <code>_H.glb</code> + <code>batch_XX_manifest.json</code>.</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>4-LOD Performance Matrix (Samsung Galaxy A10s VL → Unlimited-Vertex Gaming PC H)</h3>
+        <table>
+          <tr><th style="width:6%">LOD</th><th style="width:21%">Target Device</th><th style="width:17%">Sub-Meshes / Draw Calls</th><th style="width:18%">Texture Budget</th><th>Geometry Rules</th></tr>
+          <tr><td><b>VL</b></td><td>Ultra-low-end mobile (Samsung Galaxy A10s / PowerVR GE8320 / 2GB RAM)</td><td>1 single merged mesh (zero split sub-meshes)</td><td>Max 256x256 shared atlas or vertex colors only (no normal/roughness maps)</td><td>Crisp recognizable silhouette, flat or baked-gradient shading, no tiny bevels/spindles/carvings</td></tr><tr><td><b>L</b></td><td>Budget phones &amp; older tablets</td><td>1-2 merged meshes</td><td>Max 512x512 packed PBR atlas</td><td>Low-poly chamfered silhouettes, alpha-card or simplified lattice screens</td></tr><tr><td><b>M</b></td><td>Standard PC, tablets &amp; mid-range mobile (default balanced preset)</td><td>2-5 logical material/part sub-meshes (each &lt;= 19,500 tris)</td><td>512-1024px PBR (BaseColor + Roughness + Metallic + Normal + Emissive where lit)</td><td>Rich carved timber silhouettes, beveled roof ridges, hollow lattices, clean UVs</td></tr><tr><td><b>H</b></td><td>Gaming PC &amp; high-end laptops (ultra-detailed flagship visuals)</td><td>As many logical sub-meshes as needed — EVERY individual sub-mesh MUST be &lt;= 19,500 tris for Roblox Studio import</td><td>1024-2048px PBR (full BaseColor, Normal, Roughness, Metallic, Emissive, AO baked)</td><td>NO TOTAL VERTEX OR TRIANGLE LIMIT! Full sculptural detail: individual Qingwa clay roof tiles, carved dragon scales, beveled mortar bricks, hollow lattice fretwork, layered fabric creases, realistic stone weathering.</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Roblox Engine Guardrail for Unlimited-Vertex <code>_H</code> Models</h3>
+        <p style="margin:2px 0;">High-end PC <code>_H</code> models have <b>NO total triangle or vertex ceiling</b> — go full hero-sculptural on <code>Street_DiaojiaolouSkyBridge</code>, <code>Stair_DragonGrandStaircase</code>, <code>Roof_DoubleEavePagoda</code>, carved hollow latticework, individual <i>Qingwa</i> roof tiles, and ornate dragon chairs! <b>Just split each multi-part <code>_H.glb</code> cleanly into logical named sub-meshes where EVERY individual mesh object is strictly ≤ 19,500 triangles</b> so Roblox Studio's importer accepts every piece losslessly without auto-decimating.</p>
+      </div>
+    </div>
+    
+    <div class="page">
+      <div class="hdr"><h2>02. FULL WORLD SITE PLAN (340 × 260 STUDS) &amp; ELEVATION CROSS-SECTION</h2><span class="tag">6 PLOTS • 4 LOGISTICS LANES</span></div>
+      <svg viewBox="0 0 980 440" class="blueprint-svg">
+<rect x="0" y="0" width="980" height="440" fill="#101827" rx="8"/>
+<line x1="90.0" y1="36" x2="90.0" y2="404" stroke="#1E293B" stroke-width="1"/>
+<text x="90.0" y="422" fill="#94A3B8" font-size="9" text-anchor="middle">X=-160</text>
+<line x1="190.0" y1="36" x2="190.0" y2="404" stroke="#1E293B" stroke-width="1"/>
+<text x="190.0" y="422" fill="#94A3B8" font-size="9" text-anchor="middle">X=-120</text>
+<line x1="290.0" y1="36" x2="290.0" y2="404" stroke="#1E293B" stroke-width="1"/>
+<text x="290.0" y="422" fill="#94A3B8" font-size="9" text-anchor="middle">X=-80</text>
+<line x1="390.0" y1="36" x2="390.0" y2="404" stroke="#1E293B" stroke-width="1"/>
+<text x="390.0" y="422" fill="#94A3B8" font-size="9" text-anchor="middle">X=-40</text>
+<line x1="490.0" y1="36" x2="490.0" y2="404" stroke="#1E293B" stroke-width="1"/>
+<text x="490.0" y="422" fill="#94A3B8" font-size="9" text-anchor="middle">X=0</text>
+<line x1="590.0" y1="36" x2="590.0" y2="404" stroke="#1E293B" stroke-width="1"/>
+<text x="590.0" y="422" fill="#94A3B8" font-size="9" text-anchor="middle">X=40</text>
+<line x1="690.0" y1="36" x2="690.0" y2="404" stroke="#1E293B" stroke-width="1"/>
+<text x="690.0" y="422" fill="#94A3B8" font-size="9" text-anchor="middle">X=80</text>
+<line x1="790.0" y1="36" x2="790.0" y2="404" stroke="#1E293B" stroke-width="1"/>
+<text x="790.0" y="422" fill="#94A3B8" font-size="9" text-anchor="middle">X=120</text>
+<line x1="890.0" y1="36" x2="890.0" y2="404" stroke="#1E293B" stroke-width="1"/>
+<text x="890.0" y="422" fill="#94A3B8" font-size="9" text-anchor="middle">X=160</text>
+<line x1="56" y1="383.6" x2="924" y2="383.6" stroke="#1E293B" stroke-width="1"/>
+<text x="50" y="386.6" fill="#94A3B8" font-size="9" text-anchor="end">Z=-120</text>
+<line x1="56" y1="307.3" x2="924" y2="307.3" stroke="#1E293B" stroke-width="1"/>
+<text x="50" y="310.3" fill="#94A3B8" font-size="9" text-anchor="end">Z=-64</text>
+<line x1="56" y1="220.0" x2="924" y2="220.0" stroke="#1E293B" stroke-width="1"/>
+<text x="50" y="223.0" fill="#94A3B8" font-size="9" text-anchor="end">Z=0</text>
+<line x1="56" y1="132.7" x2="924" y2="132.7" stroke="#1E293B" stroke-width="1"/>
+<text x="50" y="135.7" fill="#94A3B8" font-size="9" text-anchor="end">Z=64</text>
+<line x1="56" y1="56.4" x2="924" y2="56.4" stroke="#1E293B" stroke-width="1"/>
+<text x="50" y="59.4" fill="#94A3B8" font-size="9" text-anchor="end">Z=120</text>
+<rect x="462.5" y="42.7" width="55.0" height="354.5" fill="#475569" stroke="#64748B" stroke-width="1"/>
+<text x="490.0" y="64.7" fill="#F8FAFC" font-size="8.5" font-weight="700" text-anchor="middle">AVENUE 22w</text>
+<rect x="447.5" y="42.7" width="15.0" height="354.5" fill="#64748B" stroke="none" stroke-width="1"/>
+<rect x="282.5" y="42.7" width="45.0" height="354.5" fill="#334155" stroke="#475569" stroke-width="1"/>
+<text x="305.0" y="64.7" fill="#F8FAFC" font-size="8.5" font-weight="700" text-anchor="middle">ROAD</text>
+<rect x="211.2" y="42.7" width="65.0" height="354.5" fill="#0C4A6E" stroke="#0284C7" stroke-width="1"/>
+<text x="243.8" y="64.7" fill="#F8FAFC" font-size="8.5" font-weight="700" text-anchor="middle">CANAL</text>
+<rect x="141.2" y="42.7" width="50.0" height="354.5" fill="#1E293B" stroke="#4ADE80" stroke-width="1"/>
+<text x="166.2" y="64.7" fill="#F8FAFC" font-size="8.5" font-weight="700" text-anchor="middle">AIR</text>
+<rect x="85.0" y="42.7" width="50.0" height="354.5" fill="#312E81" stroke="#A855F7" stroke-width="1"/>
+<text x="110.0" y="64.7" fill="#F8FAFC" font-size="8.5" font-weight="700" text-anchor="middle">ORB</text>
+<rect x="517.5" y="42.7" width="15.0" height="354.5" fill="#64748B" stroke="none" stroke-width="1"/>
+<rect x="652.5" y="42.7" width="45.0" height="354.5" fill="#334155" stroke="#475569" stroke-width="1"/>
+<text x="675.0" y="64.7" fill="#F8FAFC" font-size="8.5" font-weight="700" text-anchor="middle">ROAD</text>
+<rect x="703.8" y="42.7" width="65.0" height="354.5" fill="#0C4A6E" stroke="#0284C7" stroke-width="1"/>
+<text x="736.2" y="64.7" fill="#F8FAFC" font-size="8.5" font-weight="700" text-anchor="middle">CANAL</text>
+<rect x="788.8" y="42.7" width="50.0" height="354.5" fill="#1E293B" stroke="#4ADE80" stroke-width="1"/>
+<text x="813.8" y="64.7" fill="#F8FAFC" font-size="8.5" font-weight="700" text-anchor="middle">AIR</text>
+<rect x="845.0" y="42.7" width="50.0" height="354.5" fill="#312E81" stroke="#A855F7" stroke-width="1"/>
+<text x="870.0" y="64.7" fill="#F8FAFC" font-size="8.5" font-weight="700" text-anchor="middle">ORB</text>
+<rect x="327.5" y="271.8" width="120.0" height="70.9" fill="#7C2D12" fill-opacity="0.72" stroke="#F5B841" stroke-width="2"/>
+<text x="387.5" y="303.3" fill="#FFF8EE" font-size="11" font-weight="800" text-anchor="middle">PLOT 1</text>
+<text x="387.5" y="317.3" fill="#FDE68A" font-size="8.5" text-anchor="middle">48×52 • Y=0</text>
+<rect x="327.5" y="184.5" width="120.0" height="70.9" fill="#7C2D12" fill-opacity="0.72" stroke="#F5B841" stroke-width="2"/>
+<text x="387.5" y="216.0" fill="#FFF8EE" font-size="11" font-weight="800" text-anchor="middle">PLOT 2</text>
+<text x="387.5" y="230.0" fill="#FDE68A" font-size="8.5" text-anchor="middle">48×52 • Y=0</text>
+<rect x="327.5" y="97.3" width="120.0" height="70.9" fill="#7C2D12" fill-opacity="0.72" stroke="#F5B841" stroke-width="2"/>
+<text x="387.5" y="128.7" fill="#FFF8EE" font-size="11" font-weight="800" text-anchor="middle">PLOT 3</text>
+<text x="387.5" y="142.7" fill="#FDE68A" font-size="8.5" text-anchor="middle">48×52 • Y=0</text>
+<rect x="532.5" y="271.8" width="120.0" height="70.9" fill="#7C2D12" fill-opacity="0.72" stroke="#F5B841" stroke-width="2"/>
+<text x="592.5" y="303.3" fill="#FFF8EE" font-size="11" font-weight="800" text-anchor="middle">PLOT 4</text>
+<text x="592.5" y="317.3" fill="#FDE68A" font-size="8.5" text-anchor="middle">48×52 • Y=0</text>
+<rect x="532.5" y="184.5" width="120.0" height="70.9" fill="#7C2D12" fill-opacity="0.72" stroke="#F5B841" stroke-width="2"/>
+<text x="592.5" y="216.0" fill="#FFF8EE" font-size="11" font-weight="800" text-anchor="middle">PLOT 5</text>
+<text x="592.5" y="230.0" fill="#FDE68A" font-size="8.5" text-anchor="middle">48×52 • Y=0</text>
+<rect x="532.5" y="97.3" width="120.0" height="70.9" fill="#7C2D12" fill-opacity="0.72" stroke="#F5B841" stroke-width="2"/>
+<text x="592.5" y="128.7" fill="#FFF8EE" font-size="11" font-weight="800" text-anchor="middle">PLOT 6</text>
+<text x="592.5" y="142.7" fill="#FDE68A" font-size="8.5" text-anchor="middle">48×52 • Y=0</text>
+<rect x="425.0" y="52.3" width="130.0" height="24.5" fill="#9A3412" stroke="#F59E0B" stroke-width="1"/>
+<text x="490.0" y="68.3" fill="#F8FAFC" font-size="8.5" font-weight="700" text-anchor="middle">DIAOJIAOLOU SKY-BRIDGE (52×72×18)</text>
+<rect x="442.5" y="370.0" width="95.0" height="10.9" fill="#991B1B" stroke="#F59E0B" stroke-width="1"/>
+<text x="490.0" y="380.0" fill="#F8FAFC" font-size="8.5" font-weight="700" text-anchor="middle">PAIFANG GATE (38×26×8)</text>
+<circle cx="490.0" cy="252.7" r="9" fill="#4EE44E" stroke="#1E1514" stroke-width="2"/>
+<text x="490.0" y="255.7" fill="#0F172A" font-size="7" font-weight="900" text-anchor="middle">SPN</text>
+<text x="490" y="24" fill="#FDE68A" font-size="12" font-weight="800" text-anchor="middle">WORLD SITE PLAN — 340 × 260 STUDS (1 stud = 0.28 m) — NORTH (+Z) UP</text>
+</svg>
+      <div style="height:8px"></div>
+      <div class="two-col" style="grid-template-columns:1.18fr 0.82fr;">
+        <svg viewBox="0 0 980 250" class="blueprint-svg">
+<rect x="0" y="0" width="980" height="250" fill="#0F172A" rx="8"/>
+<line x1="46" y1="183.7" x2="945" y2="183.7" stroke="#64748B" stroke-dasharray="4 4" stroke-width="0.8"/>
+<text x="44" y="186.7" fill="#64748B" font-size="8" text-anchor="end">Y=0</text>
+<line x1="46" y1="139.7" x2="945" y2="139.7" stroke="#94A3B8" stroke-dasharray="4 4" stroke-width="0.8"/>
+<text x="44" y="142.7" fill="#94A3B8" font-size="8" text-anchor="end">F2=14.5</text>
+<line x1="46" y1="97.2" x2="945" y2="97.2" stroke="#94A3B8" stroke-dasharray="4 4" stroke-width="0.8"/>
+<text x="44" y="100.2" fill="#94A3B8" font-size="8" text-anchor="end">F3=28.5</text>
+<line x1="46" y1="54.7" x2="945" y2="54.7" stroke="#FDE68A" stroke-dasharray="4 4" stroke-width="0.8"/>
+<text x="44" y="57.7" fill="#FDE68A" font-size="8" text-anchor="end">Y=42.5</text>
+<polygon points="53.2,141.2 121.5,141.2 126.7,153.4 181.8,153.4 200.2,191.3 202.8,200.4 268.4,200.4 271.0,183.7 449.4,183.7 449.4,182.2 465.1,182.2 465.1,183.7 522.9,183.7 522.9,182.2 538.6,182.2 538.6,183.7 717.0,183.7 719.6,200.4 785.2,200.4 787.8,191.3 806.2,153.4 861.3,153.4 866.5,141.2 934.8,141.2 934.8,208.0 53.2,208.0" fill="#334155" stroke="#94A3B8" stroke-width="1.5"/>
+<rect x="202.8" y="191.0" width="65.6" height="9.4" fill="#0284C7" fill-opacity="0.7"/>
+<rect x="323.5" y="141.2" width="125.9" height="42.5" fill="#8B1E14" fill-opacity="0.85" stroke="#F5B841" stroke-width="1.2"/>
+<rect x="328.5" y="98.7" width="115.9" height="41.0" fill="#991B1B" fill-opacity="0.68" stroke="#F5B841" stroke-width="1.1"/>
+<rect x="346.1" y="57.7" width="45.3" height="39.5" fill="#15803D" fill-opacity="0.82" stroke="#FDE68A" stroke-width="1"/>
+<text x="386.4" y="164.0" fill="#FFF8EE" font-size="8.5" font-weight="700" text-anchor="middle">3-FLOOR PLOT</text>
+<rect x="719.6" y="191.0" width="65.6" height="9.4" fill="#0284C7" fill-opacity="0.7"/>
+<rect x="538.6" y="141.2" width="125.9" height="42.5" fill="#8B1E14" fill-opacity="0.85" stroke="#F5B841" stroke-width="1.2"/>
+<rect x="543.6" y="98.7" width="115.9" height="41.0" fill="#991B1B" fill-opacity="0.68" stroke="#F5B841" stroke-width="1.1"/>
+<rect x="561.3" y="57.7" width="45.3" height="39.5" fill="#15803D" fill-opacity="0.82" stroke="#FDE68A" stroke-width="1"/>
+<text x="601.6" y="164.0" fill="#FFF8EE" font-size="8.5" font-weight="700" text-anchor="middle">3-FLOOR PLOT</text>
+<text x="494.0" y="232" fill="#E2E8F0" font-size="8.2" font-weight="700" text-anchor="middle">AVENUE Y=0</text>
+<text x="299.9" y="232" fill="#E2E8F0" font-size="8.2" font-weight="700" text-anchor="middle">ROAD</text>
+<text x="688.1" y="232" fill="#E2E8F0" font-size="8.2" font-weight="700" text-anchor="middle">ROAD</text>
+<text x="235.6" y="232" fill="#E2E8F0" font-size="8.2" font-weight="700" text-anchor="middle">CANAL -2.4</text>
+<text x="752.4" y="232" fill="#E2E8F0" font-size="8.2" font-weight="700" text-anchor="middle">CANAL -2.4</text>
+<text x="154.3" y="232" fill="#E2E8F0" font-size="8.2" font-weight="700" text-anchor="middle">AIR +10</text>
+<text x="833.7" y="232" fill="#E2E8F0" font-size="8.2" font-weight="700" text-anchor="middle">AIR +10</text>
+<text x="95.2" y="232" fill="#E2E8F0" font-size="8.2" font-weight="700" text-anchor="middle">ORB +14</text>
+<text x="892.8" y="232" fill="#E2E8F0" font-size="8.2" font-weight="700" text-anchor="middle">ORB +14</text>
+<text x="490" y="20" fill="#FDE68A" font-size="11.5" font-weight="800" text-anchor="middle">EAST–WEST ELEVATION CROSS-SECTION (STUDS) — ZERO OVERLAP BETWEEN PLOTS &amp; RECESSED CANALS</text>
+</svg>
+        <div><img class="gb-img" src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/diagrams/gb_02_world_iso.png" style="max-height:192px;object-fit:cover;"/></div>
+      </div>
+    </div>
+    
+    <div class="page">
+      <div class="hdr"><h2>03. NIGHT-MARKET STREET PROMENADE &amp; 3-FLOOR RESTAURANT EXTERIOR</h2><span class="tag">BATCHES 01–04 SIGHTLINES</span></div>
+      <div class="two-col">
+        <div>
+          <img class="gb-img" src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/diagrams/gb_01_street_perspective.png"/>
+          <div class="card" style="margin-top:6px;">
+            <h3>Street Promenade Composition (ref_01 &amp; ref_03)</h3>
+            <p style="margin:2px 0;">22-stud cobblestone avenue framed by +0.5-stud stepped stone sidewalks, dragon lamp posts w/ glowing saffron banners, 6 floating amber Koi silk lantern clusters (Y=17.5), south triple-bay <b>Paifang Gate</b> (Z=-114), and towering 72-stud <b>Diaojiaolou Sky-Bridge</b> (Z=+114).</p>
+          </div>
+        </div>
+        <div>
+          <img class="gb-img" src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/diagrams/gb_03_plot_exterior_3q.png"/>
+          <div class="card" style="margin-top:6px;">
+            <h3>3-Floor Restaurant Plot Massing (48 × 52 studs)</h3>
+            <p style="margin:2px 0;"><b>Floor 1 (Y=0):</b> Moon-gate doorway, overhanging <i>Qingwa</i> clay eaves, outward plaque &amp; Fu Lions.<br><b>Floor 2 (Y=14.5):</b> Open courtyard atrium gallery w/ spindle balustrades &amp; lantern-knot pairs.<br><b>Floor 3 (Y=28.5):</b> Rock-rimmed Koi pond, giant roof Koi sculpture &amp; Double-Eave Pagoda.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+        <div class="page">
+          <div class="hdr"><h2>04. FLOOR 1 — STARTER HALL &amp; MAIN EXPANSION (Y = 0.0..13.5)</h2><span class="tag">ZERO UNINTENDED OVERLAPS</span></div>
+          <div class="two-col" style="grid-template-columns:1.05fr 0.95fr;">
+            <svg viewBox="0 0 560 420" class="floor-svg">
+<rect x="0" y="0" width="560" height="420" fill="#0F172A" rx="8"/>
+<text x="280.0" y="22" fill="#FDE68A" font-size="11.5" font-weight="800" text-anchor="middle">FLOOR 1 — STARTER HALL &amp; MAIN EXPANSION (Y = 0.0..13.5)</text>
+<text x="280.0" y="35" fill="#94A3B8" font-size="8.5" text-anchor="middle">Zone 1A &amp; 1B • 1 unit = 1 stud • Local -X faces Street, +X faces Rear Dock</text>
+<rect x="88.2" y="65.2" width="398.6" height="297.7" fill="#1E293B" stroke="#F5B841" stroke-width="1.6" stroke-dasharray="5 3"/>
+<line x1="88.2" y1="65.2" x2="88.2" y2="362.8" stroke="#334155" stroke-width="0.6"/>
+<text x="88.2" y="375.8" fill="#94A3B8" font-size="7.5" text-anchor="middle">-24</text>
+<line x1="138.0" y1="65.2" x2="138.0" y2="362.8" stroke="#334155" stroke-width="0.6"/>
+<text x="138.0" y="375.8" fill="#94A3B8" font-size="7.5" text-anchor="middle">-18</text>
+<line x1="187.9" y1="65.2" x2="187.9" y2="362.8" stroke="#334155" stroke-width="0.6"/>
+<text x="187.9" y="375.8" fill="#94A3B8" font-size="7.5" text-anchor="middle">-12</text>
+<line x1="237.7" y1="65.2" x2="237.7" y2="362.8" stroke="#334155" stroke-width="0.6"/>
+<text x="237.7" y="375.8" fill="#94A3B8" font-size="7.5" text-anchor="middle">-6</text>
+<line x1="287.5" y1="65.2" x2="287.5" y2="362.8" stroke="#334155" stroke-width="0.6"/>
+<text x="287.5" y="375.8" fill="#94A3B8" font-size="7.5" text-anchor="middle">0</text>
+<line x1="337.3" y1="65.2" x2="337.3" y2="362.8" stroke="#334155" stroke-width="0.6"/>
+<text x="337.3" y="375.8" fill="#94A3B8" font-size="7.5" text-anchor="middle">6</text>
+<line x1="387.1" y1="65.2" x2="387.1" y2="362.8" stroke="#334155" stroke-width="0.6"/>
+<text x="387.1" y="375.8" fill="#94A3B8" font-size="7.5" text-anchor="middle">12</text>
+<line x1="437.0" y1="65.2" x2="437.0" y2="362.8" stroke="#334155" stroke-width="0.6"/>
+<text x="437.0" y="375.8" fill="#94A3B8" font-size="7.5" text-anchor="middle">18</text>
+<line x1="486.8" y1="65.2" x2="486.8" y2="362.8" stroke="#334155" stroke-width="0.6"/>
+<text x="486.8" y="375.8" fill="#94A3B8" font-size="7.5" text-anchor="middle">24</text>
+<line x1="88.2" y1="351.4" x2="486.8" y2="351.4" stroke="#334155" stroke-width="0.6"/>
+<text x="82.2" y="354.4" fill="#94A3B8" font-size="7.5" text-anchor="end">-24</text>
+<line x1="88.2" y1="317.0" x2="486.8" y2="317.0" stroke="#334155" stroke-width="0.6"/>
+<text x="82.2" y="320.0" fill="#94A3B8" font-size="7.5" text-anchor="end">-18</text>
+<line x1="88.2" y1="282.7" x2="486.8" y2="282.7" stroke="#334155" stroke-width="0.6"/>
+<text x="82.2" y="285.7" fill="#94A3B8" font-size="7.5" text-anchor="end">-12</text>
+<line x1="88.2" y1="248.3" x2="486.8" y2="248.3" stroke="#334155" stroke-width="0.6"/>
+<text x="82.2" y="251.3" fill="#94A3B8" font-size="7.5" text-anchor="end">-6</text>
+<line x1="88.2" y1="214.0" x2="486.8" y2="214.0" stroke="#334155" stroke-width="0.6"/>
+<text x="82.2" y="217.0" fill="#94A3B8" font-size="7.5" text-anchor="end">0</text>
+<line x1="88.2" y1="179.7" x2="486.8" y2="179.7" stroke="#334155" stroke-width="0.6"/>
+<text x="82.2" y="182.7" fill="#94A3B8" font-size="7.5" text-anchor="end">6</text>
+<line x1="88.2" y1="145.3" x2="486.8" y2="145.3" stroke="#334155" stroke-width="0.6"/>
+<text x="82.2" y="148.3" fill="#94A3B8" font-size="7.5" text-anchor="end">12</text>
+<line x1="88.2" y1="111.0" x2="486.8" y2="111.0" stroke="#334155" stroke-width="0.6"/>
+<text x="82.2" y="114.0" fill="#94A3B8" font-size="7.5" text-anchor="end">18</text>
+<line x1="88.2" y1="76.6" x2="486.8" y2="76.6" stroke="#334155" stroke-width="0.6"/>
+<text x="82.2" y="79.6" fill="#94A3B8" font-size="7.5" text-anchor="end">24</text>
+<text x="20" y="214.0" fill="#38BDF8" font-size="8" font-weight="800" text-anchor="middle" transform="rotate(-90 20 214.0)">← STREET (-X)</text>
+<text x="542" y="214.0" fill="#4ADE80" font-size="8" font-weight="800" text-anchor="middle" transform="rotate(90 542 214.0)">REAR DOCK (+X) →</text>
+<rect x="88.2" y="179.7" width="11.6" height="68.7" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="89.0" y="251.2" width="10.0" height="68.7" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="89.0" y="108.1" width="10.0" height="68.7" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="82.4" y="175.4" width="11.6" height="77.3" fill="#9333EA" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="83.2" y="259.2" width="10.0" height="12.6" fill="#9333EA" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="55.8" y="249.5" width="34.9" height="18.3" fill="#9333EA" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="55.8" y="160.2" width="34.9" height="18.3" fill="#9333EA" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="88.2" y="354.8" width="99.6" height="6.9" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="187.9" y="354.8" width="99.6" height="6.9" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="287.5" y="354.8" width="99.6" height="6.9" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="387.1" y="354.8" width="99.6" height="6.9" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="88.2" y="66.3" width="99.6" height="6.9" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="187.9" y="66.3" width="99.6" height="6.9" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="287.5" y="66.3" width="99.6" height="6.9" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="387.1" y="66.3" width="99.6" height="6.9" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="476.0" y="282.7" width="10.0" height="68.7" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="476.0" y="76.6" width="10.0" height="68.7" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="470.6" y="168.2" width="20.8" height="91.6" fill="#0284C7" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="92.4" y="345.7" width="16.6" height="11.4" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="92.4" y="70.9" width="16.6" height="11.4" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="466.0" y="345.7" width="16.6" height="11.4" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="466.0" y="70.9" width="16.6" height="11.4" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="92.4" y="245.5" width="16.6" height="11.4" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="92.4" y="171.1" width="16.6" height="11.4" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="109.0" y="196.8" width="116.2" height="34.3" fill="#9333EA" fill-opacity="0.24" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="101.2" y="191.7" width="4.0" height="44.6" fill="#9333EA" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="142.2" y="244.3" width="28.2" height="44.6" fill="#DC2626" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<text x="156.3" y="269.2" fill="#FFFFFF" font-size="6.4" font-weight="700" text-anchor="middle">TimberCash</text>
+<rect x="136.4" y="164.8" width="39.9" height="27.5" fill="#0284C7" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<text x="156.3" y="181.0" fill="#FFFFFF" font-size="6.4" font-weight="700" text-anchor="middle">GreenTycoo</text>
+<rect x="114.0" y="298.7" width="23.2" height="42.4" fill="#DC2626" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<text x="125.6" y="322.4" fill="#FFFFFF" font-size="6.4" font-weight="700" text-anchor="middle">WaitingLou</text>
+<rect x="169.6" y="323.3" width="49.8" height="19.5" fill="#DC2626" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<text x="194.5" y="335.6" fill="#FFFFFF" font-size="6.4" font-weight="700" text-anchor="middle">NailSalonA</text>
+<rect x="231.9" y="323.9" width="36.5" height="14.9" fill="#DC2626" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<text x="250.1" y="333.8" fill="#FFFFFF" font-size="6.4" font-weight="700" text-anchor="middle">WaitingSna</text>
+<rect x="303.3" y="302.7" width="34.9" height="34.3" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<text x="320.7" y="322.4" fill="#FFFFFF" font-size="6.4" font-weight="700" text-anchor="middle">BoothTimbe</text>
+<rect x="295.0" y="338.2" width="51.5" height="16.0" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="295.0" y="285.6" width="51.5" height="16.0" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="358.9" y="295.9" width="10.0" height="48.1" fill="#9333EA" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="389.6" y="302.7" width="34.9" height="34.3" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<text x="407.1" y="322.4" fill="#FFFFFF" font-size="6.4" font-weight="700" text-anchor="middle">BoothTimbe</text>
+<rect x="381.3" y="338.2" width="51.5" height="16.0" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="381.3" y="285.6" width="51.5" height="16.0" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="190.3" y="205.4" width="44.8" height="30.9" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<text x="212.8" y="223.4" fill="#FFFFFF" font-size="6.4" font-weight="700" text-anchor="middle">CarvedTimb</text>
+<rect x="238.5" y="211.1" width="18.3" height="19.5" fill="#EAB308" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="193.7" y="238.0" width="38.2" height="10.3" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="193.7" y="193.4" width="38.2" height="10.3" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="190.3" y="140.2" width="44.8" height="30.9" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<text x="212.8" y="158.1" fill="#FFFFFF" font-size="6.4" font-weight="700" text-anchor="middle">CarvedTimb</text>
+<rect x="238.5" y="145.9" width="18.3" height="19.5" fill="#EAB308" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="193.7" y="172.8" width="38.2" height="10.3" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="193.7" y="128.1" width="38.2" height="10.3" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="285.8" y="205.4" width="44.8" height="30.9" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<text x="308.3" y="223.4" fill="#FFFFFF" font-size="6.4" font-weight="700" text-anchor="middle">CarvedTimb</text>
+<rect x="334.0" y="211.1" width="18.3" height="19.5" fill="#EAB308" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="299.1" y="237.8" width="18.3" height="13.2" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="299.1" y="190.8" width="18.3" height="13.2" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="285.8" y="140.2" width="44.8" height="30.9" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<text x="308.3" y="158.1" fill="#FFFFFF" font-size="6.4" font-weight="700" text-anchor="middle">CarvedTimb</text>
+<rect x="334.0" y="145.9" width="18.3" height="19.5" fill="#EAB308" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="299.1" y="172.5" width="18.3" height="13.2" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="299.1" y="125.6" width="18.3" height="13.2" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="227.7" y="258.6" width="69.8" height="22.9" fill="#DC2626" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<text x="262.6" y="272.6" fill="#FFFFFF" font-size="6.4" font-weight="700" text-anchor="middle">DIYSaucePa</text>
+<rect x="383.4" y="203.7" width="87.2" height="20.6" fill="#DC2626" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<text x="427.0" y="216.5" fill="#FFFFFF" font-size="6.4" font-weight="700" text-anchor="middle">IntakeConv</text>
+<rect x="432.0" y="248.3" width="29.9" height="25.2" fill="#DC2626" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<text x="446.9" y="263.4" fill="#FFFFFF" font-size="6.4" font-weight="700" text-anchor="middle">RobotCharg</text>
+<rect x="402.1" y="252.9" width="23.2" height="16.0" fill="#EAB308" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="356.4" y="143.6" width="34.9" height="55.0" fill="#DC2626" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<text x="373.9" y="173.6" fill="#FFFFFF" font-size="6.4" font-weight="700" text-anchor="middle">OpenKitche</text>
+<rect x="216.9" y="76.3" width="116.2" height="48.7" fill="#DC2626" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<text x="275.0" y="103.2" fill="#FFFFFF" font-size="6.4" font-weight="700" text-anchor="middle">BianLianOp</text>
+<rect x="108.1" y="78.9" width="63.1" height="43.5" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<text x="139.7" y="103.2" fill="#FFFFFF" font-size="6.4" font-weight="700" text-anchor="middle">TimberGold</text>
+<rect x="114.0" y="82.9" width="51.5" height="35.5" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="118.1" y="122.1" width="43.2" height="5.2" fill="#9333EA" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<text x="139.7" y="127.2" fill="#FFFFFF" font-size="6.4" font-weight="700" text-anchor="middle">CarvedSlid</text>
+<rect x="391.3" y="84.1" width="66.4" height="97.3" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<text x="424.5" y="135.2" fill="#FFFFFF" font-size="6.4" font-weight="700" text-anchor="middle">DragonGran</text>
+</svg>
+            <div>
+              <img class="gb-img" src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/diagrams/gb_04_floor1_cutaway.png"/>
+              <div class="card" style="margin-top:6px;">
+                <h3>Layout &amp; Playability Notes</h3>
+                <p style="margin:2px 0;"><b>Key Flow:</b> Guests enter Moon-Gate (-X) → Crimson runner → Unified Cashier (-15.8,-9.2). 2×2 starter dining tables feature Shu Daxia 2-tier side caddy carts (<code>Prop_SideCaddyCart</code>). Rear Intake Conveyor feeds straight from <code>Logi_RearDockGateArch</code> (+X). Monumental <b>Dragon Grand Staircase</b> ascends rear-north corner (16.5,14.2); <b>Gold Express Elevator</b> sits front-north (-17.8,19.8).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="page">
+          <div class="hdr"><h2>05. FLOOR 2 — OPEN-ATRIUM MEZZANINE (Y = 14.5..28.0)</h2><span class="tag">ZERO UNINTENDED OVERLAPS</span></div>
+          <div class="two-col" style="grid-template-columns:1.05fr 0.95fr;">
+            <svg viewBox="0 0 560 420" class="floor-svg">
+<rect x="0" y="0" width="560" height="420" fill="#0F172A" rx="8"/>
+<text x="280.0" y="22" fill="#FDE68A" font-size="11.5" font-weight="800" text-anchor="middle">FLOOR 2 — OPEN-ATRIUM MEZZANINE (Y = 14.5..28.0)</text>
+<text x="280.0" y="35" fill="#94A3B8" font-size="8.5" text-anchor="middle">Zone 2 • VIP Round Suite (4×) + Lazy Susan Banquet (12×) + Tea Lounge</text>
+<rect x="88.2" y="65.2" width="398.6" height="297.7" fill="#1E293B" stroke="#F5B841" stroke-width="1.6" stroke-dasharray="5 3"/>
+<line x1="88.2" y1="65.2" x2="88.2" y2="362.8" stroke="#334155" stroke-width="0.6"/>
+<text x="88.2" y="375.8" fill="#94A3B8" font-size="7.5" text-anchor="middle">-24</text>
+<line x1="138.0" y1="65.2" x2="138.0" y2="362.8" stroke="#334155" stroke-width="0.6"/>
+<text x="138.0" y="375.8" fill="#94A3B8" font-size="7.5" text-anchor="middle">-18</text>
+<line x1="187.9" y1="65.2" x2="187.9" y2="362.8" stroke="#334155" stroke-width="0.6"/>
+<text x="187.9" y="375.8" fill="#94A3B8" font-size="7.5" text-anchor="middle">-12</text>
+<line x1="237.7" y1="65.2" x2="237.7" y2="362.8" stroke="#334155" stroke-width="0.6"/>
+<text x="237.7" y="375.8" fill="#94A3B8" font-size="7.5" text-anchor="middle">-6</text>
+<line x1="287.5" y1="65.2" x2="287.5" y2="362.8" stroke="#334155" stroke-width="0.6"/>
+<text x="287.5" y="375.8" fill="#94A3B8" font-size="7.5" text-anchor="middle">0</text>
+<line x1="337.3" y1="65.2" x2="337.3" y2="362.8" stroke="#334155" stroke-width="0.6"/>
+<text x="337.3" y="375.8" fill="#94A3B8" font-size="7.5" text-anchor="middle">6</text>
+<line x1="387.1" y1="65.2" x2="387.1" y2="362.8" stroke="#334155" stroke-width="0.6"/>
+<text x="387.1" y="375.8" fill="#94A3B8" font-size="7.5" text-anchor="middle">12</text>
+<line x1="437.0" y1="65.2" x2="437.0" y2="362.8" stroke="#334155" stroke-width="0.6"/>
+<text x="437.0" y="375.8" fill="#94A3B8" font-size="7.5" text-anchor="middle">18</text>
+<line x1="486.8" y1="65.2" x2="486.8" y2="362.8" stroke="#334155" stroke-width="0.6"/>
+<text x="486.8" y="375.8" fill="#94A3B8" font-size="7.5" text-anchor="middle">24</text>
+<line x1="88.2" y1="351.4" x2="486.8" y2="351.4" stroke="#334155" stroke-width="0.6"/>
+<text x="82.2" y="354.4" fill="#94A3B8" font-size="7.5" text-anchor="end">-24</text>
+<line x1="88.2" y1="317.0" x2="486.8" y2="317.0" stroke="#334155" stroke-width="0.6"/>
+<text x="82.2" y="320.0" fill="#94A3B8" font-size="7.5" text-anchor="end">-18</text>
+<line x1="88.2" y1="282.7" x2="486.8" y2="282.7" stroke="#334155" stroke-width="0.6"/>
+<text x="82.2" y="285.7" fill="#94A3B8" font-size="7.5" text-anchor="end">-12</text>
+<line x1="88.2" y1="248.3" x2="486.8" y2="248.3" stroke="#334155" stroke-width="0.6"/>
+<text x="82.2" y="251.3" fill="#94A3B8" font-size="7.5" text-anchor="end">-6</text>
+<line x1="88.2" y1="214.0" x2="486.8" y2="214.0" stroke="#334155" stroke-width="0.6"/>
+<text x="82.2" y="217.0" fill="#94A3B8" font-size="7.5" text-anchor="end">0</text>
+<line x1="88.2" y1="179.7" x2="486.8" y2="179.7" stroke="#334155" stroke-width="0.6"/>
+<text x="82.2" y="182.7" fill="#94A3B8" font-size="7.5" text-anchor="end">6</text>
+<line x1="88.2" y1="145.3" x2="486.8" y2="145.3" stroke="#334155" stroke-width="0.6"/>
+<text x="82.2" y="148.3" fill="#94A3B8" font-size="7.5" text-anchor="end">12</text>
+<line x1="88.2" y1="111.0" x2="486.8" y2="111.0" stroke="#334155" stroke-width="0.6"/>
+<text x="82.2" y="114.0" fill="#94A3B8" font-size="7.5" text-anchor="end">18</text>
+<line x1="88.2" y1="76.6" x2="486.8" y2="76.6" stroke="#334155" stroke-width="0.6"/>
+<text x="82.2" y="79.6" fill="#94A3B8" font-size="7.5" text-anchor="end">24</text>
+<text x="20" y="214.0" fill="#38BDF8" font-size="8" font-weight="800" text-anchor="middle" transform="rotate(-90 20 214.0)">← STREET (-X)</text>
+<text x="542" y="214.0" fill="#4ADE80" font-size="8" font-weight="800" text-anchor="middle" transform="rotate(90 542 214.0)">REAR DOCK (+X) →</text>
+<rect x="108.1" y="78.9" width="63.1" height="43.5" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<text x="139.7" y="103.2" fill="#FFFFFF" font-size="6.4" font-weight="700" text-anchor="middle">TimberGold</text>
+<rect x="391.3" y="84.1" width="66.4" height="97.3" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<text x="424.5" y="135.2" fill="#FFFFFF" font-size="6.4" font-weight="700" text-anchor="middle">DragonGran</text>
+<rect x="118.1" y="122.1" width="43.2" height="5.2" fill="#9333EA" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<text x="139.7" y="127.2" fill="#FFFFFF" font-size="6.4" font-weight="700" text-anchor="middle">CarvedSlid</text>
+<rect x="98.2" y="335.4" width="16.6" height="11.4" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="460.2" y="335.4" width="16.6" height="11.4" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="460.2" y="81.2" width="16.6" height="11.4" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="102.3" y="254.1" width="8.3" height="57.2" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="102.3" y="191.1" width="8.3" height="57.2" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="102.3" y="131.0" width="8.3" height="57.2" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="162.9" y="339.4" width="83.0" height="5.7" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="262.6" y="339.4" width="83.0" height="5.7" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="362.2" y="339.4" width="83.0" height="5.7" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="152.2" y="165.9" width="34.9" height="33.2" fill="#DC2626" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<text x="169.6" y="185.0" fill="#FFFFFF" font-size="6.4" font-weight="700" text-anchor="middle">CourtyardT</text>
+<rect x="209.4" y="159.6" width="6.6" height="45.8" fill="#9333EA" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="150.5" y="254.1" width="91.3" height="63.0" fill="#9333EA" fill-opacity="0.24" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<circle cx="196.2" cy="285.6" r="29.9" fill="#16A34A" fill-opacity="0.48" stroke="#FFF8EE" stroke-width="0.9"/>
+<text x="196.2" y="288.1" fill="#FFFFFF" font-size="6.4" font-weight="700" text-anchor="middle">VIPRoundLa</text>
+<rect x="254.3" y="261.5" width="10.0" height="48.1" fill="#9333EA" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="228.5" y="278.1" width="21.6" height="14.9" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="203.0" y="249.6" width="29.5" height="20.3" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="159.8" y="249.6" width="29.5" height="20.3" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="142.2" y="278.1" width="21.6" height="14.9" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="159.8" y="301.1" width="29.5" height="20.3" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="203.0" y="301.1" width="29.5" height="20.3" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="291.7" y="205.4" width="132.9" height="91.6" fill="#9333EA" fill-opacity="0.24" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<circle cx="358.1" cy="251.2" r="47.7" fill="#16A34A" fill-opacity="0.48" stroke="#FFF8EE" stroke-width="0.9"/>
+<text x="358.1" y="253.7" fill="#FFFFFF" font-size="6.4" font-weight="700" text-anchor="middle">LazySusanB</text>
+<rect x="408.7" y="243.2" width="23.2" height="16.0" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="385.6" y="209.5" width="32.9" height="22.7" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="346.5" y="200.3" width="23.2" height="16.0" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="297.6" y="209.5" width="32.9" height="22.7" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="284.2" y="243.2" width="23.2" height="16.0" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="297.6" y="270.2" width="32.9" height="22.7" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="346.5" y="286.1" width="23.2" height="16.0" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="385.6" y="270.2" width="32.9" height="22.7" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+</svg>
+            <div>
+              <img class="gb-img" src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/diagrams/gb_05_floor2_cutaway.png"/>
+              <div class="card" style="margin-top:6px;">
+                <h3>Layout &amp; Playability Notes</h3>
+                <p style="margin:2px 0;"><b>Key Flow:</b> Open cutaway balcony with spindle balustrades &amp; red lantern/knot pairs overlooks the street (<code>ref_04</code>). Elevator opens cleanly onto (-17.8,15.6); Grand Staircase arrives rear-north. Private VIP Suite sits south-west behind folding privacy screens; 10-seat Lazy Susan Family Banquet anchors east wing.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="page">
+          <div class="hdr"><h2>06. FLOOR 3 — ROOFTOP KOI COURTYARD &amp; PAGODA (Y = 28.5..42.5)</h2><span class="tag">ZERO UNINTENDED OVERLAPS</span></div>
+          <div class="two-col" style="grid-template-columns:1.05fr 0.95fr;">
+            <svg viewBox="0 0 560 420" class="floor-svg">
+<rect x="0" y="0" width="560" height="420" fill="#0F172A" rx="8"/>
+<text x="280.0" y="22" fill="#FDE68A" font-size="11.5" font-weight="800" text-anchor="middle">FLOOR 3 — ROOFTOP KOI COURTYARD &amp; PAGODA (Y = 28.5..42.5)</text>
+<text x="280.0" y="35" fill="#94A3B8" font-size="8.5" text-anchor="middle">Zone 3 • Natural Koi Pond + Stone Terrace (25×) + Presidential Suite (60×)</text>
+<rect x="88.2" y="65.2" width="398.6" height="297.7" fill="#1E293B" stroke="#F5B841" stroke-width="1.6" stroke-dasharray="5 3"/>
+<line x1="88.2" y1="65.2" x2="88.2" y2="362.8" stroke="#334155" stroke-width="0.6"/>
+<text x="88.2" y="375.8" fill="#94A3B8" font-size="7.5" text-anchor="middle">-24</text>
+<line x1="138.0" y1="65.2" x2="138.0" y2="362.8" stroke="#334155" stroke-width="0.6"/>
+<text x="138.0" y="375.8" fill="#94A3B8" font-size="7.5" text-anchor="middle">-18</text>
+<line x1="187.9" y1="65.2" x2="187.9" y2="362.8" stroke="#334155" stroke-width="0.6"/>
+<text x="187.9" y="375.8" fill="#94A3B8" font-size="7.5" text-anchor="middle">-12</text>
+<line x1="237.7" y1="65.2" x2="237.7" y2="362.8" stroke="#334155" stroke-width="0.6"/>
+<text x="237.7" y="375.8" fill="#94A3B8" font-size="7.5" text-anchor="middle">-6</text>
+<line x1="287.5" y1="65.2" x2="287.5" y2="362.8" stroke="#334155" stroke-width="0.6"/>
+<text x="287.5" y="375.8" fill="#94A3B8" font-size="7.5" text-anchor="middle">0</text>
+<line x1="337.3" y1="65.2" x2="337.3" y2="362.8" stroke="#334155" stroke-width="0.6"/>
+<text x="337.3" y="375.8" fill="#94A3B8" font-size="7.5" text-anchor="middle">6</text>
+<line x1="387.1" y1="65.2" x2="387.1" y2="362.8" stroke="#334155" stroke-width="0.6"/>
+<text x="387.1" y="375.8" fill="#94A3B8" font-size="7.5" text-anchor="middle">12</text>
+<line x1="437.0" y1="65.2" x2="437.0" y2="362.8" stroke="#334155" stroke-width="0.6"/>
+<text x="437.0" y="375.8" fill="#94A3B8" font-size="7.5" text-anchor="middle">18</text>
+<line x1="486.8" y1="65.2" x2="486.8" y2="362.8" stroke="#334155" stroke-width="0.6"/>
+<text x="486.8" y="375.8" fill="#94A3B8" font-size="7.5" text-anchor="middle">24</text>
+<line x1="88.2" y1="351.4" x2="486.8" y2="351.4" stroke="#334155" stroke-width="0.6"/>
+<text x="82.2" y="354.4" fill="#94A3B8" font-size="7.5" text-anchor="end">-24</text>
+<line x1="88.2" y1="317.0" x2="486.8" y2="317.0" stroke="#334155" stroke-width="0.6"/>
+<text x="82.2" y="320.0" fill="#94A3B8" font-size="7.5" text-anchor="end">-18</text>
+<line x1="88.2" y1="282.7" x2="486.8" y2="282.7" stroke="#334155" stroke-width="0.6"/>
+<text x="82.2" y="285.7" fill="#94A3B8" font-size="7.5" text-anchor="end">-12</text>
+<line x1="88.2" y1="248.3" x2="486.8" y2="248.3" stroke="#334155" stroke-width="0.6"/>
+<text x="82.2" y="251.3" fill="#94A3B8" font-size="7.5" text-anchor="end">-6</text>
+<line x1="88.2" y1="214.0" x2="486.8" y2="214.0" stroke="#334155" stroke-width="0.6"/>
+<text x="82.2" y="217.0" fill="#94A3B8" font-size="7.5" text-anchor="end">0</text>
+<line x1="88.2" y1="179.7" x2="486.8" y2="179.7" stroke="#334155" stroke-width="0.6"/>
+<text x="82.2" y="182.7" fill="#94A3B8" font-size="7.5" text-anchor="end">6</text>
+<line x1="88.2" y1="145.3" x2="486.8" y2="145.3" stroke="#334155" stroke-width="0.6"/>
+<text x="82.2" y="148.3" fill="#94A3B8" font-size="7.5" text-anchor="end">12</text>
+<line x1="88.2" y1="111.0" x2="486.8" y2="111.0" stroke="#334155" stroke-width="0.6"/>
+<text x="82.2" y="114.0" fill="#94A3B8" font-size="7.5" text-anchor="end">18</text>
+<line x1="88.2" y1="76.6" x2="486.8" y2="76.6" stroke="#334155" stroke-width="0.6"/>
+<text x="82.2" y="79.6" fill="#94A3B8" font-size="7.5" text-anchor="end">24</text>
+<text x="20" y="214.0" fill="#38BDF8" font-size="8" font-weight="800" text-anchor="middle" transform="rotate(-90 20 214.0)">← STREET (-X)</text>
+<text x="542" y="214.0" fill="#4ADE80" font-size="8" font-weight="800" text-anchor="middle" transform="rotate(90 542 214.0)">REAR DOCK (+X) →</text>
+<rect x="118.1" y="122.1" width="43.2" height="5.2" fill="#9333EA" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<text x="139.7" y="127.2" fill="#FFFFFF" font-size="6.4" font-weight="700" text-anchor="middle">CarvedSlid</text>
+<rect x="102.3" y="254.1" width="8.3" height="57.2" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="102.3" y="191.1" width="8.3" height="57.2" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="102.3" y="131.0" width="8.3" height="57.2" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="162.9" y="339.4" width="83.0" height="5.7" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="262.6" y="339.4" width="83.0" height="5.7" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="362.2" y="339.4" width="83.0" height="5.7" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="196.2" y="82.9" width="83.0" height="5.7" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="291.7" y="82.9" width="83.0" height="5.7" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="383.0" y="82.9" width="83.0" height="5.7" fill="#8B1E14" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="146.3" y="251.2" width="124.6" height="63.0" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<text x="208.6" y="300.7" fill="#FFFFFF" font-size="6.4" font-weight="700" text-anchor="middle">NaturalKoi</text>
+<rect x="156.7" y="270.1" width="103.8" height="25.2" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<text x="208.6" y="279.7" fill="#FFFFFF" font-size="6.4" font-weight="700" text-anchor="middle">ArchedKoiB</text>
+<rect x="391.3" y="287.3" width="66.4" height="45.8" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<text x="424.5" y="312.7" fill="#FFFFFF" font-size="6.4" font-weight="700" text-anchor="middle">CourtyardT</text>
+<rect x="133.9" y="324.5" width="116.2" height="28.6" fill="#9333EA" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="134.7" y="226.0" width="26.6" height="24.0" fill="#9333EA" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="255.9" y="226.0" width="26.6" height="24.0" fill="#9333EA" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<circle cx="175.4" cy="192.2" r="27.4" fill="#16A34A" fill-opacity="0.48" stroke="#FFF8EE" stroke-width="0.9"/>
+<text x="175.4" y="194.7" fill="#FFFFFF" font-size="6.4" font-weight="700" text-anchor="middle">VerandaGar</text>
+<rect x="126.0" y="186.0" width="19.1" height="12.6" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="205.7" y="186.0" width="19.1" height="12.6" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="166.3" y="213.1" width="18.3" height="13.2" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="166.3" y="158.2" width="18.3" height="13.2" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<circle cx="260.9" cy="178.5" r="27.4" fill="#16A34A" fill-opacity="0.48" stroke="#FFF8EE" stroke-width="0.9"/>
+<text x="260.9" y="181.0" fill="#FFFFFF" font-size="6.4" font-weight="700" text-anchor="middle">VerandaGar</text>
+<rect x="211.5" y="172.2" width="19.1" height="12.6" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="291.2" y="172.2" width="19.1" height="12.6" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="251.8" y="199.4" width="18.3" height="13.2" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="251.8" y="144.5" width="18.3" height="13.2" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="318.6" y="146.7" width="128.7" height="88.7" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<text x="383.0" y="167.1" fill="#FFFFFF" font-size="6.4" font-weight="700" text-anchor="middle">DoubleEave</text>
+<rect x="316.6" y="145.3" width="132.9" height="91.6" fill="#9333EA" fill-opacity="0.24" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<circle cx="383.0" cy="191.1" r="47.7" fill="#16A34A" fill-opacity="0.48" stroke="#FFF8EE" stroke-width="0.9"/>
+<text x="383.0" y="193.6" fill="#FFFFFF" font-size="6.4" font-weight="700" text-anchor="middle">LazySusanB</text>
+<rect x="433.6" y="183.1" width="23.2" height="16.0" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="410.6" y="149.4" width="32.9" height="22.7" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="371.4" y="140.2" width="23.2" height="16.0" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="322.5" y="149.4" width="32.9" height="22.7" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="309.1" y="183.1" width="23.2" height="16.0" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="322.5" y="210.1" width="32.9" height="22.7" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="371.4" y="226.0" width="23.2" height="16.0" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+<rect x="410.6" y="210.1" width="32.9" height="22.7" fill="#16A34A" fill-opacity="0.62" stroke="#F8FAFC" stroke-width="0.7" rx="1.5"/>
+</svg>
+            <div>
+              <img class="gb-img" src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/diagrams/gb_06_floor3_rooftop.png"/>
+              <div class="card" style="margin-top:6px;">
+                <h3>Layout &amp; Playability Notes</h3>
+                <p style="margin:2px 0;"><b>Key Flow:</b> Inspired directly by <code>ref_09</code> — mossy boulder Koi pond w/ arched lacquer bridge, tropical banana/maple tree cluster, and giant glowing roof Koi leaping along the south railing! Two lakeside stone veranda tables (25×) sit beside the soaring Double-Eave Pagoda sheltering the Royal Dragon Banquet (60×).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="page batch-page">
+          <div class="hdr"><h2>BATCH 01 / 08 — NIGHT-MARKET STREET PROMENADE &AMP; LANDMARKS (12 MODELS)</h2><span class="badge" style="background:#D97706;font-size:8.5px;padding:2.5px 8px;">batch_01 • prompts/v2_batches/BATCH_01_STREET_PROMENADE.md</span></div>
+          <div class="ref-strip"><img src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/references/ref_01_ancient_street_day.jpg"/><img src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/references/ref_03_xiangxi_night_skybridge.jpg"/>
+            <div class="card" style="flex:1;margin:0;"><h3>Visual Direction</h3><p style="margin:2px 0;font-size:7.6px;">Ancient Sichuan/Xiangxi cobblestone street, dark weathered timber &amp; layered Qingwa upturned clay roofs, glowing sculptural Koi silk lanterns, dragon lamp posts, and the towering Diaojiaolou Sky-Bridge portal.</p></div>
+          </div>
+          <table>
+            <tr><th style="width:17%">Asset ID</th><th style="width:10%">W × H × D</th><th style="width:9%">Pivot</th><th style="width:6%">Qty</th><th style="width:15%">4-LOD Tris</th><th>Visual Sculpt Brief &amp; Snap Contract</th></tr>
+            
+            <tr>
+              <td class="mono"><b>Street_CobbleAvenueTile_24</b><br><span style="color:#64748B">TerrainTile</span></td>
+              <td class="mono">22.0×0.6×24.0 st<br><span style="color:#64748B">6.16×0.168×6.72 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:11 / P:0</td>
+              <td class="mono">VL: 12-40 | L: 180-400<br>M: 1200-3200 | H: <b>UNLIM</b>*</td>
+              <td>Weathered ancient Sichuan grey-blue granite flagstones &amp; mossy cobblestone avenue, subtly crowned drainage seams, damp evening specular sheen for lantern reflections.<br><i style="color:#64748B">Snap: Seamless tile edges along Z=±12.0; top walkable face sits flush at Y=0.6 (place slab at Y=-0.6 so top=0.0)</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Street_SteppedSidewalk_24</b><br><span style="color:#64748B">TerrainTile</span></td>
+              <td class="mono">6.0×0.5×24.0 st<br><span style="color:#64748B">1.68×0.14×6.72 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:22 / P:0</td>
+              <td class="mono">VL: 24-60 | L: 220-500<br>M: 1400-3500 | H: <b>UNLIM</b>*</td>
+              <td>Raised chiseled granite sidewalk curb strip with dark stone tactile edge, mossy step seam, and subtle carved drain grating.<br><i style="color:#64748B">Snap: Seamless Z=±12.0; beveled curb along local +X or -X edge; top at Y=0.5 above road</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Street_AlleyCurbFiller_12</b><br><span style="color:#64748B">TerrainFiller</span></td>
+              <td class="mono">48.0×1.2×12.0 st<br><span style="color:#64748B">13.44×0.336×3.36 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:8 / P:0</td>
+              <td class="mono">VL: 30-80 | L: 260-600<br>M: 1500-3500 | H: <b>UNLIM</b>*</td>
+              <td>Narrow cobblestone side-alley ground pad bordered by low mossy brick curb walls, decorative drain stones, bamboo planter corner, and subtle stone stepping pads.<br><i style="color:#64748B">Snap: Fills the 12-stud north-south gap between adjacent 48x52 player plots (local X spans plot depth, Z=12.0)</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Street_PaifangSouthGate</b><br><span style="color:#64748B">Landmark</span></td>
+              <td class="mono">38.0×26.0×8.0 st<br><span style="color:#64748B">10.64×7.28×2.24 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:1 / P:0</td>
+              <td class="mono">VL: 550-950 | L: 1800-3400<br>M: 6500-12500 | H: <b>UNLIM</b>*</td>
+              <td>Grand Sichuan triple-bay Paifang entrance gate with upturned dark-grey Qingwa clay tiled roofs, carved dougong bracket clusters, gold plaque framing, red silk lanterns hanging beneath eaves, and stone drum pillar plinths.<br><i style="color:#64748B">Snap: Centered over avenue at Z=-114; clear central walk-through opening MUST be &gt;= 22.0 W x 15.0 H</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Street_DiaojiaolouSkyBridge</b><br><span style="color:#64748B">MonumentLandmark</span></td>
+              <td class="mono">52.0×72.0×18.0 st<br><span style="color:#64748B">14.56×20.16×5.04 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:1 / P:0</td>
+              <td class="mono">VL: 900-1400 | L: 2600-4000<br>M: 8500-14000 | H: <b>UNLIM</b>*</td>
+              <td>Monumental Xiangxi/Chongqing multi-tier stilt-house (Diaojiaolou) Sky-Bridge towering over the street! Asymmetric cantilevered cliffside towers on left/right joined by a warm backlit lattice sky-bridge, sweeping upturned Qingwa roofs, golden glowing window rows, and spotlight beams under the bridge soffit.<br><i style="color:#64748B">Snap: Iconic North backdrop centerpiece at Z=+114; lower central arch opening MUST be &gt;= 22.0 W x 24.0 H</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Street_AmbientShopFacade_24</b><br><span style="color:#64748B">BackgroundArch</span></td>
+              <td class="mono">10.0×20.0×24.0 st<br><span style="color:#64748B">2.8×5.6×6.72 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:4 / P:0</td>
+              <td class="mono">VL: 300-550 | L: 1200-2200<br>M: 4500-7800 | H: <b>UNLIM</b>*</td>
+              <td>2-story weathered Sichuan timber shopfront filling street corners: carved lattice shutters, glowing amber shop window interior backing, layered dark Qingwa eave overhang, hanging woven reed/paper lanterns, and stone foundation skirt.<br><i style="color:#64748B">Snap: Front facade faces -Z; sits at end-plazas &amp; street corners; flat back wall at Z=+12.0</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Street_MarketAwningStall</b><br><span style="color:#64748B">StreetProp</span></td>
+              <td class="mono">6.5×8.5×9.0 st<br><span style="color:#64748B">1.82×2.38×2.52 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:4 / P:0</td>
+              <td class="mono">VL: 220-400 | L: 850-1600<br>M: 3000-5500 | H: <b>UNLIM</b>*</td>
+              <td>Cozy Sichuan night-market canvas awning snack/souvenir stall with dark timber corner posts, angled canvas canopy, warm string lamp bulb under eave, wooden counter loaded with jars/trays/baskets, and hanging fabric pennant.<br><i style="color:#64748B">Snap: Front serving counter faces -Z; rests flat at Y=0.5 on sidewalk</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Street_FloatingKoiLanterns</b><br><span style="color:#64748B">OverheadDecor</span></td>
+              <td class="mono">24.0×8.0×10.0 st<br><span style="color:#64748B">6.72×2.24×2.8 m</span></td>
+              <td class="mono">wire_center</td>
+              <td>W:6 / P:0</td>
+              <td class="mono">VL: 240-500 | L: 1100-2100<br>M: 4000-7600 | H: <b>UNLIM</b>*</td>
+              <td>Cluster of 5 translucent glowing golden-orange silk Koi fish lanterns suspended mid-air above the avenue on thin braided steel cables (modeled from ref_03!), gracefully curved fins, sweeping tails, internal warm amber glow.<br><i style="color:#64748B">Snap: Origin centered on catenary wire spanning X=-12..+12 across central avenue at Y=16.5..22.0</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Street_DragonLampPost</b><br><span style="color:#64748B">StreetLighting</span></td>
+              <td class="mono">3.5×15.0×3.5 st<br><span style="color:#64748B">0.98×4.2×0.98 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:12 / P:0</td>
+              <td class="mono">VL: 180-340 | L: 750-1450<br>M: 2800-5200 | H: <b>UNLIM</b>*</td>
+              <td>Ornamental Xiangxi wooden street lamp post with stone lotus footing, rising octagonal timber shaft, carved swooping dragon/phoenix rooflet arm, warm hexagonal hanging lantern, and crossbar bracket ready for silk calligraphy banner.<br><i style="color:#64748B">Snap: Base plinth centered at Y=0; sculpted bracket arm projects toward -Z (over street)</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Street_CalligraphyBanner</b><br><span style="color:#64748B">StreetDecor</span></td>
+              <td class="mono">2.2×8.0×0.4 st<br><span style="color:#64748B">0.616×2.24×0.112 m</span></td>
+              <td class="mono">wall_back_center</td>
+              <td>W:12 / P:0</td>
+              <td class="mono">VL: 40-90 | L: 240-500<br>M: 900-1900 | H: <b>UNLIM</b>*</td>
+              <td>Vertical glowing saffron-amber silk street banner framed in dark wood trim with painted bold traditional calligraphy silhouette &amp; bottom fringe tassel.<br><i style="color:#64748B">Snap: Top hanger rod touches Y=+4.0, back face Z=0.0, front graphic faces -Z</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Street_PlanterTrellisBox</b><br><span style="color:#64748B">StreetDecor</span></td>
+              <td class="mono">4.2×5.5×2.0 st<br><span style="color:#64748B">1.176×1.54×0.56 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:4 / P:0</td>
+              <td class="mono">VL: 140-280 | L: 700-1300<br>M: 2600-5000 | H: <b>UNLIM</b>*</td>
+              <td>Rustic Sichuan wooden street planter trough with diagonal bamboo lattice trellis panel, dark soil, trailing leafy vines, potted red blooms, and small mossy corner stones (from ref_01!).<br><i style="color:#64748B">Snap: Back edge sits flush against shopfronts (+Z); foliage rises naturally from wooden trough</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Pad_DineHerePedestal</b><br><span style="color:#64748B">GameplayPad</span></td>
+              <td class="mono">3.6×5.8×4.8 st<br><span style="color:#64748B">1.008×1.624×1.344 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:6 / P:0</td>
+              <td class="mono">VL: 220-380 | L: 900-1650<br>M: 3200-5800 | H: <b>UNLIM</b>*</td>
+              <td>Playable Customer Mode entry arch &amp; pedestal outside each plot: dark timber miniature Qingwa roofed arch reading &#x27;DINE HERE!&#x27; in warm gold, red hanging mini-lanterns, lectern menu book, and glowing cyan chevron floor step pad.<br><i style="color:#64748B">Snap: Front cyan step-pad faces -Z (into avenue); pedestal holds glowing menu podium</i></td>
+            </tr>
+            
+          </table>
+          <div style="font-size:6.8px;color:#475569;margin-top:3px;">* <b>H (PC Ultra):</b> Zero total vertex/triangle limit — split sub-meshes strictly ≤ 19,500 tris each. <b>VL (A10s):</b> 1 merged draw call, ≤256px atlas. <b>Output:</b> Pure <code>.glb</code>s only (NO preview PNG renders).</div>
+        </div>
+        
+        <div class="page batch-page">
+          <div class="hdr"><h2>BATCH 02 / 08 — REAR 4-LANE LOGISTICS TERRAIN &AMP; HARBOR/CLIFF PROPS (11 MODELS)</h2><span class="badge" style="background:#0284C7;font-size:8.5px;padding:2.5px 8px;">batch_02 • prompts/v2_batches/BATCH_02_LOGISTICS_TERRAIN.md</span></div>
+          <div class="ref-strip"><img src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/references/ref_02_service_alley_trikes.jpg"/><img src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/references/ref_03_xiangxi_night_skybridge.jpg"/>
+            <div class="card" style="flex:1;margin:0;"><h3>Visual Direction</h3><p style="margin:2px 0;font-size:7.6px;">Seamless old-town rear service road, recessed stone-walled harbor canal with timber cargo piers &amp; red steel cranes, terraced green Sichuan cliff hills supporting an airfield runway, pagoda ATC tower, and glowing orbital beam pads.</p></div>
+          </div>
+          <table>
+            <tr><th style="width:17%">Asset ID</th><th style="width:10%">W × H × D</th><th style="width:9%">Pivot</th><th style="width:6%">Qty</th><th style="width:15%">4-LOD Tris</th><th>Visual Sculpt Brief &amp; Snap Contract</th></tr>
+            
+            <tr>
+              <td class="mono"><b>Logi_ServiceRoadTile_24</b><br><span style="color:#64748B">TerrainTile</span></td>
+              <td class="mono">18.0×0.6×24.0 st<br><span style="color:#64748B">5.04×0.168×6.72 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:22 / P:0</td>
+              <td class="mono">VL: 12-40 | L: 160-360<br>M: 900-2400 | H: <b>UNLIM</b>*</td>
+              <td>Weathered Sichuan old-town service road tile (from ref_02): worn grey asphalt/concrete with faded ochre dashed center line, dusty wheel wear, mossy kerbstone shoulders, and cast-iron drainage grates.<br><i style="color:#64748B">Snap: Seamless Z=±12.0; top asphalt/concrete road surface flush at Y=0.6 (place at Y=-0.6 so top=0.0)</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Logi_CanalWaterSegment_24</b><br><span style="color:#64748B">TerrainTile</span></td>
+              <td class="mono">26.0×1.0×24.0 st<br><span style="color:#64748B">7.28×0.28×6.72 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:22 / P:0</td>
+              <td class="mono">VL: 16-40 | L: 200-450<br>M: 1200-2800 | H: <b>UNLIM</b>*</td>
+              <td>Deep emerald-teal harbor canal water tile with subtle directional current ripples, soft stone-edge foam line, and deep river-bed color gradient (looks great both static and with scrolling normals).<br><i style="color:#64748B">Snap: Seamless Z=±12.0; top water plane sits at Y=-2.4 relative to Y=0 road level</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Logi_StoneQuayWall_24</b><br><span style="color:#64748B">TerrainWall</span></td>
+              <td class="mono">2.5×6.0×24.0 st<br><span style="color:#64748B">0.7×1.68×6.72 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:22 / P:0</td>
+              <td class="mono">VL: 40-90 | L: 320-680<br>M: 1800-3600 | H: <b>UNLIM</b>*</td>
+              <td>Heavy masonry river quay retaining wall with dressed grey granite blocks, wet dark tidal waterline band, hanging iron mooring rings, and stone coping rail.<br><i style="color:#64748B">Snap: Seamless Z=±12.0; spans Y=-6.0 (canal bed) up to Y=0.0 (road lip); wet algae line near Y=-2.4</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Logi_TimberCargoPier</b><br><span style="color:#64748B">HarborProp</span></td>
+              <td class="mono">16.0×3.2×10.0 st<br><span style="color:#64748B">4.48×0.896×2.8 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:6 / P:0</td>
+              <td class="mono">VL: 180-360 | L: 850-1600<br>M: 3200-6000 | H: <b>UNLIM</b>*</td>
+              <td>Sturdy weathered timber cargo loading pier projecting over the canal: heavy soaked pilings with iron straps, plank deck with wheel bumper curbs, coiled hemp rope, timber bollards, and corner lantern post.<br><i style="color:#64748B">Snap: Attaches flush to quay edge along local -X/+X, deck top at Y=0.0 (pilings extend down to Y=-3.2)</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Logi_HarborJibCrane</b><br><span style="color:#64748B">HarborProp</span></td>
+              <td class="mono">9.0×16.0×6.0 st<br><span style="color:#64748B">2.52×4.48×1.68 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:6 / P:0</td>
+              <td class="mono">VL: 240-440 | L: 950-1750<br>M: 3600-6500 | H: <b>UNLIM</b>*</td>
+              <td>Industrial-meets-heritage Sichuan red-painted steel harbor jib crane with concrete base collar, truss boom arm, riveted pulley head, braided steel cable hook, and subtle brass safety plaque.<br><i style="color:#64748B">Snap: Bolted base plate at Y=0.0 on cargo pier; boom projects toward -Z (over canal boats)</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Logi_CliffHillsideTier_24</b><br><span style="color:#64748B">TerrainWall</span></td>
+              <td class="mono">12.0×12.5×24.0 st<br><span style="color:#64748B">3.36×3.5×6.72 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:22 / P:0</td>
+              <td class="mono">VL: 120-260 | L: 700-1400<br>M: 3000-6200 | H: <b>UNLIM</b>*</td>
+              <td>Stepped Sichuan karst/mountain cliffside retaining bank (inspired by lush green hillside in ref_02): stratified grey limestone rock face, mossy ledges, stone buttress bands, and dense green shrubs/fern tufts.<br><i style="color:#64748B">Snap: Seamless Z=±12.0; rises from canal wall Y=-2.5 up to airfield plateau Y=+10.0</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Logi_RunwayStripTile_24</b><br><span style="color:#64748B">TerrainTile</span></td>
+              <td class="mono">20.0×1.0×24.0 st<br><span style="color:#64748B">5.6×0.28×6.72 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:22 / P:0</td>
+              <td class="mono">VL: 16-40 | L: 180-380<br>M: 1000-2600 | H: <b>UNLIM</b>*</td>
+              <td>Cliffside airfield concrete runway strip tile with weathered expansion joints, crisp white centerline dashes, subtle rubber tire marks, amber edge shoulder lines, and low recessed LED edge lights.<br><i style="color:#64748B">Snap: Seamless Z=±12.0; top tarmac surface sits at Y=+10.0 cliff airfield plateau</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Logi_PagodaControlTower</b><br><span style="color:#64748B">Landmark</span></td>
+              <td class="mono">12.0×28.0×12.0 st<br><span style="color:#64748B">3.36×7.84×3.36 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:2 / P:0</td>
+              <td class="mono">VL: 420-760 | L: 1500-2800<br>M: 5500-10500 | H: <b>UNLIM</b>*</td>
+              <td>Signature blend of heritage &amp; aviation: tapered stone-and-red-timber air traffic control tower topped by an octagonal glass observation deck and upturned dark-grey Qingwa pagoda roof with glowing beacon spire and radar dish.<br><i style="color:#64748B">Snap: Mounts at North/South runway ends at Y=+10.0 plateau</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Logi_OrbitalBeamPad</b><br><span style="color:#64748B">SciFiLandmark</span></td>
+              <td class="mono">18.0×12.0×18.0 st<br><span style="color:#64748B">5.04×3.36×5.04 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:6 / P:0</td>
+              <td class="mono">VL: 350-600 | L: 1400-2600<br>M: 4800-9000 | H: <b>UNLIM</b>*</td>
+              <td>Royal sci-fi landing pad uniting imperial motifs with cosmic Tier-13 delivery: octagonal gold-trimmed basalt deck with inlaid glowing cyan/violet concentric beam rings, 4 carved dragon-coil energy pylons, and holographic guide chevrons.<br><i style="color:#64748B">Snap: Mounts centered on Orbital Deck at Y=+14.0; touchdown ring sits flush at +0.6 above pad base</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Logi_RearDockGateArch</b><br><span style="color:#64748B">Architecture</span></td>
+              <td class="mono">2.5×11.0×16.0 st<br><span style="color:#64748B">0.7×3.08×4.48 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:1</td>
+              <td class="mono">VL: 200-360 | L: 850-1600<br>M: 3200-5800 | H: <b>UNLIM</b>*</td>
+              <td>Heavy timber-and-brick rear delivery archway linking plot Intake Conveyor to the Service Road: rolled Qingwa rain hood, iron-studded open lintel beam, hanging amber loading lantern, and painted clearance stripe.<br><i style="color:#64748B">Snap: Frames rear plot supply portal at local X=+23.3, Z=0.0; clear pass-through opening &gt;= 12.0 W x 8.5 H</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Pad_GreenTycoonBase</b><br><span style="color:#64748B">GameplayPad</span></td>
+              <td class="mono">4.8×0.45×4.8 st<br><span style="color:#64748B">1.344×0.126×1.344 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:1</td>
+              <td class="mono">VL: 140-260 | L: 550-1050<br>M: 2200-4200 | H: <b>UNLIM</b>*</td>
+              <td>Tactile glowing Roblox tycoon upgrade pad styled to fit Sichuan night-market luxury: beveled charcoal-bronze frame with tiny corner rivets, inlaid vibrant emerald-green #4EE44E glowing center panel, and raised cream upward chevron arrow.<br><i style="color:#64748B">Snap: Flat floor-mounted buy pad; rests flush at Y=0.0/14.5/28.5</i></td>
+            </tr>
+            
+          </table>
+          <div style="font-size:6.8px;color:#475569;margin-top:3px;">* <b>H (PC Ultra):</b> Zero total vertex/triangle limit — split sub-meshes strictly ≤ 19,500 tris each. <b>VL (A10s):</b> 1 merged draw call, ≤256px atlas. <b>Output:</b> Pure <code>.glb</code>s only (NO preview PNG renders).</div>
+        </div>
+        
+        <div class="page batch-page">
+          <div class="hdr"><h2>BATCH 03 / 08 — RESTAURANT TIMBER SHELL, QINGWA EAVES, ATRIUM &AMP; DRAGON STAIRCASE (12 MODELS)</h2><span class="badge" style="background:#8B1E14;font-size:8.5px;padding:2.5px 8px;">batch_03 • prompts/v2_batches/BATCH_03_ARCHITECTURE_SHELL.md</span></div>
+          <div class="ref-strip"><img src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/references/ref_01_ancient_street_day.jpg"/><img src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/references/ref_04_courtyard_atrium_mezzanine.jpg"/><img src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/references/ref_06_dragon_grand_staircase.jpg"/><img src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/references/ref_07_shudaxia_booths_sidecarts.jpg"/><img src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/references/ref_08_grand_beamed_hall.jpg"/>
+            <div class="card" style="flex:1;margin:0;"><h3>Visual Direction</h3><p style="margin:2px 0;font-size:7.6px;">Aged dark rosewood timber columns on carved grey stone lotus drum bases, hollow geometric wood lattice windows, wuxia ink-wash accent murals, upturned Qingwa clay eaves, carved spindle courtyard balustrades, vaulted timber ceiling bays, monumental Dragon Grand Staircase, and Gold Lantern Express Elevator.</p></div>
+          </div>
+          <table>
+            <tr><th style="width:17%">Asset ID</th><th style="width:10%">W × H × D</th><th style="width:9%">Pivot</th><th style="width:6%">Qty</th><th style="width:15%">4-LOD Tris</th><th>Visual Sculpt Brief &amp; Snap Contract</th></tr>
+            
+            <tr>
+              <td class="mono"><b>Struct_TimberColumnLotus</b><br><span style="color:#64748B">Architecture</span></td>
+              <td class="mono">2.0×13.5×2.0 st<br><span style="color:#64748B">0.56×3.78×0.56 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:9</td>
+              <td class="mono">VL: 140-280 | L: 700-1300<br>M: 2800-5200 | H: <b>UNLIM</b>*</td>
+              <td>Authentic Sichuan structural column (from ref_04, ref_07, ref_08): sturdy dark stained round rosewood shaft resting on a carved grey stone lotus drum plinth base, topped with intricate layered wood dougong bracket capital.<br><i style="color:#64748B">Snap: Modular floor height 13.5 studs (spans Floor 1 Y=0-&gt;13.5 or Floor 2 Y=14.5-&gt;28.0); XZ centered</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Wall_MoonGateEntry_12</b><br><span style="color:#64748B">Architecture</span></td>
+              <td class="mono">12.0×13.5×1.4 st<br><span style="color:#64748B">3.36×3.78×0.392 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:1</td>
+              <td class="mono">VL: 280-520 | L: 1100-2100<br>M: 4500-8200 | H: <b>UNLIM</b>*</td>
+              <td>Hero restaurant entrance wall (combining ref_01 &amp; ref_05): aged brick lower wainscot skirt, lime-plaster upper frame with dark timber lintels, grand circular/keyhole moon-gate doorway framed in carved gilded timber arch trim, and open walk-through portal.<br><i style="color:#64748B">Snap: Modular 12.0 W x 13.5 H wall bay; clear arched doorway opening &gt;= 6.8 W x 9.2 H; exterior faces -Z</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Wall_TimberLatticeWindow_12</b><br><span style="color:#64748B">Architecture</span></td>
+              <td class="mono">12.0×13.5×1.2 st<br><span style="color:#64748B">3.36×3.78×0.336 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:6</td>
+              <td class="mono">VL: 260-480 | L: 1100-2100<br>M: 4400-8200 | H: <b>UNLIM</b>*</td>
+              <td>Iconic Sichuan wood-lattice restaurant window wall (from ref_05 &amp; ref_07): brick plinth base, dark timber framing, wide circular or rectangular hollow geometric fretwork window backed by softly glowing warm translucent rice-paper/glass panes.<br><i style="color:#64748B">Snap: Modular 12.0 W x 13.5 H bay; snaps flush beside Wall_MoonGateEntry_12; exterior faces -Z</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Wall_BrickTimberSolid_12</b><br><span style="color:#64748B">Architecture</span></td>
+              <td class="mono">12.0×13.5×1.2 st<br><span style="color:#64748B">3.36×3.78×0.336 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:4</td>
+              <td class="mono">VL: 90-180 | L: 480-950<br>M: 2200-4600 | H: <b>UNLIM</b>*</td>
+              <td>Solid weathered Sichuan interior/exterior wall bay: aged blue-grey brick dado base, warm plaster upper panel framed by dark vertical timber studs, horizontal cornice molding, and carved lower wainscot reliefs.<br><i style="color:#64748B">Snap: Modular 12.0 W x 13.5 H solid wall bay; exterior faces -Z</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Wall_WuxiaMuralPanel_12</b><br><span style="color:#64748B">Architecture</span></td>
+              <td class="mono">12.0×13.5×1.2 st<br><span style="color:#64748B">3.36×3.78×0.336 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:2</td>
+              <td class="mono">VL: 110-210 | L: 550-1100<br>M: 2500-4800 | H: <b>UNLIM</b>*</td>
+              <td>Signature Shu Daxia accent feature wall (directly inspired by ref_07!): parchment-toned plaster panel featuring a dramatic hand-painted wuxia ink-wash mural of a bamboo-hat swordsman, misty mountains &amp; vertical calligraphy poem inside carved dark-wood framing.<br><i style="color:#64748B">Snap: Modular 12.0 W x 13.5 H feature wall; mural art faces -Z toward diners</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Eave_QingwaTiledCanopy_12</b><br><span style="color:#64748B">RoofTrim</span></td>
+              <td class="mono">12.0×4.2×4.0 st<br><span style="color:#64748B">3.36×1.176×1.12 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:4</td>
+              <td class="mono">VL: 220-400 | L: 950-1850<br>M: 3800-7200 | H: <b>UNLIM</b>*</td>
+              <td>Curved overhanging Sichuan upturned clay-tile eave canopy (ref_01 &amp; ref_04): sculpted dark-grey Qingwa cylindrical clay ridge tiles, round eave-end medallions (Wadang), exposed dark wooden rafters &amp; purlins underneath, ready to hang red lanterns.<br><i style="color:#64748B">Snap: Mounts at wall top Y=11.8 projecting outward toward -Z (4.0 studs overhang); seamless X=±6.0</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Eave_QingwaCornerCap</b><br><span style="color:#64748B">RoofTrim</span></td>
+              <td class="mono">4.2×4.4×4.2 st<br><span style="color:#64748B">1.176×1.232×1.176 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:2</td>
+              <td class="mono">VL: 180-320 | L: 750-1450<br>M: 2900-5600 | H: <b>UNLIM</b>*</td>
+              <td>Sweeping upturned flying-eave corner hip tile cap joining two perpendicular Qingwa canopies with sculpted ceramic ridge beast/scroll finial at the tip.<br><i style="color:#64748B">Snap: Snaps flush to 90° exterior corner meetings of Eave_QingwaTiledCanopy_12 at Y=11.8</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Struct_AtriumBalustrade_10</b><br><span style="color:#64748B">Architecture</span></td>
+              <td class="mono">10.0×3.8×1.0 st<br><span style="color:#64748B">2.8×1.064×0.28 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:15</td>
+              <td class="mono">VL: 240-440 | L: 950-1850<br>M: 3400-6500 | H: <b>UNLIM</b>*</td>
+              <td>Authentic courtyard mezzanine balcony railing (directly from ref_04!): weathered carved wood bottom fascia beam, tightly arrayed turned wooden balusters/spindles, ornate geometric inset fretwork rail caps, and capped corner newel posts.<br><i style="color:#64748B">Snap: Modular 10.0 W x 3.8 H open-atrium railing for Floor 2 &amp; Floor 3 edges; seamless X=±5.0</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Struct_CofferedCeilingBay_12</b><br><span style="color:#64748B">Architecture</span></td>
+              <td class="mono">12.0×2.2×12.0 st<br><span style="color:#64748B">3.36×0.616×3.36 m</span></td>
+              <td class="mono">ceiling_top_center</td>
+              <td>W:0 / P:9</td>
+              <td class="mono">VL: 200-380 | L: 850-1650<br>M: 3400-6200 | H: <b>UNLIM</b>*</td>
+              <td>Grand vaulted timber ceiling coffer bay (inspired by ref_08!): crisscrossing exposed dark-wood roof beams, recessed arched slatted timber coffer strips, gilded fretwork corner brackets, and central medallion mount for a Palace Chandelier.<br><i style="color:#64748B">Snap: Top flush at Y=0.0 (hangs down to -2.2 under Floor 2/3 ceiling); seamless X=±6.0, Z=±6.0</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Stair_DragonGrandStaircase</b><br><span style="color:#64748B">MonumentLandmark</span></td>
+              <td class="mono">8.0×18.5×17.0 st<br><span style="color:#64748B">2.24×5.18×4.76 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:1</td>
+              <td class="mono">VL: 850-1400 | L: 2500-4000<br>M: 8500-14000 | H: <b>UNLIM</b>*</td>
+              <td>CENTERPIECE SCULPTED DRAGON GRAND STAIRCASE (directly inspired by ref_06!!): wide stone steps rising between carved wooden balustrades, topped by a breathtaking coiling silver-and-crimson sculpted Chinese dragon wrapping over the upper stair rail with dramatic horned head, glowing amber jaws, whiskers, layered scales, and billowing cloud base.<br><i style="color:#64748B">Snap: Ascends from Floor 1 (Y=0.0, front entry at Z=-8.5) up to Floor 2 (Y=14.5, landing at Z=+8.5); handrails peak at Y=18.5</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Elev_TimberGoldShaft</b><br><span style="color:#64748B">Elevator</span></td>
+              <td class="mono">7.6×29.5×7.6 st<br><span style="color:#64748B">2.128×8.26×2.128 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:1</td>
+              <td class="mono">VL: 280-500 | L: 1050-2000<br>M: 4000-7500 | H: <b>UNLIM</b>*</td>
+              <td>Heritage luxury glass-and-timber Express Elevator shaft tower: 4 dark lacquered corner columns wrapped in antique brass corner brackets, clear beveled glass side curtain panels, interior brass guide rails, and upturned Qingwa mini-crown cap.<br><i style="color:#64748B">Snap: Spans full Floors 1-&gt;3 (Y=0.0 to Y=29.5); clear front doorway on -Z face matching Elev_CarvedSlidingDoors</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Elev_GoldLanternCab</b><br><span style="color:#64748B">Elevator</span></td>
+              <td class="mono">6.2×9.2×6.2 st<br><span style="color:#64748B">1.736×2.576×1.736 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:1</td>
+              <td class="mono">VL: 280-480 | L: 1100-2050<br>M: 4200-7800 | H: <b>UNLIM</b>*</td>
+              <td>Opulent imperial elevator cab shaped like a golden palace lantern: warm carved wood-and-brass floor trim, curved glass side walls, glowing warm amber paper ceiling dome, silk tassel corner accents, and subtle lit floor indicator strip.<br><i style="color:#64748B">Snap: Nests cleanly inside Elev_TimberGoldShaft (X/Z centered, floor flush at Y=0.0)</i></td>
+            </tr>
+            
+          </table>
+          <div style="font-size:6.8px;color:#475569;margin-top:3px;">* <b>H (PC Ultra):</b> Zero total vertex/triangle limit — split sub-meshes strictly ≤ 19,500 tris each. <b>VL (A10s):</b> 1 merged draw call, ≤256px atlas. <b>Output:</b> Pure <code>.glb</code>s only (NO preview PNG renders).</div>
+        </div>
+        
+        <div class="page batch-page">
+          <div class="hdr"><h2>BATCH 04 / 08 — INTERIOR SCREENS, LIGHTING, SIGNAGE, CARPETS &AMP; GIANT ROOF KOI (14 MODELS)</h2><span class="badge" style="background:#9333EA;font-size:8.5px;padding:2.5px 8px;">batch_04 • prompts/v2_batches/BATCH_04_SCREENS_LIGHTING_SIGNAGE.md</span></div>
+          <div class="ref-strip"><img src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/references/ref_03_xiangxi_night_skybridge.jpg"/><img src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/references/ref_04_courtyard_atrium_mezzanine.jpg"/><img src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/references/ref_05_lattice_booth_interior.jpg"/><img src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/references/ref_07_shudaxia_booths_sidecarts.jpg"/><img src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/references/ref_08_grand_beamed_hall.jpg"/>
+            <div class="card" style="flex:1;margin:0;"><h3>Visual Direction</h3><p style="margin:2px 0;font-size:7.6px;">Carved hollow sliding doors &amp; folding screens, woven hexagonal palace chandeliers, calligraphy lanterns, red Chinese-knot lantern pairs, red paper-cut door valances, backlit horizontal/vertical plaques, guardian stone Fu Lions, and the giant glowing roof Koi sculpture.</p></div>
+          </div>
+          <table>
+            <tr><th style="width:17%">Asset ID</th><th style="width:10%">W × H × D</th><th style="width:9%">Pivot</th><th style="width:6%">Qty</th><th style="width:15%">4-LOD Tris</th><th>Visual Sculpt Brief &amp; Snap Contract</th></tr>
+            
+            <tr>
+              <td class="mono"><b>Elev_CarvedSlidingDoors</b><br><span style="color:#64748B">Elevator</span></td>
+              <td class="mono">5.2×8.0×0.9 st<br><span style="color:#64748B">1.456×2.24×0.252 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:3</td>
+              <td class="mono">VL: 200-360 | L: 850-1600<br>M: 3200-5800 | H: <b>UNLIM</b>*</td>
+              <td>Pair of intricately carved double sliding elevator doors in deep lacquer red and antique gold, central circular longevity/dragon medallion split cleanly down the center seam, flanked by tiny golden floor lights.<br><i style="color:#64748B">Snap: Snaps onto Elev_TimberGoldShaft front opening (-Z face) on Floors 1, 2 &amp; 3</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Screen_LatticeSlidingDoor</b><br><span style="color:#64748B">Screen</span></td>
+              <td class="mono">8.0×8.8×0.8 st<br><span style="color:#64748B">2.24×2.464×0.224 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:1</td>
+              <td class="mono">VL: 220-400 | L: 950-1850<br>M: 3600-7200 | H: <b>UNLIM</b>*</td>
+              <td>Authentic Chinese carved hollow lattice room partition / sliding door frame (directly from ref_05 &amp; ref_07!): aged warm walnut wood frame featuring geometric hexagonal &amp; ice-crack lattice cutouts, lower solid recessed carved panel, and gilded corner medallions.<br><i style="color:#64748B">Snap: Rest on floor at Y=0.0; front ornate carving faces -Z; hollow cutouts in M/H</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Screen_CarvedPrivacyFold</b><br><span style="color:#64748B">Screen</span></td>
+              <td class="mono">8.4×7.0×1.2 st<br><span style="color:#64748B">2.352×1.96×0.336 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:2</td>
+              <td class="mono">VL: 240-440 | L: 1050-2000<br>M: 4000-7600 | H: <b>UNLIM</b>*</td>
+              <td>Luxury 4-panel folding privacy screen for booths &amp; VIP suites: hinged dark rosewood frames, backlit rice-paper lattice upper sections, brass hinge barrels, and carved imperial cloud/medallion lower wainscot panels.<br><i style="color:#64748B">Snap: Free-standing zigzag 4-panel folding screen resting flat on floor Y=0.0</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Carpet_HallRunner</b><br><span style="color:#64748B">Carpet</span></td>
+              <td class="mono">6.0×0.12×14.0 st<br><span style="color:#64748B">1.68×0.034×3.92 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:1</td>
+              <td class="mono">VL: 24-60 | L: 180-400<br>M: 850-2000 | H: <b>UNLIM</b>*</td>
+              <td>Woven imperial crimson silk hallway runner carpet with ornate antique-gold Greek-key border, central peony/compass medallion, and short fringed ends.<br><i style="color:#64748B">Snap: Flat floor rug (0.12 stud bevel prevents Z-fighting on floor slabs)</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Carpet_VIPRoundRug</b><br><span style="color:#64748B">Carpet</span></td>
+              <td class="mono">11.0×0.12×11.0 st<br><span style="color:#64748B">3.08×0.034×3.08 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:1</td>
+              <td class="mono">VL: 40-90 | L: 280-600<br>M: 1200-2800 | H: <b>UNLIM</b>*</td>
+              <td>Plush circular burgundy-and-gold woven rug featuring concentric lotus rings, auspicious cloud scrolls, and subtle velvety nap shading.<br><i style="color:#64748B">Snap: Circular 11.0-stud diameter flat rug centered under Table_VIPRound</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Carpet_BanquetDragonRug</b><br><span style="color:#64748B">Carpet</span></td>
+              <td class="mono">16.0×0.15×16.0 st<br><span style="color:#64748B">4.48×0.042×4.48 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:2</td>
+              <td class="mono">VL: 50-120 | L: 320-700<br>M: 1400-3400 | H: <b>UNLIM</b>*</td>
+              <td>Monumental royal banquet carpet depicting twin circling golden dragons chasing a flaming pearl around a rich crimson woven field with ornate imperial corner borders.<br><i style="color:#64748B">Snap: Grand 16.0-stud octagonal/circular rug under Table_LazySusanBanquet &amp; Presidential Suite</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Light_PalaceHexChandelier</b><br><span style="color:#64748B">Lighting</span></td>
+              <td class="mono">6.2×4.8×6.2 st<br><span style="color:#64748B">1.736×1.344×1.736 m</span></td>
+              <td class="mono">ceiling_top_center</td>
+              <td>W:0 / P:5</td>
+              <td class="mono">VL: 240-440 | L: 1050-2000<br>M: 3800-7400 | H: <b>UNLIM</b>*</td>
+              <td>Iconic giant hexagonal palace wood-and-parchment lantern chandelier (directly from ref_08!!): tiered dark carved timber lattice frame, glowing warm frosted parchment panels, delicate crimson silk tassels hanging from all 6 upturned corners, and carved top rosette.<br><i style="color:#64748B">Snap: Top chain anchor touches Y=0.0 (hangs down to -4.8 from Struct_CofferedCeilingBay_12 or slab underside)</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Light_WovenCalligraphyLamp</b><br><span style="color:#64748B">Lighting</span></td>
+              <td class="mono">2.2×3.6×2.2 st<br><span style="color:#64748B">0.616×1.008×0.616 m</span></td>
+              <td class="mono">ceiling_top_center</td>
+              <td>W:0 / P:4</td>
+              <td class="mono">VL: 120-240 | L: 550-1050<br>M: 2200-4400 | H: <b>UNLIM</b>*</td>
+              <td>Warm glowing cylindrical woven-bamboo/paper pendant lantern with bold painted crimson calligraphy characters &amp; slatted dark timber ribs (directly from ref_05!).<br><i style="color:#64748B">Snap: Top cord anchor at Y=0.0 (hangs down to -3.6); ideal above booth tables</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Light_LanternKnotPair</b><br><span style="color:#64748B">Lighting</span></td>
+              <td class="mono">2.0×4.0×2.0 st<br><span style="color:#64748B">0.56×1.12×0.56 m</span></td>
+              <td class="mono">ceiling_top_center</td>
+              <td>W:0 / P:6</td>
+              <td class="mono">VL: 140-260 | L: 650-1250<br>M: 2600-5000 | H: <b>UNLIM</b>*</td>
+              <td>Classic Chinese courtyard hanging lantern paired beside a crimson braided Chinese endless-knot charm with long silk tassel (directly from ref_04!).<br><i style="color:#64748B">Snap: Top hanging ring at Y=0.0; hangs under Floor 2 balcony edge beams</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Sign_ImperialHorizPlaque</b><br><span style="color:#64748B">Signage</span></td>
+              <td class="mono">13.5×4.2×1.4 st<br><span style="color:#64748B">3.78×1.176×0.392 m</span></td>
+              <td class="mono">wall_back_center</td>
+              <td>W:0 / P:1</td>
+              <td class="mono">VL: 180-320 | L: 750-1450<br>M: 2800-5200 | H: <b>UNLIM</b>*</td>
+              <td>Grand horizontal Imperial Hot Pot storefront signboard with carved rolling-cloud dark timber frame, burnished gold edge trim, deep crimson lacquered field, and glowing backlit golden emblem/calligraphy centerpiece.<br><i style="color:#64748B">Snap: Back mount plate sits flush at Z=0.0; ornate gilded sign FRONT faces -Z (toward street!)</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Sign_VerticalCalligraphyBox</b><br><span style="color:#64748B">Signage</span></td>
+              <td class="mono">2.2×7.5×1.2 st<br><span style="color:#64748B">0.616×2.1×0.336 m</span></td>
+              <td class="mono">wall_back_center</td>
+              <td>W:0 / P:1</td>
+              <td class="mono">VL: 100-200 | L: 450-850<br>M: 1700-3400 | H: <b>UNLIM</b>*</td>
+              <td>Retro-Xiangxi vertical glowing lightbox shop sign (directly inspired by ref_03!) with carved dark wood frame, warm cream glowing face, and crisp red traditional calligraphy stripe.<br><i style="color:#64748B">Snap: Back mounting bracket at Z=0.0; backlit face points -Z</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Decor_StoneFuLion</b><br><span style="color:#64748B">Decor</span></td>
+              <td class="mono">3.2×5.2×4.2 st<br><span style="color:#64748B">0.896×1.456×1.176 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:4</td>
+              <td class="mono">VL: 260-480 | L: 1050-2000<br>M: 4200-8200 | H: <b>UNLIM</b>*</td>
+              <td>Guardian imperial stone Fu Lion (Shishi) seated majestically on a chiseled rectangular granite pedestal with carved relief border, curled mane, bronze bell collar, and paw resting atop a carved brocade ball.<br><i style="color:#64748B">Snap: Pedestal base centered at Y=0.0; lion face looks forward toward -Z</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Decor_PaperCutValance</b><br><span style="color:#64748B">Decor</span></td>
+              <td class="mono">7.8×2.4×0.3 st<br><span style="color:#64748B">2.184×0.672×0.084 m</span></td>
+              <td class="mono">ceiling_top_center</td>
+              <td>W:0 / P:1</td>
+              <td class="mono">VL: 80-160 | L: 420-850<br>M: 1600-3400 | H: <b>UNLIM</b>*</td>
+              <td>Festive row of 7 red Chinese paper-cut pennant flags (Jianzhi banners directly from ref_05!) strung across booth doorways with delicate scalloped bottoms and lattice cutout patterns.<br><i style="color:#64748B">Snap: Top hanging line at Y=0.0 spanning doorway lintels; front faces -Z</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Decor_GiantRoofKoiSculpture</b><br><span style="color:#64748B">Landmark</span></td>
+              <td class="mono">14.0×7.5×5.0 st<br><span style="color:#64748B">3.92×2.1×1.4 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:1</td>
+              <td class="mono">VL: 350-620 | L: 1300-2500<br>M: 4800-9000 | H: <b>UNLIM</b>*</td>
+              <td>SHOWSTOPPING GIANT ILLUMINATED RED-ORANGE KOI SCULPTURE (directly inspired by ref_09!!): massive arched festive silk-and-wire carp leaping gracefully along the rooftop railing, translucent fiery orange-red body with sweeping ribbed translucent fins and gentle internal glow.<br><i style="color:#64748B">Snap: Mounts prominently on Floor 3 courtyard gallery / eave crest; graceful arc faces -Z</i></td>
+            </tr>
+            
+          </table>
+          <div style="font-size:6.8px;color:#475569;margin-top:3px;">* <b>H (PC Ultra):</b> Zero total vertex/triangle limit — split sub-meshes strictly ≤ 19,500 tris each. <b>VL (A10s):</b> 1 merged draw call, ≤256px atlas. <b>Output:</b> Pure <code>.glb</code>s only (NO preview PNG renders).</div>
+        </div>
+        
+        <div class="page batch-page">
+          <div class="hdr"><h2>BATCH 05 / 08 — ROOFTOP KOI COURTYARD, 5 MODULAR TABLES &AMP; 5 SEPARATE SEATS (14 MODELS)</h2><span class="badge" style="background:#16A34A;font-size:8.5px;padding:2.5px 8px;">batch_05 • prompts/v2_batches/BATCH_05_COURTYARD_TABLES_SEATS.md</span></div>
+          <div class="ref-strip"><img src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/references/ref_04_courtyard_atrium_mezzanine.jpg"/><img src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/references/ref_05_lattice_booth_interior.jpg"/><img src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/references/ref_07_shudaxia_booths_sidecarts.jpg"/><img src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/references/ref_08_grand_beamed_hall.jpg"/><img src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/references/ref_09_koi_courtyard_veranda.jpg"/>
+            <div class="card" style="flex:1;margin:0;"><h3>Visual Direction</h3><p style="margin:2px 0;font-size:7.6px;">Natural mossy rock-rimmed rooftop Koi pond with lily pads &amp; darting koi, arched timber-and-lacquer bridge, double-eave Qingwa pagoda pavilion, banana/maple courtyard trees, plus heavy carved Sichuan rosewood tables and separate benches/chairs/velvet booths/dragon banquet chairs.</p></div>
+          </div>
+          <table>
+            <tr><th style="width:17%">Asset ID</th><th style="width:10%">W × H × D</th><th style="width:9%">Pivot</th><th style="width:6%">Qty</th><th style="width:15%">4-LOD Tris</th><th>Visual Sculpt Brief &amp; Snap Contract</th></tr>
+            
+            <tr>
+              <td class="mono"><b>Roof_NaturalKoiPond</b><br><span style="color:#64748B">Rooftop</span></td>
+              <td class="mono">15.0×2.2×11.0 st<br><span style="color:#64748B">4.2×0.616×3.08 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:1</td>
+              <td class="mono">VL: 320-580 | L: 1250-2400<br>M: 4600-8800 | H: <b>UNLIM</b>*</td>
+              <td>Naturalistic Chinese courtyard Koi pond basin (directly inspired by ref_09!!): irregular mossy limestone boulders framing the rim, lush green water-plant tufts, dark pebble floor visible under reflective emerald water, floating lily pads, lotus flowers, and swimming orange/white/gold Koi fish.<br><i style="color:#64748B">Snap: Rests flat on Floor 3 slab at Y=28.5; rim top at +2.2; water surface at +1.4</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Roof_ArchedKoiBridge</b><br><span style="color:#64748B">Rooftop</span></td>
+              <td class="mono">12.5×3.8×4.4 st<br><span style="color:#64748B">3.5×1.064×1.232 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:1</td>
+              <td class="mono">VL: 260-480 | L: 1050-1950<br>M: 3800-7200 | H: <b>UNLIM</b>*</td>
+              <td>Gracefully arched red-lacquer and dark-timber moon bridge spanning the rooftop Koi pond, featuring curved planked deck with non-slip ribs, turned spindle railings, golden ball post caps, and stone abutment plinths.<br><i style="color:#64748B">Snap: Spans over Roof_NaturalKoiPond lengthwise along X; approach steps sit at Y=0.0</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Roof_DoubleEavePagoda</b><br><span style="color:#64748B">MonumentLandmark</span></td>
+              <td class="mono">15.5×14.0×15.5 st<br><span style="color:#64748B">4.34×3.92×4.34 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:1</td>
+              <td class="mono">VL: 650-1100 | L: 2200-3800<br>M: 7500-13500 | H: <b>UNLIM</b>*</td>
+              <td>Majestic double-eave open courtyard pagoda pavilion sheltering the Presidential Suite: stone octagon/square plinth edges, 4 carved dark rosewood columns, sweeping double-tiered upturned dark Qingwa clay tiled roofs with emerald-glazed ridge accents, golden lotus finial spire, and hanging corner lanterns.<br><i style="color:#64748B">Snap: Covers Presidential Banquet table; 4 corner columns frame clear interior diameter &gt;= 12.2 W x 8.5 H</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Roof_CourtyardTreeCluster</b><br><span style="color:#64748B">Rooftop</span></td>
+              <td class="mono">8.0×11.5×8.0 st<br><span style="color:#64748B">2.24×3.22×2.24 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:1</td>
+              <td class="mono">VL: 280-520 | L: 1100-2100<br>M: 4000-7600 | H: <b>UNLIM</b>*</td>
+              <td>Scenic courtyard planter cluster directly inspired by ref_09: low wooden-rimmed planter filled with mossy boulders, broad tropical green banana-leaf palms, delicate twisting ornamental tree trunk, and lush layered foliage canopy.<br><i style="color:#64748B">Snap: Planter rock base flat at Y=0.0; canopy rises above head height (&gt;= 6.5 clear)</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Table_CarvedTimber4Seat</b><br><span style="color:#64748B">Table</span></td>
+              <td class="mono">5.4×3.0×5.4 st<br><span style="color:#64748B">1.512×0.84×1.512 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:4</td>
+              <td class="mono">VL: 180-320 | L: 750-1400<br>M: 2800-5200 | H: <b>UNLIM</b>*</td>
+              <td>Heavy authentic carved Sichuan square rosewood hot pot dining table (directly from ref_07 &amp; ref_08!): recessed inlaid induction burner ring, intricate scroll-carved skirt apron, thick molded legs with cross stretchers, and rich lacquered wood grain.<br><i style="color:#64748B">Snap: Tabletop flush at Y=3.0 (hosts Pot_01..02); XZ centered; open underside for bench/chair tuck</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Table_BoothTimberRect</b><br><span style="color:#64748B">Table</span></td>
+              <td class="mono">4.2×3.0×6.0 st<br><span style="color:#64748B">1.176×0.84×1.68 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:2</td>
+              <td class="mono">VL: 180-320 | L: 700-1350<br>M: 2600-5000 | H: <b>UNLIM</b>*</td>
+              <td>Rectangular carved walnut hot pot booth table with beveled protective brass corner trims, central induction burner inset, carved lattice side apron, and sturdy double-pedestal base.<br><i style="color:#64748B">Snap: Tabletop flush at Y=3.0; long axis along Z so benches sit flush on Z=±4.4 or X=±3.5</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Table_VIPRoundLacquer</b><br><span style="color:#64748B">Table</span></td>
+              <td class="mono">7.2×3.1×7.2 st<br><span style="color:#64748B">2.016×0.868×2.016 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:1</td>
+              <td class="mono">VL: 220-400 | L: 900-1700<br>M: 3200-6000 | H: <b>UNLIM</b>*</td>
+              <td>Refined round red-cloth-draped banquet table (inspired by ref_04!) resting over dark carved pedestal legs, pleated deep crimson tablecloth, inlaid glass protective top plate, subtle gold cord piping, and central burner ring.<br><i style="color:#64748B">Snap: Circular diameter 7.2, tabletop flush at Y=3.1 (hosts Pot_03_QuadGrid + dish)</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Table_LazySusanBanquet</b><br><span style="color:#64748B">Table</span></td>
+              <td class="mono">11.5×3.4×11.5 st<br><span style="color:#64748B">3.22×0.952×3.22 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:2</td>
+              <td class="mono">VL: 280-500 | L: 1100-2100<br>M: 4000-7600 | H: <b>UNLIM</b>*</td>
+              <td>Grand 10-seat imperial banquet round table: draped deep crimson &amp; gold-brocade cloth, beveled white marble outer rim, gleaming rotating jade-green/gold inner Lazy Susan turntable ring, brass rim trim, and carved dragon pedestal.<br><i style="color:#64748B">Snap: Circular diameter 11.5, tabletop flush at Y=3.4; raised central Lazy Susan ring top at Y=3.55</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Table_VerandaGardenStone</b><br><span style="color:#64748B">Table</span></td>
+              <td class="mono">6.6×3.0×6.6 st<br><span style="color:#64748B">1.848×0.84×1.848 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:2</td>
+              <td class="mono">VL: 200-360 | L: 850-1600<br>M: 3200-5800 | H: <b>UNLIM</b>*</td>
+              <td>Courtyard lakeside veranda stone dining table inspired by ref_09: chiseled pale mossy granite octagonal slab with inlaid dark jade lotus center border, carved stone drum pedestal base, and brass induction plate.<br><i style="color:#64748B">Snap: Octagonal stone garden table, top flush at Y=3.0 (hosts Pot_04_NineGridButterBear)</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Seat_CarvedWoodBench</b><br><span style="color:#64748B">Seat</span></td>
+              <td class="mono">4.6×2.0×1.8 st<br><span style="color:#64748B">1.288×0.56×0.504 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:4</td>
+              <td class="mono">VL: 140-260 | L: 550-1050<br>M: 2000-3800 | H: <b>UNLIM</b>*</td>
+              <td>Authentic Sichuan long wooden hot pot dining bench (directly from ref_08!!): thick beveled crimson-stained plank seat, angled splayed mortise-and-tenon legs, lower stretcher rails, and subtle edge carving.<br><i style="color:#64748B">Snap: Seat surface top at Y=1.8..2.0; long axis along X (tucks neatly beside Table_CarvedTimber4Seat)</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Seat_SichuanTimberChair</b><br><span style="color:#64748B">Seat</span></td>
+              <td class="mono">2.2×4.0×2.3 st<br><span style="color:#64748B">0.616×1.12×0.644 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:12</td>
+              <td class="mono">VL: 150-280 | L: 650-1250<br>M: 2400-4600 | H: <b>UNLIM</b>*</td>
+              <td>Traditional straight-backed carved wooden Sichuan dining chair (from ref_04 &amp; ref_05!): curved yoke crest rail, pierced central medallion back splat, warm wood frame, subtle crimson silk seat cushion, and brass foot ferrules.<br><i style="color:#64748B">Snap: Seat front faces -Z; seat height Y=1.9, backrest rises to Y=4.0</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Seat_VelvetBoothBench</b><br><span style="color:#64748B">Seat</span></td>
+              <td class="mono">6.2×4.6×2.8 st<br><span style="color:#64748B">1.736×1.288×0.784 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:4</td>
+              <td class="mono">VL: 140-260 | L: 600-1150<br>M: 2300-4400 | H: <b>UNLIM</b>*</td>
+              <td>Plush tufted red velvet booth sofa framed in carved dark rosewood: high vertical diamond-tufted backrest, brass nailhead stud trim, gold crest cap molding, dark wood plinth toe-kick, and thick padded seat cushion.<br><i style="color:#64748B">Snap: Seat front faces -Z; back panel sits flush at +Z (matches Table_BoothTimberRect)</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Seat_VIPVelvetArmchair</b><br><span style="color:#64748B">Seat</span></td>
+              <td class="mono">2.6×4.6×2.6 st<br><span style="color:#64748B">0.728×1.288×0.728 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:6</td>
+              <td class="mono">VL: 200-360 | L: 850-1650<br>M: 3200-6000 | H: <b>UNLIM</b>*</td>
+              <td>High-back imperial VIP dining armchair: sweeping carved gilded wood frame wrapping deep ruby velvet upholstery, button-tufted back, padded scroll armrests, and cabriole dark wood legs with brass sabots.<br><i style="color:#64748B">Snap: Seat front faces -Z; arched backrest reaches Y=4.6</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Seat_BanquetDragonChair</b><br><span style="color:#64748B">Seat</span></td>
+              <td class="mono">2.8×5.0×2.8 st<br><span style="color:#64748B">0.784×1.4×0.784 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:16</td>
+              <td class="mono">VL: 240-440 | L: 1050-2000<br>M: 3800-7400 | H: <b>UNLIM</b>*</td>
+              <td>Flagship royal banquet throne dining chair: towering carved horseshoe backrest crowned with twin gilded dragon-head finials, embossed central golden coin medallion, plush crimson silk seat, and lion-claw carved legs.<br><i style="color:#64748B">Snap: Seat front faces -Z; ornate dragon crest reaches Y=5.0</i></td>
+            </tr>
+            
+          </table>
+          <div style="font-size:6.8px;color:#475569;margin-top:3px;">* <b>H (PC Ultra):</b> Zero total vertex/triangle limit — split sub-meshes strictly ≤ 19,500 tris each. <b>VL (A10s):</b> 1 merged draw call, ≤256px atlas. <b>Output:</b> Pure <code>.glb</code>s only (NO preview PNG renders).</div>
+        </div>
+        
+        <div class="page batch-page">
+          <div class="hdr"><h2>BATCH 06 / 08 — 10 FUNCTIONAL RESTAURANT STATIONS &AMP; COUNTER PROPS (12 MODELS)</h2><span class="badge" style="background:#DC2626;font-size:8.5px;padding:2.5px 8px;">batch_06 • prompts/v2_batches/BATCH_06_FUNCTIONAL_STATIONS.md</span></div>
+          <div class="ref-strip"><img src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/references/ref_04_courtyard_atrium_mezzanine.jpg"/><img src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/references/ref_05_lattice_booth_interior.jpg"/><img src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/references/ref_07_shudaxia_booths_sidecarts.jpg"/><img src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/references/ref_08_grand_beamed_hall.jpg"/>
+            <div class="card" style="flex:1;margin:0;"><h3>Visual Direction</h3><p style="margin:2px 0;font-size:7.6px;">Cohesive aged dark timber, lacquer red, brushed brass &amp; warm parchment stations blending traditional Sichuan craftsmanship with playful Roblox tycoon readability (Cashier desk, open kitchen pass, DIY sauce pavilion, waiting lounge, snack cart, nail salon alcove, Bian Lian opera stage, intake conveyor, robot dock, courtyard tea set).</p></div>
+          </div>
+          <table>
+            <tr><th style="width:17%">Asset ID</th><th style="width:10%">W × H × D</th><th style="width:9%">Pivot</th><th style="width:6%">Qty</th><th style="width:15%">4-LOD Tris</th><th>Visual Sculpt Brief &amp; Snap Contract</th></tr>
+            
+            <tr>
+              <td class="mono"><b>Station_TimberCashierDesk</b><br><span style="color:#64748B">Station</span></td>
+              <td class="mono">7.8×4.8×3.4 st<br><span style="color:#64748B">2.184×1.344×0.952 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:1</td>
+              <td class="mono">VL: 240-420 | L: 900-1750<br>M: 3400-6400 | H: <b>UNLIM</b>*</td>
+              <td>Heritage timber-and-marble Unified Level 1 Cashier Desk (from ref_04!): rich carved front coin-medallion panels, white veined marble counter, modern retro-styled POS touch terminal, brass service bell, wooden abacus, and neat payment tray.<br><i style="color:#64748B">Snap: Guest-facing carved front faces -Z; staff counter top at Y=3.6</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Station_OpenKitchenPass</b><br><span style="color:#64748B">Station</span></td>
+              <td class="mono">9.6×9.6×4.2 st<br><span style="color:#64748B">2.688×2.688×1.176 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:1</td>
+              <td class="mono">VL: 280-520 | L: 1150-2200<br>M: 4400-8200 | H: <b>UNLIM</b>*</td>
+              <td>Authentic theatrical open hot-pot kitchen pass station: brushed stainless steel boiling broth vats &amp; copper stock pots, heavy overhead timber-clad exhaust hood with riveted steel risers, hung cleavers &amp; skimmers, prep shelf, and warm heat lamps.<br><i style="color:#64748B">Snap: Serving pass window faces -Z (toward Dining Hall); rear wall edge at +Z</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Station_DIYSaucePavilion</b><br><span style="color:#64748B">Station</span></td>
+              <td class="mono">8.4×8.2×4.0 st<br><span style="color:#64748B">2.352×2.296×1.12 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:1</td>
+              <td class="mono">VL: 260-480 | L: 1050-2000<br>M: 4000-7600 | H: <b>UNLIM</b>*</td>
+              <td>Mini Qingwa-roofed DIY Hot Pot Sauce Mixing Bar pavilion! 8 recessed ceramic condiment bowls (chili oil, sesame paste, garlic, scallions, cilantro, satay, vinegar, soy) with tiny brass ladles, sneeze-guard glass canopy, soy bottles, and wood cabinet doors.<br><i style="color:#64748B">Snap: Guest front faces -Z; counter top at Y=3.5</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Station_WaitingLoungeBench</b><br><span style="color:#64748B">Station</span></td>
+              <td class="mono">7.4×3.6×2.8 st<br><span style="color:#64748B">2.072×1.008×0.784 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:1</td>
+              <td class="mono">VL: 180-320 | L: 750-1450<br>M: 2800-5200 | H: <b>UNLIM</b>*</td>
+              <td>Tufted crimson-and-gold courtyard waiting bench with rolled bolsters, carved dark wood armrests, turned legs, and brass corner accents for guests queued outside.<br><i style="color:#64748B">Snap: Seat front faces -Z; pairs beside Station_NailSalonAlcove</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Station_WaitingSnackCart</b><br><span style="color:#64748B">Station</span></td>
+              <td class="mono">4.4×4.6×2.6 st<br><span style="color:#64748B">1.232×1.288×0.728 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:1</td>
+              <td class="mono">VL: 220-400 | L: 900-1700<br>M: 3400-6400 | H: <b>UNLIM</b>*</td>
+              <td>Playful Haidilao-inspired complimentary waiting snack cart in heritage wood &amp; brass: glass pastry dome, tiny ceramic trays of watermelon/peanuts/plum candies, sour plum juice dispenser jar, slatted lower shelf, and spoked brass wheels.<br><i style="color:#64748B">Snap: Push handle at +X, front display faces -Z; wheels touch Y=0.0</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Station_NailSalonAlcove</b><br><span style="color:#64748B">Station</span></td>
+              <td class="mono">6.0×5.0×3.4 st<br><span style="color:#64748B">1.68×1.4×0.952 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:1</td>
+              <td class="mono">VL: 240-440 | L: 950-1850<br>M: 3600-6800 | H: <b>UNLIM</b>*</td>
+              <td>Famous hot-pot waiting perk! Heritage-chic manicure desk in cream marble, rose-gold &amp; dark walnut wood trim, lit vanity mirror arch, tiny lined-up nail polish bottle racks, soft hand rest cushion, and warm desk lamp.<br><i style="color:#64748B">Snap: Guest front faces -Z; table height Y=3.0</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Station_BianLianOperaStage</b><br><span style="color:#64748B">Station</span></td>
+              <td class="mono">14.0×11.5×8.5 st<br><span style="color:#64748B">3.92×3.22×2.38 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:1</td>
+              <td class="mono">VL: 350-650 | L: 1400-2600<br>M: 5200-9800 | H: <b>UNLIM</b>*</td>
+              <td>Raised Sichuan Bian Lian face-changing opera stage: sweeping crimson-and-gold Qingwa roof canopy, carved raised platform steps, draped velvet proscenium curtains, glowing golden sunburst backdrop gong, and 4 festive glowing stage lanterns.<br><i style="color:#64748B">Snap: Audience-facing front apron at -Z; stage deck top flush at Y=1.2 (for Performer rig)</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Station_IntakeConveyor</b><br><span style="color:#64748B">Station</span></td>
+              <td class="mono">10.5×5.2×3.6 st<br><span style="color:#64748B">2.94×1.456×1.008 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:1</td>
+              <td class="mono">VL: 240-420 | L: 950-1800<br>M: 3600-6600 | H: <b>UNLIM</b>*</td>
+              <td>100% AFK rear dock intake conveyor belt combining heritage industrial charm with crisp gameplay readability: riveted charcoal steel rollers, rubberized segmented belt, brass directional arrow decals, wooden guide rails, scanner gate arch, and glowing green status LED.<br><i style="color:#64748B">Snap: Long belt axis runs along X (-5.25 -&gt; +5.25); belt top surface at Y=2.8</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Station_RobotChargingDock</b><br><span style="color:#64748B">Station</span></td>
+              <td class="mono">4.4×4.8×3.6 st<br><span style="color:#64748B">1.232×1.344×1.008 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:1</td>
+              <td class="mono">VL: 220-400 | L: 850-1650<br>M: 3200-6000 | H: <b>UNLIM</b>*</td>
+              <td>Sleek low-profile charging alcove styled to harmonize with Sichuan wood interiors: curved dark-lacquer &amp; charcoal dock housing, glowing cyan #3FD8F5 induction ring pad, vertical backlit charge bar meter, and brass trim.<br><i style="color:#64748B">Snap: Robot docking bay faces -Z; floor contact ring flush at Y=0.25</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Station_CourtyardTeaSet</b><br><span style="color:#64748B">Station</span></td>
+              <td class="mono">5.8×2.2×4.2 st<br><span style="color:#64748B">1.624×0.616×1.176 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:1</td>
+              <td class="mono">VL: 180-340 | L: 750-1450<br>M: 2800-5400 | H: <b>UNLIM</b>*</td>
+              <td>Serene Mezzanine gongfu tea lounge set: low carved dark-wood slatted table, celadon ceramic teapot, 4 tiny tea cups on bamboo draining tray, brass kettle, and 2 flat embroidered crimson floor cushions.<br><i style="color:#64748B">Snap: Low tea table rests flat at Y=0.0; cushions included tightly flanking X sides</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Prop_CashStackBundle</b><br><span style="color:#64748B">Prop</span></td>
+              <td class="mono">2.2×0.9×1.4 st<br><span style="color:#64748B">0.616×0.252×0.392 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:1</td>
+              <td class="mono">VL: 60-120 | L: 320-650<br>M: 1200-2400 | H: <b>UNLIM</b>*</td>
+              <td>Chunky Roblox-readable bundle of bound crisp green cash stacks held by imperial gold paper bands with scattered shiny gold coins beside it.<br><i style="color:#64748B">Snap: Rest flat on Cashier Desk or Collect Cash Pad (Y=0.0)</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Prop_CondimentSet</b><br><span style="color:#64748B">Prop</span></td>
+              <td class="mono">3.6×1.9×2.4 st<br><span style="color:#64748B">1.008×0.532×0.672 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:6</td>
+              <td class="mono">VL: 120-240 | L: 550-1100<br>M: 2100-4000 | H: <b>UNLIM</b>*</td>
+              <td>Authentic Sichuan hot pot table condiment caddy (from ref_05 &amp; ref_07!): carved miniature wooden tray holding chili oil jar, vinegar bottle, wooden chopstick bucket packed with sticks, small porcelain dipping bowls, and folded tissue box.<br><i style="color:#64748B">Snap: Rest flat on tabletop (Y=3.0..3.4)</i></td>
+            </tr>
+            
+          </table>
+          <div style="font-size:6.8px;color:#475569;margin-top:3px;">* <b>H (PC Ultra):</b> Zero total vertex/triangle limit — split sub-meshes strictly ≤ 19,500 tris each. <b>VL (A10s):</b> 1 merged draw call, ≤256px atlas. <b>Output:</b> Pure <code>.glb</code>s only (NO preview PNG renders).</div>
+        </div>
+        
+        <div class="page batch-page">
+          <div class="hdr"><h2>BATCH 07 / 08 — 5 HOT POT VESSELS, 3 HERO DISHES &AMP; 6 SIDE-CART / PERK PROPS (14 MODELS)</h2><span class="badge" style="background:#EAB308;font-size:8.5px;padding:2.5px 8px;">batch_07 • prompts/v2_batches/BATCH_07_POTS_DISHES_PROPS.md</span></div>
+          <div class="ref-strip"><img src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/references/ref_05_lattice_booth_interior.jpg"/><img src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/references/ref_07_shudaxia_booths_sidecarts.jpg"/><img src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/references/ref_08_grand_beamed_hall.jpg"/>
+            <div class="card" style="flex:1;margin:0;"><h3>Visual Direction</h3><p style="margin:2px 0;font-size:7.6px;">Appetizing glossy hot pot vessels with rich sculpted chili/bone/mushroom broths (Single -&gt; Yin-Yang -&gt; Quad-Grid -&gt; 9-Grid Butter Bear -&gt; Royal Dragon Banquet), tiered hero platters, Shu Daxia 2-tier wooden side ingredient caddy cart, sleek delivery robot, standard &amp; 2x gold supply crates, bear plushie, and birthday cake.</p></div>
+          </div>
+          <table>
+            <tr><th style="width:17%">Asset ID</th><th style="width:10%">W × H × D</th><th style="width:9%">Pivot</th><th style="width:6%">Qty</th><th style="width:15%">4-LOD Tris</th><th>Visual Sculpt Brief &amp; Snap Contract</th></tr>
+            
+            <tr>
+              <td class="mono"><b>Pot_01_Single</b><br><span style="color:#64748B">Pot</span></td>
+              <td class="mono">3.8×1.6×3.2 st<br><span style="color:#64748B">1.064×0.448×0.896 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:2</td>
+              <td class="mono">VL: 120-240 | L: 550-1100<br>M: 2200-4200 | H: <b>UNLIM</b>*</td>
+              <td>Tier 1 Common Single Hot Pot vessel: hammered stainless steel pot with twin black heat-safe ear handles filled with steaming creamy bone broth, sliced scallions, goji berries, mushrooms, and tofu cubes.<br><i style="color:#64748B">Snap: Tabletop flush at Y=0.0; broth surface fully visible from above (NO lid!)</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Pot_02_YinYang</b><br><span style="color:#64748B">Pot</span></td>
+              <td class="mono">4.2×1.7×3.5 st<br><span style="color:#64748B">1.176×0.476×0.98 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:3</td>
+              <td class="mono">VL: 160-300 | L: 700-1350<br>M: 2800-5200 | H: <b>UNLIM</b>*</td>
+              <td>Tier 2 Rare Yin-Yang Dual Hot Pot (Yuanyang): hammered warm antique copper pot split by crisp S-curve divider — blazing glossy crimson Sichuan Mala chili broth on left, silky ivory tomato/bone broth with mushrooms &amp; greens on right.<br><i style="color:#64748B">Snap: Tabletop flush at Y=0.0; open S-curved divider showing both broths cleanly</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Pot_03_QuadGrid</b><br><span style="color:#64748B">Pot</span></td>
+              <td class="mono">4.4×1.8×4.4 st<br><span style="color:#64748B">1.232×0.504×1.232 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:2</td>
+              <td class="mono">VL: 180-320 | L: 750-1450<br>M: 3000-5600 | H: <b>UNLIM</b>*</td>
+              <td>Tier 3 Epic Quad-Grid 4-Flavor Pot: sculpted brushed bronze-gold square pot with rounded corners &amp; side ring handles containing 4 distinct broths: Mala chili, rich tomato, wild forest mushroom, and golden chicken broth.<br><i style="color:#64748B">Snap: Tabletop flush at Y=0.0; square brass pot divided cleanly into 4 quadrants</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Pot_04_NineGridButterBear</b><br><span style="color:#64748B">Pot</span></td>
+              <td class="mono">4.6×2.8×4.6 st<br><span style="color:#64748B">1.288×0.784×1.288 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:3</td>
+              <td class="mono">VL: 220-400 | L: 950-1850<br>M: 3600-7000 | H: <b>UNLIM</b>*</td>
+              <td>Tier 4 Legendary 9-Grid Chongqing Spicy Hot Pot! Iconic deep crimson-and-brass 3x3 grid iron pot brimming with bubbling fiery Mala chili oil, dried chilies, and an adorable sculpted golden beef-tallow Butter Bear perched proudly in the center compartment.<br><i style="color:#64748B">Snap: Tabletop flush at Y=0.0; sculpted cute butter bear sits right in the center grid cell!</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Pot_05_RoyalDragonBanquet</b><br><span style="color:#64748B">Pot</span></td>
+              <td class="mono">6.0×4.4×5.2 st<br><span style="color:#64748B">1.68×1.232×1.456 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:1</td>
+              <td class="mono">VL: 260-480 | L: 1100-2100<br>M: 4200-8200 | H: <b>UNLIM</b>*</td>
+              <td>Tier 5 Mythic Royal Dragon Banquet centerpiece vessel: pedestal-raised burnished imperial gold cauldron, twin ornate sculpted dragons arching upward to meet over a glowing pearl crest, open rim brimming with golden-crimson royal broth.<br><i style="color:#64748B">Snap: Tabletop flush at Y=0.0; twin arching dragons frame an open clear view of bubbling broth!</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Dish_WagyuBeefRose</b><br><span style="color:#64748B">Dish</span></td>
+              <td class="mono">2.6×1.2×2.6 st<br><span style="color:#64748B">0.728×0.336×0.728 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:2</td>
+              <td class="mono">VL: 120-240 | L: 600-1200<br>M: 2400-4800 | H: <b>UNLIM</b>*</td>
+              <td>Luxury A5 Wagyu Beef Rose hero dish: square matte-black gold-rimmed lacquer plate displaying spiraled ribbons of marbled crimson-and-ivory A5 beef sculpted into a blooming rose over dark green perilla leaves.<br><i style="color:#64748B">Snap: Flat ceramic platter bottom at Y=0.0</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Dish_KingCrabPlatter</b><br><span style="color:#64748B">Dish</span></td>
+              <td class="mono">3.2×1.3×2.4 st<br><span style="color:#64748B">0.896×0.364×0.672 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:2</td>
+              <td class="mono">VL: 160-300 | L: 700-1400<br>M: 2800-5400 | H: <b>UNLIM</b>*</td>
+              <td>Fresh King Crab hero platter: oval golden-edged tray heaped with translucent glistening crushed ice cubes supporting vivid coral-red king crab legs, bright lemon wedges, and a tiny green dipping sauce bowl.<br><i style="color:#64748B">Snap: Oval brass-trimmed platter bottom at Y=0.0</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Dish_ImperialDragonTower</b><br><span style="color:#64748B">Dish</span></td>
+              <td class="mono">3.0×3.8×3.0 st<br><span style="color:#64748B">0.84×1.064×0.84 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:1</td>
+              <td class="mono">VL: 200-360 | L: 900-1750<br>M: 3400-6800 | H: <b>UNLIM</b>*</td>
+              <td>Mythic 3-tier Imperial Dragon seafood &amp; wagyu tasting tower rising from sculpted white dry-ice vapor puffs: stacked gold-edged round platters holding spiny lobster, dumplings, rolled meats, and topped by a glowing golden garnish finial.<br><i style="color:#64748B">Snap: Dry-ice cloud base flat at Y=0.0; 3 vertical tiers topped by golden flame/pearl</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Prop_SideCaddyCart</b><br><span style="color:#64748B">Prop</span></td>
+              <td class="mono">3.4×3.6×2.2 st<br><span style="color:#64748B">0.952×1.008×0.616 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:4</td>
+              <td class="mono">VL: 140-260 | L: 650-1250<br>M: 2400-4600 | H: <b>UNLIM</b>*</td>
+              <td>AUTHENTIC SHU DAXIA 2-TIER WOODEN SIDE INGREDIENT CADDY CART (directly modeled from ref_07!): square warm walnut wooden rolling side table placed right beside hot pot booths, slotted upper shelf holding extra meat plate &amp; tissue box, lower shelf holding folded menu/napkins, and 4 tiny caster wheels.<br><i style="color:#64748B">Snap: Rests flat beside dining tables at Y=0.0 (signature prop directly from ref_07!!)</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Prop_DeliveryRobot</b><br><span style="color:#64748B">Prop</span></td>
+              <td class="mono">2.8×6.2×2.8 st<br><span style="color:#64748B">0.784×1.736×0.784 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:1</td>
+              <td class="mono">VL: 220-380 | L: 950-1800<br>M: 3400-6400 | H: <b>UNLIM</b>*</td>
+              <td>Adorable high-tech restaurant delivery robot (BellaBot / Pudu style dressed in subtle imperial red/gold stripes!): rounded pearl-white body, glowing cyan LED smiling face screen, 3 stacked open serving trays, tiny red neckerchief collar, and stable circular base.<br><i style="color:#64748B">Snap: Wheels flat at Y=0.0; cute cat-ear face screen points -Z</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Prop_SupplyCrate_Std</b><br><span style="color:#64748B">Prop</span></td>
+              <td class="mono">3.4×3.2×3.4 st<br><span style="color:#64748B">0.952×0.896×0.952 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:1</td>
+              <td class="mono">VL: 100-180 | L: 450-850<br>M: 1700-3400 | H: <b>UNLIM</b>*</td>
+              <td>Sturdy slatted pine wooden ingredient delivery crate reinforced with iron corner brackets, diagonal braces, and a stamped crimson &#x27;IMPERIAL&#x27; shipping emblem on each side.<br><i style="color:#64748B">Snap: Flat bottom at Y=0.0; stacks cleanly on conveyor Y=2.8 or rear dock</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Prop_SupplyCrate_Gold2x</b><br><span style="color:#64748B">Prop</span></td>
+              <td class="mono">3.4×3.8×3.4 st<br><span style="color:#64748B">0.952×1.064×0.952 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:1</td>
+              <td class="mono">VL: 160-300 | L: 700-1350<br>M: 2600-5000 | H: <b>UNLIM</b>*</td>
+              <td>Rare sparkling Golden Parcel supply crate (optional 2x burst reward): ornate brushed gold metal-bound lacquer chest with raised 3D cream-and-red &#x27;2X&#x27; emblem plates, silk ribbon cross-straps, and top golden bow knot.<br><i style="color:#64748B">Snap: Flat bottom at Y=0.0; embossed 3D &#x27;2X&#x27; badge faces outward on all 4 sides</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Prop_CompanionBearPlushie</b><br><span style="color:#64748B">Prop</span></td>
+              <td class="mono">2.8×3.8×2.5 st<br><span style="color:#64748B">0.784×1.064×0.7 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:1</td>
+              <td class="mono">VL: 180-340 | L: 750-1450<br>M: 2900-5600 | H: <b>UNLIM</b>*</td>
+              <td>Plump cuddly hot-pot companion teddy bear plushie seated on a chair/tabletop wearing a tiny crimson imperial silk scarf with golden bell — soft sculpted ears, rounded snout, stitched paws.<br><i style="color:#64748B">Snap: Seated plushie base flat at Y=0.0; cute face points -Z</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Prop_BirthdayCake</b><br><span style="color:#64748B">Prop</span></td>
+              <td class="mono">3.6×3.8×3.6 st<br><span style="color:#64748B">1.008×1.064×1.008 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:0 / P:1</td>
+              <td class="mono">VL: 200-360 | L: 850-1650<br>M: 3200-6000 | H: <b>UNLIM</b>*</td>
+              <td>Festive 2-tier Birthday Swarm celebration cake on a golden pedestal stand: smooth cream frosting, glossy strawberry-pink drip glaze, piped whipped rosettes, fresh red berries, and 5 glowing lit birthday candles.<br><i style="color:#64748B">Snap: Round brass cake stand flat at Y=0.0</i></td>
+            </tr>
+            
+          </table>
+          <div style="font-size:6.8px;color:#475569;margin-top:3px;">* <b>H (PC Ultra):</b> Zero total vertex/triangle limit — split sub-meshes strictly ≤ 19,500 tris each. <b>VL (A10s):</b> 1 merged draw call, ≤256px atlas. <b>Output:</b> Pure <code>.glb</code>s only (NO preview PNG renders).</div>
+        </div>
+        
+        <div class="page batch-page">
+          <div class="hdr"><h2>BATCH 08 / 08 — ALL 13 SUPPLIER VEHICLES (CART &AMP; RED TRIKE -&GT; COSMIC SPACESHIP) (13 MODELS)</h2><span class="badge" style="background:#0D9488;font-size:8.5px;padding:2.5px 8px;">batch_08 • prompts/v2_batches/BATCH_08_SUPPLIER_VEHICLES.md</span></div>
+          <div class="ref-strip"><img src="file:///home/antigravity/yuletan/Hot-Pot/greybox_v2/references/ref_02_service_alley_trikes.jpg"/>
+            <div class="card" style="flex:1;margin:0;"><h3>Visual Direction</h3><p style="margin:2px 0;font-size:7.6px;">Grounded rural Sichuan delivery charm escalating smoothly into maritime freight, aviation &amp; cosmic sci-fi (weathered timber handcart, iconic red Sichuan cargo tricycle from ref_02, vintage van, box/reefer/container/18-wheeler trucks, river sampan, cargo trawler, container ship, prop plane, heavy air-freighter, cosmic spaceship).</p></div>
+          </div>
+          <table>
+            <tr><th style="width:17%">Asset ID</th><th style="width:10%">W × H × D</th><th style="width:9%">Pivot</th><th style="width:6%">Qty</th><th style="width:15%">4-LOD Tris</th><th>Visual Sculpt Brief &amp; Snap Contract</th></tr>
+            
+            <tr>
+              <td class="mono"><b>Veh_01_WalkerCart</b><br><span style="color:#64748B">Vehicle</span></td>
+              <td class="mono">2.8×3.4×4.4 st<br><span style="color:#64748B">0.784×0.952×1.232 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:1 / P:0</td>
+              <td class="mono">VL: 180-320 | L: 750-1400<br>M: 2600-5000 | H: <b>UNLIM</b>*</td>
+              <td>Tier 1 Old-Town Wooden Handcart (+10 drop): rustic slatted timber push-cart directly echoing the weathered wooden cart on the left side of ref_02! Spoked wooden/iron wheels, front support legs, stacked burlap/wooden supply boxes.<br><i style="color:#64748B">Snap: Wheels rest at Y=0.0; front cart faces -Z (rear push handles at +Z)</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Veh_02_RedCargoTrike</b><br><span style="color:#64748B">Vehicle</span></td>
+              <td class="mono">3.4×4.2×6.2 st<br><span style="color:#64748B">0.952×1.176×1.736 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:1 / P:0</td>
+              <td class="mono">VL: 240-440 | L: 950-1850<br>M: 3400-6400 | H: <b>UNLIM</b>*</td>
+              <td>Tier 2 SIGNATURE RED SICHUAN CARGO TRICYCLE (+100 drop — directly modeled from the hero red trike in ref_02!!): round chrome headlight, tubular handlebar steering fork, red painted steel slatted flatbed cargo box, bench saddle, mudguards, and crisp spoked motorcycle tires.<br><i style="color:#64748B">Snap: All 3 rubber tires touch Y=0.0; headlight &amp; handlebars face -Z</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Veh_03_VintageVan</b><br><span style="color:#64748B">Vehicle</span></td>
+              <td class="mono">5.0×4.8×9.5 st<br><span style="color:#64748B">1.4×1.344×2.66 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:1 / P:0</td>
+              <td class="mono">VL: 240-440 | L: 950-1850<br>M: 3400-6500 | H: <b>UNLIM</b>*</td>
+              <td>Tier 3 Charming Imperial Delivery Van (+1K drop): rounded retro-modern kei/delivery van painted lacquer crimson &amp; warm cream two-tone, gold crest emblem on side doors, chrome bumpers, roof rack with strapped crate, tinted glass cab.<br><i style="color:#64748B">Snap: All 4 tires touch Y=0.0; windshield &amp; headlights face -Z</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Veh_04_SmallTruck</b><br><span style="color:#64748B">Vehicle</span></td>
+              <td class="mono">5.6×5.8×11.2 st<br><span style="color:#64748B">1.568×1.624×3.136 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:2 / P:0</td>
+              <td class="mono">VL: 260-480 | L: 1050-2000<br>M: 3800-7000 | H: <b>UNLIM</b>*</td>
+              <td>Tier 4 Checkpoint Small Box Truck (+10K drop): cab-over-engine crimson truck cab with crisp front grille &amp; amber fog lights, boxy corrugated cream cargo box branded with imperial gold hot-pot badge, side mirrors &amp; mudflaps.<br><i style="color:#64748B">Snap: Tires touch Y=0.0; cab front faces -Z</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Veh_05_RefrigeratedTruck</b><br><span style="color:#64748B">Vehicle</span></td>
+              <td class="mono">6.2×6.8×13.5 st<br><span style="color:#64748B">1.736×1.904×3.78 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:1 / P:0</td>
+              <td class="mono">VL: 280-520 | L: 1100-2100<br>M: 4000-7600 | H: <b>UNLIM</b>*</td>
+              <td>Tier 5 Cold-Chain Refrigerated Truck (+100K drop): crisp ice-white &amp; frost-blue insulated reefer body, prominent roof-mounted refrigeration compressor unit above the cab, chrome rear latch bars, frosted badge emblem, dual rear axles.<br><i style="color:#64748B">Snap: Tires touch Y=0.0; cab faces -Z</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Veh_06_ContainerTruck</b><br><span style="color:#64748B">Vehicle</span></td>
+              <td class="mono">6.8×7.8×16.5 st<br><span style="color:#64748B">1.904×2.184×4.62 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:2 / P:0</td>
+              <td class="mono">VL: 300-560 | L: 1200-2200<br>M: 4200-7800 | H: <b>UNLIM</b>*</td>
+              <td>Tier 6 Heavy Container Truck (+1M drop): rugged dark blue-steel cab tractor hauling a ribbed corrugated maritime intermodal container (crimson/teal) with corner twist-locks, side fuel tanks, exhaust stack, and heavy flatbed chassis.<br><i style="color:#64748B">Snap: Tires touch Y=0.0; tractor faces -Z</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Veh_07_18WheelerRig</b><br><span style="color:#64748B">Vehicle</span></td>
+              <td class="mono">7.4×8.6×22.0 st<br><span style="color:#64748B">2.072×2.408×6.16 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:1 / P:0</td>
+              <td class="mono">VL: 340-600 | L: 1300-2500<br>M: 4800-8800 | H: <b>UNLIM</b>*</td>
+              <td>Tier 7 Flagship Imperial 18-Wheeler Tractor-Trailer (+10M drop): gleaming crimson-and-gold armored semi cab with chrome bull-bar, twin vertical exhaust stacks, sleeper cabin, hauling a long golden-emblem box trailer over 18 realistic wheels.<br><i style="color:#64748B">Snap: All tires touch Y=0.0; tractor grille faces -Z; length &lt;= 22.0 studs</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Veh_08_RiverSampanBoat</b><br><span style="color:#64748B">Vehicle</span></td>
+              <td class="mono">5.8×4.8×12.5 st<br><span style="color:#64748B">1.624×1.344×3.5 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:2 / P:0</td>
+              <td class="mono">VL: 220-400 | L: 900-1750<br>M: 3200-6200 | H: <b>UNLIM</b>*</td>
+              <td>Tier 8 Checkpoint Traditional River Cargo Boat (+100M drop): authentic curved Sichuan wooden sampan hull with arched woven bamboo rain canopy shelter, stacked wooden crates midship, warm glowing bow paper lantern, and stern tiller rudder.<br><i style="color:#64748B">Snap: Waterline sits at Y=0.5 (hull bottom Y=0.0); pointed bow faces -Z</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Veh_09_CargoTrawler</b><br><span style="color:#64748B">Vehicle</span></td>
+              <td class="mono">6.8×8.2×15.5 st<br><span style="color:#64748B">1.904×2.296×4.34 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:2 / P:0</td>
+              <td class="mono">VL: 260-480 | L: 1050-2000<br>M: 3800-7200 | H: <b>UNLIM</b>*</td>
+              <td>Tier 9 Big Maritime Cargo Trawler (+1B drop): sturdy dark navy-and-rust-red steel hull, raised wheelhouse with recessed glowing bridge windows, tall red smokestack funnel, mast crane rigging, life rings, and refrigerated blue deck cargo pods.<br><i style="color:#64748B">Snap: Waterline at Y=0.8; bow faces -Z</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Veh_10_OceanContainerShip</b><br><span style="color:#64748B">Vehicle</span></td>
+              <td class="mono">8.5×10.5×20.0 st<br><span style="color:#64748B">2.38×2.94×5.6 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:2 / P:0</td>
+              <td class="mono">VL: 320-580 | L: 1250-2400<br>M: 4500-8500 | H: <b>UNLIM</b>*</td>
+              <td>Tier 10 Giant Ocean Container Ship (+10B drop): dramatic tapered deep-crimson &amp; charcoal freighter hull stacked neatly with multi-colored corrugated intermodal shipping containers (gold, crimson, teal, navy, emerald), towering aft white bridge deck, and funnel.<br><i style="color:#64748B">Snap: Waterline at Y=1.0; bulbous bow faces -Z; beam &lt;= 8.5 (fits Canal cleanly!)</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Veh_11_CargoPropPlane</b><br><span style="color:#64748B">Vehicle</span></td>
+              <td class="mono">14.5×5.6×12.0 st<br><span style="color:#64748B">4.06×1.568×3.36 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:2 / P:0</td>
+              <td class="mono">VL: 280-520 | L: 1100-2100<br>M: 4000-7600 | H: <b>UNLIM</b>*</td>
+              <td>Tier 11 Checkpoint Twin-Prop Cargo Plane (+100B drop): vintage-modern brushed silver &amp; lacquer-red turboprop airlifter with high wing span, twin wing-mounted golden nacelles &amp; 4-blade propellers, cockpit glazing, dorsal beacon, and sturdy tripod landing gear.<br><i style="color:#64748B">Snap: All 3 landing gear tires touch Y=0.0; nose cone faces -Z</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Veh_12_HeavyAirFreighter</b><br><span style="color:#64748B">Vehicle</span></td>
+              <td class="mono">17.5×8.8×15.5 st<br><span style="color:#64748B">4.9×2.464×4.34 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:2 / P:0</td>
+              <td class="mono">VL: 340-600 | L: 1300-2500<br>M: 4600-8600 | H: <b>UNLIM</b>*</td>
+              <td>Tier 12 Heavy Quad-Jet Air Freighter (+1T drop): imposing high-T-tail pearl-white &amp; royal-crimson cargo jet with gold dorsal crown stripe, 4 under-wing turbofan engine pods with glowing blue intake rings, side cargo door seams, and heavy bogie landing gear.<br><i style="color:#64748B">Snap: Landing gear tires touch Y=0.0; nose faces -Z</i></td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><b>Veh_13_CosmicSpaceship</b><br><span style="color:#64748B">Vehicle</span></td>
+              <td class="mono">14.0×7.6×14.0 st<br><span style="color:#64748B">3.92×2.128×3.92 m</span></td>
+              <td class="mono">base_center</td>
+              <td>W:4 / P:0</td>
+              <td class="mono">VL: 340-620 | L: 1350-2600<br>M: 5000-9400 | H: <b>UNLIM</b>*</td>
+              <td>Tier 13 ULTIMATE COSMIC SPACESHIP (+10T drop): majestic imperial sci-fi saucer-corvette uniting golden palace dome silhouettes with glowing cyan antigrav ring thrusters, royal violet upper hull trim, crimson stabilizer fins, crystal cockpit dome, and 4 articulated landing feet.<br><i style="color:#64748B">Snap: 4 landing struts rest at Y=0.0 (can also hover cleanly over Orbital Beam Pad)</i></td>
+            </tr>
+            
+          </table>
+          <div style="font-size:6.8px;color:#475569;margin-top:3px;">* <b>H (PC Ultra):</b> Zero total vertex/triangle limit — split sub-meshes strictly ≤ 19,500 tris each. <b>VL (A10s):</b> 1 merged draw call, ≤256px atlas. <b>Output:</b> Pure <code>.glb</code>s only (NO preview PNG renders).</div>
+        </div>
+        
+    <div class="page">
+      <div class="hdr"><h2>07. BATCH AI DELIVERY CHECKLIST &amp; PURE-.GLB EXPORT CONTRACT</h2><span class="tag">NO PREVIEW RENDERS</span></div>
+      <div class="two-col">
+        <div class="card">
+          <h3>Exact Output Folder &amp; File Naming (Per Batch AI)</h3>
+          <pre style="font-family:monospace;font-size:8.5px;background:#0F172A;color:#E2E8F0;padding:10px;border-radius:6px;">exports/v2_batch_XX/
+├── &lt;AssetId&gt;_VL.glb      # Single merged mesh (Galaxy A10s)
+├── &lt;AssetId&gt;_L.glb       # 1-2 meshes (Budget mobile)
+├── &lt;AssetId&gt;_M.glb       # 2-5 meshes (Standard PC / tablet)
+├── &lt;AssetId&gt;_H.glb       # NO total vert cap (each sub-mesh &lt;= 19,500 tris)
+└── batch_XX_manifest.json</pre>
+          <p>Do <b>NOT</b> include rendered PNGs, contact sheets, or <code>.blend</code> source blobs unless specifically requested — pure <code>.glb</code> + manifest keeps generation fast and small!</p>
+        </div>
+        <div class="card">
+          <h3>Mandatory Manifest Schema (<code>batch_XX_manifest.json</code>)</h3>
+          <pre style="font-family:monospace;font-size:7.8px;background:#0F172A;color:#E2E8F0;padding:10px;border-radius:6px;">{
+  "batch_id": "batch_XX",
+  "stud_meters": 0.28,
+  "axes": "+Y up, -Z forward, +X right",
+  "assets": [{
+    "asset_id": "Street_DiaojiaolouSkyBridge",
+    "lod": "H",
+    "file": "Street_DiaojiaolouSkyBridge_H.glb",
+    "triangles_total": 148500,
+    "max_submesh_triangles": 18900,
+    "submesh_count": 12,
+    "bounds_studs": [52.0, 72.0, 18.0],
+    "pivot": "base_center"
+  }]
+}</pre>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Pre-Flight Validation Checklist (Every Batch AI Must Pass Before Finishing)</h3>
+        <table>
+          <tr><th>#</th><th>Check</th><th>Pass Requirement</th></tr>
+          <tr><td>1</td><td>Exact Filenames</td><td>Every asset in <code>greybox_v2/batches/batch_XX_spec.json</code> exported across all 4 tiers (<code>_VL/_L/_M/_H.glb</code>).</td></tr>
+          <tr><td>2</td><td>Scale &amp; Bounds</td><td>glTF vertices strictly in meters (<code>1 stud = 0.28 m</code>), matching spec W×H×D within <b>±0.02 studs</b> on modular walls/tiles/tables.</td></tr>
+          <tr><td>3</td><td>Orientation &amp; Pivot</td><td><code>+Y</code> up, front facing <code>-Z</code>. Exact pivot (<code>base_center</code> min Y=0, <code>ceiling_top_center</code> max Y=0, <code>wall_back_center</code> max Z=0).</td></tr>
+          <tr><td>4</td><td>Roblox Sub-Mesh Rule</td><td>Every individual mesh primitive/object inside EVERY <code>.glb</code> (including unlimited-vert <code>_H</code>!) is strictly <b>≤ 19,500 triangles</b>.</td></tr>
+          <tr><td>5</td><td>A10s <code>_VL</code> Draw Calls</td><td>Every <code>_VL.glb</code> contains strictly <b>1 merged mesh object</b>, packed ≤ 256px atlas or vertex colors, no normal maps.</td></tr>
+          <tr><td>6</td><td>Manifold / Normals</td><td>Outward-facing normals, zero NaN/Inf vertices, zero inside-out walls, open clear portals (no blocked Moon Gate/Paifang!).</td></tr>
+          <tr><td>7</td><td>Materials Embedded</td><td>All PBR textures packed cleanly inside each binary <code>.glb</code> (no broken external file paths).</td></tr>
+        </table>
+      </div>
+    </div>
+    </body></html>

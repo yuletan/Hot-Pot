@@ -1,0 +1,552 @@
+{
+  "project": "Imperial Hot Pot Tycoon v2 \u2014 Cinematic Sichuan/Xiangxi Greybox Masterplan",
+  "batch": {
+    "batch_id": "batch_08",
+    "title": "All 13 Supplier Vehicles (Cart & Red Trike -> Cosmic Spaceship)",
+    "color_hex": "#0D9488",
+    "references": [
+      "ref_02_service_alley_trikes.jpg"
+    ],
+    "prompt_file": "prompts/v2_batches/BATCH_08_SUPPLIER_VEHICLES.md",
+    "art_theme": "Grounded rural Sichuan delivery charm escalating smoothly into maritime freight, aviation & cosmic sci-fi (weathered timber handcart, iconic red Sichuan cargo tricycle from ref_02, vintage van, box/reefer/container/18-wheeler trucks, river sampan, cargo trawler, container ship, prop plane, heavy air-freighter, cosmic spaceship)."
+  },
+  "global_units_and_axes": {
+    "units": {
+      "stud_meters": 0.28,
+      "glb_units": "meters",
+      "tolerance_studs": 0.02
+    },
+    "axes": {
+      "gltf": "+Y up, -Z forward/front, +X right",
+      "blender": "+Z up, +Y forward/front, +X right",
+      "roblox_to_blender": "bx = rx*0.28, by = -rz*0.28, bz = ry*0.28, rot_z = +yaw_deg",
+      "plot_front_rule": "Inside plot local space, -X faces the street (so front-facing asset has yaw=+90 deg); +X faces rear lanes (yaw=-90 deg)."
+    }
+  },
+  "lod_policy": {
+    "VL": {
+      "target_hardware": "Ultra-low-end mobile (Samsung Galaxy A10s / PowerVR GE8320 / 2GB RAM)",
+      "draw_calls": "1 single merged mesh (zero split sub-meshes)",
+      "texture_budget": "Max 256x256 shared atlas or vertex colors only (no normal/roughness maps)",
+      "geometry_rules": "Crisp recognizable silhouette, flat or baked-gradient shading, no tiny bevels/spindles/carvings"
+    },
+    "L": {
+      "target_hardware": "Budget phones & older tablets",
+      "draw_calls": "1-2 merged meshes",
+      "texture_budget": "Max 512x512 packed PBR atlas",
+      "geometry_rules": "Low-poly chamfered silhouettes, alpha-card or simplified lattice screens"
+    },
+    "M": {
+      "target_hardware": "Standard PC, tablets & mid-range mobile (default balanced preset)",
+      "draw_calls": "2-5 logical material/part sub-meshes (each <= 19,500 tris)",
+      "texture_budget": "512-1024px PBR (BaseColor + Roughness + Metallic + Normal + Emissive where lit)",
+      "geometry_rules": "Rich carved timber silhouettes, beveled roof ridges, hollow lattices, clean UVs"
+    },
+    "H": {
+      "target_hardware": "Gaming PC & high-end laptops (ultra-detailed flagship visuals)",
+      "draw_calls": "As many logical sub-meshes as needed \u2014 EVERY individual sub-mesh MUST be <= 19,500 tris for Roblox Studio import",
+      "texture_budget": "1024-2048px PBR (full BaseColor, Normal, Roughness, Metallic, Emissive, AO baked)",
+      "geometry_rules": "NO TOTAL VERTEX OR TRIANGLE LIMIT! Full sculptural detail: individual Qingwa clay roof tiles, carved dragon scales, beveled mortar bricks, hollow lattice fretwork, layered fabric creases, realistic stone weathering."
+    }
+  },
+  "palette": {
+    "AgedDarkTimber": "#3B2418",
+    "RosewoodLacquer": "#6B1C14",
+    "ImperialCrimson": "#8B1E14",
+    "QingwaClayTile": "#2F353B",
+    "LimePlaster": "#EAE0CE",
+    "ChiseledGranite": "#74787B",
+    "AntiqueBrassGold": "#D4A036",
+    "WarmLanternGlow": "#FFB84D",
+    "VibrantGreenPad": "#4EE44E",
+    "CustomerCyan": "#3FD8F5",
+    "OrbitalViolet": "#7E3AF2",
+    "OutlineCharcoal": "#1E1514"
+  },
+  "no_render_rule": "DO NOT render preview PNGs. Output PURE 4-LOD .glb files (<AssetId>_VL.glb, _L.glb, _M.glb, _H.glb) + batch_XX_manifest.json ONLY.",
+  "model_count": 13,
+  "assets": [
+    {
+      "asset_id": "Veh_01_WalkerCart",
+      "batch_id": "batch_08",
+      "category": "Vehicle",
+      "size_studs": {
+        "W": 2.8,
+        "H": 3.4,
+        "D": 4.4
+      },
+      "size_meters": {
+        "W": 0.784,
+        "H": 0.952,
+        "D": 1.232
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Wheels rest at Y=0.0; front cart faces -Z (rear push handles at +Z)",
+      "lod_budgets": {
+        "VL": "180-320 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "750-1400 tris (1-2 meshes, 512px atlas)",
+        "M": "2600-5000 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "180-320",
+        "L": "750-1400",
+        "M": "2600-5000",
+        "H": null
+      },
+      "references": [
+        "ref_02_service_alley_trikes.jpg"
+      ],
+      "materials": "Weathered dark pine slats, iron wheel rims, burlap/pine cargo crates",
+      "visual_brief": "Tier 1 Old-Town Wooden Handcart (+10 drop): rustic slatted timber push-cart directly echoing the weathered wooden cart on the left side of ref_02! Spoked wooden/iron wheels, front support legs, stacked burlap/wooden supply boxes.",
+      "instance_count_world": 1,
+      "instance_count_per_maxed_plot": 0
+    },
+    {
+      "asset_id": "Veh_02_RedCargoTrike",
+      "batch_id": "batch_08",
+      "category": "Vehicle",
+      "size_studs": {
+        "W": 3.4,
+        "H": 4.2,
+        "D": 6.2
+      },
+      "size_meters": {
+        "W": 0.952,
+        "H": 1.176,
+        "D": 1.736
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "All 3 rubber tires touch Y=0.0; headlight & handlebars face -Z",
+      "lod_budgets": {
+        "VL": "240-440 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "950-1850 tris (1-2 meshes, 512px atlas)",
+        "M": "3400-6400 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "240-440",
+        "L": "950-1850",
+        "M": "3400-6400",
+        "H": null
+      },
+      "references": [
+        "ref_02_service_alley_trikes.jpg"
+      ],
+      "materials": "Slightly weathered vermilion-red enamel steel, dark rubber tires, worn leather saddle, brushed steel fork",
+      "visual_brief": "Tier 2 SIGNATURE RED SICHUAN CARGO TRICYCLE (+100 drop \u2014 directly modeled from the hero red trike in ref_02!!): round chrome headlight, tubular handlebar steering fork, red painted steel slatted flatbed cargo box, bench saddle, mudguards, and crisp spoked motorcycle tires.",
+      "instance_count_world": 1,
+      "instance_count_per_maxed_plot": 0
+    },
+    {
+      "asset_id": "Veh_03_VintageVan",
+      "batch_id": "batch_08",
+      "category": "Vehicle",
+      "size_studs": {
+        "W": 5.0,
+        "H": 4.8,
+        "D": 9.5
+      },
+      "size_meters": {
+        "W": 1.4,
+        "H": 1.344,
+        "D": 2.66
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "All 4 tires touch Y=0.0; windshield & headlights face -Z",
+      "lod_budgets": {
+        "VL": "240-440 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "950-1850 tris (1-2 meshes, 512px atlas)",
+        "M": "3400-6500 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "240-440",
+        "L": "950-1850",
+        "M": "3400-6500",
+        "H": null
+      },
+      "references": [
+        "ref_02_service_alley_trikes.jpg"
+      ],
+      "materials": "Gloss lacquer crimson & cream paint, dark rubber tires, chrome trim, tinted reflective cab glass",
+      "visual_brief": "Tier 3 Charming Imperial Delivery Van (+1K drop): rounded retro-modern kei/delivery van painted lacquer crimson & warm cream two-tone, gold crest emblem on side doors, chrome bumpers, roof rack with strapped crate, tinted glass cab.",
+      "instance_count_world": 1,
+      "instance_count_per_maxed_plot": 0
+    },
+    {
+      "asset_id": "Veh_04_SmallTruck",
+      "batch_id": "batch_08",
+      "category": "Vehicle",
+      "size_studs": {
+        "W": 5.6,
+        "H": 5.8,
+        "D": 11.2
+      },
+      "size_meters": {
+        "W": 1.568,
+        "H": 1.624,
+        "D": 3.136
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Tires touch Y=0.0; cab front faces -Z",
+      "lod_budgets": {
+        "VL": "260-480 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "1050-2000 tris (1-2 meshes, 512px atlas)",
+        "M": "3800-7000 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "260-480",
+        "L": "1050-2000",
+        "M": "3800-7000",
+        "H": null
+      },
+      "references": [
+        "ref_02_service_alley_trikes.jpg"
+      ],
+      "materials": "Semi-gloss crimson cab, brushed cream aluminum cargo box, dark chassis & tires",
+      "visual_brief": "Tier 4 Checkpoint Small Box Truck (+10K drop): cab-over-engine crimson truck cab with crisp front grille & amber fog lights, boxy corrugated cream cargo box branded with imperial gold hot-pot badge, side mirrors & mudflaps.",
+      "instance_count_world": 2,
+      "instance_count_per_maxed_plot": 0
+    },
+    {
+      "asset_id": "Veh_05_RefrigeratedTruck",
+      "batch_id": "batch_08",
+      "category": "Vehicle",
+      "size_studs": {
+        "W": 6.2,
+        "H": 6.8,
+        "D": 13.5
+      },
+      "size_meters": {
+        "W": 1.736,
+        "H": 1.904,
+        "D": 3.78
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Tires touch Y=0.0; cab faces -Z",
+      "lod_budgets": {
+        "VL": "280-520 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "1100-2100 tris (1-2 meshes, 512px atlas)",
+        "M": "4000-7600 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "280-520",
+        "L": "1100-2100",
+        "M": "4000-7600",
+        "H": null
+      },
+      "references": [
+        "ref_02_service_alley_trikes.jpg"
+      ],
+      "materials": "Clean pearl-white insulated panels, brushed aluminum cooling unit, cyan-blue accent stripe",
+      "visual_brief": "Tier 5 Cold-Chain Refrigerated Truck (+100K drop): crisp ice-white & frost-blue insulated reefer body, prominent roof-mounted refrigeration compressor unit above the cab, chrome rear latch bars, frosted badge emblem, dual rear axles.",
+      "instance_count_world": 1,
+      "instance_count_per_maxed_plot": 0
+    },
+    {
+      "asset_id": "Veh_06_ContainerTruck",
+      "batch_id": "batch_08",
+      "category": "Vehicle",
+      "size_studs": {
+        "W": 6.8,
+        "H": 7.8,
+        "D": 16.5
+      },
+      "size_meters": {
+        "W": 1.904,
+        "H": 2.184,
+        "D": 4.62
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Tires touch Y=0.0; tractor faces -Z",
+      "lod_budgets": {
+        "VL": "300-560 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "1200-2200 tris (1-2 meshes, 512px atlas)",
+        "M": "4200-7800 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "300-560",
+        "L": "1200-2200",
+        "M": "4200-7800",
+        "H": null
+      },
+      "references": [
+        "ref_02_service_alley_trikes.jpg"
+      ],
+      "materials": "Industrial navy-blue cab, weathered corrugated container steel, chrome exhaust & rims",
+      "visual_brief": "Tier 6 Heavy Container Truck (+1M drop): rugged dark blue-steel cab tractor hauling a ribbed corrugated maritime intermodal container (crimson/teal) with corner twist-locks, side fuel tanks, exhaust stack, and heavy flatbed chassis.",
+      "instance_count_world": 2,
+      "instance_count_per_maxed_plot": 0
+    },
+    {
+      "asset_id": "Veh_07_18WheelerRig",
+      "batch_id": "batch_08",
+      "category": "Vehicle",
+      "size_studs": {
+        "W": 7.4,
+        "H": 8.6,
+        "D": 22.0
+      },
+      "size_meters": {
+        "W": 2.072,
+        "H": 2.408,
+        "D": 6.16
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "All tires touch Y=0.0; tractor grille faces -Z; length <= 22.0 studs",
+      "lod_budgets": {
+        "VL": "340-600 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "1300-2500 tris (1-2 meshes, 512px atlas)",
+        "M": "4800-8800 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "340-600",
+        "L": "1300-2500",
+        "M": "4800-8800",
+        "H": null
+      },
+      "references": [
+        "ref_02_service_alley_trikes.jpg"
+      ],
+      "materials": "Deep metallic crimson paint, polished chrome grille/stacks, imperial gold crest decal, matte dark rubber",
+      "visual_brief": "Tier 7 Flagship Imperial 18-Wheeler Tractor-Trailer (+10M drop): gleaming crimson-and-gold armored semi cab with chrome bull-bar, twin vertical exhaust stacks, sleeper cabin, hauling a long golden-emblem box trailer over 18 realistic wheels.",
+      "instance_count_world": 1,
+      "instance_count_per_maxed_plot": 0
+    },
+    {
+      "asset_id": "Veh_08_RiverSampanBoat",
+      "batch_id": "batch_08",
+      "category": "Vehicle",
+      "size_studs": {
+        "W": 5.8,
+        "H": 4.8,
+        "D": 12.5
+      },
+      "size_meters": {
+        "W": 1.624,
+        "H": 1.344,
+        "D": 3.5
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Waterline sits at Y=0.5 (hull bottom Y=0.0); pointed bow faces -Z",
+      "lod_budgets": {
+        "VL": "220-400 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "900-1750 tris (1-2 meshes, 512px atlas)",
+        "M": "3200-6200 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "220-400",
+        "L": "900-1750",
+        "M": "3200-6200",
+        "H": null
+      },
+      "references": [
+        "ref_01_ancient_street_day.jpg",
+        "ref_02_service_alley_trikes.jpg"
+      ],
+      "materials": "Dark tarred timber hull, warm woven bamboo roof, glowing amber bow lantern, pine crates",
+      "visual_brief": "Tier 8 Checkpoint Traditional River Cargo Boat (+100M drop): authentic curved Sichuan wooden sampan hull with arched woven bamboo rain canopy shelter, stacked wooden crates midship, warm glowing bow paper lantern, and stern tiller rudder.",
+      "instance_count_world": 2,
+      "instance_count_per_maxed_plot": 0
+    },
+    {
+      "asset_id": "Veh_09_CargoTrawler",
+      "batch_id": "batch_08",
+      "category": "Vehicle",
+      "size_studs": {
+        "W": 6.8,
+        "H": 8.2,
+        "D": 15.5
+      },
+      "size_meters": {
+        "W": 1.904,
+        "H": 2.296,
+        "D": 4.34
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Waterline at Y=0.8; bow faces -Z",
+      "lod_budgets": {
+        "VL": "260-480 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "1050-2000 tris (1-2 meshes, 512px atlas)",
+        "M": "3800-7200 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "260-480",
+        "L": "1050-2000",
+        "M": "3800-7200",
+        "H": null
+      },
+      "references": [
+        "ref_02_service_alley_trikes.jpg"
+      ],
+      "materials": "Navy marine steel, safety orange wheelhouse roof, white trim, oxidized deck rails",
+      "visual_brief": "Tier 9 Big Maritime Cargo Trawler (+1B drop): sturdy dark navy-and-rust-red steel hull, raised wheelhouse with recessed glowing bridge windows, tall red smokestack funnel, mast crane rigging, life rings, and refrigerated blue deck cargo pods.",
+      "instance_count_world": 2,
+      "instance_count_per_maxed_plot": 0
+    },
+    {
+      "asset_id": "Veh_10_OceanContainerShip",
+      "batch_id": "batch_08",
+      "category": "Vehicle",
+      "size_studs": {
+        "W": 8.5,
+        "H": 10.5,
+        "D": 20.0
+      },
+      "size_meters": {
+        "W": 2.38,
+        "H": 2.94,
+        "D": 5.6
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Waterline at Y=1.0; bulbous bow faces -Z; beam <= 8.5 (fits Canal cleanly!)",
+      "lod_budgets": {
+        "VL": "320-580 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "1250-2400 tris (1-2 meshes, 512px atlas)",
+        "M": "4500-8500 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "320-580",
+        "L": "1250-2400",
+        "M": "4500-8500",
+        "H": null
+      },
+      "references": [
+        "ref_02_service_alley_trikes.jpg"
+      ],
+      "materials": "Deep marine crimson/charcoal steel, vibrant matte corrugated containers, crisp white bridge",
+      "visual_brief": "Tier 10 Giant Ocean Container Ship (+10B drop): dramatic tapered deep-crimson & charcoal freighter hull stacked neatly with multi-colored corrugated intermodal shipping containers (gold, crimson, teal, navy, emerald), towering aft white bridge deck, and funnel.",
+      "instance_count_world": 2,
+      "instance_count_per_maxed_plot": 0
+    },
+    {
+      "asset_id": "Veh_11_CargoPropPlane",
+      "batch_id": "batch_08",
+      "category": "Vehicle",
+      "size_studs": {
+        "W": 14.5,
+        "H": 5.6,
+        "D": 12.0
+      },
+      "size_meters": {
+        "W": 4.06,
+        "H": 1.568,
+        "D": 3.36
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "All 3 landing gear tires touch Y=0.0; nose cone faces -Z",
+      "lod_budgets": {
+        "VL": "280-520 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "1100-2100 tris (1-2 meshes, 512px atlas)",
+        "M": "4000-7600 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "280-520",
+        "L": "1100-2100",
+        "M": "4000-7600",
+        "H": null
+      },
+      "references": [
+        "ref_02_service_alley_trikes.jpg"
+      ],
+      "materials": "Satin aluminum fuselage, crimson tail fin & stripe, brushed gold nacelles, tinted cockpit glass",
+      "visual_brief": "Tier 11 Checkpoint Twin-Prop Cargo Plane (+100B drop): vintage-modern brushed silver & lacquer-red turboprop airlifter with high wing span, twin wing-mounted golden nacelles & 4-blade propellers, cockpit glazing, dorsal beacon, and sturdy tripod landing gear.",
+      "instance_count_world": 2,
+      "instance_count_per_maxed_plot": 0
+    },
+    {
+      "asset_id": "Veh_12_HeavyAirFreighter",
+      "batch_id": "batch_08",
+      "category": "Vehicle",
+      "size_studs": {
+        "W": 17.5,
+        "H": 8.8,
+        "D": 15.5
+      },
+      "size_meters": {
+        "W": 4.9,
+        "H": 2.464,
+        "D": 4.34
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "Landing gear tires touch Y=0.0; nose faces -Z",
+      "lod_budgets": {
+        "VL": "340-600 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "1300-2500 tris (1-2 meshes, 512px atlas)",
+        "M": "4600-8600 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "340-600",
+        "L": "1300-2500",
+        "M": "4600-8600",
+        "H": null
+      },
+      "references": [
+        "ref_03_xiangxi_night_skybridge.jpg"
+      ],
+      "materials": "Gloss pearl-white aerospace paint, crimson T-tail, brushed gold nose cap, subtle emissive cyan turbine rings",
+      "visual_brief": "Tier 12 Heavy Quad-Jet Air Freighter (+1T drop): imposing high-T-tail pearl-white & royal-crimson cargo jet with gold dorsal crown stripe, 4 under-wing turbofan engine pods with glowing blue intake rings, side cargo door seams, and heavy bogie landing gear.",
+      "instance_count_world": 2,
+      "instance_count_per_maxed_plot": 0
+    },
+    {
+      "asset_id": "Veh_13_CosmicSpaceship",
+      "batch_id": "batch_08",
+      "category": "Vehicle",
+      "size_studs": {
+        "W": 14.0,
+        "H": 7.6,
+        "D": 14.0
+      },
+      "size_meters": {
+        "W": 3.92,
+        "H": 2.128,
+        "D": 3.92
+      },
+      "pivot": "base_center",
+      "is_circular": false,
+      "snap_points": "4 landing struts rest at Y=0.0 (can also hover cleanly over Orbital Beam Pad)",
+      "lod_budgets": {
+        "VL": "340-620 tris (1 mesh, <=256px atlas \u2014 A10s target)",
+        "L": "1350-2600 tris (1-2 meshes, 512px atlas)",
+        "M": "5000-9400 tris (2-5 meshes, 512-1024px PBR)",
+        "H": "UNLIMITED total verts/tris (split sub-meshes <= 19,500 tris each, 1024-2048px PBR)"
+      },
+      "lod_max_numeric": {
+        "VL": "340-620",
+        "L": "1350-2600",
+        "M": "5000-9400",
+        "H": null
+      },
+      "references": [
+        "ref_03_xiangxi_night_skybridge.jpg"
+      ],
+      "materials": "Metallic brushed gold & royal violet #7E3AF2 hull, emissive cyan #3FD8F5 rim thrusters, tinted crystal dome",
+      "visual_brief": "Tier 13 ULTIMATE COSMIC SPACESHIP (+10T drop): majestic imperial sci-fi saucer-corvette uniting golden palace dome silhouettes with glowing cyan antigrav ring thrusters, royal violet upper hull trim, crimson stabilizer fins, crystal cockpit dome, and 4 articulated landing feet.",
+      "instance_count_world": 4,
+      "instance_count_per_maxed_plot": 0
+    }
+  ]
+}
