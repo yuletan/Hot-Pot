@@ -215,6 +215,12 @@ local function clearUnownedShell(plot: PlotRecord)
 	end
 end
 
+local function applyDisplayFont(lbl: TextLabel)
+	if Font ~= nil then
+		lbl.FontFace = Font.new("rbxasset://fonts/families/Montserrat.json", Enum.FontWeight.ExtraBold)
+	end
+end
+
 local function createElevatorPad(plot: PlotRecord, floorNum: number, parent: Instance)
 	local padName = "ElevatorPad_F" .. tostring(floorNum)
 	if parent:FindFirstChild(padName) then
@@ -238,7 +244,7 @@ local function createElevatorPad(plot: PlotRecord, floorNum: number, parent: Ins
 	local lbl = Instance.new("TextLabel")
 	lbl.Size = UDim2.fromScale(1, 1)
 	lbl.BackgroundColor3 = Color3.fromRGB(139, 30, 20)
-	lbl.FontFace = Font.new("rbxasset://fonts/families/Montserrat.json", Enum.FontWeight.ExtraBold)
+	applyDisplayFont(lbl)
 	lbl.TextColor3 = Color3.fromRGB(245, 184, 65)
 	lbl.TextScaled = true
 	lbl.Text = string.format("GOLD ELEVATOR (F%d)", floorNum)
@@ -356,21 +362,61 @@ function PlotService.Init()
 		local dineHereCF = origin * CFrame.new(-38.0, 0.5, 6.5)
 		local elevatorCF = origin * CFrame.new(elevOff[1], elevOff[2], elevOff[3])
 
+		local function attachPadSign(parentPart: BasePart, signName: string, titleText: string, bgColor: Color3, textColor: Color3, yOffset: number)
+			local bb = Instance.new("BillboardGui")
+			bb.Name = signName
+			bb.Size = UDim2.fromOffset(180, 54)
+			bb.StudsOffset = Vector3.new(0, yOffset, 0)
+			bb.MaxDistance = 85
+			bb.AlwaysOnTop = false
+			bb.Parent = parentPart
+
+			local bg = Instance.new("Frame")
+			bg.Name = "Card"
+			bg.Size = UDim2.fromScale(1, 1)
+			bg.BackgroundColor3 = bgColor
+			bg.BorderSizePixel = 0
+			bg.Parent = bb
+
+			local corner = Instance.new("UICorner")
+			corner.CornerRadius = UDim.new(0, 10)
+			corner.Parent = bg
+
+			local stroke = Instance.new("UIStroke")
+			stroke.Color = Color3.fromRGB(30, 21, 20)
+			stroke.Thickness = 2.5
+			stroke.Parent = bg
+
+			local lbl = Instance.new("TextLabel")
+			lbl.Name = "Label"
+			lbl.Size = UDim2.new(1, -10, 1, -6)
+			lbl.Position = UDim2.fromOffset(5, 3)
+			lbl.BackgroundTransparency = 1
+			applyDisplayFont(lbl)
+			lbl.TextColor3 = textColor
+			lbl.TextScaled = true
+			lbl.Text = titleText
+			lbl.Parent = bg
+		end
+
 		-- Spawn tactile glowing Collect Cash Pad, Rear Dock Pad, and [DINE HERE!] Customer Mode Pad
 		local cashPad = createMarkerPart("CollectCashPad", Vector3.new(4.8, 0.4, 4.8), cashierCF, Color3.fromRGB(78, 228, 78), Enum.Material.Neon, pFolder, false)
 		cashPad:SetAttribute("PlotIndex", info.Index)
 		cashPad:SetAttribute("PadRole", "CollectCash")
 		tryCloneAsset("Prop_CashStackBundle", "CashStackVisual", cashierCF * CFrame.new(0, 0.25, 0), cashPad, "M")
+		attachPadSign(cashPad, "CashPadBillboard", "COLLECT CASH\n$0", Color3.fromRGB(31, 138, 46), Color3.fromRGB(255, 248, 238), 4.6)
 
 		local dockPad = createMarkerPart("RearDockPickupPad", Vector3.new(5.5, 0.4, 10.0), rearDockCF, Color3.fromRGB(245, 184, 65), Enum.Material.Neon, pFolder, false)
 		dockPad:SetAttribute("PlotIndex", info.Index)
 		dockPad:SetAttribute("PadRole", "RearDock")
 		tryCloneAsset("Prop_SupplyCrate_Std", "DockCrateVisual", rearDockCF * CFrame.new(0, 0.25, -2.5), dockPad, "M")
+		attachPadSign(dockPad, "DockPadBillboard", "SUPPLIES DOCK\nCollect Crates", Color3.fromRGB(139, 30, 20), Color3.fromRGB(245, 184, 65), 4.8)
 
 		local dinePad = createMarkerPart("DineHerePad", Vector3.new(3.6, 0.4, 5.2), dineHereCF, Color3.fromRGB(63, 216, 245), Enum.Material.Neon, pFolder, false)
 		dinePad:SetAttribute("PlotIndex", info.Index)
 		dinePad:SetAttribute("PadRole", "DineHere")
 		tryCloneAsset("Pad_DineHerePedestal", "DineHerePedestalVisual", dineHereCF * CFrame.new(0, -0.5, 0) * CFrame.Angles(0, math.rad(-90), 0), dinePad, "M")
+		attachPadSign(dinePad, "DineHereBillboard", "[DINE HERE!]\nVisit & Review", Color3.fromRGB(28, 108, 146), Color3.fromRGB(255, 248, 238), 5.0)
 
 		local rec: PlotRecord = {
 			PlotIndex = info.Index,
@@ -674,7 +720,7 @@ function PlotService.RefreshGreenPads(
 				priceLbl.Size = UDim2.new(1, -8, 0.42, 0)
 				priceLbl.Position = UDim2.new(0, 4, 0.54, 0)
 				priceLbl.BackgroundTransparency = 1
-				priceLbl.Font = Enum.Font.FredokaOne
+				applyDisplayFont(priceLbl)
 				priceLbl.TextSize = 16
 				priceLbl.TextColor3 = Color3.fromRGB(40, 160, 40)
 				priceLbl.Text = costText
@@ -690,6 +736,19 @@ function PlotService.RefreshGreenPads(
 		elseif existing then
 			existing:Destroy()
 		end
+	end
+end
+
+function PlotService.UpdateCashierCash(userId: number, pendingCash: number)
+	local plot = PlotService.GetPlotForUser(userId)
+	if not plot or not plot.Folder then
+		return
+	end
+	local cashPad = plot.Folder:FindFirstChild("CollectCashPad")
+	local bb = if cashPad then cashPad:FindFirstChild("CashPadBillboard") else nil
+	local lbl = if bb then bb:FindFirstChild("Label", true) :: TextLabel? else nil
+	if lbl then
+		lbl.Text = "COLLECT CASH\n" .. EconomyConfig.FormatCash(math.max(0, pendingCash))
 	end
 end
 

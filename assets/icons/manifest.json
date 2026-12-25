@@ -1,6 +1,6 @@
 {
   "pipeline": "AI Raster Generation (generate_image) -> Transparent Alpha Extraction + Thick #1E1514 Sticker Border (No SVGs)",
-  "total_icons": 70,
+  "total_icons": 75,
   "sheets": [
     {
       "file": "assets/icons/contact_sheets/sheet_01_hud_nav_shop.png",
@@ -21,6 +21,11 @@
       "file": "assets/icons/contact_sheets/sheet_04_dishes_lv6_10.png",
       "title": "SHEET 4 \u2014 CHEF LV 6\u201310 HIGH-TIER DISHES (3+ DISHES PER LEVEL)",
       "count": 15
+    },
+    {
+      "file": "assets/icons/contact_sheets/sheet_05_playtime_rewards.png",
+      "title": "SHEET 5 \u2014 PLAYTIME REWARDS HUD & DAILY TIER ICONS",
+      "count": 5
     }
   ],
   "icons": [
@@ -650,6 +655,51 @@
       "label": "Lv10: Phoenix Truffle Platter",
       "sheet": "sheet_04_dishes_lv6_10.png",
       "png": "assets/icons/png/dish_31_phoenix_truffle.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Approved (Gate A)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "hud_rewards",
+      "label": "HUD: Playtime Rewards",
+      "sheet": "sheet_05_playtime_rewards.png",
+      "png": "assets/icons/png/hud_rewards.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Approved (Gate A)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "reward_Coins",
+      "label": "Reward: Coins Stack",
+      "sheet": "sheet_05_playtime_rewards.png",
+      "png": "assets/icons/png/reward_Coins.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Approved (Gate A)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "reward_SpeedBoost",
+      "label": "Reward: Speed Boost",
+      "sheet": "sheet_05_playtime_rewards.png",
+      "png": "assets/icons/png/reward_SpeedBoost.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Approved (Gate A)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "reward_DoubleCustomers",
+      "label": "Reward: 2x Customers (5m)",
+      "sheet": "sheet_05_playtime_rewards.png",
+      "png": "assets/icons/png/reward_DoubleCustomers.png",
+      "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
+      "status": "Approved (Gate A)",
+      "roblox_asset_id": ""
+    },
+    {
+      "id": "reward_TimeSkip",
+      "label": "Reward: AFK Time-Skip",
+      "sheet": "sheet_05_playtime_rewards.png",
+      "png": "assets/icons/png/reward_TimeSkip.png",
       "format": "512x512 RGBA PNG (Transparent, Thick #1E1514 Outline)",
       "status": "Approved (Gate A)",
       "roblox_asset_id": ""

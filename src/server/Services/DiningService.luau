@@ -412,6 +412,9 @@ function DiningService.TickPlayer(player: Player, dt: number)
 	TelemetryAggregator.TickSession(player.UserId, dt, anyTableStalled)
 
 	if anyChanged then
+		if type(PlotService.UpdateCashierCash) == "function" then
+			PlotService.UpdateCashierCash(player.UserId, profile.PendingCashAtCashier)
+		end
 		local seated, cap = DiningService.GetGuestCounts(player.UserId)
 		Remotes.GetEvent(Remotes.Events.GuestCountsSync):FireClient(player, seated, cap)
 		DataService.SyncProfile(player)
@@ -443,6 +446,9 @@ function DiningService.Init()
 		local collected = profile.PendingCashAtCashier
 		profile.PendingCashAtCashier = 0
 		profile.Cash += collected
+		if type(PlotService.UpdateCashierCash) == "function" then
+			PlotService.UpdateCashierCash(player.UserId, 0)
+		end
 		ExperimentService.LogCashEconomy(player, profile, Enum.AnalyticsEconomyFlowType.Source, collected, profile.Cash, "CashierCollect", "Level1Cashier")
 		DataService.SyncProfile(player)
 	end)

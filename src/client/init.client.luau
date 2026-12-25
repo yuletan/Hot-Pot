@@ -23,6 +23,8 @@ local TableVFXController = require(Controllers.TableVFXController)
 local CustomerModeUI = require(Controllers.CustomerModeUI)
 local CameraZoneController = require(Controllers.CameraZoneController)
 local PlayerActivityController = require(Controllers.PlayerActivityController)
+local DayNightController = require(Controllers.DayNightController)
+local AudioController = require(Controllers.AudioController)
 
 -- SoundGroups controlled live by More -> Music/SFX sliders (Medium Fix)
 local function ensureSoundGroup(name: string, defaultVol: number): SoundGroup
@@ -66,7 +68,7 @@ if Workspace.CurrentCamera then
 	Workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(updateResponsiveScale)
 end
 
--- 2. Initialize all 9 Client Controllers (v2.2: CameraZoneController + PlayerActivityController)
+-- 2. Initialize all 11 Client Controllers (v2.2: CameraZone, PlayerActivity, DayNight & Audio)
 ModalController.Init(rootGui)
 HUDController.Init(rootGui, function(navId: string)
 	ModalController.Toggle(navId)
@@ -78,6 +80,8 @@ TableVFXController.Init(rootGui)
 CustomerModeUI.Init(rootGui)
 CameraZoneController.Init()
 PlayerActivityController.Init(rootGui)
+DayNightController.Init()
+AudioController.Init(musicGroup, sfxGroup, rootGui)
 
 -- 3. Fetch Initial Snapshot (with startup-race retry) & Subscribe to Live Server Sync (High #3 Fix)
 local myPlotIndex: number? = nil
@@ -98,12 +102,14 @@ local function applyProfileUpdate(profile: any, guestsSeated: number?, guestsCap
 	TutorialController.UpdateProfile(profile)
 	PlayerActivityController.SetMyPlotIndex(myPlotIndex)
 	PlayerActivityController.UpdateProfile(profile)
+	AudioController.OnProfileUpdated(profile)
 	if profile.Settings then
 		local low = profile.Settings.LowFXMode == true
 		VisualFleetController.SetLowFX(low)
 		NPCAnimatorController.SetLowFX(low)
 		TableVFXController.SetLowFX(low)
 		CameraZoneController.SetLowFX(low)
+		DayNightController.SetLowFX(low)
 		if type(profile.Settings.MusicVolume) == "number" then
 			musicGroup.Volume = math.clamp(profile.Settings.MusicVolume, 0, 1)
 		end
@@ -123,6 +129,7 @@ Remotes.GetEvent(Remotes.Events.PlotAssigned).OnClientEvent:Connect(function(plo
 		TableVFXController.SetMyPlotIndex(plotIdx)
 		CameraZoneController.SetMyPlotIndex(plotIdx)
 		PlayerActivityController.SetMyPlotIndex(plotIdx)
+		AudioController.SetMyPlotIndex(plotIdx)
 		if latestProfile then
 			NPCAnimatorController.SyncStaffVisuals(plotIdx, latestProfile)
 		end
@@ -154,6 +161,7 @@ local function fetchSnapshotWithRetry()
 				TableVFXController.SetMyPlotIndex(snap.PlotIndex)
 				CameraZoneController.SetMyPlotIndex(snap.PlotIndex)
 				PlayerActivityController.SetMyPlotIndex(snap.PlotIndex)
+				AudioController.SetMyPlotIndex(snap.PlotIndex)
 			end
 			if snap.Profile then
 				applyProfileUpdate(snap.Profile, snap.GuestsSeated, snap.GuestsCap)

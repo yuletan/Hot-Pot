@@ -29,6 +29,17 @@
         "FilteringEnabled": true
       }
     },
+    "Lighting": {
+      "$className": "Lighting",
+      "$properties": {
+        "ClockTime": 17.4,
+        "Brightness": 1.85,
+        "GeographicLatitude": 31.2,
+        "GlobalShadows": true,
+        "EnvironmentDiffuseScale": 0.55,
+        "EnvironmentSpecularScale": 0.5
+      }
+    },
     "SoundService": {
       "$className": "SoundService",
       "$properties": {
