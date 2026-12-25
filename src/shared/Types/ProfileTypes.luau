@@ -45,6 +45,14 @@ export type PlayerProfile = {
 	Zone1BFirstMergesCount: number,
 	SpawnerPurchaseCounts: { [string]: number },
 	GamepassesOwned: { [string]: boolean },
+	PlaytimeDayKey: string,
+	PlaytimeTodaySec: number,
+	ClaimedPlaytimeRewards: { [string]: boolean },
+	ActiveTempBuffs: {
+		DoubleCustomersUntil: number?,
+		SpeedBoostUntil: number?,
+		SpeedBoostMult: number?,
+	},
 	Settings: SettingsData,
 }
 

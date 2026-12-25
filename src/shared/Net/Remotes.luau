@@ -16,11 +16,12 @@ Remotes.Events = {
 	RequestGoldenParcelPickup = "RequestGoldenParcelPickup",
 	RequestClaimOfflineBank = "RequestClaimOfflineBank",
 
-	-- Optional Perks & Activities
+	-- Optional Perks, Activities & Playtime Rewards
 	RequestTriggerTablePerk = "RequestTriggerTablePerk",
 	RequestStartBianLian = "RequestStartBianLian",
 	RequestCompleteNoodleQTE = "RequestCompleteNoodleQTE",
 	RequestMixSauceBar = "RequestMixSauceBar",
+	RequestClaimPlaytimeReward = "RequestClaimPlaytimeReward",
 
 	-- Tutorial & Settings
 	RequestTutorialStep = "RequestTutorialStep",

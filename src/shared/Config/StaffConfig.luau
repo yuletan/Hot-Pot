@@ -56,8 +56,8 @@ StaffConfig.Names = {
 -- Checkpoint Spawner Pad base costs: Zone 1A hires Lv 1, Zone 2 hires Lv 4, Zone 3 hires Lv 7
 StaffConfig.CheckpointBaseCost = {
 	[1] = 65,
-	[4] = 48000,
-	[7] = 18500000,
+	[4] = 42000,
+	[7] = 55000000,
 }
 
 -- Manager (Lv 2+) passive AFK perk harvest rate (15% at Lv 2 scaling cleanly up to 60% at Lv 10)
@@ -103,9 +103,10 @@ end
 
 function StaffConfig.GetCheckpointHireCost(tier: number, purchaseCount: number, exp03Discount: boolean): number
 	local base = StaffConfig.CheckpointBaseCost[tier] or 65
-	-- Flattened 1.12x curve capped at 30 purchases so 125 hires for Lv 10 staff stays achievable (TRAP 1)
+	-- v2.2 Costly 5->1 merge curve capped at 30 steps so earning more $$ from food/rooms drives progression (TRAP 1)
+	local rate = if tier >= 7 then 1.22 else 1.20
 	local steps = math.clamp(purchaseCount, 0, 30)
-	local cost = base * (1.12 ^ steps)
+	local cost = base * (rate ^ steps)
 	if tier == 1 and exp03Discount then
 		cost *= 0.80
 	end

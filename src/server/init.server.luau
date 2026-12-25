@@ -23,6 +23,7 @@ local DiningService = require(Services.DiningService)
 local PerkActivityService = require(Services.PerkActivityService)
 local MonetizationService = require(Services.MonetizationService)
 local CustomerModeService = require(Services.CustomerModeService)
+local PlaytimeRewardService = require(Services.PlaytimeRewardService)
 
 -- 2. Initialize all Server-Authoritative Services
 DataService.Init()
@@ -33,6 +34,7 @@ DiningService.Init()
 PerkActivityService.Init()
 MonetizationService.Init()
 CustomerModeService.Init()
+PlaytimeRewardService.Init()
 
 -- High #5 Fix: Periodic AI-ready telemetry webhook flush every 300s (no-ops cleanly if webhook URL unset)
 task.spawn(function()
@@ -73,7 +75,7 @@ local function onPlayerAdded(player: Player)
 		local function placeAtPlot(char: Model)
 			task.defer(function()
 				if char.PrimaryPart then
-					char:PivotTo(plot.Origin * CFrame.new(-24, 3.5, 0))
+					char:PivotTo(plot.Origin * CFrame.new(-38, 3.5, 0))
 				end
 			end)
 		end
@@ -90,6 +92,7 @@ end
 local function onPlayerRemoving(player: Player)
 	local userId = player.UserId
 	TelemetryAggregator.EndSession(userId)
+	PlaytimeRewardService.CleanupPlayer(userId)
 	CustomerModeService.CleanupPlayer(userId)
 	PerkActivityService.CleanupPlayer(userId)
 	DiningService.CleanupPlayer(userId)
@@ -119,7 +122,8 @@ RunService.Heartbeat:Connect(function(dt: number)
 		SupplyChainService.TickPlayer(player, stepDt)
 		DiningService.TickPlayer(player, stepDt)
 		PerkActivityService.TickPlayer(player, stepDt)
+		PlaytimeRewardService.TickPlayer(player, stepDt)
 	end
 end)
 
-print("[ImperialHotPotTycoon] Server v1.0 booted successfully (6-plot lightweight sim, 6 A/B experiments active).")
+print("[ImperialHotPotTycoon] Server v2.2 booted successfully (72x60 6-plot lightweight sim, 7 A/B experiments, Playtime Rewards active).")

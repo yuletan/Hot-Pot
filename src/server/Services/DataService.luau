@@ -112,6 +112,10 @@ function DataService.CreateDefaultProfile(userId: number): PlayerProfile
 		Zone1BFirstMergesCount = 0,
 		SpawnerPurchaseCounts = {},
 		GamepassesOwned = {},
+		PlaytimeDayKey = os.date("!%Y-%m-%d"),
+		PlaytimeTodaySec = 0,
+		ClaimedPlaytimeRewards = {},
+		ActiveTempBuffs = {},
 		Settings = {
 			MusicVolume = 0.40,
 			SFXVolume = 0.80,
@@ -145,6 +149,18 @@ local function reconcileProfile(userId: number, loaded: any): PlayerProfile
 
 	if type(loaded.SpawnerPurchaseCounts) ~= "table" then
 		loaded.SpawnerPurchaseCounts = {}
+	end
+	if type(loaded.ClaimedPlaytimeRewards) ~= "table" then
+		loaded.ClaimedPlaytimeRewards = {}
+	end
+	if type(loaded.ActiveTempBuffs) ~= "table" then
+		loaded.ActiveTempBuffs = {}
+	end
+	if not isFiniteNumber(loaded.PlaytimeTodaySec) or loaded.PlaytimeTodaySec < 0 then
+		loaded.PlaytimeTodaySec = 0
+	end
+	if type(loaded.PlaytimeDayKey) ~= "string" then
+		loaded.PlaytimeDayKey = os.date("!%Y-%m-%d")
 	end
 	-- Guard StarRating / ReviewScoreSum against any legacy NaN
 	if not isFiniteNumber(loaded.StarRating) then

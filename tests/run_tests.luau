@@ -13,6 +13,7 @@ local PotConfig = require("../src/shared/Config/PotConfig")
 local PadConfig = require("../src/shared/Config/PadConfig")
 local GamepassConfig = require("../src/shared/Config/GamepassConfig")
 local ExperimentConfig = require("../src/shared/Config/ExperimentConfig")
+local PlaytimeRewardConfig = require("../src/shared/Config/PlaytimeRewardConfig")
 local MergeService = require("../src/server/Services/MergeService")
 
 local passed = 0
@@ -336,10 +337,10 @@ test("ExperimentConfig: 7 experiments, 2-layer isolation (<= 2 active/player), d
 	assertEq(ExperimentConfig.GetSupplyCostPerServing({ ["EXP-07_SupplyConsumption"] = "EXP07_B" }, "Presidential"), 500000)
 end)
 
--- 11. Canonical 84-Asset 4-LOD Catalog Verification (Batches A–E, 336 GLBs)
-test("AssetCatalog: 84 canonical models (A:22, B:20, C:18, D:23, E:1) & monotonic 4-LOD tris", function()
-	assertEq(#AssetCatalog.Entries, 84, "Exactly 84 canonical 4-LOD models")
-	local batchCounts: { [string]: number } = { A = 0, B = 0, C = 0, D = 0, E = 0 }
+-- 11. Canonical 151-Asset 4-LOD Catalog Verification (Batches A–E: 84 + V2: 9 + V21: 15 + V22: 43)
+test("AssetCatalog: 151 models (v1:84 + V2:9 + V21:15 + V22:43) & monotonic 4-LOD tris", function()
+	assertEq(#AssetCatalog.Entries, 151, "Exactly 151 canonical 4-LOD models")
+	local batchCounts: { [string]: number } = { A = 0, B = 0, C = 0, D = 0, E = 0, V2 = 0, V21 = 0, V22 = 0 }
 	for _, entry in ipairs(AssetCatalog.Entries) do
 		batchCounts[entry.Batch] = (batchCounts[entry.Batch] or 0) + 1
 		assert(entry.Tris.VL < entry.Tris.L and entry.Tris.L < entry.Tris.M and entry.Tris.M < entry.Tris.H, "Non-monotonic LOD tris on " .. entry.Id)
@@ -350,6 +351,10 @@ test("AssetCatalog: 84 canonical models (A:22, B:20, C:18, D:23, E:1) & monotoni
 	assertEq(batchCounts.C, 18, "Batch C count")
 	assertEq(batchCounts.D, 23, "Batch D count")
 	assertEq(batchCounts.E, 1, "Batch E count")
+	assertEq(batchCounts.V2, 9, "V2 referenced count")
+	assertEq(batchCounts.V21, 15, "V21 Yu Garden delta count")
+	assertEq(batchCounts.V22, 43, "V22 interior & water garden count")
+	assertEq(AssetCatalog.Get("Decor_GiantRoofKoiSculpture").Archived, true, "Giant koi must remain archived")
 
 	assertEq(AssetCatalog.GetPreferredLOD(true, false), "VL")
 	assertEq(AssetCatalog.GetPreferredLOD(false, true), "L")
@@ -357,24 +362,23 @@ test("AssetCatalog: 84 canonical models (A:22, B:20, C:18, D:23, E:1) & monotoni
 
 	-- Verify FindTemplate LOD fallback resolution with a mock folder
 	local mockFolder = {
-		children = { ["Pot_05_RoyalDragonBanquet_L"] = { Name = "Pot_05_RoyalDragonBanquet_L" } },
+		children = { ["Pot_05_RoyalDragonBanquet_v2_L"] = { Name = "Pot_05_RoyalDragonBanquet_v2_L" } },
 		FindFirstChild = function(self: any, name: string)
 			return self.children[name]
 		end,
 	}
-	local resolved = AssetCatalog.FindTemplate(mockFolder, "Pot_05_RoyalDragonBanquet", "M")
-	assert(resolved ~= nil and resolved.Name == "Pot_05_RoyalDragonBanquet_L", "Should fall back from M -> L cleanly")
+	local resolved = AssetCatalog.FindTemplate(mockFolder, "Pot_05_RoyalDragonBanquet_v2", "M")
+	assert(resolved ~= nil and resolved.Name == "Pot_05_RoyalDragonBanquet_v2_L", "Should fall back from M -> L cleanly")
 end)
 
--- 12. 100% Cross-Config Modular Asset Wiring & Zero Legacy/Orphaned Assets
-test("AssetWiring: Every config/modular piece resolves in AssetCatalog & all 84 models are wired", function()
+-- 12. 100% Cross-Config Modular Asset Wiring (All v2.1 & v2.2 models actively wired, zero broken refs!)
+test("AssetWiring: Every config/modular piece resolves in AssetCatalog & all 58 v2.1+v2.2 models are wired", function()
 	local used: { [string]: boolean } = {}
 	local function markUsed(id: string, ctx: string)
 		assert(AssetCatalog.Exists(id), string.format("Unknown AssetId '%s' referenced in %s", id, ctx))
 		used[id] = true
 	end
 
-	-- PadConfig primary & ModularPieces
 	for _, pad in ipairs(PadConfig.Pads) do
 		if pad.ModelAsset then
 			markUsed(pad.ModelAsset, "PadConfig." .. pad.Id .. ".ModelAsset")
@@ -385,18 +389,12 @@ test("AssetWiring: Every config/modular piece resolves in AssetCatalog & all 84 
 			end
 		end
 	end
-
-	-- PotConfig (5 vessels)
 	for _, pot in ipairs(PotConfig.Vessels) do
 		markUsed(pot.ModelName, "PotConfig." .. pot.Id)
 	end
-
-	-- SupplierConfig (13 vehicles)
 	for _, tier in ipairs(SupplierConfig.Tiers) do
 		markUsed(tier.ModelName, "SupplierConfig.Tier" .. tostring(tier.Tier))
 	end
-
-	-- StaffConfig (4 anchors + 6 accessories)
 	for tier, rigId in pairs(StaffConfig.AnchorRigByTier) do
 		markUsed(rigId, "StaffConfig.AnchorRigByTier[" .. tostring(tier) .. "]")
 	end
@@ -406,20 +404,130 @@ test("AssetWiring: Every config/modular piece resolves in AssetCatalog & all 84 
 		end
 	end
 
-	-- Runtime PlotService / TableVFX / VisualFleet / NPCAnimator dynamic models
+	-- Runtime PlotService / VisualFleet / TableVFX / NPCAnimator dynamic models
 	markUsed("Map_NightMarket", "PlotService.Init")
+	markUsed("Shell_PlotFront_12", "PlotService.ensureUnownedShell")
+	markUsed("Env_Road_20", "PlotService.mountYuGardenStreetDressing")
+	markUsed("Env_BollardRow_12", "PlotService.mountYuGardenStreetDressing")
+	markUsed("Env_Paifang", "PlotService.mountYuGardenStreetDressing")
+	markUsed("Env_RearWallGate_12", "PlotService.mountYuGardenStreetDressing")
+	markUsed("Env_Willow", "WorldStreetOptionalDressing")
+	markUsed("Veh_AmbientCar", "VisualFleetController/NPCAnimatorController")
+	markUsed("Veh_DeliveryScooter", "VisualFleetController")
 	markUsed("Pad_GreenTycoonBase", "PlotService.RefreshGreenPads")
 	markUsed("Pad_DineHerePedestal", "PlotService.Init")
 	markUsed("Prop_CompanionBearPlushie", "TableVFXController")
 	markUsed("Prop_BirthdayCake", "TableVFXController")
+	markUsed("Prop_SupplyCrate_Gold2x", "VisualFleetController")
 
-	-- Assert 84/84 models are actively wired into the game!
-	local usedCount = 0
+	-- Assert 100% of v2.1 (15) & v2.2 (43) models are actively wired into gameplay!
+	local v21Count, v22Count = 0, 0
 	for _, entry in ipairs(AssetCatalog.Entries) do
-		assert(used[entry.Id], "AssetCatalog model not wired anywhere in game code: " .. entry.Id)
-		usedCount += 1
+		if entry.Batch == "V21" then
+			assert(used[entry.Id], "v2.1 model not wired anywhere: " .. entry.Id)
+			v21Count += 1
+		elseif entry.Batch == "V22" then
+			assert(used[entry.Id], "v2.2 model not wired anywhere: " .. entry.Id)
+			v22Count += 1
+		end
 	end
-	assertEq(usedCount, 84, "All 84 canonical models must be wired into gameplay")
+	assertEq(v21Count, 15, "All 15 v2.1 models wired")
+	assertEq(v22Count, 43, "All 43 v2.2 models wired")
+end)
+
+-- 13. v2.2 72x60 Layout: 46 Sequential Unlock Pads + 16 Checkpoint Spawners + 100 Seats + Bounds
+test("v2.2 Layout: 46 unlock pads (Orders 1..46), 16 spawners, 100 seats (40/32/28), 72x60 bounds", function()
+	assertEq(PadConfig.PLOT_SIZE[1], 72)
+	assertEq(PadConfig.PLOT_SIZE[2], 60)
+	assertEq(PadConfig.WALL_HEIGHT, 10.0)
+	assertEq(PadConfig.ELEVATOR_POS[1], 30.0)
+	assertEq(PadConfig.ELEVATOR_POS[3], -23.5)
+
+	local unlockCount, spawnerCount = 0, 0
+	local seenOrders: { [number]: boolean } = {}
+	local seatsF1, seatsF2, seatsF3 = 0, 0, 0
+
+	for _, pad in ipairs(PadConfig.Pads) do
+		assert(math.abs(pad.LocalOffset[1]) <= 36 and math.abs(pad.LocalOffset[3]) <= 30, "Pad out of 72x60 bounds: " .. pad.Id)
+		if pad.Repeatable then
+			spawnerCount += 1
+		else
+			unlockCount += 1
+			assert(pad.Order ~= nil and pad.Order >= 1 and pad.Order <= 46, "Invalid pad order on " .. pad.Id)
+			assert(not seenOrders[pad.Order :: number], "Duplicate order " .. tostring(pad.Order))
+			seenOrders[pad.Order :: number] = true
+			if pad.SeatsAdded then
+				if pad.LocalOffset[2] >= 25 then
+					seatsF3 += pad.SeatsAdded
+				elseif pad.LocalOffset[2] >= 12 then
+					seatsF2 += pad.SeatsAdded
+				else
+					seatsF1 += pad.SeatsAdded
+				end
+			end
+		end
+	end
+	assertEq(unlockCount, 46, "Exactly 46 sequential unlock pads")
+	assertEq(spawnerCount, 16, "Exactly 16 repeatable checkpoint spawner pads")
+	assertEq(seatsF1, 40, "Floor 1 seats")
+	assertEq(seatsF2, 32, "Floor 2 seats")
+	assertEq(seatsF3, 28, "Floor 3 seats")
+	assertEq(seatsF1 + seatsF2 + seatsF3, 100, "Total restaurant seats")
+	assert(PadConfig.ById["z3_presidential_suite"].Cost > PadConfig.ById["z3_rooftop_unlock"].Cost, "Presidential suite > Rooftop unlock")
+	assert(PadConfig.ById["z3_rooftop_unlock"].Cost > PadConfig.ById["z2_mezzanine_unlock"].Cost, "Rooftop unlock > Floor 2 unlock")
+
+	-- Milestone wall rule: every zone/floor unlock pad costs strictly more than the next 3 pads after unlocking
+	local byOrder: { [number]: PadConfig.PadSpec } = {}
+	for _, pad in ipairs(PadConfig.Pads) do
+		if pad.Order then
+			byOrder[pad.Order] = pad
+		end
+	end
+	for _, wallOrder in ipairs({ 12, 22, 34 }) do
+		local wall = byOrder[wallOrder]
+		for k = 1, 3 do
+			local nxt = byOrder[wallOrder + k]
+			assert(wall.Cost > nxt.Cost, string.format("Milestone wall %s ($%d) must exceed %s ($%d)", wall.Id, wall.Cost, nxt.Id, nxt.Cost))
+		end
+	end
+end)
+
+-- 14. v2.2 Recessed flange_y0 Pot Scaling Helper Verification
+test("v2.2 Pots: Recessed _v2 models & uniform well scales (1.00 / 1.27 / 1.73)", function()
+	for i = 1, 5 do
+		assert(string.match(PotConfig.Vessels[i].ModelName, "_v2$") ~= nil, "Expected _v2 pot model at tier " .. i)
+	end
+	assertNear(PotConfig.GetScaleForRoomType("Normal"), 1.00, 1e-6)
+	assertNear(PotConfig.GetScaleForRoomType("Booth"), 1.00, 1e-6)
+	assertNear(PotConfig.GetScaleForRoomType("VIP"), 1.27, 1e-6)
+	assertNear(PotConfig.GetScaleForRoomType("Rooftop"), 1.27, 1e-6)
+	assertNear(PotConfig.GetScaleForRoomType("Banquet"), 1.73, 1e-6)
+	assertNear(PotConfig.GetScaleForRoomType("Presidential"), 1.73, 1e-6)
+	assertNear(PotConfig.GetTableTopYForRoomType("Presidential"), 4.61, 1e-6)
+end)
+
+-- 15. Daily Playtime Rewards Ladder (Coins, Speed, 2x Customers 5m, & AFK Time-Skip)
+test("PlaytimeRewards: 8 daily tiers covering Coins, SpeedBoost, DoubleCustomers (5m) & TimeSkip", function()
+	assertEq(#PlaytimeRewardConfig.Rewards, 8, "8 daily playtime reward tiers")
+	local kinds: { [string]: number } = {}
+	local prevReq = 0
+	for _, spec in ipairs(PlaytimeRewardConfig.Rewards) do
+		assert(spec.RequiredSec > prevReq, "Playtime thresholds must strictly increase")
+		prevReq = spec.RequiredSec
+		kinds[spec.Kind] = (kinds[spec.Kind] or 0) + 1
+	end
+	assert((kinds["Coins"] or 0) >= 2, "Coins rewards present")
+	assert((kinds["SpeedBoost"] or 0) >= 2, "SpeedBoost rewards present")
+	assert((kinds["DoubleCustomers"] or 0) >= 2, "2x Customers rewards present")
+	assert((kinds["TimeSkip"] or 0) >= 2, "AFK TimeSkip rewards present")
+
+	local ts15 = PlaytimeRewardConfig.ById["pt_04_timeskip_35m"]
+	assertEq(PlaytimeRewardConfig.ComputeCashAmount(ts15, 1000), 15000, "15m AFK Time-Skip scales with RollingCashPerMin")
+	assertEq(PlaytimeRewardConfig.ComputeCashAmount(ts15, 10), 1500, "Floor MinCash protects brand-new plots")
+	assertEq(PlaytimeRewardConfig.GetClaimableCount(0, {}), 0)
+	assertEq(PlaytimeRewardConfig.GetClaimableCount(20 * 60, {}), 3)
+	assertEq(PlaytimeRewardConfig.GetClaimableCount(20 * 60, { pt_01_coins_5m = true }), 2)
+	assertEq(PlaytimeRewardConfig.FormatCountdown(252), "04:12")
 end)
 
 print("============================================================")

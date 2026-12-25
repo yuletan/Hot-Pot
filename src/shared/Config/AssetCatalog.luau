@@ -9,11 +9,13 @@ export type LODTier = "VL" | "L" | "M" | "H"
 
 export type AssetEntry = {
 	Id: string,
-	Batch: "A" | "B" | "C" | "D" | "E",
+	Batch: "A" | "B" | "C" | "D" | "E" | "V2" | "V21" | "V22",
 	Category: string,
 	SizeStuds: { number }, -- { X, Y, Z } measured from M-LOD GLB
 	Tris: { VL: number, L: number, M: number, H: number },
 	FallbackColorHex: string,
+	PivotNote: string?,
+	Archived: boolean?,
 }
 
 AssetCatalog.LOD_TIERS = { "VL", "L", "M", "H" } :: { LODTier }
@@ -119,6 +121,84 @@ AssetCatalog.Entries = {
 
 	-- ==================== BATCH E (1): Full Night-Market Street & 4-Lane Rear Logistics Map ====================
 	{ Id = "Map_NightMarket", Batch = "E", Category = "WorldMap", SizeStuds = { 320.0, 34.55, 230.0 }, Tris = { VL = 9824, L = 24580, M = 63696, H = 138120 }, FallbackColorHex = "362E2C" },
+
+	-- ==================== V2.0 REFERENCED MODULES (9, incl. Archived Giant Roof Koi) ====================
+	{ Id = "Elev_TimberGoldShaft", Batch = "V2", Category = "Elevator", SizeStuds = { 7.6, 29.5, 7.6 }, Tris = { VL = 444, L = 1980, M = 7238, H = 112312 }, FallbackColorHex = "5A1812" },
+	{ Id = "Station_TimberCashierDesk", Batch = "V2", Category = "Station", SizeStuds = { 7.8, 4.8, 3.4 }, Tris = { VL = 364, L = 922, M = 5772, H = 28204 }, FallbackColorHex = "8B1E14" },
+	{ Id = "Station_OpenKitchenPass", Batch = "V2", Category = "Station", SizeStuds = { 9.6, 9.6, 4.2 }, Tris = { VL = 512, L = 2036, M = 7676, H = 68012 }, FallbackColorHex = "A6ADB5" },
+	{ Id = "Station_DIYSaucePavilion", Batch = "V2", Category = "Station", SizeStuds = { 8.4, 8.2, 4.0 }, Tris = { VL = 454, L = 1856, M = 6962, H = 66892 }, FallbackColorHex = "9E251A" },
+	{ Id = "Station_BianLianOperaStage", Batch = "V2", Category = "Station", SizeStuds = { 14.0, 11.5, 8.5 }, Tris = { VL = 644, L = 2484, M = 9220, H = 159064 }, FallbackColorHex = "8B1E14" },
+	{ Id = "Station_NailSalonAlcove", Batch = "V2", Category = "Station", SizeStuds = { 6.0, 5.0, 3.4 }, Tris = { VL = 394, L = 1528, M = 6622, H = 24708 }, FallbackColorHex = "E8B4B8" },
+	{ Id = "Station_CourtyardTeaSet", Batch = "V2", Category = "Station", SizeStuds = { 5.8, 2.2, 4.2 }, Tris = { VL = 336, L = 1448, M = 5396, H = 20368 }, FallbackColorHex = "70422C" },
+	{ Id = "Struct_TimberColumnLotus", Batch = "V2", Category = "Architecture", SizeStuds = { 2.0, 13.5, 2.0 }, Tris = { VL = 180, L = 780, M = 4508, H = 42524 }, FallbackColorHex = "8B1E14" },
+	{ Id = "Decor_GiantRoofKoiSculpture", Batch = "V2", Category = "Decor", SizeStuds = { 14.0, 7.5, 5.0 }, Tris = { VL = 580, L = 2480, M = 8968, H = 120652 }, FallbackColorHex = "F5B841", PivotNote = "base_center", Archived = true },
+
+	-- ==================== V2.1 YU GARDEN STREET DELTA (15 Models / 60 GLBs) ====================
+	{ Id = "Shell_PlotFront_12", Batch = "V21", Category = "Architecture", SizeStuds = { 12.0, 13.5, 1.4 }, Tris = { VL = 276, L = 1180, M = 4944, H = 25056 }, FallbackColorHex = "E9DAC8" },
+	{ Id = "Wall_L2_PlasterBay_12", Batch = "V21", Category = "Architecture", SizeStuds = { 12.0, 13.5, 1.2 }, Tris = { VL = 132, L = 704, M = 4640, H = 27064 }, FallbackColorHex = "F5EFE6" },
+	{ Id = "Wall_L2_TimberWindow_12", Batch = "V21", Category = "Architecture", SizeStuds = { 12.0, 13.5, 1.21 }, Tris = { VL = 336, L = 1728, M = 6680, H = 24252 }, FallbackColorHex = "5A2A1A" },
+	{ Id = "Balcony_L2Covered_12", Batch = "V21", Category = "Architecture", SizeStuds = { 12.0, 13.5, 4.6 }, Tris = { VL = 332, L = 2228, M = 9060, H = 43300 }, FallbackColorHex = "6E2418" },
+	{ Id = "Wall_L3_FrontScreen_12", Batch = "V21", Category = "Architecture", SizeStuds = { 12.0, 11.0, 2.4 }, Tris = { VL = 400, L = 1652, M = 7192, H = 52068 }, FallbackColorHex = "4A2A1F" },
+	{ Id = "Roof_CornerUpturn", Batch = "V21", Category = "Architecture", SizeStuds = { 5.6, 5.2, 5.6 }, Tris = { VL = 276, L = 1368, M = 6640, H = 34780 }, FallbackColorHex = "363B42", PivotNote = "corner_peak_negX_negZ" },
+	{ Id = "Prop_LanternRow_12", Batch = "V21", Category = "Lighting", SizeStuds = { 12.0, 2.2, 1.2 }, Tris = { VL = 300, L = 1116, M = 5460, H = 36900 }, FallbackColorHex = "C8261E" },
+	{ Id = "Prop_BlossomCluster", Batch = "V21", Category = "Decor", SizeStuds = { 8.0, 7.5, 4.2 }, Tris = { VL = 400, L = 2004, M = 7952, H = 43880 }, FallbackColorHex = "E89AB0" },
+	{ Id = "Env_Road_20", Batch = "V21", Category = "WorldMap", SizeStuds = { 22.0, 0.6, 24.0 }, Tris = { VL = 96, L = 392, M = 1488, H = 6976 }, FallbackColorHex = "363332" },
+	{ Id = "Env_BollardRow_12", Batch = "V21", Category = "WorldMap", SizeStuds = { 12.0, 2.6, 1.8 }, Tris = { VL = 268, L = 972, M = 3952, H = 28688 }, FallbackColorHex = "5A524B" },
+	{ Id = "Veh_AmbientCar", Batch = "V21", Category = "Vehicle", SizeStuds = { 5.6, 4.4, 11.4 }, Tris = { VL = 400, L = 1608, M = 7148, H = 21256 }, FallbackColorHex = "6E7880" },
+	{ Id = "Veh_DeliveryScooter", Batch = "V21", Category = "Vehicle", SizeStuds = { 2.4, 3.8, 5.2 }, Tris = { VL = 310, L = 1466, M = 5318, H = 30994 }, FallbackColorHex = "8A4434" },
+	{ Id = "Env_Paifang", Batch = "V21", Category = "WorldMap", SizeStuds = { 38.0, 26.0, 8.0 }, Tris = { VL = 928, L = 3962, M = 14942, H = 138334 }, FallbackColorHex = "8B1E14" },
+	{ Id = "Env_RearWallGate_12", Batch = "V21", Category = "WorldMap", SizeStuds = { 12.0, 6.8, 1.4 }, Tris = { VL = 256, L = 1296, M = 5120, H = 18792 }, FallbackColorHex = "4D4440" },
+	{ Id = "Env_Willow", Batch = "V21", Category = "Decor", SizeStuds = { 11.0, 15.0, 11.0 }, Tris = { VL = 384, L = 1846, M = 8048, H = 56392 }, FallbackColorHex = "4E7D4A" },
+
+	-- ==================== V2.2 RECESSED DINING, BAOJIAN, PAVILION & WATER GARDEN (43 Models / 172 GLBs) ====================
+	-- Pack 1: Hollowed Recessed Tables, flange_y0 Pots & Floor 1 Hall Warmth (15)
+	{ Id = "Table_CarvedTimber4Seat_v2", Batch = "V22", Category = "Table", SizeStuds = { 5.4, 3.01, 5.4 }, Tris = { VL = 360, L = 1496, M = 5476, H = 28084 }, FallbackColorHex = "683824", PivotNote = "base_center_well_y1.995" },
+	{ Id = "Table_BoothTimberRect_v2", Batch = "V22", Category = "Table", SizeStuds = { 5.2, 3.01, 6.01 }, Tris = { VL = 356, L = 1288, M = 4068, H = 31620 }, FallbackColorHex = "683824", PivotNote = "base_center_well_y1.995" },
+	{ Id = "Table_VIPRoundLacquer_v2", Batch = "V22", Category = "Table", SizeStuds = { 7.2, 3.11, 7.2 }, Tris = { VL = 372, L = 1792, M = 5532, H = 35228 }, FallbackColorHex = "5C2B1E", PivotNote = "base_center_well_y1.845" },
+	{ Id = "Table_LazySusanBanquet_v2", Batch = "V22", Category = "Table", SizeStuds = { 11.5, 3.6, 11.5 }, Tris = { VL = 396, L = 2096, M = 6996, H = 47908 }, FallbackColorHex = "8B1E14", PivotNote = "base_center_well_y1.695_spin_LazySusan_Ring" },
+	{ Id = "Table_VerandaGardenStone_v2", Batch = "V22", Category = "Table", SizeStuds = { 6.6, 3.02, 6.6 }, Tris = { VL = 312, L = 1508, M = 5288, H = 30040 }, FallbackColorHex = "C8C4BA", PivotNote = "base_center_well_y1.745" },
+	{ Id = "Pot_01_Single_v2", Batch = "V22", Category = "Pot", SizeStuds = { 2.4, 1.1, 2.4 }, Tris = { VL = 232, L = 1016, M = 3864, H = 21576 }, FallbackColorHex = "A6ADB5", PivotNote = "flange_y0" },
+	{ Id = "Pot_02_YinYang_v2", Batch = "V22", Category = "Pot", SizeStuds = { 2.4, 1.15, 2.4 }, Tris = { VL = 324, L = 1304, M = 4540, H = 22724 }, FallbackColorHex = "B86E34", PivotNote = "flange_y0" },
+	{ Id = "Pot_03_QuadGrid_v2", Batch = "V22", Category = "Pot", SizeStuds = { 2.4, 1.15, 2.4 }, Tris = { VL = 340, L = 1212, M = 6256, H = 27164 }, FallbackColorHex = "C28E36", PivotNote = "flange_y0" },
+	{ Id = "Pot_04_NineGridButterBear_v2", Batch = "V22", Category = "Pot", SizeStuds = { 2.4, 1.7, 2.4 }, Tris = { VL = 396, L = 1508, M = 7376, H = 32104 }, FallbackColorHex = "B8281D", PivotNote = "flange_y0" },
+	{ Id = "Pot_05_RoyalDragonBanquet_v2", Batch = "V22", Category = "Pot", SizeStuds = { 2.4, 2.0, 2.4 }, Tris = { VL = 376, L = 1524, M = 7716, H = 34700 }, FallbackColorHex = "F5B841", PivotNote = "flange_y0" },
+	{ Id = "Screen_GeduanLow_8", Batch = "V22", Category = "Screen", SizeStuds = { 8.0, 4.2, 0.6 }, Tris = { VL = 192, L = 1128, M = 5040, H = 20688 }, FallbackColorHex = "5E3524" },
+	{ Id = "Shelf_Bogujia_7", Batch = "V22", Category = "Decor", SizeStuds = { 7.0, 7.0, 1.4 }, Tris = { VL = 384, L = 1672, M = 6252, H = 32548 }, FallbackColorHex = "5E3524" },
+	{ Id = "Struct_BoothArch", Batch = "V22", Category = "Architecture", SizeStuds = { 10.8, 9.0, 6.4 }, Tris = { VL = 356, L = 1772, M = 5388, H = 30972 }, FallbackColorHex = "8B1E14" },
+	{ Id = "Prop_IngredientRack_3Tier", Batch = "V22", Category = "Prop", SizeStuds = { 1.1, 3.4, 2.4 }, Tris = { VL = 264, L = 1220, M = 5224, H = 19312 }, FallbackColorHex = "70422C" },
+	{ Id = "Floor_InlayMat_10", Batch = "V22", Category = "Carpet", SizeStuds = { 10.0, 0.10, 10.0 }, Tris = { VL = 64, L = 244, M = 980, H = 4436 }, FallbackColorHex = "A62319" },
+
+	-- Pack 2: Floor 2 Enclosed Baojian (10.0 studs) & Floor 3 Presidential Water Pavilion (15)
+	{ Id = "Wall_Baojian_Solid_11", Batch = "V22", Category = "Architecture", SizeStuds = { 11.0, 10.0, 0.6 }, Tris = { VL = 144, L = 864, M = 3588, H = 13224 }, FallbackColorHex = "E9DAC8" },
+	{ Id = "Wall_Baojian_Half_5p5", Batch = "V22", Category = "Architecture", SizeStuds = { 5.5, 10.0, 0.6 }, Tris = { VL = 172, L = 888, M = 3332, H = 9464 }, FallbackColorHex = "E9DAC8" },
+	{ Id = "Wall_Baojian_DoorBay_11", Batch = "V22", Category = "Architecture", SizeStuds = { 11.0, 10.0, 0.8 }, Tris = { VL = 236, L = 1148, M = 4916, H = 13244 }, FallbackColorHex = "6E2418" },
+	{ Id = "Struct_BaojianPost", Batch = "V22", Category = "Architecture", SizeStuds = { 0.9, 10.2, 0.9 }, Tris = { VL = 96, L = 360, M = 2072, H = 4584 }, FallbackColorHex = "5A1812" },
+	{ Id = "Sign_BaojianPlaque", Batch = "V22", Category = "Decor", SizeStuds = { 5.0, 1.6, 0.3 }, Tris = { VL = 118, L = 558, M = 2486, H = 6566 }, FallbackColorHex = "F5B841" },
+	{ Id = "Cabinet_Beicantai", Batch = "V22", Category = "Decor", SizeStuds = { 6.0, 3.4, 1.6 }, Tris = { VL = 234, L = 1120, M = 4716, H = 10284 }, FallbackColorHex = "5C2B1E" },
+	{ Id = "Decor_CalligraphyScrollPair", Batch = "V22", Category = "Decor", SizeStuds = { 6.0, 5.0, 0.2 }, Tris = { VL = 124, L = 540, M = 2076, H = 5628 }, FallbackColorHex = "FFF8EE" },
+	{ Id = "Decor_PotBamboo", Batch = "V22", Category = "Decor", SizeStuds = { 2.0, 6.0, 2.0 }, Tris = { VL = 292, L = 1168, M = 4370, H = 16992 }, FallbackColorHex = "467A42" },
+	{ Id = "Screen_LatticeSlidingDoor_v2", Batch = "V22", Category = "Screen", SizeStuds = { 8.0, 8.8, 0.8 }, Tris = { VL = 248, L = 1384, M = 5864, H = 15912 }, FallbackColorHex = "8B1E14", PivotNote = "split_Leaf_Left_Leaf_Right" },
+	{ Id = "Pav_Plinth", Batch = "V22", Category = "Rooftop", SizeStuds = { 24.0, 1.2, 22.0 }, Tris = { VL = 276, L = 1092, M = 5460, H = 77964 }, FallbackColorHex = "D4CEC4" },
+	{ Id = "Pav_RoofDoubleEave", Batch = "V22", Category = "Rooftop", SizeStuds = { 27.0, 9.0, 25.0 }, Tris = { VL = 860, L = 3564, M = 14948, H = 139880 }, FallbackColorHex = "333B42" },
+	{ Id = "Pav_Wall_12", Batch = "V22", Category = "Rooftop", SizeStuds = { 12.0, 10.0, 0.8 }, Tris = { VL = 324, L = 1464, M = 6696, H = 27520 }, FallbackColorHex = "8B1E14" },
+	{ Id = "Pav_Wall_7", Batch = "V22", Category = "Rooftop", SizeStuds = { 7.0, 10.0, 0.8 }, Tris = { VL = 272, L = 1152, M = 4960, H = 16144 }, FallbackColorHex = "8B1E14" },
+	{ Id = "Pav_DoorSet_8", Batch = "V22", Category = "Rooftop", SizeStuds = { 8.0, 10.0, 1.0 }, Tris = { VL = 260, L = 1532, M = 7284, H = 19980 }, FallbackColorHex = "8B1E14", PivotNote = "split_Door_Left_Door_Right" },
+	{ Id = "Pav_MoonWindow_8", Batch = "V22", Category = "Rooftop", SizeStuds = { 8.0, 10.0, 0.8 }, Tris = { VL = 332, L = 1636, M = 6392, H = 43580 }, FallbackColorHex = "8B1E14" },
+
+	-- Pack 3: Floor 3 Water Garden, Alcoves, Moon Gate & Rockery (13)
+	{ Id = "Pond_CurbStraight_8", Batch = "V22", Category = "Rooftop", SizeStuds = { 8.0, 1.2, 1.2 }, Tris = { VL = 68, L = 608, M = 2908, H = 34460 }, FallbackColorHex = "8A8780" },
+	{ Id = "Pond_CurbCorner", Batch = "V22", Category = "Rooftop", SizeStuds = { 1.6, 1.4, 1.6 }, Tris = { VL = 98, L = 688, M = 1904, H = 19744 }, FallbackColorHex = "8A8780" },
+	{ Id = "Roof_ArchedKoiBridge_v2", Batch = "V22", Category = "Rooftop", SizeStuds = { 11.0, 3.0, 6.0 }, Tris = { VL = 400, L = 1852, M = 8636, H = 71116 }, FallbackColorHex = "8B1E14" },
+	{ Id = "Pond_LotusKoiCluster", Batch = "V22", Category = "Rooftop", SizeStuds = { 4.0, 0.8, 4.0 }, Tris = { VL = 312, L = 1490, M = 6332, H = 62732 }, FallbackColorHex = "3B8244" },
+	{ Id = "Garden_VerandaAlcove", Batch = "V22", Category = "Rooftop", SizeStuds = { 12.0, 10.0, 11.5 }, Tris = { VL = 462, L = 2400, M = 9800, H = 76040 }, FallbackColorHex = "6E2418" },
+	{ Id = "Garden_MoonGateWall", Batch = "V22", Category = "Rooftop", SizeStuds = { 14.0, 11.0, 1.2 }, Tris = { VL = 310, L = 1418, M = 5854, H = 35334 }, FallbackColorHex = "ECE6DA" },
+	{ Id = "Garden_TaihuRockery_L", Batch = "V22", Category = "Rooftop", SizeStuds = { 8.0, 7.0, 8.0 }, Tris = { VL = 320, L = 1664, M = 7600, H = 89992 }, FallbackColorHex = "7A7872" },
+	{ Id = "Garden_StoneLantern", Batch = "V22", Category = "Lighting", SizeStuds = { 1.8, 4.2, 1.8 }, Tris = { VL = 196, L = 888, M = 3348, H = 24416 }, FallbackColorHex = "A6A29A" },
+	{ Id = "Garden_BambooClump", Batch = "V22", Category = "Decor", SizeStuds = { 4.0, 9.0, 3.0 }, Tris = { VL = 324, L = 1668, M = 7556, H = 39292 }, FallbackColorHex = "467A42" },
+	{ Id = "Garden_StoneBasinCascade", Batch = "V22", Category = "Rooftop", SizeStuds = { 4.0, 3.0, 3.0 }, Tris = { VL = 272, L = 1228, M = 5588, H = 60040 }, FallbackColorHex = "8A8780" },
+	{ Id = "Garden_MapleTree", Batch = "V22", Category = "Decor", SizeStuds = { 7.0, 9.0, 7.0 }, Tris = { VL = 354, L = 1898, M = 7840, H = 92416 }, FallbackColorHex = "B33224" },
+	{ Id = "Garden_MossRockBed", Batch = "V22", Category = "Decor", SizeStuds = { 8.0, 0.8, 4.0 }, Tris = { VL = 200, L = 948, M = 4120, H = 90088 }, FallbackColorHex = "547A42" },
+	{ Id = "Decor_WineJarStack", Batch = "V22", Category = "Decor", SizeStuds = { 3.0, 3.5, 2.0 }, Tris = { VL = 256, L = 1024, M = 4928, H = 63088 }, FallbackColorHex = "7A442E" },
 }
 
 AssetCatalog.ById = {} :: { [string]: AssetEntry }

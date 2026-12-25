@@ -9,7 +9,11 @@ local FoodConfig = require(Shared.Config.FoodConfig)
 local PotConfig = require(Shared.Config.PotConfig)
 local StaffConfig = require(Shared.Config.StaffConfig)
 local GamepassConfig = require(Shared.Config.GamepassConfig)
+local PlaytimeRewardConfig = require(Shared.Config.PlaytimeRewardConfig)
 local Remotes = require(Shared.Net.Remotes)
+
+local FONT_DISPLAY = Font.new("rbxasset://fonts/families/Montserrat.json", Enum.FontWeight.ExtraBold)
+local FONT_BODY = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.SemiBold)
 
 local PALETTE = {
 	LacquerRed = Color3.fromHex("8B1E14"),
@@ -377,6 +381,76 @@ function ModalController.Init(rootGui: ScreenGui)
 	end)
 end
 
+local function renderRewardsModal()
+	titleLabel.Text = "PLAYTIME REWARDS (DAILY)"
+	tabBar.Visible = false
+	clearContent()
+
+	local ptSec = if latestProfile then (latestProfile.PlaytimeTodaySec or 0) else 0
+	local claimed = if latestProfile and type(latestProfile.ClaimedPlaytimeRewards) == "table" then latestProfile.ClaimedPlaytimeRewards else {}
+	local ratePerMin = if latestProfile then (latestProfile.RollingCashPerMin or 60) else 60
+
+	for _, spec in ipairs(PlaytimeRewardConfig.Rewards) do
+		local isClaimed = claimed[spec.Id] == true
+		local isReady = (not isClaimed) and (ptSec >= spec.RequiredSec)
+
+		local card = Instance.new("Frame")
+		card.Size = UDim2.new(1, -16, 0, 74)
+		card.BackgroundColor3 = if isReady then Color3.fromHex("FFF5D6") elseif isClaimed then Color3.fromHex("E9E2D8") else Color3.fromHex("FFFDF8")
+		card.Parent = contentScroll
+		styleBox(card, 12, 2, if isReady then PALETTE.ImperialGold else PALETTE.OutlineCharcoal)
+
+		local valueSuffix = ""
+		if spec.Kind == "Coins" or spec.Kind == "TimeSkip" then
+			local amt = PlaytimeRewardConfig.ComputeCashAmount(spec, ratePerMin)
+			valueSuffix = " • +" .. EconomyConfig.FormatCash(amt)
+		end
+
+		local title = Instance.new("TextLabel")
+		title.Size = UDim2.new(0.66, 0, 0, 30)
+		title.Position = UDim2.fromOffset(14, 8)
+		title.BackgroundTransparency = 1
+		title.FontFace = FONT_DISPLAY
+		title.TextXAlignment = Enum.TextXAlignment.Left
+		title.TextSize = 15
+		title.TextColor3 = PALETTE.OutlineCharcoal
+		title.Text = string.format("%dm: %s%s", math.floor(spec.RequiredSec / 60), spec.Title, valueSuffix)
+		title.Parent = card
+
+		local desc = Instance.new("TextLabel")
+		desc.Size = UDim2.new(0.66, 0, 0, 26)
+		desc.Position = UDim2.fromOffset(14, 38)
+		desc.BackgroundTransparency = 1
+		desc.FontFace = FONT_BODY
+		desc.TextXAlignment = Enum.TextXAlignment.Left
+		desc.TextSize = 13
+		desc.TextColor3 = PALETTE.LacquerRed
+		desc.Text = spec.Description
+		desc.Parent = card
+
+		local btn = Instance.new("TextButton")
+		btn.Size = UDim2.fromOffset(124, 52) -- >= 52px mobile touch target
+		btn.Position = UDim2.new(1, -12, 0.5, 0)
+		btn.AnchorPoint = Vector2.new(1, 0.5)
+		btn.FontFace = FONT_DISPLAY
+		btn.TextSize = 14
+		btn.BackgroundColor3 = if isReady then PALETTE.VibrantGreen elseif isClaimed then Color3.fromHex("9A938E") else PALETTE.LockedSlate
+		btn.TextColor3 = if isReady then PALETTE.OutlineCharcoal else PALETTE.WarmCream
+		btn.Text = if isClaimed
+			then "CLAIMED"
+			elseif isReady then "CLAIM!"
+			else PlaytimeRewardConfig.FormatCountdown(spec.RequiredSec - ptSec)
+		btn.Parent = card
+		styleBox(btn, 10, 2, PALETTE.OutlineCharcoal)
+
+		if isReady then
+			btn.Activated:Connect(function()
+				Remotes.GetEvent(Remotes.Events.RequestClaimPlaytimeReward):FireServer(spec.Id)
+			end)
+		end
+	end
+end
+
 function ModalController.UpdateProfile(profile: any)
 	latestProfile = profile
 	if activeModalName == "Index" then
@@ -385,6 +459,8 @@ function ModalController.UpdateProfile(profile: any)
 		renderShopModal()
 	elseif activeModalName == "More" then
 		renderMoreModal()
+	elseif activeModalName == "Rewards" then
+		renderRewardsModal()
 	end
 end
 
@@ -401,6 +477,8 @@ function ModalController.Toggle(modalName: string)
 		renderShopModal()
 	elseif modalName == "More" then
 		renderMoreModal()
+	elseif modalName == "Rewards" then
+		renderRewardsModal()
 	end
 end
 

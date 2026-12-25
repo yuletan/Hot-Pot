@@ -23,12 +23,12 @@ local perkPropsFolder: Folder
 local activePlotIndex: number? = nil
 
 local PLOT_LAYOUT = {
-	[1] = { Side = -1, Pos = Vector3.new(-41, 0, -64) },
-	[2] = { Side = -1, Pos = Vector3.new(-41, 0, 0) },
-	[3] = { Side = -1, Pos = Vector3.new(-41, 0, 64) },
-	[4] = { Side = 1, Pos = Vector3.new(41, 0, -64) },
-	[5] = { Side = 1, Pos = Vector3.new(41, 0, 0) },
-	[6] = { Side = 1, Pos = Vector3.new(41, 0, 64) },
+	[1] = { Side = -1, Pos = Vector3.new(-53, 0, -72) },
+	[2] = { Side = -1, Pos = Vector3.new(-53, 0, 0) },
+	[3] = { Side = -1, Pos = Vector3.new(-53, 0, 72) },
+	[4] = { Side = 1, Pos = Vector3.new(53, 0, -72) },
+	[5] = { Side = 1, Pos = Vector3.new(53, 0, 0) },
+	[6] = { Side = 1, Pos = Vector3.new(53, 0, 72) },
 }
 
 -- Maps active optional table perk types to canonical Batch C 3D prop models
@@ -58,8 +58,9 @@ local function spawnTablePerkProp(perkId: string, perkType: string, tableId: str
 
 	local yaw = if info.Side == 1 then 0 else math.pi
 	local origin = CFrame.new(info.Pos) * CFrame.Angles(0, yaw, 0)
-	local floorY = if pad.LocalOffset[2] >= 25 then 27.9 elseif pad.LocalOffset[2] >= 12 then 14.4 else 0.0
-	local propCF = origin * CFrame.new(pad.LocalOffset[1] - 1.8, floorY + 3.1, pad.LocalOffset[3] - 1.6)
+	local anchor = PadConfig.GetTableAnchor(pad)
+	local tableTopY = if pad.RoomType == "Presidential" then 4.61 elseif pad.RoomType == "Banquet" then 3.41 elseif pad.RoomType == "VIP" then 3.11 else 3.01
+	local propCF = origin * CFrame.new(anchor[1] - 1.8, anchor[2] + tableTopY, anchor[3] - 1.6)
 
 	local assetFolder = ReplicatedStorage:FindFirstChild("ModelAssets")
 	local lod = AssetCatalog.GetPreferredLOD(lowFXMode, isTouchOnly)

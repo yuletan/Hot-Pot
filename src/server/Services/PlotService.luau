@@ -1,9 +1,10 @@
 --!strict
--- 6-Plot Night-Market Street Ownership, Coordinate Anchors & Modular 4-LOD Asset Spawner
--- Aligned 1:1 with Batch E world_manifest.json:
---   World bounds: X = [-160, +160], Z = [-115, +115] studs; Spawn Plaza at (0, 0, -18)
---   Plots 1-3 on West (X = -41, yaw = 180°), Plots 4-6 on East (X = +41, yaw = 0°) along Z = -64, 0, +64 studs.
---   Each empty plot pad is 48 × 52 studs flat at Y = 0; local -X faces street, +X faces rear logistics lanes.
+-- 6-Plot Yu Garden Night-Market Street Ownership, Coordinate Anchors & Modular 4-LOD Asset Spawner (v2.2 72 × 60)
+-- * Plot centers: X = ±53.0, Z = -72 / 0 / +72; size = 72 × 60 studs (6 × 5 exact 12-stud bays).
+-- * Exact 12.0-stud Modified-B1 delivery alleys at Z = ±36; front street curb |X| = 17.0; rear edge |X| = 89.0.
+-- * Unowned plots spawn Shell_PlotFront_12 + Prop_LanternRow_12 hoarding (zero bare slabs in the street!).
+-- * Floor slabs: F1 Y=0.0, F2 Y=14.5, F3 Y=28.5. Fixed Express Elevator at (30, y, -23.5).
+-- * Camera-zone smart wall tagging: visual meshes non-collidable + invisible solid colliders for Baojian & Pavilion.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
@@ -30,15 +31,18 @@ local PlotService = {}
 local plots: { [number]: PlotRecord } = {}
 local userIdToPlot: { [number]: number } = {}
 
--- Exact stud coordinates aligned with Batch E (Map_NightMarket + world_manifest.json)
+-- Exact v2.2 72 × 60 stud coordinates (front street curb at |X|=17, alleys at Z=±36, rear dock edge at |X|=89)
 local PLOT_LAYOUT = {
-	{ Index = 1, Side = -1, Pos = Vector3.new(-41, 0, -64) },
-	{ Index = 2, Side = -1, Pos = Vector3.new(-41, 0, 0) },
-	{ Index = 3, Side = -1, Pos = Vector3.new(-41, 0, 64) },
-	{ Index = 4, Side = 1, Pos = Vector3.new(41, 0, -64) },
-	{ Index = 5, Side = 1, Pos = Vector3.new(41, 0, 0) },
-	{ Index = 6, Side = 1, Pos = Vector3.new(41, 0, 64) },
+	{ Index = 1, Side = -1, Pos = Vector3.new(-53, 0, -72) },
+	{ Index = 2, Side = -1, Pos = Vector3.new(-53, 0, 0) },
+	{ Index = 3, Side = -1, Pos = Vector3.new(-53, 0, 72) },
+	{ Index = 4, Side = 1, Pos = Vector3.new(53, 0, -72) },
+	{ Index = 5, Side = 1, Pos = Vector3.new(53, 0, 0) },
+	{ Index = 6, Side = 1, Pos = Vector3.new(53, 0, 72) },
 }
+
+local lastElevatorUse: { [number]: number } = {}
+local FLOOR_HEIGHTS = { [1] = 0.5, [2] = 15.0, [3] = 29.0 }
 
 local function createMarkerPart(name: string, size: Vector3, cf: CFrame, color: Color3, material: Enum.Material, parent: Instance, canCollide: boolean?): Part
 	local part = Instance.new("Part")
@@ -53,8 +57,33 @@ local function createMarkerPart(name: string, size: Vector3, cf: CFrame, color: 
 	return part
 end
 
+local function applyScaleToInstance(inst: Instance, scaleVec: { number }?)
+	if not scaleVec then
+		return
+	end
+	local sx, sy, sz = scaleVec[1] or 1, scaleVec[2] or 1, scaleVec[3] or 1
+	if sx == 1 and sy == 1 and sz == 1 then
+		return
+	end
+	if inst:IsA("Model") then
+		if math.abs(sx - sy) < 0.001 and math.abs(sy - sz) < 0.001 then
+			pcall(function()
+				inst:ScaleTo(sx)
+			end)
+		else
+			for _, desc in ipairs(inst:GetDescendants()) do
+				if desc:IsA("BasePart") then
+					desc.Size = Vector3.new(desc.Size.X * sx, desc.Size.Y * sy, desc.Size.Z * sz)
+				end
+			end
+		end
+	elseif inst:IsA("BasePart") then
+		inst.Size = Vector3.new(inst.Size.X * sx, inst.Size.Y * sy, inst.Size.Z * sz)
+	end
+end
+
 -- Spawns a cloned 4-LOD template from ReplicatedStorage.ModelAssets if imported, or returns nil
-local function tryCloneAsset(assetId: string, name: string, cf: CFrame, parent: Instance, preferredLod: AssetCatalog.LODTier?): Instance?
+local function tryCloneAsset(assetId: string, name: string, cf: CFrame, parent: Instance, preferredLod: AssetCatalog.LODTier?, scaleVec: { number }?): Instance?
 	if type((ReplicatedStorage :: any).FindFirstChild) ~= "function" then
 		return nil
 	end
@@ -71,9 +100,11 @@ local function tryCloneAsset(assetId: string, name: string, cf: CFrame, parent: 
 				desc.Anchored = true
 			end
 		end
+		applyScaleToInstance(clone, scaleVec)
 		clone:PivotTo(cf)
 	elseif clone:IsA("BasePart") then
 		clone.Anchored = true
+		applyScaleToInstance(clone, scaleVec)
 		clone.CFrame = cf
 	end
 	clone:SetAttribute("AssetId", assetId)
@@ -81,31 +112,108 @@ local function tryCloneAsset(assetId: string, name: string, cf: CFrame, parent: 
 	return clone
 end
 
-local function spawnPieceOrFallback(piece: PadConfig.ModularPieceSpec, pieceCF: CFrame, parent: Instance, allowCollide: boolean)
-	local cloned = tryCloneAsset(piece.AssetId, piece.AssetId, pieceCF, parent, "M")
+local function tagCameraAndAnimationAttrs(inst: Instance, piece: PadConfig.ModularPieceSpec, plotIndex: number)
+	if piece.CameraZone then
+		inst:SetAttribute("CameraZone", piece.CameraZone)
+		inst:SetAttribute("PlotIndex", plotIndex)
+	end
+	if piece.FloorNum then
+		inst:SetAttribute("FloorNum", piece.FloorNum)
+		inst:SetAttribute("PlotIndex", plotIndex)
+	end
+	if piece.WallNormal then
+		inst:SetAttribute("WallNormalX", piece.WallNormal[1])
+		inst:SetAttribute("WallNormalZ", piece.WallNormal[2])
+	end
+	if piece.AnimatedRole then
+		inst:SetAttribute("AnimatedRole", piece.AnimatedRole)
+		inst:SetAttribute("PlotIndex", plotIndex)
+	end
+end
+
+local function spawnPieceOrFallback(piece: PadConfig.ModularPieceSpec, pieceCF: CFrame, parent: Instance, allowCollide: boolean, plotIndex: number)
+	local cloned = tryCloneAsset(piece.AssetId, piece.AssetId, pieceCF, parent, "M", piece.Scale)
+	local entry = AssetCatalog.Get(piece.AssetId)
+	local rawSz = if entry then Vector3.new(entry.SizeStuds[1], entry.SizeStuds[2], entry.SizeStuds[3]) else Vector3.new(4, 3, 4)
+	local sx = if piece.Scale then piece.Scale[1] else 1
+	local sy = if piece.Scale then piece.Scale[2] else 1
+	local szScale = if piece.Scale then piece.Scale[3] else 1
+	local sz = Vector3.new(rawSz.X * sx, rawSz.Y * sy, rawSz.Z * szScale)
+
+	-- Camera rule: smart walls keep visual mesh non-collidable + separate invisible collider block
+	if piece.CreateCollider then
+		local visual = cloned
+		if visual and visual:IsA("Model") then
+			for _, desc in ipairs(visual:GetDescendants()) do
+				if desc:IsA("BasePart") then
+					desc.CanCollide = false
+				end
+			end
+		elseif visual and visual:IsA("BasePart") then
+			visual.CanCollide = false
+		end
+		local collider = createMarkerPart(
+			piece.AssetId .. "_Collider",
+			sz,
+			pieceCF * CFrame.new(0, sz.Y * 0.5, 0),
+			Color3.fromRGB(255, 255, 255),
+			Enum.Material.SmoothPlastic,
+			parent,
+			true
+		)
+		collider.Transparency = 1
+		collider:SetAttribute("IsCameraCollider", true)
+	end
+
 	if cloned then
+		tagCameraAndAnimationAttrs(cloned, piece, plotIndex)
 		return
 	end
 
 	-- Fallback part sized and tinted directly from AssetCatalog so Rojo builds run cleanly pre-Studio GLB import
-	local entry = AssetCatalog.Get(piece.AssetId)
-	local sz = if entry then Vector3.new(entry.SizeStuds[1], entry.SizeStuds[2], entry.SizeStuds[3]) else Vector3.new(4, 3, 4)
 	local col = if entry then Color3.fromHex(entry.FallbackColorHex) else Color3.fromRGB(139, 30, 20)
-	local isNonColliding = (entry ~= nil and (entry.Category == "Carpet" or entry.Category == "Lighting" or entry.Category == "Decor"))
+	local isNonColliding = piece.CreateCollider == true
+		or (entry ~= nil and (entry.Category == "Carpet" or entry.Category == "Lighting" or entry.Category == "Decor"))
+	local yOffset = if entry and entry.PivotNote == "flange_y0" then 0 else sz.Y * 0.5
 	local part = createMarkerPart(
 		piece.AssetId,
 		sz,
-		pieceCF * CFrame.new(0, sz.Y * 0.5, 0),
+		pieceCF * CFrame.new(0, yOffset, 0),
 		col,
 		Enum.Material.SmoothPlastic,
 		parent,
 		allowCollide and (not isNonColliding)
 	)
 	part:SetAttribute("AssetId", piece.AssetId)
+	tagCameraAndAnimationAttrs(part, piece, plotIndex)
 end
 
-local lastElevatorUse: { [number]: number } = {}
-local FLOOR_HEIGHTS = { [1] = 0.5, [2] = 14.5, [3] = 28.0 }
+-- Spawns temporary Yu Garden hoarding frontage on unowned plots so the street never has empty holes!
+local function ensureUnownedShell(plot: PlotRecord)
+	if plot.Folder:FindFirstChild("UnownedShell") then
+		return
+	end
+	local shellFolder = Instance.new("Folder")
+	shellFolder.Name = "UnownedShell"
+	shellFolder.Parent = plot.Folder
+
+	for _, zOff in ipairs({ -24, -12, 0, 12, 24 }) do
+		local bayCF = plot.Origin * CFrame.new(-35.3, 0, zOff) * CFrame.Angles(0, math.rad(90), 0)
+		local spawned = tryCloneAsset("Shell_PlotFront_12", "Shell_PlotFront_12", bayCF, shellFolder, "L")
+		if not spawned then
+			createMarkerPart("Shell_PlotFront_12", Vector3.new(12, 13.5, 1.4), bayCF * CFrame.new(0, 6.75, 0), Color3.fromHex("E9DAC8"), Enum.Material.SmoothPlastic, shellFolder, true)
+		end
+		local lantCF = plot.Origin * CFrame.new(-36.6, 12.6, zOff) * CFrame.Angles(0, math.rad(90), 0)
+		tryCloneAsset("Prop_LanternRow_12", "Prop_LanternRow_12", lantCF, shellFolder, "L")
+	end
+end
+
+local function clearUnownedShell(plot: PlotRecord)
+	local existing = plot.Folder:FindFirstChild("UnownedShell")
+	if existing then
+		existing:Destroy()
+	end
+end
 
 local function createElevatorPad(plot: PlotRecord, floorNum: number, parent: Instance)
 	local padName = "ElevatorPad_F" .. tostring(floorNum)
@@ -113,7 +221,8 @@ local function createElevatorPad(plot: PlotRecord, floorNum: number, parent: Ins
 		return
 	end
 	local y = FLOOR_HEIGHTS[floorNum] or 0.5
-	local cf = plot.Origin * CFrame.new(-17.5, y, 19.5)
+	local elev = PadConfig.ELEVATOR_POS
+	local cf = plot.Origin * CFrame.new(elev[1], y, elev[3])
 	local pad = createMarkerPart(padName, Vector3.new(5.5, 0.5, 5.5), cf, Color3.fromRGB(245, 184, 65), Enum.Material.Neon, parent, true)
 	pad:SetAttribute("PlotIndex", plot.PlotIndex)
 	pad:SetAttribute("PadRole", "ExpressElevator")
@@ -136,8 +245,39 @@ local function createElevatorPad(plot: PlotRecord, floorNum: number, parent: Ins
 	lbl.Parent = bb
 end
 
+local function mountYuGardenStreetDressing(worldFolder: Folder)
+	if worldFolder:FindFirstChild("YuGardenStreetDressing") then
+		return
+	end
+	local streetFolder = Instance.new("Folder")
+	streetFolder.Name = "YuGardenStreetDressing"
+	streetFolder.Parent = worldFolder
+
+	-- One-way 22-stud Yu Garden road tiles down the center X=0 (Z = -96..+96)
+	for z = -96, 96, 24 do
+		local roadCF = CFrame.new(0, -0.2, z)
+		tryCloneAsset("Env_Road_20", "Env_Road_" .. tostring(z), roadCF, streetFolder, "M")
+	end
+
+	-- North & South Paifang archways framing where traffic spawns/exits
+	tryCloneAsset("Env_Paifang", "Env_Paifang_North", CFrame.new(0, 0, -112), streetFolder, "M")
+	tryCloneAsset("Env_Paifang", "Env_Paifang_South", CFrame.new(0, 0, 112) * CFrame.Angles(0, math.pi, 0), streetFolder, "M")
+
+	-- Sidewalk bollard rows along curb |X|=16.5 (leaving clear entrance gaps at plot centers Z = -72, 0, +72!)
+	for _, side in ipairs({ -1, 1 }) do
+		for _, z in ipairs({ -90, -54, -18, 18, 54, 90 }) do
+			local bCF = CFrame.new(side * 16.5, 0, z) * CFrame.Angles(0, math.rad(90), 0)
+			tryCloneAsset("Env_BollardRow_12", "Bollard_" .. tostring(side) .. "_" .. tostring(z), bCF, streetFolder, "L")
+		end
+		-- Low rear screening wall with open gates at |X|=89.5 so players still see trucks & rigs!
+		for _, z in ipairs({ -96, -84, -60, -48, -24, -12, 12, 24, 48, 60, 84, 96 }) do
+			local wCF = CFrame.new(side * 89.5, 0, z) * CFrame.Angles(0, math.rad(90), 0)
+			tryCloneAsset("Env_RearWallGate_12", "RearGate_" .. tostring(side) .. "_" .. tostring(z), wCF, streetFolder, "L")
+		end
+	end
+end
+
 function PlotService.Init()
-	-- B1 Fix + Batch E World Map: Guarantee collidable Night-Market floor & SpawnLocation AND mount Map_NightMarket GLB if imported
 	local worldFolder = Workspace:FindFirstChild("NightMarketWorld") :: Folder?
 	if not worldFolder then
 		worldFolder = Instance.new("Folder")
@@ -145,18 +285,17 @@ function PlotService.Init()
 		worldFolder.Parent = Workspace
 	end
 
-	-- Mount Batch E 4-LOD Night-Market Street & 4-Lane Rear Logistics World Map at world origin (0, 0, 0)
+	-- Mount Batch E 4-LOD Night-Market world base if imported + v2.1 Yu Garden street dressing
 	local mapMounted = worldFolder:FindFirstChild("Map_NightMarket") ~= nil
 	if not mapMounted then
 		mapMounted = tryCloneAsset("Map_NightMarket", "Map_NightMarket", CFrame.new(0, 0, 0), worldFolder, "M") ~= nil
 	end
+	mountYuGardenStreetDressing(worldFolder)
 
 	if not worldFolder:FindFirstChild("NightMarketBaseFloor") then
-		-- When Batch E Map_NightMarket is mounted, keep physics floor invisible and 166 studs wide (X in [-83, +83])
-		-- so Avenue + Plots + Service Roads stay solid without covering the recessed Canal water at X = ±84.5..±109.5!
 		local baseFloor = createMarkerPart(
 			"NightMarketBaseFloor",
-			if mapMounted then Vector3.new(166, 2, 230) else Vector3.new(320, 2, 230),
+			if mapMounted then Vector3.new(214, 2, 260) else Vector3.new(380, 2, 260),
 			CFrame.new(0, -1, 0),
 			Color3.fromRGB(54, 46, 44),
 			Enum.Material.Cobblestone,
@@ -187,6 +326,11 @@ function PlotService.Init()
 		rootFolder.Parent = Workspace
 	end
 
+	local pSize = PadConfig.PLOT_SIZE
+	local cashOff = PadConfig.CASHIER_COLLECT_POS
+	local dockOff = PadConfig.REAR_DOCK_POS
+	local elevOff = PadConfig.ELEVATOR_POS
+
 	for _, info in ipairs(PLOT_LAYOUT) do
 		local yaw = if info.Side == 1 then 0 else math.pi
 		local origin = CFrame.new(info.Pos) * CFrame.Angles(0, yaw, 0)
@@ -195,10 +339,10 @@ function PlotService.Init()
 		pFolder.Name = "Plot_" .. tostring(info.Index)
 		pFolder.Parent = rootFolder
 
-		-- Collidable ground floor slab per plot (48 × 52 studs matching Batch E empty plot pad!)
+		-- Collidable ground floor slab per plot (72 × 60 studs exact v2.2 footprint!)
 		createMarkerPart(
 			"PlotGroundSlab",
-			Vector3.new(48, 0.6, 52),
+			Vector3.new(pSize[1], 0.6, pSize[2]),
 			origin * CFrame.new(0, -0.3, 0),
 			Color3.fromRGB(235, 224, 210),
 			Enum.Material.SmoothPlastic,
@@ -207,13 +351,13 @@ function PlotService.Init()
 		)
 
 		-- Key functional anchor CFrames relative to plot origin
-		local cashierCF = origin * CFrame.new(-11.0, 0.5, -8.5)
-		local rearDockCF = origin * CFrame.new(20.5, 0.5, 0)
-		local dineHereCF = origin * CFrame.new(-25.0, 0.5, 6.5)
-		local elevatorCF = origin * CFrame.new(-17.5, 0.5, 19.5)
+		local cashierCF = origin * CFrame.new(cashOff[1], cashOff[2], cashOff[3])
+		local rearDockCF = origin * CFrame.new(dockOff[1], dockOff[2], dockOff[3])
+		local dineHereCF = origin * CFrame.new(-38.0, 0.5, 6.5)
+		local elevatorCF = origin * CFrame.new(elevOff[1], elevOff[2], elevOff[3])
 
 		-- Spawn tactile glowing Collect Cash Pad, Rear Dock Pad, and [DINE HERE!] Customer Mode Pad
-		local cashPad = createMarkerPart("CollectCashPad", Vector3.new(4.2, 0.4, 5.5), cashierCF, Color3.fromRGB(78, 228, 78), Enum.Material.Neon, pFolder, false)
+		local cashPad = createMarkerPart("CollectCashPad", Vector3.new(4.8, 0.4, 4.8), cashierCF, Color3.fromRGB(78, 228, 78), Enum.Material.Neon, pFolder, false)
 		cashPad:SetAttribute("PlotIndex", info.Index)
 		cashPad:SetAttribute("PadRole", "CollectCash")
 		tryCloneAsset("Prop_CashStackBundle", "CashStackVisual", cashierCF * CFrame.new(0, 0.25, 0), cashPad, "M")
@@ -228,7 +372,7 @@ function PlotService.Init()
 		dinePad:SetAttribute("PadRole", "DineHere")
 		tryCloneAsset("Pad_DineHerePedestal", "DineHerePedestalVisual", dineHereCF * CFrame.new(0, -0.5, 0) * CFrame.Angles(0, math.rad(-90), 0), dinePad, "M")
 
-		plots[info.Index] = {
+		local rec: PlotRecord = {
 			PlotIndex = info.Index,
 			Side = info.Side,
 			Origin = origin,
@@ -239,6 +383,8 @@ function PlotService.Init()
 			DineHerePos = dineHereCF.Position,
 			ElevatorPos = elevatorCF.Position,
 		}
+		plots[info.Index] = rec
+		ensureUnownedShell(rec)
 	end
 
 	-- Teleport Home remote (from More/Settings modal)
@@ -249,12 +395,12 @@ function PlotService.Init()
 		end
 		local char = player.Character
 		if char and char.PrimaryPart then
-			local spawnCF = plot.Origin * CFrame.new(-24, 3.5, 0)
+			local spawnCF = plot.Origin * CFrame.new(-38.0, 3.5, 0)
 			char:PivotTo(spawnCF)
 		end
 	end)
 
-	-- B2 Fix: Gold Lantern Express Elevator player transport across Floors 1 -> 2 -> 3 -> 1
+	-- Gold Lantern Express Elevator player transport across Floors 1 -> 2 -> 3 -> 1 at fixed (30, y, -23.5)
 	Remotes.GetEvent(Remotes.Events.RequestUseElevator).OnServerEvent:Connect(function(player: Player, targetFloorArg: any)
 		local now = os.clock()
 		if (now - (lastElevatorUse[player.UserId] or 0)) < 0.75 then
@@ -280,9 +426,8 @@ function PlotService.Init()
 			return
 		end
 
-		-- Determine current floor from character height and validate proximity to elevator shaft
 		local currentFloor = if root.Position.Y >= 22 then 3 elseif root.Position.Y >= 9 then 2 else 1
-		local currentElevPos = (plot.Origin * CFrame.new(-17.5, FLOOR_HEIGHTS[currentFloor], 19.5)).Position
+		local currentElevPos = (plot.Origin * CFrame.new(elevOff[1], FLOOR_HEIGHTS[currentFloor], elevOff[3])).Position
 		if (root.Position - currentElevPos).Magnitude > 14 then
 			return
 		end
@@ -297,7 +442,7 @@ function PlotService.Init()
 		end
 
 		lastElevatorUse[player.UserId] = now
-		local destCF = plot.Origin * CFrame.new(-17.5, FLOOR_HEIGHTS[nextFloor] + 3.5, 14.5)
+		local destCF = plot.Origin * CFrame.new(elevOff[1], FLOOR_HEIGHTS[nextFloor] + 3.5, elevOff[3] + 5.0)
 		char:PivotTo(destCF)
 	end)
 end
@@ -314,6 +459,7 @@ function PlotService.AssignPlot(player: Player): PlotRecord?
 			userIdToPlot[player.UserId] = i
 			plots[i].Folder:SetAttribute("OwnerUserId", player.UserId)
 			plots[i].Folder:SetAttribute("OwnerName", player.DisplayName)
+			clearUnownedShell(plots[i])
 			Remotes.GetEvent(Remotes.Events.PlotAssigned):FireClient(player, i)
 			return plots[i]
 		end
@@ -344,6 +490,7 @@ function PlotService.ReleasePlot(userId: number)
 		if elevFolder then
 			elevFolder:Destroy()
 		end
+		ensureUnownedShell(plot)
 	end
 	userIdToPlot[userId] = nil
 end
@@ -374,21 +521,22 @@ function PlotService.SpawnUnlockedPadVisual(plot: PlotRecord, padSpec: PadConfig
 	end
 
 	local offset = padSpec.LocalOffset
-	-- Floor-grounded reference CFrame (padSpec.LocalOffset Y is 0.5/14.5/28.0 for pad markers; ground pieces sit cleanly on slab)
-	local baseFloorY = if offset[2] >= 25 then 27.9 elseif offset[2] >= 12 then 14.4 else 0.0
+	local baseFloorY = if offset[2] >= 25 then 28.5 elseif offset[2] >= 12 then 14.5 else 0.0
 	local padBaseCF = plot.Origin * CFrame.new(offset[1], baseFloorY, offset[3])
 
-	-- B1/B2 Fix: Spawn collidable Mezzanine/Rooftop slabs & Gold Lantern Express Elevator pads when upper floors unlock
+	-- Spawn collidable 70 × 58 Mezzanine/Rooftop slabs & Gold Lantern Express Elevator pads when upper floors unlock
 	if padSpec.Id == "z2_mezzanine_unlock" then
-		createMarkerPart(
+		local slab = createMarkerPart(
 			"Zone2_MezzanineFloorSlab",
-			Vector3.new(44, 0.8, 46),
-			plot.Origin * CFrame.new(0, 14.0, 0),
+			Vector3.new(70, 0.8, 58),
+			plot.Origin * CFrame.new(0, 14.1, 0),
 			Color3.fromRGB(224, 206, 184),
 			Enum.Material.WoodPlanks,
 			unlocks,
 			true
 		)
+		slab:SetAttribute("FloorNum", 2)
+		slab:SetAttribute("PlotIndex", plot.PlotIndex)
 		local elevFolder = plot.Folder:FindFirstChild("ElevatorPads") :: Folder?
 		if not elevFolder then
 			elevFolder = Instance.new("Folder")
@@ -398,15 +546,17 @@ function PlotService.SpawnUnlockedPadVisual(plot: PlotRecord, padSpec: PadConfig
 		createElevatorPad(plot, 1, elevFolder)
 		createElevatorPad(plot, 2, elevFolder)
 	elseif padSpec.Id == "z3_rooftop_unlock" then
-		createMarkerPart(
+		local slab = createMarkerPart(
 			"Zone3_RooftopFloorSlab",
-			Vector3.new(44, 0.8, 46),
-			plot.Origin * CFrame.new(0, 27.5, 0),
+			Vector3.new(70, 0.8, 58),
+			plot.Origin * CFrame.new(0, 28.1, 0),
 			Color3.fromRGB(215, 224, 210),
 			Enum.Material.Cobblestone,
 			unlocks,
 			true
 		)
+		slab:SetAttribute("FloorNum", 3)
+		slab:SetAttribute("PlotIndex", plot.PlotIndex)
 		local elevFolder = plot.Folder:FindFirstChild("ElevatorPads") :: Folder?
 		if not elevFolder then
 			elevFolder = Instance.new("Folder")
@@ -418,7 +568,6 @@ function PlotService.SpawnUnlockedPadVisual(plot: PlotRecord, padSpec: PadConfig
 		createElevatorPad(plot, 3, elevFolder)
 	end
 
-	-- Create a named Model container for this unlocked pad with PrimaryPart anchored at padBaseCF
 	local assembly = Instance.new("Model")
 	assembly.Name = padSpec.Id
 	assembly:SetAttribute("DisplayName", padSpec.DisplayName)
@@ -441,10 +590,10 @@ function PlotService.SpawnUnlockedPadVisual(plot: PlotRecord, padSpec: PadConfig
 			local refCF = if piece.PlotRelative then plot.Origin else padBaseCF
 			local rot = CFrame.Angles(0, math.rad(piece.YawDeg or 0), 0)
 			local pieceCF = refCF * CFrame.new(piece.Offset[1], piece.Offset[2], piece.Offset[3]) * rot
-			spawnPieceOrFallback(piece, pieceCF, assembly, allowCollide)
+			spawnPieceOrFallback(piece, pieceCF, assembly, allowCollide, plot.PlotIndex)
 		end
 	elseif padSpec.ModelAsset and padSpec.ModelAsset ~= "" then
-		spawnPieceOrFallback({ AssetId = padSpec.ModelAsset, Offset = { 0, 0, 0 }, YawDeg = 0 }, padBaseCF, assembly, allowCollide)
+		spawnPieceOrFallback({ AssetId = padSpec.ModelAsset, Offset = { 0, 0, 0 }, YawDeg = 0 }, padBaseCF, assembly, allowCollide, plot.PlotIndex)
 	end
 
 	assembly.Parent = unlocks
@@ -483,10 +632,9 @@ function PlotService.RefreshGreenPads(
 				part:SetAttribute("PadKind", pad.Kind)
 				part:SetAttribute("PadCost", cost)
 
-				-- Attach canonical Batch C Pad_GreenTycoonBase 3D visual when imported in Studio
 				local padVisual = tryCloneAsset("Pad_GreenTycoonBase", "GreenPadBaseVisual", padCF * CFrame.new(0, -0.22, 0), part, "M")
 				if padVisual then
-					part.Transparency = 1 -- Keep hitbox invisible while showing the detailed 3D pad base!
+					part.Transparency = 1
 				end
 
 				local bb = Instance.new("BillboardGui")

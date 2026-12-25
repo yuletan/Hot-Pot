@@ -15,7 +15,11 @@ local TweenService = game:GetService("TweenService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local EconomyConfig = require(Shared.Config.EconomyConfig)
+local PlaytimeRewardConfig = require(Shared.Config.PlaytimeRewardConfig)
 local Remotes = require(Shared.Net.Remotes)
+
+local FONT_DISPLAY = Font.new("rbxasset://fonts/families/Montserrat.json", Enum.FontWeight.ExtraBold)
+local FONT_BODY = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.SemiBold)
 
 local PALETTE = {
 	LacquerRed = Color3.fromHex("8B1E14"),
@@ -31,6 +35,9 @@ local screenGui: ScreenGui
 local cashLabel: TextLabel
 local starLabel: TextLabel
 local guestLabel: TextLabel
+local rewardsBtn: TextButton
+local rewardsTimerLabel: TextLabel
+local rewardsBadge: TextLabel
 local bianLianBtn: TextButton
 local toastFrame: Frame
 local toastTitle: TextLabel
@@ -143,6 +150,56 @@ function HUDController.Init(rootGui: ScreenGui, onNavClick: (string) -> ())
 		end)
 	end
 
+	-- 3B. Right-Side Playtime Rewards Icon Button (Coins, Speed, 2x Customers 5m, & AFK Time-Skip!)
+	rewardsBtn = Instance.new("TextButton")
+	rewardsBtn.Name = "RightRewardsBtn"
+	rewardsBtn.Size = UDim2.fromOffset(72, 72) -- >= 52x52 mobile touch target
+	rewardsBtn.Position = UDim2.new(1, -14, 0.33, 0)
+	rewardsBtn.AnchorPoint = Vector2.new(1, 0.5)
+	rewardsBtn.BackgroundColor3 = PALETTE.ImperialGold
+	rewardsBtn.FontFace = FONT_DISPLAY
+	rewardsBtn.TextColor3 = PALETTE.OutlineCharcoal
+	rewardsBtn.TextSize = 14
+	rewardsBtn.Text = "Rewards"
+	rewardsBtn.TextYAlignment = Enum.TextYAlignment.Bottom
+	rewardsBtn.Parent = screenGui
+	addStrokeAndCorner(rewardsBtn, 16, 3, PALETTE.OutlineCharcoal)
+
+	local rPad = Instance.new("UIPadding")
+	rPad.PaddingBottom = UDim.new(0, 6)
+	rPad.Parent = rewardsBtn
+
+	rewardsTimerLabel = Instance.new("TextLabel")
+	rewardsTimerLabel.Name = "TimerLabel"
+	rewardsTimerLabel.Size = UDim2.new(1, -6, 0, 22)
+	rewardsTimerLabel.Position = UDim2.fromOffset(3, 6)
+	rewardsTimerLabel.BackgroundTransparency = 1
+	rewardsTimerLabel.FontFace = FONT_DISPLAY
+	rewardsTimerLabel.TextColor3 = PALETTE.LacquerRed
+	rewardsTimerLabel.TextSize = 13
+	rewardsTimerLabel.Text = "05:00"
+	rewardsTimerLabel.Parent = rewardsBtn
+
+	rewardsBadge = Instance.new("TextLabel")
+	rewardsBadge.Name = "ClaimBadge"
+	rewardsBadge.Size = UDim2.fromOffset(66, 22)
+	rewardsBadge.Position = UDim2.new(0.5, 0, 0, -10)
+	rewardsBadge.AnchorPoint = Vector2.new(0.5, 0.5)
+	rewardsBadge.BackgroundColor3 = PALETTE.VibrantGreen
+	rewardsBadge.FontFace = FONT_DISPLAY
+	rewardsBadge.TextColor3 = PALETTE.OutlineCharcoal
+	rewardsBadge.TextSize = 11
+	rewardsBadge.Text = "CLAIM!"
+	rewardsBadge.Visible = false
+	rewardsBadge.Parent = rewardsBtn
+	addStrokeAndCorner(rewardsBadge, 10, 2, PALETTE.OutlineCharcoal)
+
+	rewardsBtn.Activated:Connect(function()
+		if onNavClickCallback then
+			onNavClickCallback("Rewards")
+		end
+	end)
+
 	-- 4. Bottom-Right Contextual Bian Lian Show Button (visible ONLY when unlocked & off cooldown, right-thumb arc)
 	bianLianBtn = Instance.new("TextButton")
 	bianLianBtn.Name = "BianLianContextBtn"
@@ -150,7 +207,7 @@ function HUDController.Init(rootGui: ScreenGui, onNavClick: (string) -> ())
 	bianLianBtn.Position = UDim2.new(1, -18, 0.78, 0)
 	bianLianBtn.AnchorPoint = Vector2.new(1, 0.5)
 	bianLianBtn.BackgroundColor3 = PALETTE.ImperialGold
-	bianLianBtn.Font = Enum.Font.GothamBlack
+	bianLianBtn.FontFace = FONT_DISPLAY
 	bianLianBtn.TextColor3 = PALETTE.OutlineCharcoal
 	bianLianBtn.TextSize = 17
 	bianLianBtn.Text = "Bian Lian Ready!"
@@ -178,7 +235,7 @@ function HUDController.Init(rootGui: ScreenGui, onNavClick: (string) -> ())
 	toastTitle.Size = UDim2.new(1, -16, 0, 28)
 	toastTitle.Position = UDim2.fromOffset(8, 6)
 	toastTitle.BackgroundTransparency = 1
-	toastTitle.Font = Enum.Font.GothamBlack
+	toastTitle.FontFace = FONT_DISPLAY
 	toastTitle.TextColor3 = PALETTE.ImperialGold
 	toastTitle.TextSize = 18
 	toastTitle.Text = "AUTO-MERGE 5→1!"
@@ -188,7 +245,7 @@ function HUDController.Init(rootGui: ScreenGui, onNavClick: (string) -> ())
 	toastSub.Size = UDim2.new(1, -16, 0, 24)
 	toastSub.Position = UDim2.fromOffset(8, 36)
 	toastSub.BackgroundTransparency = 1
-	toastSub.Font = Enum.Font.GothamBold
+	toastSub.FontFace = FONT_BODY
 	toastSub.TextColor3 = PALETTE.WarmCream
 	toastSub.TextSize = 15
 	toastSub.Text = ""
@@ -208,7 +265,7 @@ function HUDController.Init(rootGui: ScreenGui, onNavClick: (string) -> ())
 	local header = Instance.new("TextLabel")
 	header.Size = UDim2.new(1, 0, 0, 50)
 	header.BackgroundColor3 = PALETTE.LacquerRed
-	header.Font = Enum.Font.GothamBlack
+	header.FontFace = FONT_DISPLAY
 	header.TextColor3 = PALETTE.ImperialGold
 	header.TextSize = 20
 	header.Text = "WELCOME BACK! OFFLINE BANK"
@@ -219,7 +276,7 @@ function HUDController.Init(rootGui: ScreenGui, onNavClick: (string) -> ())
 	offlineTimeLabel.Size = UDim2.new(1, -24, 0, 28)
 	offlineTimeLabel.Position = UDim2.fromOffset(12, 62)
 	offlineTimeLabel.BackgroundTransparency = 1
-	offlineTimeLabel.Font = Enum.Font.GothamBold
+	offlineTimeLabel.FontFace = FONT_BODY
 	offlineTimeLabel.TextColor3 = PALETTE.OutlineCharcoal
 	offlineTimeLabel.TextSize = 15
 	offlineTimeLabel.Text = "Earned while away:"
@@ -229,7 +286,7 @@ function HUDController.Init(rootGui: ScreenGui, onNavClick: (string) -> ())
 	offlineAmountLabel.Size = UDim2.new(1, -24, 0, 50)
 	offlineAmountLabel.Position = UDim2.fromOffset(12, 92)
 	offlineAmountLabel.BackgroundTransparency = 1
-	offlineAmountLabel.Font = Enum.Font.GothamBlack
+	offlineAmountLabel.FontFace = FONT_DISPLAY
 	offlineAmountLabel.TextColor3 = Color3.fromHex("1E9C33")
 	offlineAmountLabel.TextSize = 36
 	offlineAmountLabel.Text = "+$0"
@@ -240,7 +297,7 @@ function HUDController.Init(rootGui: ScreenGui, onNavClick: (string) -> ())
 	claimBtn.Position = UDim2.new(0.5, 0, 1, -18)
 	claimBtn.AnchorPoint = Vector2.new(0.5, 1)
 	claimBtn.BackgroundColor3 = PALETTE.VibrantGreen
-	claimBtn.Font = Enum.Font.GothamBlack
+	claimBtn.FontFace = FONT_DISPLAY
 	claimBtn.TextColor3 = PALETTE.OutlineCharcoal
 	claimBtn.TextSize = 18
 	claimBtn.Text = "CLAIM CASH"
@@ -283,6 +340,20 @@ function HUDController.UpdateProfile(profile: any, guestsSeated: number?, guests
 	end
 	stageUnlocked = profile.UnlockedPads and profile.UnlockedPads["z1b_bian_lian_stage"] == true
 	bianLianBtn.Visible = stageUnlocked and (os.clock() >= bianLianReadyAt)
+
+	-- Update Right-Side Playtime Rewards badge & live countdown
+	local ptSec = profile.PlaytimeTodaySec or 0
+	local claimed = profile.ClaimedPlaytimeRewards
+	local claimable = PlaytimeRewardConfig.GetClaimableCount(ptSec, claimed)
+	if claimable > 0 then
+		rewardsBadge.Visible = true
+		rewardsBadge.Text = if claimable == 1 then "CLAIM!" else string.format("CLAIM (%d)", claimable)
+		rewardsTimerLabel.Text = "READY!"
+	else
+		rewardsBadge.Visible = false
+		local rem = PlaytimeRewardConfig.GetNextUnlockRemainingSec(ptSec, claimed)
+		rewardsTimerLabel.Text = if rem then PlaytimeRewardConfig.FormatCountdown(rem) else "DONE"
+	end
 end
 
 function HUDController.ShowAutoMergeToast(payload: any)

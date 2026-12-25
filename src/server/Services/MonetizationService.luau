@@ -25,9 +25,14 @@ function MonetizationService.ApplyCharacterPerks(player: Player)
 	local char = player.Character
 	local hum = if char then char:FindFirstChildOfClass("Humanoid") else nil
 	if hum then
-		hum.WalkSpeed = if profile.GamepassesOwned["FastWalk"]
+		local baseWalk = if profile.GamepassesOwned["FastWalk"]
 			then GamepassConfig.FAST_WALK_SPEED
 			else GamepassConfig.BASE_WALK_SPEED
+		local buffs = profile.ActiveTempBuffs
+		local boostMult = if type(buffs) == "table" and type(buffs.SpeedBoostUntil) == "number" and buffs.SpeedBoostUntil > os.time()
+			then (buffs.SpeedBoostMult or 1.35)
+			else 1.0
+		hum.WalkSpeed = math.floor(baseWalk * boostMult + 0.5)
 	end
 	player:SetAttribute("IsVIP", profile.GamepassesOwned["VIP"] == true)
 end

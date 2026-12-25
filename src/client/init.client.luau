@@ -21,6 +21,7 @@ local VisualFleetController = require(Controllers.VisualFleetController)
 local NPCAnimatorController = require(Controllers.NPCAnimatorController)
 local TableVFXController = require(Controllers.TableVFXController)
 local CustomerModeUI = require(Controllers.CustomerModeUI)
+local CameraZoneController = require(Controllers.CameraZoneController)
 
 -- SoundGroups controlled live by More -> Music/SFX sliders (Medium Fix)
 local function ensureSoundGroup(name: string, defaultVol: number): SoundGroup
@@ -64,7 +65,7 @@ if Workspace.CurrentCamera then
 	Workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(updateResponsiveScale)
 end
 
--- 2. Initialize all 7 Client Controllers
+-- 2. Initialize all 8 Client Controllers (v2.2 adds CameraZoneController for wall-hide, doors & Lazy Susan spin)
 ModalController.Init(rootGui)
 HUDController.Init(rootGui, function(navId: string)
 	ModalController.Toggle(navId)
@@ -74,6 +75,7 @@ VisualFleetController.Init()
 NPCAnimatorController.Init()
 TableVFXController.Init(rootGui)
 CustomerModeUI.Init(rootGui)
+CameraZoneController.Init()
 
 -- 3. Fetch Initial Snapshot (with startup-race retry) & Subscribe to Live Server Sync (High #3 Fix)
 local myPlotIndex: number? = nil
@@ -97,6 +99,7 @@ local function applyProfileUpdate(profile: any, guestsSeated: number?, guestsCap
 		VisualFleetController.SetLowFX(low)
 		NPCAnimatorController.SetLowFX(low)
 		TableVFXController.SetLowFX(low)
+		CameraZoneController.SetLowFX(low)
 		if type(profile.Settings.MusicVolume) == "number" then
 			musicGroup.Volume = math.clamp(profile.Settings.MusicVolume, 0, 1)
 		end
@@ -114,6 +117,7 @@ Remotes.GetEvent(Remotes.Events.PlotAssigned).OnClientEvent:Connect(function(plo
 	if type(plotIdx) == "number" then
 		myPlotIndex = plotIdx
 		TableVFXController.SetMyPlotIndex(plotIdx)
+		CameraZoneController.SetMyPlotIndex(plotIdx)
 		if latestProfile then
 			NPCAnimatorController.SyncStaffVisuals(plotIdx, latestProfile)
 		end

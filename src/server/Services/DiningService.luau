@@ -146,12 +146,21 @@ function DiningService.TickPlayer(player: Player, dt: number)
 	local highestChefLv = StaffConfig.GetHighestRoleTier(profile.Staff.Cook)
 	local highestServerLv = StaffConfig.GetHighestRoleTier(profile.Staff.Server)
 	local highestPerformerLv = StaffConfig.GetHighestRoleTier(profile.Staff.Performer)
-	-- Delivery Robot Dock ($18,000) adds +20% service speed; Nail Salon ($6,800) adds +15% hospitality tips & faster seating
+	-- Playtime Rewards temporary buffs: 2x Customers (2x turnover) & Speed Boost (+35%/+50% service speed)
+	local nowUnix = os.time()
+	local tempBuffs = profile.ActiveTempBuffs
+	local doubleCustMult = if type(tempBuffs) == "table" and type(tempBuffs.DoubleCustomersUntil) == "number" and tempBuffs.DoubleCustomersUntil > nowUnix
+		then 2.0
+		else 1.0
+	local tempSpeedMult = if type(tempBuffs) == "table" and type(tempBuffs.SpeedBoostUntil) == "number" and tempBuffs.SpeedBoostUntil > nowUnix
+		then (tempBuffs.SpeedBoostMult or 1.35)
+		else 1.0
+
 	local robotSpeedMult = if profile.UnlockedPads["z1b_delivery_robot"] then 1.20 else 1.0
 	local nailSalonTipMult = if profile.UnlockedPads["z1b_nail_salon"] then 1.15 else 1.0
-	local openWaitSec = if profile.UnlockedPads["z1b_nail_salon"] then 0.8 else 2.0
+	local openWaitSec = (if profile.UnlockedPads["z1b_nail_salon"] then 0.8 else 2.0) / doubleCustMult
 
-	local serverSpeed = StaffConfig.GetServerSpeedMultiplier(highestServerLv) * robotSpeedMult
+	local serverSpeed = StaffConfig.GetServerSpeedMultiplier(highestServerLv) * robotSpeedMult * tempSpeedMult * doubleCustMult
 	local supplierMult = SupplierConfig.GetFleetValueMultiplier(profile.Suppliers)
 
 	local gpMult = 1.0
@@ -214,14 +223,18 @@ function DiningService.TickPlayer(player: Player, dt: number)
 				anyChanged = true
 
 				-- Notify clients to animate party entry (and Leader + Followers for Banquet tables!)
+				-- v2.2: include recessed flange_y0 PotScale & TableTopY so pots sit flush in hollowed table wells
 				visualEv:FireAllClients({
 					Action = "SeatParty",
 					PlotIndex = plot.PlotIndex,
 					TableId = tbl.TableId,
 					Floor = tbl.Floor,
 					Seats = tbl.Seats,
+					RoomType = tbl.RoomType,
 					IsBanquetGroup = tbl.Seats >= 8,
 					PotModel = pot.ModelName,
+					PotScale = PotConfig.GetScaleForRoomType(tbl.RoomType),
+					TableTopY = PotConfig.GetTableTopYForRoomType(tbl.RoomType),
 					DishId = dish.Id,
 					DishRarity = dish.Rarity,
 					CustomerLv = custLv,
