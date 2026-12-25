@@ -141,10 +141,18 @@ function AudioController.OnProfileUpdated(profile: any)
 	end
 end
 
-local function hookButtonClick(inst: Instance)
+local function hookUIElement(inst: Instance)
 	if inst:IsA("GuiButton") and inst.Name ~= "Scrim" and inst.Name ~= "InputSink" then
 		inst.Activated:Connect(function()
 			AudioController.PlaySFX("sfx_ui_click", 0.45, 0.05)
+		end)
+	elseif inst:IsA("Frame") and inst:FindFirstChild("Scrim") then
+		inst:GetPropertyChangedSignal("Visible"):Connect(function()
+			if inst.Visible then
+				AudioController.PlaySFX("sfx_ui_modal_open", 0.65, 0.03)
+			else
+				AudioController.PlaySFX("sfx_ui_modal_close", 0.55, 0.03)
+			end
 		end)
 	end
 end
@@ -194,12 +202,12 @@ function AudioController.Init(musicGroup: SoundGroup, sfxGroup: SoundGroup, root
 
 	startMusicLoop()
 
-	-- Auto-wire crisp UI button click SFX across all existing & newly created UI buttons
+	-- Auto-wire crisp UI button click + modal open/close SFX across all existing & newly created UI elements
 	if rootGui then
 		for _, desc in ipairs(rootGui:GetDescendants()) do
-			hookButtonClick(desc)
+			hookUIElement(desc)
 		end
-		rootGui.DescendantAdded:Connect(hookButtonClick)
+		rootGui.DescendantAdded:Connect(hookUIElement)
 	end
 
 	-- Core gameplay sound hooks
