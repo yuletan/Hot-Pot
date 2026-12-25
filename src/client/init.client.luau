@@ -22,6 +22,7 @@ local NPCAnimatorController = require(Controllers.NPCAnimatorController)
 local TableVFXController = require(Controllers.TableVFXController)
 local CustomerModeUI = require(Controllers.CustomerModeUI)
 local CameraZoneController = require(Controllers.CameraZoneController)
+local PlayerActivityController = require(Controllers.PlayerActivityController)
 
 -- SoundGroups controlled live by More -> Music/SFX sliders (Medium Fix)
 local function ensureSoundGroup(name: string, defaultVol: number): SoundGroup
@@ -65,7 +66,7 @@ if Workspace.CurrentCamera then
 	Workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(updateResponsiveScale)
 end
 
--- 2. Initialize all 8 Client Controllers (v2.2 adds CameraZoneController for wall-hide, doors & Lazy Susan spin)
+-- 2. Initialize all 9 Client Controllers (v2.2: CameraZoneController + PlayerActivityController)
 ModalController.Init(rootGui)
 HUDController.Init(rootGui, function(navId: string)
 	ModalController.Toggle(navId)
@@ -76,6 +77,7 @@ NPCAnimatorController.Init()
 TableVFXController.Init(rootGui)
 CustomerModeUI.Init(rootGui)
 CameraZoneController.Init()
+PlayerActivityController.Init(rootGui)
 
 -- 3. Fetch Initial Snapshot (with startup-race retry) & Subscribe to Live Server Sync (High #3 Fix)
 local myPlotIndex: number? = nil
@@ -94,6 +96,8 @@ local function applyProfileUpdate(profile: any, guestsSeated: number?, guestsCap
 	HUDController.UpdateProfile(profile, latestGuestsSeated, latestGuestsCap)
 	ModalController.UpdateProfile(profile)
 	TutorialController.UpdateProfile(profile)
+	PlayerActivityController.SetMyPlotIndex(myPlotIndex)
+	PlayerActivityController.UpdateProfile(profile)
 	if profile.Settings then
 		local low = profile.Settings.LowFXMode == true
 		VisualFleetController.SetLowFX(low)
@@ -118,6 +122,7 @@ Remotes.GetEvent(Remotes.Events.PlotAssigned).OnClientEvent:Connect(function(plo
 		myPlotIndex = plotIdx
 		TableVFXController.SetMyPlotIndex(plotIdx)
 		CameraZoneController.SetMyPlotIndex(plotIdx)
+		PlayerActivityController.SetMyPlotIndex(plotIdx)
 		if latestProfile then
 			NPCAnimatorController.SyncStaffVisuals(plotIdx, latestProfile)
 		end
@@ -147,6 +152,8 @@ local function fetchSnapshotWithRetry()
 			if snap.PlotIndex then
 				myPlotIndex = snap.PlotIndex
 				TableVFXController.SetMyPlotIndex(snap.PlotIndex)
+				CameraZoneController.SetMyPlotIndex(snap.PlotIndex)
+				PlayerActivityController.SetMyPlotIndex(snap.PlotIndex)
 			end
 			if snap.Profile then
 				applyProfileUpdate(snap.Profile, snap.GuestsSeated, snap.GuestsCap)

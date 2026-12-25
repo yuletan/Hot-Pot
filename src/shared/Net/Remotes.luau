@@ -23,6 +23,11 @@ Remotes.Events = {
 	RequestMixSauceBar = "RequestMixSauceBar",
 	RequestClaimPlaytimeReward = "RequestClaimPlaytimeReward",
 
+	-- Optional Player Cooking & Table Assists (Pack 1)
+	RequestCookDish = "RequestCookDish", -- (accuracy: number 0..1)
+	RequestPourSoupBase = "RequestPourSoupBase", -- (tableId: string)
+	RequestClearTable = "RequestClearTable", -- (tableId: string)
+
 	-- Tutorial & Settings
 	RequestTutorialStep = "RequestTutorialStep",
 	RequestUpdateSettings = "RequestUpdateSettings",
@@ -53,6 +58,7 @@ Remotes.Events = {
 	BianLianState = "BianLianState",
 	CustomerModeState = "CustomerModeState",
 	SpiceLeaderboardSync = "SpiceLeaderboardSync",
+	TableActivityVFX = "TableActivityVFX", -- FireAllClients spectacle payload (Pack 1 -> Pack 2)
 }
 
 Remotes.Functions = {

@@ -1,6 +1,8 @@
 --!strict
 -- 100% Optional Active Hot Pot Perks, Manager Passive AFK Harvest & Bian Lian Stage Show
 -- Zero-Stall AFK Contract: Ignoring any perk prompt NEVER slows down table cooking or payouts!
+-- Also hosts the optional player activities (Cook Special, Pour Soup, Clear Table), the blended
+-- Star Rating and the TableActivityVFX broadcasts.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -32,6 +34,8 @@ type PlayerPerkState = {
 	ActiveNoodleQTEUntil: number,
 	LastNoodleQTE: number,
 	LastSauceMix: number,
+	CookReadyAt: number,
+	LastClear: number,
 	SeqCounter: number,
 }
 
@@ -56,6 +60,52 @@ local function isWithinPlotRange(player: Player, targetWorldPos: Vector3, maxDis
 	return (root.Position - targetWorldPos).Magnitude <= maxDist
 end
 
+local KITCHEN_PASS_OFFSET = Vector3.new(27.5, 0, 8.5)
+local SAUCE_BAR_OFFSET = Vector3.new(1.5, 0.5, -5.5)
+local STAGE_OFFSET = Vector3.new(0, 1.2, 24.25)
+local KITCHEN_MAX_DIST = 22
+local TABLE_MAX_DIST = 18
+local CLEAR_MIN_INTERVAL = 2.0 -- keeps tidy tips bounded as table count grows to 20+
+
+local function plotPoint(plot: PlotService.PlotRecord, offset: Vector3): Vector3
+	return (plot.Origin * CFrame.new(offset.X, offset.Y, offset.Z)).Position
+end
+
+-- Stricter than isWithinPlotRange: paid activities require a real character in range.
+local function isCharacterNear(player: Player, worldPos: Vector3, maxDist: number): boolean
+	local char = player.Character
+	local root = if char then char:FindFirstChild("HumanoidRootPart") :: BasePart? else nil
+	return root ~= nil and (root.Position - worldPos).Magnitude <= maxDist
+end
+
+-- 60% peer reviews + 40% service StarXP once reviews exist. Returns true if the rating changed.
+local function recomputeStarRating(profile: any): boolean
+	local serviceStars = 3.0 + math.min(2.0, (profile.StarXP or 0) / 1000)
+	local rating = serviceStars
+	local reviews = profile.ReviewCount or 0
+	if reviews > 0 then
+		rating = 0.6 * ((profile.ReviewScoreSum or 0) / reviews) + 0.4 * serviceStars
+	end
+	rating = math.clamp(math.floor(rating * 10 + 0.5) / 10, 1.0, 5.0)
+	if rating == profile.StarRating then
+		return false
+	end
+	profile.StarRating = rating
+	return true
+end
+
+local function broadcastActivity(payload: { [string]: any })
+	Remotes.GetEvent(Remotes.Events.TableActivityVFX):FireAllClients(payload)
+end
+
+local function popup(player: Player, amount: number, worldPos: Vector3, title: string)
+	Remotes.GetEvent(Remotes.Events.FloatingCashPopup):FireClient(player, {
+		Amount = amount,
+		WorldPos = worldPos + Vector3.new(0, 5, 0),
+		Label = string.format("%s +%s", title, EconomyConfig.FormatCash(amount)),
+	})
+end
+
 local PERK_POOL = {
 	{ Type = "FoamSkim", Mult = 0.60 },
 	{ Type = "BrothRefill", Mult = 0.85 },
@@ -76,6 +126,8 @@ local function getState(userId: number): PlayerPerkState
 			ActiveNoodleQTEUntil = 0,
 			LastNoodleQTE = 0,
 			LastSauceMix = 0,
+			CookReadyAt = 0,
+			LastClear = 0,
 			SeqCounter = 0,
 		}
 		stateByUser[userId] = s
@@ -105,6 +157,11 @@ function PerkActivityService.TickPlayer(player: Player, _dt: number)
 	local s = getState(player.UserId)
 	local now = os.clock()
 	refreshRoomBuff(player.UserId, s)
+
+	-- CustomerModeService writes the raw peer average on each review; re-apply the blend.
+	if recomputeStarRating(profile) then
+		DataService.SyncProfile(player)
+	end
 
 	-- Expire old optional prompts & let Managers (Lv 2+) passively harvest 15%-60% while AFK!
 	local highestManager = StaffConfig.GetHighestRoleTier(profile.Staff.Manager)
@@ -179,10 +236,7 @@ function PerkActivityService.Init()
 		local tipAmount = math.max(15, math.floor(math.max(30, profile.RollingCashPerMin * 0.25) * perk.TipBonusMult))
 		profile.Cash += tipAmount
 		profile.StarXP += 10
-		-- Medium Fix: Only derive StarRating from StarXP when no peer reviews exist; never overwrite peer-review rating!
-		if (profile.ReviewCount or 0) == 0 then
-			profile.StarRating = math.min(5.0, math.floor((3.0 + math.min(2.0, profile.StarXP / 1000)) * 10 + 0.5) / 10)
-		end
+		recomputeStarRating(profile)
 
 		if perk.PerkType == "BirthdaySwarm" then
 			s.BirthdayActiveUntil = os.clock() + 20
@@ -194,6 +248,14 @@ function PerkActivityService.Init()
 			Amount = tipAmount,
 			WorldPos = plot.CashierPos + Vector3.new(0, 5, 0),
 			Label = string.format("%s +%s!", perk.PerkType, EconomyConfig.FormatCash(tipAmount)),
+		})
+		broadcastActivity({
+			Kind = "PerkSuccess",
+			PlotIndex = plot.PlotIndex,
+			TableId = perk.TableId,
+			WorldPos = DiningService.GetTableWorldPos(plot, perk.TableId),
+			PerkType = perk.PerkType,
+			ByPlayer = true,
 		})
 		DataService.SyncProfile(player)
 	end)
@@ -254,6 +316,17 @@ function PerkActivityService.Init()
 		local clamped = math.clamp(accuracy, 0, 1)
 		local bonus = math.max(20, math.floor(profile.RollingCashPerMin * 0.20 * (0.5 + clamped)))
 		profile.Cash += bonus
+		profile.StarXP += EconomyConfig.NOODLE_STAR_XP
+		recomputeStarRating(profile)
+		local stagePos = plotPoint(plot, STAGE_OFFSET)
+		popup(player, bonus, stagePos, "NOODLE DANCE")
+		broadcastActivity({
+			Kind = "NoodleQTE",
+			PlotIndex = plot.PlotIndex,
+			WorldPos = stagePos,
+			Quality = clamped,
+			ByPlayer = true,
+		})
 		DataService.SyncProfile(player)
 	end)
 
@@ -264,7 +337,7 @@ function PerkActivityService.Init()
 		if not profile or not plot or not profile.UnlockedPads["z1b_diy_sauce_bar"] then
 			return
 		end
-		local saucePos = (plot.Origin * CFrame.new(1.5, 0.5, -5.5)).Position
+		local saucePos = plotPoint(plot, SAUCE_BAR_OFFSET)
 		if not isWithinPlotRange(player, saucePos, 24) then
 			return
 		end
@@ -276,6 +349,121 @@ function PerkActivityService.Init()
 		s.LastSauceMix = now
 		local bonus = math.max(25, math.floor(profile.RollingCashPerMin * 0.18))
 		profile.Cash += bonus
+		broadcastActivity({ Kind = "SauceMix", PlotIndex = plot.PlotIndex, WorldPos = saucePos, ByPlayer = true })
+		DataService.SyncProfile(player)
+	end)
+
+	-- 5. Cook Special at the Kitchen Pass (10s cooldown; next seated table gets the Chef's Special bill)
+	Remotes.GetEvent(Remotes.Events.RequestCookDish).OnServerEvent:Connect(function(player: Player, accuracy: any)
+		local profile = DataService.GetProfile(player.UserId)
+		local plot = PlotService.GetPlotForUser(player.UserId)
+		if not profile or not plot or not isFiniteNumber(accuracy) then
+			return
+		end
+		if not EconomyConfig.CanCookSpecial(profile.UnlockedPads) then
+			return
+		end
+		local kitchenPos = plotPoint(plot, KITCHEN_PASS_OFFSET)
+		if not isCharacterNear(player, kitchenPos, KITCHEN_MAX_DIST) then
+			return
+		end
+		local s = getState(player.UserId)
+		local now = os.clock()
+		if now < s.CookReadyAt then
+			return
+		end
+		s.CookReadyAt = now + EconomyConfig.COOK_COOLDOWN_SEC
+
+		local clamped = math.clamp(accuracy, 0, 1)
+		local tip = EconomyConfig.ComputeCookTip(profile.RollingCashPerMin, clamped)
+		profile.Cash += tip
+		profile.StarXP += if clamped >= EconomyConfig.COOK_PERFECT_ACCURACY
+			then EconomyConfig.COOK_STAR_XP_PERFECT
+			else EconomyConfig.COOK_STAR_XP
+		recomputeStarRating(profile)
+		DiningService.GrantNextTableBonus(player.UserId, EconomyConfig.CHEF_SPECIAL_BONUS)
+
+		ExperimentService.LogCustomMetric(player, profile, "CookSpecial", 1)
+		popup(player, tip, kitchenPos, "CHEF'S SPECIAL")
+		broadcastActivity({
+			Kind = "KitchenCook",
+			PlotIndex = plot.PlotIndex,
+			WorldPos = kitchenPos,
+			Quality = clamped,
+			ByPlayer = true,
+		})
+		DataService.SyncProfile(player)
+	end)
+
+	-- 6. Optional Pour Soup Base assist (+25% on that table's pending bill)
+	Remotes.GetEvent(Remotes.Events.RequestPourSoupBase).OnServerEvent:Connect(function(player: Player, tableId: any)
+		if type(tableId) ~= "string" then
+			return
+		end
+		local profile = DataService.GetProfile(player.UserId)
+		local plot = PlotService.GetPlotForUser(player.UserId)
+		if not profile or not plot then
+			return
+		end
+		local tablePos = DiningService.GetTableWorldPos(plot, tableId)
+		if not tablePos or not isCharacterNear(player, tablePos, TABLE_MAX_DIST) then
+			return
+		end
+		local tbl, bonus = DiningService.TryPourSoup(player.UserId, tableId)
+		if not tbl then
+			return
+		end
+		profile.StarXP += EconomyConfig.SOUP_STAR_XP
+		recomputeStarRating(profile)
+		popup(player, bonus, tablePos, "SOUP POUR") -- paid out with the bill at checkout
+		broadcastActivity({
+			Kind = "PourSoup",
+			PlotIndex = plot.PlotIndex,
+			TableId = tableId,
+			WorldPos = tablePos,
+			IsVIP = tbl.IsVIP,
+			ByPlayer = true,
+		})
+		DataService.SyncProfile(player)
+	end)
+
+	-- 7. Optional early Clear Table assist (tidy tip + next party seats almost instantly)
+	Remotes.GetEvent(Remotes.Events.RequestClearTable).OnServerEvent:Connect(function(player: Player, tableId: any)
+		if type(tableId) ~= "string" then
+			return
+		end
+		local profile = DataService.GetProfile(player.UserId)
+		local plot = PlotService.GetPlotForUser(player.UserId)
+		if not profile or not plot then
+			return
+		end
+		local tablePos = DiningService.GetTableWorldPos(plot, tableId)
+		if not tablePos or not isCharacterNear(player, tablePos, TABLE_MAX_DIST) then
+			return
+		end
+		local s = getState(player.UserId)
+		local now = os.clock()
+		if now - s.LastClear < CLEAR_MIN_INTERVAL then
+			return
+		end
+		local tbl = DiningService.TryClearTable(player.UserId, tableId)
+		if not tbl then
+			return
+		end
+		s.LastClear = now
+		local tip = EconomyConfig.ComputeTidyTip(profile.RollingCashPerMin)
+		profile.Cash += tip
+		profile.StarXP += EconomyConfig.CLEAR_STAR_XP
+		recomputeStarRating(profile)
+		popup(player, tip, tablePos, "TIDY TIP")
+		broadcastActivity({
+			Kind = "ClearTable",
+			PlotIndex = plot.PlotIndex,
+			TableId = tableId,
+			WorldPos = tablePos,
+			IsVIP = tbl.IsVIP,
+			ByPlayer = true,
+		})
 		DataService.SyncProfile(player)
 	end)
 end

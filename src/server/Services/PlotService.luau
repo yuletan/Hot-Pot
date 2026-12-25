@@ -238,7 +238,7 @@ local function createElevatorPad(plot: PlotRecord, floorNum: number, parent: Ins
 	local lbl = Instance.new("TextLabel")
 	lbl.Size = UDim2.fromScale(1, 1)
 	lbl.BackgroundColor3 = Color3.fromRGB(139, 30, 20)
-	lbl.Font = Enum.Font.GothamBlack
+	lbl.FontFace = Font.new("rbxasset://fonts/families/Montserrat.json", Enum.FontWeight.ExtraBold)
 	lbl.TextColor3 = Color3.fromRGB(245, 184, 65)
 	lbl.TextScaled = true
 	lbl.Text = string.format("GOLD ELEVATOR (F%d)", floorNum)

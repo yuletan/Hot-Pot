@@ -95,7 +95,7 @@ local function attachSupplyLabel(adornee: Instance, labelText: string, offsetY: 
 	local txt = Instance.new("TextLabel")
 	txt.Size = UDim2.fromScale(1, 1)
 	txt.BackgroundColor3 = Color3.fromHex("8B1E14")
-	txt.Font = Enum.Font.GothamBlack
+	txt.FontFace = Font.new("rbxasset://fonts/families/Montserrat.json", Enum.FontWeight.ExtraBold)
 	txt.TextColor3 = Color3.fromHex("F5B841")
 	txt.TextScaled = true
 	txt.Text = labelText

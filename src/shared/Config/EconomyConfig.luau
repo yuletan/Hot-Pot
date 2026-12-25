@@ -134,4 +134,61 @@ function EconomyConfig.FormatCash(n: number): string
 	return "$" .. EconomyConfig.FormatNumber(n)
 end
 
+---------------------------------------------------------------------------
+-- Star Rating loop (3.0★ -> 5.0★)
+---------------------------------------------------------------------------
+EconomyConfig.STAR_PAYOUT_MAX_BONUS = 0.25 -- 1.25x at 5.0★
+EconomyConfig.STAR_PAYOUT_FLOOR = 0.95 -- below 3.0★
+EconomyConfig.STAR_VIP_MAX_CHANCE = 0.15
+
+local function starProgress(starRating: number): number
+	return math.clamp((starRating - 3.0) / 2.0, 0, 1)
+end
+
+function EconomyConfig.GetStarRatingMultiplier(starRating: number): number
+	if starRating ~= starRating then
+		return 1.0
+	end
+	if starRating < 3.0 then
+		return EconomyConfig.STAR_PAYOUT_FLOOR
+	end
+	return 1.0 + starProgress(starRating) * EconomyConfig.STAR_PAYOUT_MAX_BONUS
+end
+
+function EconomyConfig.GetStarVIPBonusChance(starRating: number): number
+	if starRating ~= starRating then
+		return 0
+	end
+	return starProgress(starRating) * EconomyConfig.STAR_VIP_MAX_CHANCE
+end
+
+---------------------------------------------------------------------------
+-- Optional player activities (all bonus income; AFK baseline never depends on these)
+---------------------------------------------------------------------------
+EconomyConfig.COOK_COOLDOWN_SEC = 25 -- Balanced active burst (~2.4x/min max) so pacing stays intact
+EconomyConfig.COOK_PERFECT_ACCURACY = 0.95
+EconomyConfig.COOK_STAR_XP = 8
+EconomyConfig.COOK_STAR_XP_PERFECT = 15
+EconomyConfig.CHEF_SPECIAL_BONUS = 0.35
+EconomyConfig.SOUP_AUTO_POUR_SEC = 3.0
+EconomyConfig.SOUP_POUR_BONUS = 0.25
+EconomyConfig.SOUP_STAR_XP = 8
+EconomyConfig.CLEAR_STAR_XP = 5
+EconomyConfig.NOODLE_STAR_XP = 12
+
+-- Shared by server validation and the client prompt. The starter hall counts as the "starter plot".
+function EconomyConfig.CanCookSpecial(unlockedPads: { [string]: boolean }): boolean
+	return unlockedPads["z1a_kitchen_pass"] == true or unlockedPads["z1a_starter_hall"] == true
+end
+
+function EconomyConfig.ComputeCookTip(rollingCashPerMin: number, accuracy: number): number
+	local clamped = math.clamp(accuracy, 0, 1)
+	-- Tight accuracy spread (0.75..1.10) gives ~20-26% active boost over AFK without rewarding script-spoofing
+	return math.max(20, math.floor(math.max(30, rollingCashPerMin * 0.10) * (0.75 + 0.35 * clamped)))
+end
+
+function EconomyConfig.ComputeTidyTip(rollingCashPerMin: number): number
+	return math.max(15, math.floor(rollingCashPerMin * 0.06))
+end
+
 return EconomyConfig

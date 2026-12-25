@@ -530,6 +530,26 @@ test("PlaytimeRewards: 8 daily tiers covering Coins, SpeedBoost, DoubleCustomers
 	assertEq(PlaytimeRewardConfig.FormatCountdown(252), "04:12")
 end)
 
+-- 16. Star Rating Rewards & Bounded Active Cooking / Clear Table Economy (Pack 1)
+test("PlayerActivities & StarRating: 1.00x..1.25x payout, +15% VIP chance & bounded Cook/Tidy tips", function()
+	assertNear(EconomyConfig.GetStarRatingMultiplier(2.0), 0.95, 1e-6)
+	assertNear(EconomyConfig.GetStarRatingMultiplier(3.0), 1.00, 1e-6)
+	assertNear(EconomyConfig.GetStarRatingMultiplier(4.0), 1.125, 1e-6)
+	assertNear(EconomyConfig.GetStarRatingMultiplier(5.0), 1.25, 1e-6)
+	assertNear(EconomyConfig.GetStarRatingMultiplier(0 / 0), 1.00, 1e-6) -- NaN safety
+	assertNear(EconomyConfig.GetStarVIPBonusChance(3.0), 0.00, 1e-6)
+	assertNear(EconomyConfig.GetStarVIPBonusChance(5.0), 0.15, 1e-6)
+
+	assertEq(EconomyConfig.COOK_COOLDOWN_SEC, 25, "25s cook cooldown protects pacing curve")
+	local cookMin = EconomyConfig.ComputeCookTip(10000, 0)
+	local cookMax = EconomyConfig.ComputeCookTip(10000, 1)
+	assertEq(cookMin, 750, "0% accuracy cook tip = 7.5% of RollingCashPerMin")
+	assertEq(cookMax, 1100, "100% accuracy cook tip = 11% of RollingCashPerMin")
+	assertEq(EconomyConfig.ComputeTidyTip(10000), 600, "Tidy tip = 6% of RollingCashPerMin")
+	assertEq(EconomyConfig.CanCookSpecial({}), false)
+	assertEq(EconomyConfig.CanCookSpecial({ z1a_starter_hall = true }), true)
+end)
+
 print("============================================================")
 print(string.format("RESULTS: %d passed, %d failed (Total: %d)", passed, failed, passed + failed))
 print("============================================================")
