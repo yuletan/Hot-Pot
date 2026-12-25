@@ -1,5 +1,8 @@
 --!strict
--- Minimalist Modals Controller: Food Index (31 Dishes + 5 Pots), Shop (4 Gamepasses ONLY), More/Settings & EXP-06 Nudge
+-- Minimalist Modals Controller: Food Index (31 Dishes + 5 Pots), Shop (4 Gamepasses ONLY),
+-- More/Settings, Daily Playtime Rewards & EXP-06 Nudge.
+-- Each view is built once when opened and then updated in place, so the 5 s profile
+-- sync never resets scroll position or interrupts a button press.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -11,456 +14,701 @@ local StaffConfig = require(Shared.Config.StaffConfig)
 local GamepassConfig = require(Shared.Config.GamepassConfig)
 local PlaytimeRewardConfig = require(Shared.Config.PlaytimeRewardConfig)
 local Remotes = require(Shared.Net.Remotes)
+local UITheme = require(script.Parent.UITheme)
 
-local FONT_DISPLAY = Font.new("rbxasset://fonts/families/Montserrat.json", Enum.FontWeight.ExtraBold)
-local FONT_BODY = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.SemiBold)
-
-local PALETTE = {
-	LacquerRed = Color3.fromHex("8B1E14"),
-	WarmCream = Color3.fromHex("FFF8EE"),
-	ImperialGold = Color3.fromHex("F5B841"),
-	VibrantGreen = Color3.fromHex("4EE44E"),
-	OutlineCharcoal = Color3.fromHex("1E1514"),
-	LockedSlate = Color3.fromHex("3B302F"),
-}
+local C = UITheme.Colors
 
 local ModalController = {}
 
-local activeModalName: string? = nil
-local modalContainer: Frame
+local gui: ScreenGui
+local modal: UITheme.Modal
 local titleLabel: TextLabel
+local footerLabel: TextLabel
 local contentScroll: ScrollingFrame
+local content: Frame? = nil
 local tabBar: Frame
+local tabPill: Frame
+local dishTabLabel: TextLabel
+local potTabLabel: TextLabel
+
+local activeModalName: string? = nil
+local currentRefresh: (() -> ())? = nil
+local viewToken = 0
 local latestProfile: any = nil
 local latestLeaderboard: { { DisplayName: string, BestStreak: number } } = {}
 local currentIndexTab = "Dishes"
+local playtimeBase = 0
+local playtimeSyncedAt = 0
 
-local function styleBox(gui: GuiObject, radius: number, strokePx: number, strokeCol: Color3?)
-	local c = Instance.new("UICorner")
-	c.CornerRadius = UDim.new(0, radius)
-	c.Parent = gui
-	local s = Instance.new("UIStroke")
-	s.Color = strokeCol or PALETTE.OutlineCharcoal
-	s.Thickness = strokePx
-	s.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	s.Parent = gui
+local PASS_GLYPHS: { [string]: string } = { FastWalk = "👟", AutoCollect = "🧲", Cash2x = "💰", VIP = "👑" }
+local REWARD_GLYPHS: { [string]: string } = { Coins = "🪙", SpeedBoost = "⚡", DoubleCustomers = "👥", TimeSkip = "⏱️" }
+
+local function send(eventName: string, ...: any)
+	Remotes.GetEvent(eventName):FireServer(...)
 end
 
-local function clearContent()
-	for _, child in ipairs(contentScroll:GetChildren()) do
-		if not child:IsA("UIListLayout") and not child:IsA("UIGridLayout") and not child:IsA("UIPadding") then
-			child:Destroy()
-		end
+local function newList(parent: Instance, padding: number)
+	local list = Instance.new("UIListLayout")
+	list.Padding = UDim.new(0, padding)
+	list.HorizontalAlignment = Enum.HorizontalAlignment.Center
+	list.SortOrder = Enum.SortOrder.LayoutOrder
+	list.Parent = parent
+end
+
+local function resetContent(): Frame
+	if content then
+		content:Destroy()
 	end
+	local frame = UITheme.Frame(contentScroll, "View", UDim2.new(1, -16, 0, 0), UDim2.fromOffset(6, 4))
+	frame.AutomaticSize = Enum.AutomaticSize.Y
+	local pad = Instance.new("UIPadding")
+	pad.PaddingBottom = UDim.new(0, 12) -- keeps the last drop shadow visible
+	pad.Parent = frame
+	content = frame
+	contentScroll.CanvasPosition = Vector2.zero
+	return frame
 end
 
-local function renderIndexModal()
-	titleLabel.Text = "FOOD INDEX & MASTERY CODEX"
-	tabBar.Visible = true
-	clearContent()
+local function card(parent: Instance, name: string, height: number, order: number): (Frame, Frame)
+	local _, face, lip = UITheme.Panel(parent, {
+		Name = name,
+		Size = UDim2.new(1, 0, 0, height),
+		Color = C.CardIvory,
+		LipColor = C.CreamShade,
+		Radius = 12,
+		LayoutOrder = order,
+	})
+	return face, lip
+end
 
-	local highestChef = if latestProfile then StaffConfig.GetHighestRoleTier(latestProfile.Staff and latestProfile.Staff.Cook) else 1
+local function iconBox(parent: Instance, assetId: string, glyph: string, size: number, position: UDim2): (Frame, Frame)
+	local box = UITheme.Frame(parent, "IconBox", UDim2.fromOffset(size, size), position, C.WarmCream, 3)
+	UITheme.Corner(box, 10)
+	UITheme.Stroke(box, 1.5, C.CreamShade)
+	local slot = UITheme.IconSlot(box, assetId, glyph, size - 16, UDim2.fromScale(0.5, 0.5), Vector2.new(0.5, 0.5))
+	return box, slot
+end
 
-	if currentIndexTab == "Dishes" then
-		for _, dish in ipairs(FoodConfig.Dishes) do
+local function leftText(parent: Instance, x: number, y: number, rightSpace: number, height: number, size: number, display: boolean): TextLabel
+	return UITheme.Text(parent, {
+		Position = UDim2.fromOffset(x, y),
+		Size = UDim2.new(1, -(x + rightSpace), 0, height),
+		XAlign = Enum.TextXAlignment.Left,
+		TextSize = size,
+		Display = display,
+		Scaled = true,
+	})
+end
+
+---------------------------------------------------------------------------
+-- Food Index
+---------------------------------------------------------------------------
+local function buildDishes(view: Frame): () -> ()
+	newList(view, 12)
+	local updaters: { (number) -> boolean } = {}
+
+	for order, dish in ipairs(FoodConfig.Dishes) do
+		local face, lip = card(view, dish.Id, 100, order)
+		local assetId = if dish.IconAssetId ~= "" then dish.IconAssetId else UITheme.ResolveIcon(dish.Id)
+		local _, icon = iconBox(face, assetId, "🥢", 72, UDim2.fromOffset(10, 11))
+		local question = UITheme.Text(face, {
+			Position = UDim2.fromOffset(10, 11),
+			Size = UDim2.fromOffset(72, 72),
+			Display = true,
+			TextSize = 38,
+			Color = C.LockedSlate,
+			Text = "?",
+			ZIndex = 4,
+		})
+
+		local name = leftText(face, 94, 6, 12, 24, 18, true)
+		local sub = leftText(face, 94, 30, 12, 18, 14, false)
+		local stars = leftText(face, 94, 49, 12, 20, 19, true)
+		stars.RichText = true
+
+		local bar = UITheme.Frame(face, "Progress", UDim2.new(1, -200, 0, 13), UDim2.fromOffset(94, 73), C.LockedSlate, 3)
+		UITheme.Corner(bar, -1)
+		UITheme.Stroke(bar, 1.5)
+		local fill = UITheme.Frame(bar, "Fill", UDim2.fromScale(0, 1), nil, C.Green, 1)
+		UITheme.Corner(fill, -1)
+		local count = UITheme.Text(face, {
+			Position = UDim2.new(1, -98, 0, 69),
+			Size = UDim2.fromOffset(88, 20),
+			XAlign = Enum.TextXAlignment.Right,
+			Display = true,
+			TextSize = 13,
+			Scaled = true,
+			Color = C.LacquerRed,
+		})
+
+		table.insert(updaters, function(highestChef: number): boolean
 			local unlocked = dish.ChefLv <= highestChef
-			local servings = if latestProfile and latestProfile.FoodMastery then (latestProfile.FoodMastery[dish.Id] or 0) else 0
-			local stars, mult, nextReq = EconomyConfig.GetMasteryState(servings)
+			local mastery = latestProfile and latestProfile.FoodMastery
+			local servings: number = if mastery then (mastery[dish.Id] or 0) else 0
+			local starCount, mult, nextReq = EconomyConfig.GetMasteryState(servings)
 
-			local card = Instance.new("Frame")
-			card.Size = UDim2.new(1, -16, 0, 68)
-			card.BackgroundColor3 = if unlocked then Color3.fromHex("FFFDF8") else PALETTE.LockedSlate
-			card.Parent = contentScroll
-			styleBox(card, 12, 2, PALETTE.OutlineCharcoal)
+			UITheme.Recolor(face, lip, if unlocked then C.CardIvory else C.LockedSlate, if unlocked then C.CreamShade else C.SlateShade)
+			icon.Visible = unlocked
+			question.Visible = not unlocked
+			stars.Visible = unlocked
+			bar.Visible = unlocked
+			count.Visible = unlocked
+			name.TextColor3 = if unlocked then C.Charcoal else C.WarmCream
+			sub.TextColor3 = if unlocked then C.LockedSlate else C.ImperialGold
 
-			local lbl = Instance.new("TextLabel")
-			lbl.Size = UDim2.new(0.68, 0, 1, 0)
-			lbl.Position = UDim2.fromOffset(14, 0)
-			lbl.BackgroundTransparency = 1
-			lbl.Font = Enum.Font.GothamBlack
-			lbl.TextXAlignment = Enum.TextXAlignment.Left
-			lbl.TextSize = 15
-			lbl.TextColor3 = if unlocked then PALETTE.OutlineCharcoal else PALETTE.ImperialGold
-			lbl.Text = if unlocked
-				then string.format("%s (%s • %s) | %d★ (+%d%%)", dish.Name, dish.Rarity, EconomyConfig.FormatCash(dish.BaseValue), stars, math.floor((mult - 1) * 100 + 0.5))
-				else string.format("??? [LOCKED — Unlock at Chef Lv %d]", dish.ChefLv)
-			lbl.Parent = card
+			if unlocked then
+				name.Text = dish.Name
+				sub.Text = string.format("%s • %s • +%d%% payout", dish.Rarity, EconomyConfig.FormatCash(dish.BaseValue), math.floor((mult - 1) * 100 + 0.5))
+				stars.Text = string.format(
+					'<font color="#E59A00">%s</font><font color="#C9BFB4">%s</font>',
+					string.rep("★", starCount),
+					string.rep("★", 5 - starCount)
+				)
+				fill.Size = UDim2.fromScale(if nextReq then math.clamp(servings / nextReq, 0, 1) else 1, 1)
+				count.Text = if nextReq then string.format("%d / %d", servings, nextReq) else "5★ MAX!"
+			else
+				name.Text = string.format("??? — Chef Lv %d", dish.ChefLv)
+				sub.Text = string.format("🔒 Unlocks at Chef Lv %d", dish.ChefLv)
+			end
+			return unlocked
+		end)
+	end
 
-			local prog = Instance.new("TextLabel")
-			prog.Size = UDim2.new(0.28, -12, 1, 0)
-			prog.Position = UDim2.new(0.72, 0, 0, 0)
-			prog.BackgroundTransparency = 1
-			prog.Font = Enum.Font.GothamBold
-			prog.TextXAlignment = Enum.TextXAlignment.Right
-			prog.TextSize = 13
-			prog.TextColor3 = if unlocked then PALETTE.LacquerRed else PALETTE.WarmCream
-			prog.Text = if not unlocked
-				then "LOCKED"
-				elseif nextReq then string.format("%d / %d", servings, nextReq)
-				else "5★ MAX!"
-			prog.Parent = card
+	return function()
+		local cooks = latestProfile and latestProfile.Staff and latestProfile.Staff.Cook
+		local highestChef = StaffConfig.GetHighestRoleTier(cooks)
+		local total = 0
+		for _, update in updaters do
+			if update(highestChef) then
+				total += 1
+			end
 		end
+		footerLabel.Text = string.format("%d / %d DISHES UNLOCKED", total, #FoodConfig.Dishes)
+	end
+end
+
+local function isPotDiscovered(discovered: { [any]: boolean }?, tier: number): boolean
+	if not discovered then
+		return false
+	end
+	return discovered[tier] == true or discovered[tostring(tier)] == true
+end
+
+local function buildPots(view: Frame): () -> ()
+	newList(view, 12)
+	local tags: { [number]: Frame } = {}
+
+	for tier = 1, 5 do
+		local pot = PotConfig.Vessels[tier]
+		local face = card(view, pot.Id, 100, tier)
+		iconBox(face, UITheme.ResolveIcon(pot.Id), "🍲", 72, UDim2.fromOffset(10, 11))
+		leftText(face, 94, 10, 12, 26, 18, true).Text = string.format("Tier %d • %s", pot.Tier, pot.Name)
+		local sub = leftText(face, 94, 40, 110, 20, 15, false)
+		sub.Text = string.format("%s • %.1fx multiplier", pot.Rarity, pot.Multiplier)
+		sub.TextColor3 = C.LacquerRed
+		leftText(face, 94, 64, 12, 20, 14, false).Text = pot.BrothDesc
+
+		local tag = UITheme.Frame(face, "Served", UDim2.fromOffset(92, 24), UDim2.new(1, -102, 0, 38), C.Green, 3)
+		UITheme.Corner(tag, -1)
+		UITheme.Stroke(tag, 1.5)
+		UITheme.Text(tag, { Display = true, TextSize = 13, Text = "SERVED ✓" })
+		tags[tier] = tag
+	end
+
+	return function()
+		local discovered = latestProfile and latestProfile.DiscoveredPots
+		for tier, tag in tags do
+			tag.Visible = isPotDiscovered(discovered, tier)
+		end
+		footerLabel.Text = "5 HOT POT VESSELS"
+	end
+end
+
+local function updateTabs()
+	local discovered = latestProfile and latestProfile.DiscoveredPots
+	local count = 0
+	for tier = 1, 5 do
+		if isPotDiscovered(discovered, tier) then
+			count += 1
+		end
+	end
+	dishTabLabel.Text = string.format("DISHES (%d)", #FoodConfig.Dishes)
+	potTabLabel.Text = string.format("POTS (%d/5)", count)
+	dishTabLabel.TextColor3 = if currentIndexTab == "Dishes" then C.WarmCream else C.CreamShade
+	potTabLabel.TextColor3 = if currentIndexTab == "Pots" then C.WarmCream else C.CreamShade
+end
+
+---------------------------------------------------------------------------
+-- Shop (exactly the 4 passes in GamepassConfig)
+---------------------------------------------------------------------------
+local function buildShop(view: Frame): () -> ()
+	local narrow = UITheme.GetLayout(gui).Narrow
+	local grid = Instance.new("UIGridLayout")
+	grid.CellPadding = UDim2.fromOffset(12, 12)
+	grid.CellSize = if narrow then UDim2.new(1, 0, 0, 184) else UDim2.new(0.5, -6, 0, 184)
+	grid.SortOrder = Enum.SortOrder.LayoutOrder
+	grid.Parent = view
+
+	local updaters: { () -> () } = {}
+
+	for order, pass in ipairs(GamepassConfig.Passes) do
+		local isVip = pass.Key == "VIP"
+		local _, face = UITheme.Panel(view, {
+			Name = pass.Key,
+			Size = UDim2.fromOffset(0, 0), -- the grid sets the size
+			Color = if isVip then Color3.fromHex("FFE39A") else C.CardIvory,
+			LipColor = if isVip then C.GoldShadow else C.CreamShade,
+			GoldTrim = isVip,
+			LayoutOrder = order,
+		})
+		local iconKey = (string.gsub(pass.IconFile, "%.png$", ""))
+		iconBox(face, UITheme.ResolveIcon(iconKey), PASS_GLYPHS[pass.Key] or "⭐", 60, UDim2.fromOffset(10, 9))
+		leftText(face, 80, 22, 10, 30, 21, true).Text = pass.Name
+		UITheme.Text(face, {
+			Position = UDim2.fromOffset(12, 72),
+			Size = UDim2.new(1, -24, 0, 38),
+			TextSize = 14,
+			Wrapped = true,
+			Scaled = true,
+			Text = pass.Description,
+		})
+
+		local function owned(): boolean
+			local passes = latestProfile and latestProfile.GamepassesOwned
+			return passes ~= nil and passes[pass.Key] == true
+		end
+
+		local buy = UITheme.Button(face, {
+			Name = "Buy",
+			Size = UDim2.new(1, -20, 0, 64),
+			Position = UDim2.new(0.5, 0, 1, -6),
+			Anchor = Vector2.new(0.5, 1),
+			ZIndex = 3,
+			TextSize = 22,
+			Outline = 2,
+			Enabled = function(): boolean
+				return not owned()
+			end,
+		})
+		buy.Button.Activated:Connect(function()
+			if not owned() then
+				send(Remotes.Events.RequestPurchaseGamepass, pass.Key)
+			end
+		end)
+
+		table.insert(updaters, function()
+			local has = owned()
+			UITheme.Recolor(buy.Face, buy.Lip, if has then C.Disabled else C.Green, if has then C.DisabledShade else C.DeepGreen)
+			buy.Label.Text = if has then "OWNED ✓" else string.format("%d R$", pass.PriceRobux)
+		end)
+	end
+
+	return function()
+		for _, update in updaters do
+			update()
+		end
+	end
+end
+
+---------------------------------------------------------------------------
+-- More: settings, teleport, leaderboard
+---------------------------------------------------------------------------
+local function settingsNow(): { MusicVolume: number, SFXVolume: number, LowFXMode: boolean }
+	if latestProfile and latestProfile.Settings then
+		return latestProfile.Settings
+	end
+	return { MusicVolume = 0.4, SFXVolume = 0.8, LowFXMode = false }
+end
+
+local function wideButton(view: Frame, name: string, order: number, iconKey: string, glyph: string): UITheme.Button3D
+	local b = UITheme.Button(view, {
+		Name = name,
+		Size = UDim2.new(1, 0, 0, 68),
+		LayoutOrder = order,
+		TextSize = 19,
+	})
+	UITheme.IconSlot(b.Face, UITheme.ResolveIcon(iconKey), glyph, 36, UDim2.new(0, 14, 0.5, 0), Vector2.new(0, 0.5))
+	b.Label.Size = UDim2.new(1, -116, 1, -12)
+	b.Label.Position = UDim2.fromOffset(58, 6)
+	return b
+end
+
+local function buildMore(view: Frame): () -> ()
+	newList(view, 12)
+
+	local low = wideButton(view, "LowFX", 1, "more_low_fx", "⚡")
+	low.Button.Activated:Connect(function()
+		send(Remotes.Events.RequestUpdateSettings, { LowFXMode = not settingsNow().LowFXMode })
+	end)
+
+	local function volumeButton(order: number, key: string, iconKey: string, glyph: string): UITheme.Button3D
+		local b = wideButton(view, key, order, iconKey, glyph)
+		UITheme.Recolor(b.Face, b.Lip, C.CardIvory, C.CreamShade)
+		b.Label.TextColor3 = C.Charcoal
+		b.Button.Activated:Connect(function()
+			local value: number = (settingsNow() :: any)[key]
+			local nextVolume = (math.floor(value * 5 + 0.5) + 1) % 6 / 5
+			send(Remotes.Events.RequestUpdateSettings, { [key] = nextVolume })
+		end)
+		return b
+	end
+	local music = volumeButton(2, "MusicVolume", "more_music", "🎵")
+	local sfx = volumeButton(3, "SFXVolume", "more_sfx", "🔊")
+
+	local teleport = wideButton(view, "Teleport", 4, "more_teleport_home", "🏮")
+	teleport.Label.Text = "Teleport to My Restaurant"
+	teleport.Label.TextColor3 = C.ImperialGold
+	teleport.Button.Activated:Connect(function()
+		send(Remotes.Events.RequestTeleportHome)
+		ModalController.Close()
+	end)
+
+	local heading = UITheme.Text(view, {
+		Size = UDim2.new(1, 0, 0, 34),
+		Display = true,
+		TextSize = 17,
+		Color = C.LacquerRed,
+		Text = "🌶️ SERVER SPICE LEADERBOARD",
+	})
+	heading.LayoutOrder = 5
+
+	local board = UITheme.Frame(view, "Leaderboard", UDim2.new(1, 0, 0, 0))
+	board.LayoutOrder = 6
+	board.AutomaticSize = Enum.AutomaticSize.Y
+	newList(board, 6)
+	local drawnBoard: any = nil
+
+	return function()
+		local settings = settingsNow()
+		UITheme.Recolor(low.Face, low.Lip, if settings.LowFXMode then C.Green else C.ImperialGold, if settings.LowFXMode then C.DeepGreen else C.GoldShadow)
+		low.Label.TextColor3 = C.Charcoal
+		low.Label.Text = "Low-FX Mobile Mode: " .. (if settings.LowFXMode then "ON" else "OFF")
+		music.Label.Text = string.format("Music: %d%%  (tap to adjust)", math.floor(settings.MusicVolume * 100 + 0.5))
+		sfx.Label.Text = string.format("SFX: %d%%  (tap to adjust)", math.floor(settings.SFXVolume * 100 + 0.5))
+
+		if drawnBoard ~= latestLeaderboard then
+			drawnBoard = latestLeaderboard
+			for _, child in board:GetChildren() do
+				if child:IsA("TextLabel") then
+					child:Destroy()
+				end
+			end
+			for rank, row in latestLeaderboard do
+				local line = UITheme.Text(board, {
+					Size = UDim2.new(1, 0, 0, 32),
+					TextSize = 15,
+					Scaled = true,
+					Text = string.format("#%d  %s — Best Spice Streak: %d", rank, row.DisplayName, row.BestStreak),
+				})
+				line.LayoutOrder = rank
+				line.BackgroundTransparency = 0
+				line.BackgroundColor3 = C.CardIvory
+				UITheme.Corner(line, 8)
+			end
+		end
+		footerLabel.Text = ""
+	end
+end
+
+---------------------------------------------------------------------------
+-- Daily Playtime Rewards
+---------------------------------------------------------------------------
+local function buildRewards(view: Frame): () -> ()
+	newList(view, 12)
+	local updaters: { (number) -> () } = {}
+
+	local function playedSeconds(): number
+		return playtimeBase + (if latestProfile then os.clock() - playtimeSyncedAt else 0)
+	end
+	local function isClaimed(id: string): boolean
+		local claimed = latestProfile and latestProfile.ClaimedPlaytimeRewards
+		return claimed ~= nil and claimed[id] == true
+	end
+
+	for order, listed in ipairs(PlaytimeRewardConfig.Rewards) do
+		local spec = PlaytimeRewardConfig.ById[listed.Id]
+		local face, lip = card(view, spec.Id, 96, order)
+		iconBox(face, UITheme.ResolveIcon("reward_" .. spec.Kind), REWARD_GLYPHS[spec.Kind] or "🎁", 60, UDim2.fromOffset(10, 15))
+		leftText(face, 80, 10, 150, 26, 17, true).Text = string.format("%dm • %s", math.floor(spec.RequiredSec / 60), spec.Title)
+		local desc = leftText(face, 80, 38, 150, 46, 14, false)
+		desc.TextWrapped = true
+		desc.TextColor3 = C.LacquerRed
+
+		local function ready(): boolean
+			return not isClaimed(spec.Id) and playedSeconds() >= spec.RequiredSec
+		end
+
+		local claim = UITheme.Button(face, {
+			Name = "Claim",
+			Size = UDim2.fromOffset(132, 66),
+			Position = UDim2.new(1, -10, 0.5, 0),
+			Anchor = Vector2.new(1, 0.5),
+			ZIndex = 3,
+			TextSize = 18,
+			Outline = 1.5,
+			Enabled = ready,
+		})
+		local lastClaim = 0
+		claim.Button.Activated:Connect(function()
+			if ready() and os.clock() - lastClaim > 0.5 then
+				lastClaim = os.clock()
+				send(Remotes.Events.RequestClaimPlaytimeReward, spec.Id)
+			end
+		end)
+
+		table.insert(updaters, function(played: number)
+			local claimed = isClaimed(spec.Id)
+			local isReady = ready()
+			local color, shade = C.LockedSlate, C.SlateShade
+			if claimed then
+				color, shade = C.Disabled, C.DisabledShade
+			elseif isReady then
+				color, shade = C.Green, C.DeepGreen
+			end
+			UITheme.Recolor(claim.Face, claim.Lip, color, shade)
+			UITheme.Recolor(face, lip, if isReady then Color3.fromHex("FFF0BF") else C.CardIvory, if isReady then C.GoldShadow else C.CreamShade)
+			claim.Label.Text = if claimed
+				then "CLAIMED ✓"
+				elseif isReady then "CLAIM!"
+				else "🔒 " .. PlaytimeRewardConfig.FormatCountdown(math.ceil(spec.RequiredSec - played))
+
+			local suffix = ""
+			if spec.Kind == "Coins" or spec.Kind == "TimeSkip" then
+				local rate: number = if latestProfile then (latestProfile.RollingCashPerMin or 60) else 60
+				suffix = " • +" .. EconomyConfig.FormatCash(PlaytimeRewardConfig.ComputeCashAmount(spec, rate))
+			end
+			desc.Text = spec.Description .. suffix
+		end)
+	end
+
+	return function()
+		local played = playedSeconds()
+		for _, update in updaters do
+			update(played)
+		end
+		footerLabel.Text = "Resets daily at 00:00 UTC"
+	end
+end
+
+---------------------------------------------------------------------------
+-- View switching
+---------------------------------------------------------------------------
+local function layoutBody(hasTabs: boolean)
+	local compact = UITheme.GetLayout(gui).Compact
+	local top = if hasTabs then 142 else 78
+	local footer = if compact then 8 else 30
+	tabBar.Visible = hasTabs
+	footerLabel.Visible = not compact
+	contentScroll.Position = UDim2.fromOffset(8, top)
+	contentScroll.Size = UDim2.new(1, -16, 1, -(top + footer))
+end
+
+local TITLES: { [string]: string } = {
+	Index = "FOOD INDEX",
+	Shop = "SHOP",
+	More = "MORE",
+	Rewards = "PLAYTIME REWARDS",
+}
+
+local function showView(name: string)
+	viewToken += 1
+	local token = viewToken
+	titleLabel.Text = TITLES[name]
+	layoutBody(name == "Index")
+	local view = resetContent()
+
+	local refresh: () -> ()
+	if name == "Index" then
+		local body: () -> () = if currentIndexTab == "Dishes" then buildDishes(view) else buildPots(view)
+		refresh = function()
+			updateTabs()
+			body()
+		end
+	elseif name == "Shop" then
+		refresh = buildShop(view)
+	elseif name == "More" then
+		refresh = buildMore(view)
 	else
-		-- Pots (5/5) Tab
-		for tier = 1, 5 do
-			local pot = PotConfig.Vessels[tier]
-			local card = Instance.new("Frame")
-			card.Size = UDim2.new(1, -16, 0, 68)
-			card.BackgroundColor3 = Color3.fromHex("FFFDF8")
-			card.Parent = contentScroll
-			styleBox(card, 12, 2, PALETTE.ImperialGold)
-
-			local lbl = Instance.new("TextLabel")
-			lbl.Size = UDim2.new(1, -24, 1, 0)
-			lbl.Position = UDim2.fromOffset(12, 0)
-			lbl.BackgroundTransparency = 1
-			lbl.Font = Enum.Font.GothamBlack
-			lbl.TextXAlignment = Enum.TextXAlignment.Left
-			lbl.TextSize = 15
-			lbl.TextColor3 = PALETTE.OutlineCharcoal
-			lbl.Text = string.format("Tier %d %s (%s) — %.1fx Multiplier • %s", pot.Tier, pot.Name, pot.Rarity, pot.Multiplier, pot.BrothDesc)
-			lbl.Parent = card
-		end
+		refresh = buildRewards(view)
+		task.spawn(function()
+			while token == viewToken and activeModalName == "Rewards" do
+				task.wait(1)
+				if token == viewToken and activeModalName == "Rewards" then
+					refresh()
+				end
+			end
+		end)
 	end
+	currentRefresh = refresh
+	refresh()
 end
 
-local function renderShopModal()
-	titleLabel.Text = "SHOP — 4 PERMANENT GAMEPASSES"
-	tabBar.Visible = false
-	clearContent()
+local function buildShell()
+	local panel = modal.Panel
 
-	for _, pass in ipairs(GamepassConfig.Passes) do
-		local owned = latestProfile and latestProfile.GamepassesOwned and latestProfile.GamepassesOwned[pass.Key] == true
-		local card = Instance.new("Frame")
-		card.Size = UDim2.new(1, -16, 0, 74)
-		card.BackgroundColor3 = Color3.fromHex("FFFDF8")
-		card.Parent = contentScroll
-		styleBox(card, 12, 2, PALETTE.OutlineCharcoal)
+	local _, header = UITheme.Panel(panel, {
+		Name = "Header",
+		Size = UDim2.new(1, -16, 0, 64),
+		Position = UDim2.fromOffset(8, 8),
+		GoldTrim = true,
+	})
+	titleLabel = UITheme.Text(header, {
+		Size = UDim2.new(1, -144, 1, -16),
+		Position = UDim2.fromOffset(72, 8),
+		Display = true,
+		Color = C.WarmCream,
+		TextSize = 26,
+		Scaled = true,
+		Outline = 2,
+	})
 
-		local info = Instance.new("TextLabel")
-		info.Size = UDim2.new(0.68, 0, 1, 0)
-		info.Position = UDim2.fromOffset(14, 0)
-		info.BackgroundTransparency = 1
-		info.Font = Enum.Font.GothamBold
-		info.TextXAlignment = Enum.TextXAlignment.Left
-		info.TextWrapped = true
-		info.TextSize = 14
-		info.TextColor3 = PALETTE.OutlineCharcoal
-		info.Text = string.format("%s — %s", pass.Name, pass.Description)
-		info.Parent = card
-
-		local buyBtn = Instance.new("TextButton")
-		buyBtn.Size = UDim2.fromOffset(124, 52) -- >= 52px mobile touch target
-		buyBtn.Position = UDim2.new(1, -12, 0.5, 0)
-		buyBtn.AnchorPoint = Vector2.new(1, 0.5)
-		buyBtn.BackgroundColor3 = if owned then PALETTE.VibrantGreen else PALETTE.ImperialGold
-		buyBtn.Font = Enum.Font.GothamBlack
-		buyBtn.TextColor3 = PALETTE.OutlineCharcoal
-		buyBtn.TextSize = 16
-		buyBtn.Text = if owned then "OWNED" else string.format("%d R$", pass.PriceRobux)
-		buyBtn.Parent = card
-		styleBox(buyBtn, 12, 2, PALETTE.OutlineCharcoal)
-
-		if not owned then
-			buyBtn.Activated:Connect(function()
-				Remotes.GetEvent(Remotes.Events.RequestPurchaseGamepass):FireServer(pass.Key)
-			end)
-		end
-	end
-end
-
-local function renderMoreModal()
-	titleLabel.Text = "MORE — SETTINGS, LEADERBOARD & TELEPORT"
-	tabBar.Visible = false
-	clearContent()
-
-	local settings = if latestProfile and latestProfile.Settings
-		then latestProfile.Settings
-		else { MusicVolume = 0.4, SFXVolume = 0.8, LowFXMode = false }
-
-	-- Low-FX Mobile Toggle
-	local lowBtn = Instance.new("TextButton")
-	lowBtn.Size = UDim2.new(1, -16, 0, 56)
-	lowBtn.BackgroundColor3 = if settings.LowFXMode then PALETTE.VibrantGreen else PALETTE.ImperialGold
-	lowBtn.Font = Enum.Font.GothamBlack
-	lowBtn.TextColor3 = PALETTE.OutlineCharcoal
-	lowBtn.TextSize = 16
-	lowBtn.Text = "Low-FX Mobile Mode: " .. (if settings.LowFXMode then "ON" else "OFF")
-	lowBtn.Parent = contentScroll
-	styleBox(lowBtn, 12, 2, PALETTE.OutlineCharcoal)
-	lowBtn.Activated:Connect(function()
-		Remotes.GetEvent(Remotes.Events.RequestUpdateSettings):FireServer({ LowFXMode = not settings.LowFXMode })
-	end)
-
-	-- Music & SFX Volume Cycle Buttons (touch-friendly >= 52px)
-	local musBtn = Instance.new("TextButton")
-	musBtn.Size = UDim2.new(1, -16, 0, 54)
-	musBtn.BackgroundColor3 = Color3.fromHex("FFFDF8")
-	musBtn.Font = Enum.Font.GothamBold
-	musBtn.TextColor3 = PALETTE.OutlineCharcoal
-	musBtn.TextSize = 15
-	musBtn.Text = string.format("Music Volume: %d%% (Tap to adjust)", math.floor(settings.MusicVolume * 100 + 0.5))
-	musBtn.Parent = contentScroll
-	styleBox(musBtn, 12, 2, PALETTE.OutlineCharcoal)
-	musBtn.Activated:Connect(function()
-		local nextVol = (math.floor(settings.MusicVolume * 5 + 0.5) + 1) % 6 / 5
-		Remotes.GetEvent(Remotes.Events.RequestUpdateSettings):FireServer({ MusicVolume = nextVol })
-	end)
-
-	local sfxBtn = Instance.new("TextButton")
-	sfxBtn.Size = UDim2.new(1, -16, 0, 54)
-	sfxBtn.BackgroundColor3 = Color3.fromHex("FFFDF8")
-	sfxBtn.Font = Enum.Font.GothamBold
-	sfxBtn.TextColor3 = PALETTE.OutlineCharcoal
-	sfxBtn.TextSize = 15
-	sfxBtn.Text = string.format("SFX Volume: %d%% (Tap to adjust)", math.floor(settings.SFXVolume * 100 + 0.5))
-	sfxBtn.Parent = contentScroll
-	styleBox(sfxBtn, 12, 2, PALETTE.OutlineCharcoal)
-	sfxBtn.Activated:Connect(function()
-		local nextVol = (math.floor(settings.SFXVolume * 5 + 0.5) + 1) % 6 / 5
-		Remotes.GetEvent(Remotes.Events.RequestUpdateSettings):FireServer({ SFXVolume = nextVol })
-	end)
-
-	-- Teleport to My Plot Button
-	local tpBtn = Instance.new("TextButton")
-	tpBtn.Size = UDim2.new(1, -16, 0, 56)
-	tpBtn.BackgroundColor3 = PALETTE.LacquerRed
-	tpBtn.Font = Enum.Font.GothamBlack
-	tpBtn.TextColor3 = PALETTE.ImperialGold
-	tpBtn.TextSize = 16
-	tpBtn.Text = "Teleport to My Restaurant Plot"
-	tpBtn.Parent = contentScroll
-	styleBox(tpBtn, 12, 2, PALETTE.OutlineCharcoal)
-	tpBtn.Activated:Connect(function()
-		Remotes.GetEvent(Remotes.Events.RequestTeleportHome):FireServer()
+	local close = UITheme.Button(panel, {
+		Name = "Close",
+		Size = UDim2.fromOffset(62, 64),
+		Position = UDim2.new(1, -10, 0, 8),
+		Anchor = Vector2.new(1, 0),
+		Color = Color3.fromHex("D93B2B"),
+		LipColor = C.DeepRed,
+		Radius = -1,
+		GoldTrim = true,
+		ZIndex = 5,
+		Text = "✕",
+		TextSize = 28,
+	})
+	close.Button.Activated:Connect(function()
 		ModalController.Close()
 	end)
 
-	-- Server-Wide Spice Challenge Leaderboard
-	local lbHead = Instance.new("TextLabel")
-	lbHead.Size = UDim2.new(1, -16, 0, 34)
-	lbHead.BackgroundTransparency = 1
-	lbHead.Font = Enum.Font.GothamBlack
-	lbHead.TextColor3 = PALETTE.LacquerRed
-	lbHead.TextSize = 16
-	lbHead.Text = "SERVER SPICE CHALLENGE LEADERBOARD"
-	lbHead.Parent = contentScroll
+	-- Segmented Dishes / Pots control with a sliding pill
+	tabBar = UITheme.Frame(panel, "Tabs", UDim2.new(1, -48, 0, 62), UDim2.fromOffset(24, 76), C.DeepRed, 3)
+	UITheme.Corner(tabBar, -1)
+	UITheme.Stroke(tabBar)
+	tabPill = UITheme.Frame(tabBar, "ActivePill", UDim2.new(0.5, -8, 1, -8), UDim2.fromOffset(4, 4), C.LacquerRed, 1)
+	UITheme.Corner(tabPill, -1)
+	UITheme.Stroke(tabPill, 2.5, C.ImperialGold)
 
-	for rank, row in ipairs(latestLeaderboard) do
-		local rLbl = Instance.new("TextLabel")
-		rLbl.Size = UDim2.new(1, -16, 0, 30)
-		rLbl.BackgroundColor3 = Color3.fromHex("FFFDF8")
-		rLbl.Font = Enum.Font.GothamBold
-		rLbl.TextColor3 = PALETTE.OutlineCharcoal
-		rLbl.TextSize = 14
-		rLbl.Text = string.format("#%d  %s — Best Spice Streak: %d", rank, row.DisplayName, row.BestStreak)
-		rLbl.Parent = contentScroll
-		styleBox(rLbl, 8, 1, PALETTE.OutlineCharcoal)
-	end
-end
+	for index, tabName in ipairs({ "Dishes", "Pots" }) do
+		local tab = Instance.new("TextButton")
+		tab.Name = "Tab_" .. tabName
+		tab.Size = UDim2.fromScale(0.5, 1)
+		tab.Position = UDim2.fromScale((index - 1) * 0.5, 0)
+		tab.BackgroundTransparency = 1
+		tab.AutoButtonColor = false
+		tab.Text = ""
+		tab.ZIndex = 2
+		tab.Parent = tabBar
+		local label = UITheme.Text(tab, { Display = true, TextSize = 18 })
+		if tabName == "Dishes" then
+			dishTabLabel = label
+		else
+			potTabLabel = label
+		end
 
-function ModalController.Init(rootGui: ScreenGui)
-	modalContainer = Instance.new("Frame")
-	modalContainer.Name = "MainModalContainer"
-	modalContainer.Size = UDim2.fromOffset(560, 410)
-	modalContainer.Position = UDim2.fromScale(0.5, 0.5)
-	modalContainer.AnchorPoint = Vector2.new(0.5, 0.5)
-	modalContainer.BackgroundColor3 = PALETTE.WarmCream
-	modalContainer.Visible = false
-	modalContainer.Parent = rootGui
-	styleBox(modalContainer, 18, 4, PALETTE.OutlineCharcoal)
-
-	local header = Instance.new("Frame")
-	header.Size = UDim2.new(1, 0, 0, 56)
-	header.BackgroundColor3 = PALETTE.LacquerRed
-	header.Parent = modalContainer
-	styleBox(header, 14, 2, PALETTE.OutlineCharcoal)
-
-	titleLabel = Instance.new("TextLabel")
-	titleLabel.Size = UDim2.new(1, -74, 1, 0)
-	titleLabel.Position = UDim2.fromOffset(16, 0)
-	titleLabel.BackgroundTransparency = 1
-	titleLabel.Font = Enum.Font.GothamBlack
-	titleLabel.TextColor3 = PALETTE.ImperialGold
-	titleLabel.TextXAlignment = Enum.TextXAlignment.Left
-	titleLabel.TextSize = 18
-	titleLabel.Parent = header
-
-	local closeBtn = Instance.new("TextButton")
-	closeBtn.Size = UDim2.fromOffset(52, 52) -- >= 52px mobile touch target
-	closeBtn.Position = UDim2.new(1, -4, 0.5, 0)
-	closeBtn.AnchorPoint = Vector2.new(1, 0.5)
-	closeBtn.BackgroundColor3 = PALETTE.ImperialGold
-	closeBtn.Font = Enum.Font.GothamBlack
-	closeBtn.TextColor3 = PALETTE.OutlineCharcoal
-	closeBtn.TextSize = 20
-	closeBtn.Text = "X"
-	closeBtn.Parent = header
-	styleBox(closeBtn, 12, 2, PALETTE.OutlineCharcoal)
-	closeBtn.Activated:Connect(function()
-		ModalController.Close()
-	end)
-
-	-- Sub-tabs for Index (Dishes 31 / Pots 5)
-	tabBar = Instance.new("Frame")
-	tabBar.Size = UDim2.new(1, -24, 0, 46)
-	tabBar.Position = UDim2.fromOffset(12, 62)
-	tabBar.BackgroundTransparency = 1
-	tabBar.Visible = false
-	tabBar.Parent = modalContainer
-
-	local tLayout = Instance.new("UIListLayout")
-	tLayout.FillDirection = Enum.FillDirection.Horizontal
-	tLayout.Padding = UDim.new(0, 12)
-	tLayout.Parent = tabBar
-
-	for _, tabName in ipairs({ "Dishes", "Pots" }) do
-		local tb = Instance.new("TextButton")
-		tb.Size = UDim2.fromOffset(160, 44)
-		tb.BackgroundColor3 = PALETTE.ImperialGold
-		tb.Font = Enum.Font.GothamBlack
-		tb.TextColor3 = PALETTE.OutlineCharcoal
-		tb.TextSize = 15
-		tb.Text = if tabName == "Dishes" then "DISHES (31)" else "POTS (5/5)"
-		tb.Parent = tabBar
-		styleBox(tb, 10, 2, PALETTE.OutlineCharcoal)
-		tb.Activated:Connect(function()
+		tab.Activated:Connect(function()
+			if currentIndexTab == tabName then
+				return
+			end
 			currentIndexTab = tabName
+			local x = if index == 1 then UDim2.fromOffset(4, 4) else UDim2.new(0.5, 4, 0, 4)
+			UITheme.Tween(tabPill, 0.22, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, { Position = x })
 			if activeModalName == "Index" then
-				renderIndexModal()
+				showView("Index")
+				local view = content
+				if view then
+					view.Position = UDim2.fromOffset(if index == 1 then -24 else 36, 4)
+					UITheme.Tween(view, 0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, { Position = UDim2.fromOffset(6, 4) })
+				end
 			end
 		end)
 	end
 
 	contentScroll = Instance.new("ScrollingFrame")
-	contentScroll.Size = UDim2.new(1, -24, 1, -124)
-	contentScroll.Position = UDim2.fromOffset(12, 114)
+	contentScroll.Name = "Content"
 	contentScroll.BackgroundTransparency = 1
+	contentScroll.BorderSizePixel = 0
 	contentScroll.ScrollBarThickness = 6
+	contentScroll.ScrollBarImageColor3 = C.LacquerRed
+	contentScroll.ScrollingDirection = Enum.ScrollingDirection.Y
 	contentScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
 	contentScroll.CanvasSize = UDim2.fromScale(0, 0)
-	contentScroll.Parent = modalContainer
+	contentScroll.ZIndex = 3
+	contentScroll.Parent = panel
 
-	local list = Instance.new("UIListLayout")
-	list.Padding = UDim.new(0, 8)
-	list.HorizontalAlignment = Enum.HorizontalAlignment.Center
-	list.Parent = contentScroll
+	footerLabel = UITheme.Text(panel, {
+		Name = "Footer",
+		Size = UDim2.new(1, -24, 0, 22),
+		Position = UDim2.new(0, 12, 1, -26),
+		Display = true,
+		TextSize = 14,
+		Scaled = true,
+	})
+end
 
-	-- EXP-06 Variant B: Soft Non-Blocking Prompt after Zone 1B Unlock
-	Remotes.GetEvent(Remotes.Events.SoftShopNudge).OnClientEvent:Connect(function(_passKey: string)
-		local nudge = Instance.new("TextButton")
-		nudge.Name = "SoftShopNudge"
-		nudge.Size = UDim2.fromOffset(270, 54)
-		nudge.Position = UDim2.new(0.5, 0, 0, 86)
-		nudge.AnchorPoint = Vector2.new(0.5, 0)
-		nudge.BackgroundColor3 = PALETTE.ImperialGold
-		nudge.Font = Enum.Font.GothamBlack
-		nudge.TextColor3 = PALETTE.OutlineCharcoal
-		nudge.TextSize = 14
-		nudge.Text = "Zone 1B Unlocked! Tip: Check Auto-Collect (49 R$)"
-		nudge.Parent = rootGui
-		styleBox(nudge, 14, 3, PALETTE.OutlineCharcoal)
-		nudge.Activated:Connect(function()
-			nudge:Destroy()
+local function showShopNudge(rootGui: ScreenGui)
+	local y = if UITheme.GetLayout(rootGui).Narrow then 218 else 96
+	local nudge = UITheme.Button(rootGui, {
+		Name = "SoftShopNudge",
+		Size = UDim2.fromOffset(330, 66),
+		Position = UDim2.new(0.5, 0, 0, -90),
+		Anchor = Vector2.new(0.5, 0),
+		Color = C.ImperialGold,
+		LipColor = C.GoldShadow,
+		ZIndex = 25,
+		Text = "Zone 1B Unlocked! Tip: Check Auto-Collect (49 R$)",
+		TextColor = C.Charcoal,
+		TextSize = 15,
+	})
+	UITheme.Tween(nudge.Holder, 0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out, { Position = UDim2.new(0.5, 0, 0, y) })
+	nudge.Button.Activated:Connect(function()
+		nudge.Holder:Destroy()
+		if activeModalName ~= "Shop" then
 			ModalController.Toggle("Shop")
-		end)
-		task.delay(7, function()
-			if nudge.Parent then
-				nudge:Destroy()
-			end
-		end)
+		end
+	end)
+	task.delay(7, function()
+		if nudge.Holder.Parent then
+			nudge.Holder:Destroy()
+		end
+	end)
+end
+
+function ModalController.Init(rootGui: ScreenGui)
+	gui = rootGui
+	modal = UITheme.CreateModal(rootGui, "MainModalContainer", Vector2.new(600, 460), 40, function()
+		ModalController.Close()
+	end)
+	buildShell()
+
+	UITheme.OnLayoutChanged(rootGui, function(layout: UITheme.Layout)
+		modal.SetSize(Vector2.new(math.min(600, layout.Width - 24), math.min(460, layout.Height - 12)))
+		if activeModalName then
+			layoutBody(activeModalName == "Index")
+		end
+	end)
+
+	Remotes.GetEvent(Remotes.Events.SoftShopNudge).OnClientEvent:Connect(function(_passKey: string)
+		showShopNudge(rootGui)
 	end)
 
 	Remotes.GetEvent(Remotes.Events.SpiceLeaderboardSync).OnClientEvent:Connect(function(board: any)
 		if type(board) == "table" then
 			latestLeaderboard = board
-			if activeModalName == "More" then
-				renderMoreModal()
+			if activeModalName == "More" and currentRefresh then
+				currentRefresh()
 			end
 		end
 	end)
 end
 
-local function renderRewardsModal()
-	titleLabel.Text = "PLAYTIME REWARDS (DAILY)"
-	tabBar.Visible = false
-	clearContent()
-
-	local ptSec = if latestProfile then (latestProfile.PlaytimeTodaySec or 0) else 0
-	local claimed = if latestProfile and type(latestProfile.ClaimedPlaytimeRewards) == "table" then latestProfile.ClaimedPlaytimeRewards else {}
-	local ratePerMin = if latestProfile then (latestProfile.RollingCashPerMin or 60) else 60
-
-	for _, spec in ipairs(PlaytimeRewardConfig.Rewards) do
-		local isClaimed = claimed[spec.Id] == true
-		local isReady = (not isClaimed) and (ptSec >= spec.RequiredSec)
-
-		local card = Instance.new("Frame")
-		card.Size = UDim2.new(1, -16, 0, 74)
-		card.BackgroundColor3 = if isReady then Color3.fromHex("FFF5D6") elseif isClaimed then Color3.fromHex("E9E2D8") else Color3.fromHex("FFFDF8")
-		card.Parent = contentScroll
-		styleBox(card, 12, 2, if isReady then PALETTE.ImperialGold else PALETTE.OutlineCharcoal)
-
-		local valueSuffix = ""
-		if spec.Kind == "Coins" or spec.Kind == "TimeSkip" then
-			local amt = PlaytimeRewardConfig.ComputeCashAmount(spec, ratePerMin)
-			valueSuffix = " • +" .. EconomyConfig.FormatCash(amt)
-		end
-
-		local title = Instance.new("TextLabel")
-		title.Size = UDim2.new(0.66, 0, 0, 30)
-		title.Position = UDim2.fromOffset(14, 8)
-		title.BackgroundTransparency = 1
-		title.FontFace = FONT_DISPLAY
-		title.TextXAlignment = Enum.TextXAlignment.Left
-		title.TextSize = 15
-		title.TextColor3 = PALETTE.OutlineCharcoal
-		title.Text = string.format("%dm: %s%s", math.floor(spec.RequiredSec / 60), spec.Title, valueSuffix)
-		title.Parent = card
-
-		local desc = Instance.new("TextLabel")
-		desc.Size = UDim2.new(0.66, 0, 0, 26)
-		desc.Position = UDim2.fromOffset(14, 38)
-		desc.BackgroundTransparency = 1
-		desc.FontFace = FONT_BODY
-		desc.TextXAlignment = Enum.TextXAlignment.Left
-		desc.TextSize = 13
-		desc.TextColor3 = PALETTE.LacquerRed
-		desc.Text = spec.Description
-		desc.Parent = card
-
-		local btn = Instance.new("TextButton")
-		btn.Size = UDim2.fromOffset(124, 52) -- >= 52px mobile touch target
-		btn.Position = UDim2.new(1, -12, 0.5, 0)
-		btn.AnchorPoint = Vector2.new(1, 0.5)
-		btn.FontFace = FONT_DISPLAY
-		btn.TextSize = 14
-		btn.BackgroundColor3 = if isReady then PALETTE.VibrantGreen elseif isClaimed then Color3.fromHex("9A938E") else PALETTE.LockedSlate
-		btn.TextColor3 = if isReady then PALETTE.OutlineCharcoal else PALETTE.WarmCream
-		btn.Text = if isClaimed
-			then "CLAIMED"
-			elseif isReady then "CLAIM!"
-			else PlaytimeRewardConfig.FormatCountdown(spec.RequiredSec - ptSec)
-		btn.Parent = card
-		styleBox(btn, 10, 2, PALETTE.OutlineCharcoal)
-
-		if isReady then
-			btn.Activated:Connect(function()
-				Remotes.GetEvent(Remotes.Events.RequestClaimPlaytimeReward):FireServer(spec.Id)
-			end)
-		end
-	end
-end
-
 function ModalController.UpdateProfile(profile: any)
 	latestProfile = profile
-	if activeModalName == "Index" then
-		renderIndexModal()
-	elseif activeModalName == "Shop" then
-		renderShopModal()
-	elseif activeModalName == "More" then
-		renderMoreModal()
-	elseif activeModalName == "Rewards" then
-		renderRewardsModal()
+	local played: number = profile.PlaytimeTodaySec or 0
+	if played ~= playtimeBase then
+		playtimeBase = played
+		playtimeSyncedAt = os.clock()
+	end
+	if activeModalName and currentRefresh then
+		currentRefresh()
 	end
 end
 
@@ -469,22 +717,19 @@ function ModalController.Toggle(modalName: string)
 		ModalController.Close()
 		return
 	end
-	activeModalName = modalName
-	modalContainer.Visible = true
-	if modalName == "Index" then
-		renderIndexModal()
-	elseif modalName == "Shop" then
-		renderShopModal()
-	elseif modalName == "More" then
-		renderMoreModal()
-	elseif modalName == "Rewards" then
-		renderRewardsModal()
+	if not TITLES[modalName] then
+		return
 	end
+	activeModalName = modalName
+	showView(modalName)
+	modal.Open()
 end
 
 function ModalController.Close()
 	activeModalName = nil
-	modalContainer.Visible = false
+	currentRefresh = nil
+	viewToken += 1
+	modal.Close()
 end
 
 return ModalController
