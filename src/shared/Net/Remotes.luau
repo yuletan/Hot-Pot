@@ -63,6 +63,9 @@ Remotes.Events = {
 
 Remotes.Functions = {
 	GetInitialSnapshot = "GetInitialSnapshot",
+	AdminGetOverview = "AdminGetOverview",
+	AdminGetFunnelStats = "AdminGetFunnelStats",
+	AdminInspectUser = "AdminInspectUser",
 }
 
 function Remotes.EnsureServerFolder(): Folder

@@ -113,8 +113,12 @@ function CustomerModeService.Init()
 			LastCoolTime = 0,
 		}
 		local visitorProf = DataService.GetProfile(player.UserId)
-		if visitorProf and type(ExperimentService.LogActiveGameplayStep) == "function" then
-			ExperimentService.LogActiveGameplayStep(player, visitorProf, 6, "FirstBianLianOrCustomerMode")
+		if visitorProf then
+			visitorProf.ActivityCounts = visitorProf.ActivityCounts or {}
+			visitorProf.ActivityCounts["customer_mode"] = (visitorProf.ActivityCounts["customer_mode"] or 0) + 1
+			if type(ExperimentService.LogActiveGameplayStep) == "function" then
+				ExperimentService.LogActiveGameplayStep(player, visitorProf, 6, "FirstBianLianOrCustomerMode")
+			end
 		end
 		if type(TelemetryAggregator.RecordActivity) == "function" then
 			TelemetryAggregator.RecordActivity(player.UserId, "customer_mode")

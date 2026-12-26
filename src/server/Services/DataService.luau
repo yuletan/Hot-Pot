@@ -114,6 +114,14 @@ function DataService.CreateDefaultProfile(userId: number): PlayerProfile
 		GamepassesOwned = {},
 		PlaytimeDayKey = os.date("!%Y-%m-%d"),
 		PlaytimeTodaySec = 0,
+		TotalPlaytimeSec = 0,
+		FirstJoinUnix = os.time(),
+		SessionsCount = 0,
+		TotalCustomersServed = 0,
+		TotalDishesServed = 0,
+		LifetimeCashEarned = EconomyConfig.STARTING_CASH,
+		TotalMerges = 0,
+		ActivityCounts = {},
 		ClaimedPlaytimeRewards = {},
 		ActiveTempBuffs = {},
 		Settings = {
@@ -150,6 +158,9 @@ local function reconcileProfile(userId: number, loaded: any): PlayerProfile
 	if type(loaded.SpawnerPurchaseCounts) ~= "table" then
 		loaded.SpawnerPurchaseCounts = {}
 	end
+	if type(loaded.ActivityCounts) ~= "table" then
+		loaded.ActivityCounts = {}
+	end
 	if type(loaded.ClaimedPlaytimeRewards) ~= "table" then
 		loaded.ClaimedPlaytimeRewards = {}
 	end
@@ -158,6 +169,27 @@ local function reconcileProfile(userId: number, loaded: any): PlayerProfile
 	end
 	if not isFiniteNumber(loaded.PlaytimeTodaySec) or loaded.PlaytimeTodaySec < 0 then
 		loaded.PlaytimeTodaySec = 0
+	end
+	if not isFiniteNumber(loaded.TotalPlaytimeSec) or loaded.TotalPlaytimeSec < 0 then
+		loaded.TotalPlaytimeSec = loaded.PlaytimeTodaySec
+	end
+	if not isFiniteNumber(loaded.FirstJoinUnix) or loaded.FirstJoinUnix <= 0 then
+		loaded.FirstJoinUnix = os.time()
+	end
+	if not isFiniteNumber(loaded.SessionsCount) or loaded.SessionsCount < 0 then
+		loaded.SessionsCount = 0
+	end
+	if not isFiniteNumber(loaded.TotalCustomersServed) or loaded.TotalCustomersServed < 0 then
+		loaded.TotalCustomersServed = 0
+	end
+	if not isFiniteNumber(loaded.TotalDishesServed) or loaded.TotalDishesServed < 0 then
+		loaded.TotalDishesServed = 0
+	end
+	if not isFiniteNumber(loaded.LifetimeCashEarned) or loaded.LifetimeCashEarned < 0 then
+		loaded.LifetimeCashEarned = math.max(EconomyConfig.STARTING_CASH, loaded.Cash or 0)
+	end
+	if not isFiniteNumber(loaded.TotalMerges) or loaded.TotalMerges < 0 then
+		loaded.TotalMerges = loaded.Zone1BFirstMergesCount or 0
 	end
 	if type(loaded.PlaytimeDayKey) ~= "string" then
 		loaded.PlaytimeDayKey = os.date("!%Y-%m-%d")
@@ -221,6 +253,7 @@ function DataService.Init()
 		end
 		pendingOfflineBank[player.UserId] = nil
 		profile.Cash += summary.EarnedCash
+		profile.LifetimeCashEarned = (profile.LifetimeCashEarned or 0) + summary.EarnedCash
 		DataService.SyncProfile(player)
 	end)
 
@@ -328,6 +361,7 @@ function DataService.LoadPlayer(player: Player): PlayerProfile
 	end
 
 	local profile = reconcileProfile(userId, loadedData)
+	profile.SessionsCount = (profile.SessionsCount or 0) + 1
 	profiles[userId] = profile
 	loadSucceeded[userId] = true
 
@@ -407,6 +441,37 @@ end
 
 function DataService.GetProfile(userId: number): PlayerProfile?
 	return profiles[userId]
+end
+
+function DataService.GetAllLoadedProfiles(): { [number]: PlayerProfile }
+	return profiles
+end
+
+-- Strictly READ-ONLY DataStore inspector for Admin Panel (NEVER touches _Lock or mutates saves!)
+function DataService.InspectUserReadOnly(userId: number): (boolean, PlayerProfile?, string)
+	if not isFiniteNumber(userId) or userId <= 0 then
+		return false, nil, "InvalidUserId"
+	end
+	local uid = math.floor(userId)
+	local live = profiles[uid]
+	if live then
+		return true, deepCopy(live) :: PlayerProfile, "Online"
+	end
+	if not dataStore then
+		return false, nil, "DataStoreUnavailable"
+	end
+	local key = string.format("User_%d", uid)
+	local ok, raw = pcall(function()
+		return (dataStore :: DataStore):GetAsync(key)
+	end)
+	if not ok then
+		return false, nil, "DataStoreError"
+	end
+	if type(raw) ~= "table" or type(raw.Profile) ~= "table" then
+		return false, nil, "NoSaveFound"
+	end
+	local reconciled = reconcileProfile(uid, deepCopy(raw.Profile))
+	return true, reconciled, "Offline"
 end
 
 function DataService.IsLoadSucceeded(userId: number): boolean

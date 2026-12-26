@@ -383,6 +383,9 @@ function DiningService.TickPlayer(player: Player, dt: number)
 
 			-- High #7 Fix: True restaurant-wide 60s rolling Cash/min across ALL tables
 			recordRestaurantRevenue(player.UserId, profile, bill)
+			profile.TotalCustomersServed = (profile.TotalCustomersServed or 0) + tbl.Seats
+			profile.TotalDishesServed = (profile.TotalDishesServed or 0) + 1
+			profile.LifetimeCashEarned = (profile.LifetimeCashEarned or 0) + bill
 
 			-- Auto-Collect Gamepass deposits straight to Cash; otherwise stacks onto Level 1 Cashier Collect Pad
 			if profile.GamepassesOwned["AutoCollect"] then
@@ -449,6 +452,8 @@ function DiningService.Init()
 		if type(PlotService.UpdateCashierCash) == "function" then
 			PlotService.UpdateCashierCash(player.UserId, 0)
 		end
+		profile.ActivityCounts = profile.ActivityCounts or {}
+		profile.ActivityCounts["cash_collect"] = (profile.ActivityCounts["cash_collect"] or 0) + 1
 		ExperimentService.LogCashEconomy(player, profile, Enum.AnalyticsEconomyFlowType.Source, collected, profile.Cash, "CashierCollect", "Level1Cashier")
 		ExperimentService.LogOnboardingStep(player, profile, 5, "Tut_FirstCashCollect")
 		if type(TelemetryAggregator.RecordTutorialStep) == "function" then

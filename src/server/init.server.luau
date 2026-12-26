@@ -24,6 +24,7 @@ local PerkActivityService = require(Services.PerkActivityService)
 local MonetizationService = require(Services.MonetizationService)
 local CustomerModeService = require(Services.CustomerModeService)
 local PlaytimeRewardService = require(Services.PlaytimeRewardService)
+local AdminAnalyticsService = require(Services.AdminAnalyticsService)
 
 -- 2. Initialize all Server-Authoritative Services
 DataService.Init()
@@ -35,6 +36,7 @@ PerkActivityService.Init()
 MonetizationService.Init()
 CustomerModeService.Init()
 PlaytimeRewardService.Init()
+AdminAnalyticsService.Init()
 
 -- High #5 Fix: Periodic AI-ready telemetry webhook flush every 300s (no-ops cleanly if webhook URL unset)
 task.spawn(function()
@@ -57,6 +59,7 @@ Remotes.GetFunction(Remotes.Functions.GetInitialSnapshot).OnServerInvoke = funct
 		PendingOffline = DataService.GetPendingOffline(player.UserId),
 		GuestsSeated = seated,
 		GuestsCap = cap,
+		IsAdmin = AdminAnalyticsService.IsAdmin(player),
 	}
 end
 
@@ -99,6 +102,7 @@ local function onPlayerRemoving(player: Player)
 	if type(ExperimentService.CleanupPlayer) == "function" then
 		ExperimentService.CleanupPlayer(userId)
 	end
+	AdminAnalyticsService.CleanupPlayer(userId)
 	PlaytimeRewardService.CleanupPlayer(userId)
 	CustomerModeService.CleanupPlayer(userId)
 	PerkActivityService.CleanupPlayer(userId)

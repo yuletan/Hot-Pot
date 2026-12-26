@@ -227,7 +227,7 @@ local function ensureGuideVisuals()
 	pill.BorderSizePixel = 0
 	pill.Parent = bb
 	UITheme.Corner(pill, 12)
-	UITheme.Stroke(pill, C.ImperialGold, 2.5)
+	UITheme.Stroke(pill, 2.5, C.ImperialGold)
 
 	local distLabel = UITheme.Text(pill, {
 		Name = "DistLabel",
@@ -520,7 +520,7 @@ function TutorialController.Init(rootGui: ScreenGui)
 	})
 
 	-- Smooth gold progress bar
-	local track = UITheme.Frame(face, "ProgressTrack", UDim2.new(1, -116, 0, 7), UDim2.fromOffset(14, 28), C.InkDeep, 2)
+	local track = UITheme.Frame(face, "ProgressTrack", UDim2.new(1, -116, 0, 7), UDim2.fromOffset(14, 28), C.SlateShade, 2)
 	UITheme.Corner(track, 4)
 	progressFill = UITheme.Frame(track, "ProgressFill", UDim2.fromScale(0.16, 1), UDim2.new(), C.Green, 3)
 	UITheme.Corner(progressFill, 4)

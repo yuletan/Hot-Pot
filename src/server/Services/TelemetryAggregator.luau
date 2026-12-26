@@ -516,6 +516,146 @@ function TelemetryAggregator.BuildCohortReport(experimentId: string, dateRange: 
 	}
 end
 
+function TelemetryAggregator.GetActiveSessionInfo(userId: number): { JoinTime: number, KitchenStallSec: number, MergesCount: number, RobuxSpent: number }?
+	local s = activeSessions[userId]
+	if not s then
+		return nil
+	end
+	return {
+		JoinTime = s.JoinTime,
+		KitchenStallSec = s.KitchenStallSec,
+		MergesCount = s.MergesCount,
+		RobuxSpent = s.RobuxSpent,
+	}
+end
+
+local function cloneBucket(b: CohortBucket): CohortBucket
+	local out: CohortBucket = {
+		players = b.players,
+		sessionDurationsMin = table.clone(b.sessionDurationsMin),
+		totalMergesPerMin = b.totalMergesPerMin,
+		totalMerges = b.totalMerges,
+		totalCascadeMerges = b.totalCascadeMerges,
+		supplierMergesByTier = table.clone(b.supplierMergesByTier),
+		staffMergesByRole = table.clone(b.staffMergesByRole),
+		totalSupplierHires = b.totalSupplierHires,
+		totalHighestSupplierTier = b.totalHighestSupplierTier,
+		reached5mCount = b.reached5mCount,
+		reached15mCount = b.reached15mCount,
+		reached30mCount = b.reached30mCount,
+		reachedFirstMergeCount = b.reachedFirstMergeCount,
+		unlockedConveyorCount = b.unlockedConveyorCount,
+		tutorialCompletedCount = b.tutorialCompletedCount,
+		tutorialSkippedCount = b.tutorialSkippedCount,
+		tutorialDurationsSec = table.clone(b.tutorialDurationsSec),
+		tutorialStepReachCounts = table.clone(b.tutorialStepReachCounts),
+		padBuyersCount = table.clone(b.padBuyersCount),
+		padPurchasesTotal = table.clone(b.padPurchasesTotal),
+		totalUniquePadsUnlocked = b.totalUniquePadsUnlocked,
+		floorMilestoneCounts = table.clone(b.floorMilestoneCounts),
+		floorMilestoneTimesMin = {},
+		activityPlayersCount = table.clone(b.activityPlayersCount),
+		activityEventsTotal = table.clone(b.activityEventsTotal),
+		totalStallSec = b.totalStallSec,
+		totalSessionSec = b.totalSessionSec,
+		purchasersCount = b.purchasersCount,
+		totalRobux = b.totalRobux,
+	}
+	for k, list in pairs(b.floorMilestoneTimesMin) do
+		out.floorMilestoneTimesMin[k] = table.clone(list)
+	end
+	return out
+end
+
+local function accumulateSessionIntoBucket(b: CohortBucket, s: SessionMetrics)
+	local sessionSec = math.max(1, os.clock() - s.JoinTime)
+	local sessionMin = sessionSec / 60
+	local mergesPerMin = s.MergesCount / math.max(0.1, sessionMin)
+	b.players += 1
+	table.insert(b.sessionDurationsMin, sessionMin)
+	b.totalMergesPerMin += mergesPerMin
+	b.totalMerges += s.MergesCount
+	b.totalCascadeMerges += s.CascadeMergesCount
+	for tierKey, cnt in pairs(s.SupplierMergesByTier) do
+		b.supplierMergesByTier[tierKey] = (b.supplierMergesByTier[tierKey] or 0) + cnt
+	end
+	for roleKey, cnt in pairs(s.StaffMergesByRole) do
+		b.staffMergesByRole[roleKey] = (b.staffMergesByRole[roleKey] or 0) + cnt
+	end
+	b.totalSupplierHires += s.SupplierHiresCount
+	b.totalHighestSupplierTier += s.HighestSupplierTier
+	if s.Reached5m or sessionSec >= 300 then b.reached5mCount += 1 end
+	if s.Reached15m or sessionSec >= 900 then b.reached15mCount += 1 end
+	if s.Reached30m or sessionSec >= 1800 then b.reached30mCount += 1 end
+	if s.ReachedFirstMerge then b.reachedFirstMergeCount += 1 end
+	if s.UnlockedConveyor then b.unlockedConveyorCount += 1 end
+	if s.TutorialCompleted then b.tutorialCompletedCount += 1 end
+	if s.TutorialSkipped then b.tutorialSkippedCount += 1 end
+	if s.TutorialDurationSec ~= nil then
+		table.insert(b.tutorialDurationsSec, s.TutorialDurationSec)
+	end
+	for stepNum, reached in pairs(s.TutorialStepsReached) do
+		if reached then
+			b.tutorialStepReachCounts[stepNum] = (b.tutorialStepReachCounts[stepNum] or 0) + 1
+		end
+	end
+	b.totalUniquePadsUnlocked += s.UniquePadsUnlocked
+	for padId, cnt in pairs(s.PadsPurchasedCounts) do
+		if cnt > 0 then
+			b.padBuyersCount[padId] = (b.padBuyersCount[padId] or 0) + 1
+			b.padPurchasesTotal[padId] = (b.padPurchasesTotal[padId] or 0) + cnt
+		end
+	end
+	for milestoneKey, timeMin in pairs(s.FloorMilestonesMin) do
+		b.floorMilestoneCounts[milestoneKey] = (b.floorMilestoneCounts[milestoneKey] or 0) + 1
+		local list = b.floorMilestoneTimesMin[milestoneKey]
+		if not list then
+			list = {}
+			b.floorMilestoneTimesMin[milestoneKey] = list
+		end
+		table.insert(list, timeMin)
+	end
+	for actKind, cnt in pairs(s.ActivityCounts) do
+		if cnt > 0 then
+			b.activityPlayersCount[actKind] = (b.activityPlayersCount[actKind] or 0) + 1
+			b.activityEventsTotal[actKind] = (b.activityEventsTotal[actKind] or 0) + cnt
+		end
+	end
+	b.totalStallSec += s.KitchenStallSec
+	b.totalSessionSec += sessionSec
+	if s.RobuxSpent > 0 then
+		b.purchasersCount += 1
+		b.totalRobux += s.RobuxSpent
+	end
+end
+
+-- Non-destructive live snapshot combining ended sessions + currently active players (for in-game Admin Panel)
+function TelemetryAggregator.BuildLiveAllExperimentsReport(dateRange: string?): { [string]: any }
+	local savedCohorts = cohortsByExp
+	local merged: { [string]: { [string]: CohortBucket } } = {}
+	for expId, variants in pairs(savedCohorts) do
+		merged[expId] = {}
+		for variant, b in pairs(variants) do
+			merged[expId][variant] = cloneBucket(b)
+		end
+	end
+	cohortsByExp = merged
+	for _, s in pairs(activeSessions) do
+		local enrolledIds = ExperimentConfig.GetEnrolledExperimentIds(s.Experiments)
+		for _, expId in ipairs(enrolledIds) do
+			local expDef = ExperimentConfig.ById[expId]
+			if expDef then
+				local variant = s.Experiments[expDef.Id] or expDef.VariantA
+				local b = getOrCreateBucket(expDef.Id, variant)
+				accumulateSessionIntoBucket(b, s)
+			end
+		end
+	end
+	local report = TelemetryAggregator.BuildAllExperimentsReport(dateRange)
+	cohortsByExp = savedCohorts
+	return report
+end
+
 function TelemetryAggregator.BuildAllExperimentsReport(dateRange: string?): { [string]: any }
 	local byExp: { [string]: any } = {}
 	for _, expDef in ipairs(ExperimentConfig.Definitions) do

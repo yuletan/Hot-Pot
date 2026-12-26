@@ -26,6 +26,7 @@ local PlayerActivityController = require(Controllers.PlayerActivityController)
 local DayNightController = require(Controllers.DayNightController)
 local AudioController = require(Controllers.AudioController)
 local CameraDirectorController = require(Controllers.CameraDirectorController)
+local AdminPanelController = require(Controllers.AdminPanelController)
 
 -- SoundGroups controlled live by More -> Music/SFX sliders (Medium Fix)
 local function ensureSoundGroup(name: string, defaultVol: number): SoundGroup
@@ -69,7 +70,7 @@ if Workspace.CurrentCamera then
 	Workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(updateResponsiveScale)
 end
 
--- 2. Initialize all 12 Client Controllers (v2.2: CameraZone, CameraDirector, PlayerActivity, DayNight & Audio)
+-- 2. Initialize all 13 Client Controllers (v2.2: CameraZone, CameraDirector, AdminPanel, PlayerActivity, DayNight & Audio)
 ModalController.Init(rootGui)
 HUDController.Init(rootGui, function(navId: string)
 	ModalController.Toggle(navId)
@@ -84,6 +85,7 @@ CameraDirectorController.Init()
 PlayerActivityController.Init(rootGui)
 DayNightController.Init()
 AudioController.Init(musicGroup, sfxGroup, rootGui)
+AdminPanelController.Init(rootGui)
 
 -- 3. Fetch Initial Snapshot (with startup-race retry) & Subscribe to Live Server Sync (High #3 Fix)
 local myPlotIndex: number? = nil
@@ -163,6 +165,7 @@ local function fetchSnapshotWithRetry()
 			return Remotes.GetFunction(Remotes.Functions.GetInitialSnapshot):InvokeServer()
 		end)
 		if ok and type(snap) == "table" then
+			AdminPanelController.SetAuthorized(snap.IsAdmin == true)
 			if snap.PlotIndex then
 				myPlotIndex = snap.PlotIndex
 				TableVFXController.SetMyPlotIndex(snap.PlotIndex)

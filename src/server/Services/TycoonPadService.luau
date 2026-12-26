@@ -164,6 +164,7 @@ function TycoonPadService.HandleStepPad(player: Player, padId: string): boolean
 		local toastEv = Remotes.GetEvent(Remotes.Events.AutoMergeToast)
 		for cascadeIdx, m in ipairs(merges) do
 			profile.Zone1BFirstMergesCount += 1
+			profile.TotalMerges = (profile.TotalMerges or 0) + 1
 			if type(TelemetryAggregator.RecordMergeDetail) == "function" then
 				TelemetryAggregator.RecordMergeDetail(player.UserId, m.Category, m.Role, m.ToTier, cascadeIdx)
 			else

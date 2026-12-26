@@ -95,6 +95,14 @@ local function recomputeStarRating(profile: any): boolean
 	return true
 end
 
+local function recordProfileActivity(profile: any, kind: string, earnedCash: number?)
+	profile.ActivityCounts = profile.ActivityCounts or {}
+	profile.ActivityCounts[kind] = (profile.ActivityCounts[kind] or 0) + 1
+	if earnedCash and earnedCash > 0 then
+		profile.LifetimeCashEarned = (profile.LifetimeCashEarned or 0) + earnedCash
+	end
+end
+
 local function broadcastActivity(payload: { [string]: any })
 	Remotes.GetEvent(Remotes.Events.TableActivityVFX):FireAllClients(payload)
 end
@@ -237,6 +245,7 @@ function PerkActivityService.Init()
 		local tipAmount = math.max(15, math.floor(math.max(30, profile.RollingCashPerMin * 0.25) * perk.TipBonusMult))
 		profile.Cash += tipAmount
 		profile.StarXP += 10
+		recordProfileActivity(profile, "table_perk", tipAmount)
 		recomputeStarRating(profile)
 
 		if perk.PerkType == "BirthdaySwarm" then
@@ -290,6 +299,7 @@ function PerkActivityService.Init()
 		s.BianLianCooldownUntil = now + EconomyConfig.BIAN_LIAN_COOLDOWN_SEC
 		s.ActiveNoodleQTEUntil = now + EconomyConfig.BIAN_LIAN_DURATION_SEC
 		refreshRoomBuff(player.UserId, s)
+		recordProfileActivity(profile, "bian_lian", 0)
 
 		ExperimentService.LogCustomMetric(player, profile, "BianLianShowStarted", 1)
 		if type(ExperimentService.LogActiveGameplayStep) == "function" then
@@ -330,6 +340,7 @@ function PerkActivityService.Init()
 		local bonus = math.max(20, math.floor(profile.RollingCashPerMin * 0.20 * (0.5 + clamped)))
 		profile.Cash += bonus
 		profile.StarXP += EconomyConfig.NOODLE_STAR_XP
+		recordProfileActivity(profile, "noodle_qte", bonus)
 		recomputeStarRating(profile)
 		if type(TelemetryAggregator.RecordActivity) == "function" then
 			TelemetryAggregator.RecordActivity(player.UserId, "noodle_qte")
@@ -365,6 +376,7 @@ function PerkActivityService.Init()
 		s.LastSauceMix = now
 		local bonus = math.max(25, math.floor(profile.RollingCashPerMin * 0.18))
 		profile.Cash += bonus
+		recordProfileActivity(profile, "sauce_mix", bonus)
 		if type(TelemetryAggregator.RecordActivity) == "function" then
 			TelemetryAggregator.RecordActivity(player.UserId, "sauce_mix")
 		end
@@ -399,6 +411,7 @@ function PerkActivityService.Init()
 		profile.StarXP += if clamped >= EconomyConfig.COOK_PERFECT_ACCURACY
 			then EconomyConfig.COOK_STAR_XP_PERFECT
 			else EconomyConfig.COOK_STAR_XP
+		recordProfileActivity(profile, "cook_special", tip)
 		recomputeStarRating(profile)
 		DiningService.GrantNextTableBonus(player.UserId, EconomyConfig.CHEF_SPECIAL_BONUS)
 
@@ -443,6 +456,7 @@ function PerkActivityService.Init()
 			return
 		end
 		profile.StarXP += EconomyConfig.SOUP_STAR_XP
+		recordProfileActivity(profile, "soup_pour", 0)
 		recomputeStarRating(profile)
 		if type(ExperimentService.LogActiveGameplayStep) == "function" then
 			ExperimentService.LogActiveGameplayStep(player, profile, 3, "FirstSoupPour")
@@ -489,6 +503,7 @@ function PerkActivityService.Init()
 		local tip = EconomyConfig.ComputeTidyTip(profile.RollingCashPerMin)
 		profile.Cash += tip
 		profile.StarXP += EconomyConfig.CLEAR_STAR_XP
+		recordProfileActivity(profile, "clear_table", tip)
 		recomputeStarRating(profile)
 		if type(ExperimentService.LogActiveGameplayStep) == "function" then
 			ExperimentService.LogActiveGameplayStep(player, profile, 4, "FirstClearTable")

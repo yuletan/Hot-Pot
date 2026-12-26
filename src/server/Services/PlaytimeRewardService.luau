@@ -75,6 +75,7 @@ function PlaytimeRewardService.HandleClaim(player: Player, rewardId: any): boole
 	if spec.Kind == "Coins" or spec.Kind == "TimeSkip" then
 		local amt = PlaytimeRewardConfig.ComputeCashAmount(spec, profile.RollingCashPerMin or 60)
 		profile.Cash += amt
+		profile.LifetimeCashEarned = (profile.LifetimeCashEarned or 0) + amt
 		ExperimentService.LogCashEconomy(player, profile, Enum.AnalyticsEconomyFlowType.Source, amt, profile.Cash, "PlaytimeReward", spec.Id)
 	elseif spec.Kind == "DoubleCustomers" then
 		local dur = spec.DurationSec or 300
@@ -88,6 +89,8 @@ function PlaytimeRewardService.HandleClaim(player: Player, rewardId: any): boole
 		MonetizationService.ApplyCharacterPerks(player)
 	end
 
+	profile.ActivityCounts = profile.ActivityCounts or {}
+	profile.ActivityCounts["playtime_reward"] = (profile.ActivityCounts["playtime_reward"] or 0) + 1
 	ExperimentService.LogCustomMetric(player, profile, "PlaytimeRewardClaimed", spec.Order)
 	if type(TelemetryAggregator.RecordActivity) == "function" then
 		TelemetryAggregator.RecordActivity(player.UserId, "playtime_reward")
@@ -103,6 +106,7 @@ function PlaytimeRewardService.TickPlayer(player: Player, dt: number)
 	end
 	ensureTodayReset(profile)
 	profile.PlaytimeTodaySec = (profile.PlaytimeTodaySec or 0) + dt
+	profile.TotalPlaytimeSec = (profile.TotalPlaytimeSec or 0) + dt
 
 	-- Re-apply character WalkSpeed automatically when a SpeedBoost expires
 	local nowUnix = os.time()

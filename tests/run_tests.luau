@@ -734,6 +734,214 @@ test("Funnels & Telemetry v1.2: 6 TRAP-6 funnels, per-pad %, tutorial steps, flo
 	assert(allReport.experiments["EXP-02_TutorialMode"] ~= nil, "Unified 7-experiment report built")
 end)
 
+-- 18. Owner/Admin Analytics & Read-Only DataStore Inspector (Zero-Trust Auth + Online/Offline Inspection + Live A/B)
+test("AdminAnalyticsService: Zero-trust auth, live KPIs, live A/B snapshot & read-only offline DataStore lookup", function()
+	local fs = require("@lune/fs")
+	local luau = require("@lune/luau")
+
+	local nowClock = 8000
+	local fakeStore: { [string]: any } = {
+		User_777 = {
+			_Lock = { SessionId = "other_server", Time = 1800000000 },
+			Profile = {
+				Cash = 850000,
+				LifetimeCashEarned = 2400000,
+				RollingCashPerMin = 42000,
+				TotalPlaytimeSec = 5400,
+				PlaytimeTodaySec = 1800,
+				SessionsCount = 6,
+				TotalCustomersServed = 412,
+				TotalDishesServed = 115,
+				TotalMerges = 19,
+				UnlockedPads = { z1a_starter_hall = true, z1a_table_ts2 = true, z1b_unlock = true, z2_mezzanine_unlock = true },
+				Suppliers = { [1] = 2, [4] = 3 },
+				Staff = { Cook = { [4] = 1 }, Server = { [2] = 2 }, Manager = { [1] = 1 }, Performer = {} },
+				FoodMastery = { dish_01_napa_cabbage = 55, dish_05_beef_rolls = 22 },
+				DiscoveredPots = { true, true, true, false, false },
+				ActivityCounts = { cook_special = 14, soup_pour = 9 },
+				TutorialCompleted = true,
+			},
+		},
+	}
+
+	local mockDataStore = {
+		GetAsync = function(_, key)
+			return fakeStore[key]
+		end,
+		UpdateAsync = function(_, key, fn)
+			local res = fn(fakeStore[key])
+			if res ~= nil then fakeStore[key] = res end
+			return res
+		end,
+	}
+
+	local ownerPlayer = { UserId = 42, Name = "OwnerDev", DisplayName = "Owner" }
+	local regularPlayer = { UserId = 999, Name = "RandomGuest", DisplayName = "Guest" }
+	local onlinePlayers = { ownerPlayer, regularPlayer }
+
+	local invokedFns: { [string]: any } = {}
+	local mockRemotes = {
+		Events = setmetatable({}, { __index = function(_, k) return k end }),
+		Functions = setmetatable({}, { __index = function(_, k) return k end }),
+		GetEvent = function(name)
+			return { OnServerEvent = { Connect = function() end }, FireClient = function() end, FireAllClients = function() end }
+		end,
+		GetFunction = function(name)
+			if not invokedFns[name] then invokedFns[name] = {} end
+			return invokedFns[name]
+		end,
+	}
+
+	local function node(path: string)
+		return setmetatable({ __path = path }, {
+			__index = function(_, key)
+				if key == "WaitForChild" then
+					return function(_, name)
+						return node(if path == "" then name else path .. "/" .. name)
+					end
+				elseif key == "Parent" then
+					return node(path:match("^(.*)/[^/]+$") or "")
+				end
+				return node(if path == "" then key else path .. "/" .. key)
+			end,
+		})
+	end
+
+	local mockEnum = {
+		CreatorType = { User = "User", Group = "Group" },
+		AnalyticsCustomFieldKeys = {
+			CustomField01 = { Name = "CustomField01" },
+			CustomField02 = { Name = "CustomField02" },
+			CustomField03 = { Name = "CustomField03" },
+		},
+	}
+
+	local loadedCache: { [string]: any } = {}
+	local env
+	local function loadMod(filePath: string)
+		if loadedCache[filePath] then
+			return loadedCache[filePath]
+		end
+		local fnEnv = table.clone(env)
+		fnEnv.script = node(filePath)
+		local mod = luau.load(fs.readFile(filePath), { debugName = filePath, environment = fnEnv, injectGlobals = true })()
+		loadedCache[filePath] = mod
+		return mod
+	end
+
+	env = {
+		game = {
+			JobId = "prod-srv-1",
+			CreatorType = mockEnum.CreatorType.User,
+			CreatorId = 42,
+			BindToClose = function() end,
+			GetService = function(_, name)
+				if name == "DataStoreService" then
+					return { GetDataStore = function() return mockDataStore end }
+				elseif name == "Players" then
+					return {
+						GetPlayers = function() return onlinePlayers end,
+						GetPlayerByUserId = function(_, id)
+							for _, p in ipairs(onlinePlayers) do
+								if p.UserId == id then return p end
+							end
+							return nil
+						end,
+						GetUserIdFromNameAsync = function(_, uname)
+							if uname == "OfflineVIP" then return 777 end
+							error("NotFound")
+						end,
+						GetNameFromUserIdAsync = function(_, uid)
+							if uid == 777 then return "OfflineVIP" end
+							return "User_" .. tostring(uid)
+						end,
+					}
+				elseif name == "RunService" then
+					return { IsStudio = function() return false end }
+				elseif name == "ReplicatedStorage" then
+					return node("")
+				elseif name == "HttpService" then
+					return { JSONEncode = function(_, t) return tostring(t) end }
+				end
+				return {}
+			end,
+		},
+		require = function(target)
+			local p = target.__path
+			if p == "Shared/Config/EconomyConfig" then return EconomyConfig
+			elseif p == "Shared/Config/ExperimentConfig" then return ExperimentConfig
+			elseif p == "Shared/Config/SupplierConfig" then return SupplierConfig
+			elseif p == "Shared/Config/StaffConfig" then return StaffConfig
+			elseif p == "Shared/Config/FoodConfig" then return FoodConfig
+			elseif p == "Shared/Config/PadConfig" then return PadConfig
+			elseif p == "Shared/Types/ProfileTypes" then return {}
+			elseif p == "Shared/Net/Remotes" then return mockRemotes
+			elseif p == "src/server/Services/DataService" then return loadMod("src/server/Services/DataService.luau")
+			elseif p == "src/server/Services/TelemetryAggregator" then return loadMod("src/server/Services/TelemetryAggregator.luau")
+			elseif p == "src/server/Services/PlotService" then
+				return { GetPlotForUser = function(_, uid) return if uid == 42 then { PlotIndex = 1 } else nil end }
+			end
+			error("Unexpected require: " .. tostring(p))
+		end,
+		os = { clock = function() return nowClock end, time = function() return 1800001000 end, date = os.date },
+		task = { spawn = function() end, defer = function() end, wait = function() end },
+		warn = function() end,
+		Enum = mockEnum,
+	}
+
+	local DataService = loadMod("src/server/Services/DataService.luau")
+	local TelemetryAggregator = loadMod("src/server/Services/TelemetryAggregator.luau")
+	local AdminAnalyticsService = loadMod("src/server/Services/AdminAnalyticsService.luau")
+	DataService.Init()
+	TelemetryAggregator.ResetAll()
+	AdminAnalyticsService.Init()
+
+	-- Load online owner profile & start live telemetry session (without ending it!)
+	local ownerProf = DataService.LoadPlayer(ownerPlayer)
+	ownerProf.Cash = 12000
+	ownerProf.TotalPlaytimeSec = 1200
+	ownerProf.TotalCustomersServed = 64
+	ownerProf.TotalMerges = 3
+	ownerProf.UnlockedPads["z1a_starter_hall"] = true
+	TelemetryAggregator.StartSession(ownerPlayer.UserId, ownerProf)
+	TelemetryAggregator.RecordPadPurchase(ownerPlayer.UserId, "z1a_starter_hall", "Zone1A", 1)
+
+	-- 1. Zero-Trust Auth Check: Owner allowed, regular player blocked even on direct RemoteFunction invoke!
+	assertEq(AdminAnalyticsService.IsAdmin(ownerPlayer), true, "Game owner is admin")
+	assertEq(AdminAnalyticsService.IsAdmin(regularPlayer), false, "Regular player is NOT admin")
+	assertEq(invokedFns.AdminGetOverview.OnServerInvoke(regularPlayer), nil, "Regular player blocked from Overview")
+	assertEq(invokedFns.AdminGetFunnelStats.OnServerInvoke(regularPlayer), nil, "Regular player blocked from Funnels")
+	assertEq(invokedFns.AdminInspectUser.OnServerInvoke(regularPlayer, 777), nil, "Regular player blocked from DataStore inspect")
+
+	-- 2. Live Overview Check
+	local overview = invokedFns.AdminGetOverview.OnServerInvoke(ownerPlayer)
+	assertEq(overview.PlayerCount, 1)
+	assertEq(overview.LiveSummary.TotalCustomersServed, 64)
+	assertEq(overview.LiveSummary.AvgCash, 12000)
+	assertEq(overview.LiveSummary.TotalMerges, 3)
+
+	-- 3. Live Non-Destructive Funnels Check (sees active player BEFORE they leave!)
+	local funnels = invokedFns.AdminGetFunnelStats.OnServerInvoke(ownerPlayer)
+	local l1Exp = ownerProf.Experiments["_ActiveL1"]
+	local l1Var = ownerProf.Experiments[l1Exp]
+	assert(funnels.experiments[l1Exp].cohorts[l1Var].players == 1, "Live A/B funnel snapshot includes active player")
+
+	-- 4. Offline Read-Only DataStore Lookup by Username (NEVER modifies _Lock!)
+	nowClock += 2
+	local inspected = invokedFns.AdminInspectUser.OnServerInvoke(ownerPlayer, "OfflineVIP")
+	assertEq(inspected.Ok, true, "Offline lookup succeeded")
+	assertEq(inspected.Data.Status, "Offline")
+	assertEq(inspected.Data.UserId, 777)
+	assertEq(inspected.Data.Cash, 850000)
+	assertEq(inspected.Data.TotalCustomersServed, 412)
+	assertEq(inspected.Data.TotalPlaytimeSec, 5400)
+	assertEq(inspected.Data.UniquePadsUnlocked, 4)
+	assertEq(inspected.Data.HighestFloor, 2)
+	assertEq(inspected.Data.TotalMerges, 19)
+	assertEq(inspected.Data.PotsDiscovered, 3)
+	assertEq(fakeStore.User_777._Lock.SessionId, "other_server", "Read-only inspect NEVER touches session lock!")
+end)
+
 print("============================================================")
 print(string.format("RESULTS: %d passed, %d failed (Total: %d)", passed, failed, passed + failed))
 print("============================================================")
