@@ -13,6 +13,7 @@ local EconomyConfig = require(Shared.Config.EconomyConfig)
 local PadConfig = require(Shared.Config.PadConfig)
 local Remotes = require(Shared.Net.Remotes)
 local UITheme = require(script.Parent.UITheme)
+local CameraDirectorController = require(script.Parent.CameraDirectorController)
 
 -- Optional uploaded animations. Empty string = built-in procedural animation.
 local CUSTOM_ANIM_IDS: { [string]: string } = {
@@ -355,20 +356,26 @@ end
 
 local function cancelQTE()
 	if qte then
+		local wasCook = qte.Kind == "Cook"
 		closeTiming()
 		stopAnimation()
+		if wasCook then
+			CameraDirectorController.Cancel()
+		end
 	end
 end
 
 local function finishCook(active: QTE)
 	local distance = math.abs(cursorPosition(active) - 0.5)
 	local accuracy = if distance <= 0.08 then 1 else math.clamp(1 - (distance - 0.08) / 0.42, 0, 1)
+	local isPerfect = accuracy >= EconomyConfig.COOK_PERFECT_ACCURACY
 	closeTiming()
 	cookReadyAt = os.clock() + EconomyConfig.COOK_COOLDOWN_SEC + 0.25 -- latency slack
 	Remotes.GetEvent(Remotes.Events.RequestCookDish):FireServer(accuracy)
-	popMessage(if accuracy >= EconomyConfig.COOK_PERFECT_ACCURACY then "CHEF'S SPECIAL! PERFECT!" else "TASTY!")
+	popMessage(if isPerfect then "CHEF'S SPECIAL! PERFECT!" else "TASTY!")
 	actionBusyUntil = os.clock() + 1.2
 	playAnimation("Toss", 1.2)
+	CameraDirectorController.PulseCookRelease(isPerfect)
 end
 
 local function finishNoodle(active: QTE)
@@ -451,6 +458,7 @@ local function startQTE(kind: "Cook" | "Noodle", anchor: Vector3)
 	currentPrompt = nil
 	if kind == "Cook" then
 		playAnimation("Stir", COOK_DURATION + 0.2)
+		CameraDirectorController.StartCookFocus(anchor)
 	end
 
 	-- Space tosses instead of jumping while the bar is open.

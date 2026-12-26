@@ -12,6 +12,7 @@ local Remotes = require(Shared.Net.Remotes)
 
 local DataService = require(script.Parent.DataService)
 local ExperimentService = require(script.Parent.ExperimentService)
+local TelemetryAggregator = require(script.Parent.TelemetryAggregator)
 local MonetizationService = require(script.Parent.MonetizationService)
 
 local PlaytimeRewardService = {}
@@ -88,6 +89,9 @@ function PlaytimeRewardService.HandleClaim(player: Player, rewardId: any): boole
 	end
 
 	ExperimentService.LogCustomMetric(player, profile, "PlaytimeRewardClaimed", spec.Order)
+	if type(TelemetryAggregator.RecordActivity) == "function" then
+		TelemetryAggregator.RecordActivity(player.UserId, "playtime_reward")
+	end
 	DataService.SyncProfile(player)
 	return true
 end

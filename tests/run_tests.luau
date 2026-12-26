@@ -550,6 +550,190 @@ test("PlayerActivities & StarRating: 1.00x..1.25x payout, +15% VIP chance & boun
 	assertEq(EconomyConfig.CanCookSpecial({ z1a_starter_hall = true }), true)
 end)
 
+-- 17. Full 6-Funnel Analytics (TRAP 6) & v1.2 TelemetryAggregator Per-Pad / Tutorial / Floor / Merge / A/B Verification
+test("Funnels & Telemetry v1.2: 6 TRAP-6 funnels, per-pad %, tutorial steps, floors, merges & A/B cohorts", function()
+	local fs = require("@lune/fs")
+	local luau = require("@lune/luau")
+
+	local nowClock = 5000
+	local loggedFunnels: { [string]: boolean } = {}
+	local loggedOnboardingSteps: { [number]: boolean } = {}
+	local customFieldCombos: { [string]: boolean } = {}
+	local customEventsCount = 0
+
+	local function recordFields(fields: any, forbiddenUserId: string)
+		if type(fields) ~= "table" then
+			return
+		end
+		local c1 = tostring(fields.CustomField01 or "")
+		local c2 = tostring(fields.CustomField02 or "")
+		local c3 = tostring(fields.CustomField03 or "")
+		assert(not string.find(c1, forbiddenUserId, 1, true), "TRAP 6 violation: UserId in CustomField01")
+		assert(not string.find(c2, forbiddenUserId, 1, true), "TRAP 6 violation: UserId in CustomField02")
+		assert(not string.find(c3, forbiddenUserId, 1, true), "TRAP 6 violation: UserId in CustomField03")
+		customFieldCombos[c1 .. "|" .. c2 .. "|" .. c3] = true
+	end
+
+	local mockAnalytics = {
+		LogOnboardingFunnelStepEvent = function(_, player, stepNum, _stepName, fields)
+			loggedFunnels["Onboarding"] = true
+			loggedOnboardingSteps[stepNum] = true
+			recordFields(fields, tostring(player.UserId))
+		end,
+		LogFunnelStepEvent = function(_, player, funnelName, _sessionKey, _stepNum, _stepName, fields)
+			loggedFunnels[funnelName] = true
+			recordFields(fields, tostring(player.UserId))
+		end,
+		LogCustomEvent = function(_, player, _eventName, _val, fields)
+			customEventsCount += 1
+			recordFields(fields, tostring(player.UserId))
+		end,
+		LogEconomyEvent = function(_, player, _flow, _curr, _amt, _bal, _tx, _sku, fields)
+			recordFields(fields, tostring(player.UserId))
+		end,
+	}
+
+	local function node(path: string)
+		return setmetatable({ __path = path }, {
+			__index = function(_, key)
+				if key == "WaitForChild" then
+					return function(_, name)
+						return node(if path == "" then name else path .. "/" .. name)
+					end
+				end
+				return node(if path == "" then key else path .. "/" .. key)
+			end,
+		})
+	end
+
+	local mockEnum = {
+		AnalyticsCustomFieldKeys = {
+			CustomField01 = { Name = "CustomField01" },
+			CustomField02 = { Name = "CustomField02" },
+			CustomField03 = { Name = "CustomField03" },
+		},
+	}
+
+	local env = {
+		game = {
+			GetService = function(_, name)
+				if name == "AnalyticsService" then
+					return mockAnalytics
+				elseif name == "ReplicatedStorage" then
+					return node("")
+				elseif name == "HttpService" then
+					return { JSONEncode = function(_, tbl) return tostring(tbl) end }
+				end
+				return {}
+			end,
+		},
+		require = function(target)
+			local p = target.__path
+			if p == "Shared/Config/ExperimentConfig" then
+				return ExperimentConfig
+			elseif p == "Shared/Types/ProfileTypes" then
+				return {}
+			end
+			error("Unexpected require: " .. tostring(p))
+		end,
+		os = { clock = function() return nowClock end, date = os.date },
+		Enum = mockEnum,
+	}
+
+	local function loadModule(filePath: string)
+		local fnEnv = table.clone(env)
+		fnEnv.script = node(filePath)
+		return luau.load(fs.readFile(filePath), { debugName = filePath, environment = fnEnv, injectGlobals = true })()
+	end
+
+	local ExperimentService = loadModule("src/server/Services/ExperimentService.luau")
+	local TelemetryAggregator = loadModule("src/server/Services/TelemetryAggregator.luau")
+	TelemetryAggregator.ResetAll()
+
+	-- Simulate 2 players explicitly enrolled in EXP-02_TutorialMode (Variant A vs Variant B)
+	local pA = { UserId = 90001 }
+	local profA = {
+		Experiments = { _ActiveL1 = "EXP-02_TutorialMode", _ActiveL2 = "EXP-04_PerkFrequency", ["EXP-02_TutorialMode"] = "EXP02_A", ["EXP-04_PerkFrequency"] = "EXP04_A" },
+		Suppliers = { [1] = 1 },
+		UnlockedPads = {},
+		TutorialCompleted = false,
+	}
+	ExperimentService.InitPlayer(pA, profA)
+	TelemetryAggregator.StartSession(pA.UserId, profA)
+	ExperimentService.LogOnboardingStep(pA, profA, 2, "PlotAssigned")
+	ExperimentService.LogPadPurchase(pA, profA, "z1a_starter_hall", "Zone1A", 1)
+	TelemetryAggregator.RecordPadPurchase(pA.UserId, "z1a_starter_hall", "Zone1A", 1)
+	TelemetryAggregator.RecordPadPurchase(pA.UserId, "z1a_table_ts2", "Zone1A", 2)
+	ExperimentService.LogMergeProgression(pA, profA, "Supplier", nil, 2, 1)
+	ExperimentService.LogMergeProgression(pA, profA, "Staff", "Cook", 2, 2)
+	TelemetryAggregator.RecordMergeDetail(pA.UserId, "Supplier", nil, 2, 1)
+	TelemetryAggregator.RecordMergeDetail(pA.UserId, "Staff", "Cook", 2, 2)
+	ExperimentService.LogActiveGameplayStep(pA, profA, 2, "FirstCookSpecial")
+	TelemetryAggregator.RecordActivity(pA.UserId, "cook_special")
+	ExperimentService.LogMonetizationStep(pA, profA, 2, "Pass_Prompted")
+	nowClock += 48
+	TelemetryAggregator.RecordTutorialStep(pA.UserId, 3)
+	TelemetryAggregator.RecordTutorialComplete(pA.UserId, false)
+	TelemetryAggregator.RecordFloorMilestone(pA.UserId, "zone1b")
+	TelemetryAggregator.EndSession(pA.UserId)
+	ExperimentService.CleanupPlayer(pA.UserId)
+
+	local pB = { UserId = 90002 }
+	local profB = {
+		Experiments = { _ActiveL1 = "EXP-02_TutorialMode", _ActiveL2 = "EXP-04_PerkFrequency", ["EXP-02_TutorialMode"] = "EXP02_B", ["EXP-04_PerkFrequency"] = "EXP04_B" },
+		Suppliers = { [1] = 4 },
+		UnlockedPads = {},
+		TutorialCompleted = false,
+	}
+	ExperimentService.InitPlayer(pB, profB)
+	TelemetryAggregator.StartSession(pB.UserId, profB)
+	TelemetryAggregator.RecordPadPurchase(pB.UserId, "z1a_hire_supplier_lv1", "Zone1A", 0)
+	nowClock += 20
+	TelemetryAggregator.RecordTutorialComplete(pB.UserId, true)
+	TelemetryAggregator.EndSession(pB.UserId)
+	ExperimentService.CleanupPlayer(pB.UserId)
+
+	-- Verify TRAP 6: exactly 6 unique funnels (<= 10 limit) & bounded custom field combinations
+	local funnelCount = 0
+	for _ in pairs(loggedFunnels) do
+		funnelCount += 1
+	end
+	assertEq(funnelCount, 6, "Exactly 6 unique funnels active (<= 10 TRAP 6 cap)")
+	assert(loggedOnboardingSteps[1] and loggedOnboardingSteps[2], "Onboarding funnel steps logged")
+	assert(customEventsCount >= 3, "PadPurchased and AutoMerge_5to1 custom events fired")
+
+	local comboCount = 0
+	for _ in pairs(customFieldCombos) do
+		comboCount += 1
+	end
+	assert(comboCount > 0 and comboCount < 8000, "CustomField01..03 combos strictly < 8,000")
+
+	-- Verify A/B cohort report for EXP-02_TutorialMode
+	local report = TelemetryAggregator.BuildCohortReport("EXP-02_TutorialMode", "2026-12-26")
+	assertEq(report.schema_version, "1.2-ai-ready-full-funnels")
+	local cA = report.cohorts["EXP02_A"]
+	local cB = report.cohorts["EXP02_B"]
+	assert(cA ~= nil and cB ~= nil, "Both A/B cohorts populated cleanly")
+	assertEq(cA.players, 1)
+	assertEq(cA.tutorial.completion_pct, 100)
+	assertEq(cA.tutorial.skip_pct, 0)
+	assertEq(cA.tutorial.median_completion_sec, 48)
+	assertEq(cA.pads.purchase_pct_by_pad["z1a_starter_hall"], 100)
+	assertEq(cA.pads.purchase_pct_by_pad["z1a_table_ts2"], 100)
+	assertEq(cA.floors.unlock_pct["zone1b"], 100)
+	assertEq(cA.merges.total_merges, 2)
+	assertEq(cA.merges.cascade_merges_total, 1)
+	assertEq(cA.merges.supplier_merges_by_tier["T2"], 1)
+	assertEq(cA.merges.staff_merges_by_role["Cook"], 1)
+	assertEq(cA.activities.event_counts["cook_special"], 1)
+	assertEq(cA.activities.participation_pct["cook_special"], 100)
+	assertEq(cB.tutorial.skip_pct, 100)
+	assertEq(cB.pads.purchase_pct_by_pad["z1a_hire_supplier_lv1"], 100)
+
+	local allReport = TelemetryAggregator.BuildAllExperimentsReport("2026-12-26")
+	assert(allReport.experiments["EXP-02_TutorialMode"] ~= nil, "Unified 7-experiment report built")
+end)
+
 print("============================================================")
 print(string.format("RESULTS: %d passed, %d failed (Total: %d)", passed, failed, passed + failed))
 print("============================================================")

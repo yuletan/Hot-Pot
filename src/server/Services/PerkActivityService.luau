@@ -14,6 +14,7 @@ local Remotes = require(Shared.Net.Remotes)
 
 local DataService = require(script.Parent.DataService)
 local ExperimentService = require(script.Parent.ExperimentService)
+local TelemetryAggregator = require(script.Parent.TelemetryAggregator)
 local PlotService = require(script.Parent.PlotService)
 local DiningService = require(script.Parent.DiningService)
 
@@ -244,6 +245,12 @@ function PerkActivityService.Init()
 		end
 
 		ExperimentService.LogCustomMetric(player, profile, "TablePerk_" .. perk.PerkType, 1)
+		if type(ExperimentService.LogActiveGameplayStep) == "function" then
+			ExperimentService.LogActiveGameplayStep(player, profile, 5, "FirstTablePerk")
+		end
+		if type(TelemetryAggregator.RecordActivity) == "function" then
+			TelemetryAggregator.RecordActivity(player.UserId, "table_perk")
+		end
 		Remotes.GetEvent(Remotes.Events.FloatingCashPopup):FireClient(player, {
 			Amount = tipAmount,
 			WorldPos = plot.CashierPos + Vector3.new(0, 5, 0),
@@ -285,6 +292,12 @@ function PerkActivityService.Init()
 		refreshRoomBuff(player.UserId, s)
 
 		ExperimentService.LogCustomMetric(player, profile, "BianLianShowStarted", 1)
+		if type(ExperimentService.LogActiveGameplayStep) == "function" then
+			ExperimentService.LogActiveGameplayStep(player, profile, 6, "FirstBianLianOrCustomerMode")
+		end
+		if type(TelemetryAggregator.RecordActivity) == "function" then
+			TelemetryAggregator.RecordActivity(player.UserId, "bian_lian")
+		end
 		Remotes.GetEvent(Remotes.Events.BianLianState):FireAllClients({
 			PlotIndex = plot.PlotIndex,
 			OwnerUserId = player.UserId,
@@ -318,6 +331,9 @@ function PerkActivityService.Init()
 		profile.Cash += bonus
 		profile.StarXP += EconomyConfig.NOODLE_STAR_XP
 		recomputeStarRating(profile)
+		if type(TelemetryAggregator.RecordActivity) == "function" then
+			TelemetryAggregator.RecordActivity(player.UserId, "noodle_qte")
+		end
 		local stagePos = plotPoint(plot, STAGE_OFFSET)
 		popup(player, bonus, stagePos, "NOODLE DANCE")
 		broadcastActivity({
@@ -349,11 +365,14 @@ function PerkActivityService.Init()
 		s.LastSauceMix = now
 		local bonus = math.max(25, math.floor(profile.RollingCashPerMin * 0.18))
 		profile.Cash += bonus
+		if type(TelemetryAggregator.RecordActivity) == "function" then
+			TelemetryAggregator.RecordActivity(player.UserId, "sauce_mix")
+		end
 		broadcastActivity({ Kind = "SauceMix", PlotIndex = plot.PlotIndex, WorldPos = saucePos, ByPlayer = true })
 		DataService.SyncProfile(player)
 	end)
 
-	-- 5. Cook Special at the Kitchen Pass (10s cooldown; next seated table gets the Chef's Special bill)
+	-- 5. Cook Special at the Kitchen Pass (25s cooldown; next seated table gets the Chef's Special bill)
 	Remotes.GetEvent(Remotes.Events.RequestCookDish).OnServerEvent:Connect(function(player: Player, accuracy: any)
 		local profile = DataService.GetProfile(player.UserId)
 		local plot = PlotService.GetPlotForUser(player.UserId)
@@ -384,6 +403,16 @@ function PerkActivityService.Init()
 		DiningService.GrantNextTableBonus(player.UserId, EconomyConfig.CHEF_SPECIAL_BONUS)
 
 		ExperimentService.LogCustomMetric(player, profile, "CookSpecial", 1)
+		ExperimentService.LogOnboardingStep(player, profile, 7, "Tut_FirstActiveCook")
+		if type(ExperimentService.LogActiveGameplayStep) == "function" then
+			ExperimentService.LogActiveGameplayStep(player, profile, 2, "FirstCookSpecial")
+		end
+		if type(TelemetryAggregator.RecordTutorialStep) == "function" then
+			TelemetryAggregator.RecordTutorialStep(player.UserId, 7)
+		end
+		if type(TelemetryAggregator.RecordActivity) == "function" then
+			TelemetryAggregator.RecordActivity(player.UserId, "cook_special")
+		end
 		popup(player, tip, kitchenPos, "CHEF'S SPECIAL")
 		broadcastActivity({
 			Kind = "KitchenCook",
@@ -415,6 +444,12 @@ function PerkActivityService.Init()
 		end
 		profile.StarXP += EconomyConfig.SOUP_STAR_XP
 		recomputeStarRating(profile)
+		if type(ExperimentService.LogActiveGameplayStep) == "function" then
+			ExperimentService.LogActiveGameplayStep(player, profile, 3, "FirstSoupPour")
+		end
+		if type(TelemetryAggregator.RecordActivity) == "function" then
+			TelemetryAggregator.RecordActivity(player.UserId, "soup_pour")
+		end
 		popup(player, bonus, tablePos, "SOUP POUR") -- paid out with the bill at checkout
 		broadcastActivity({
 			Kind = "PourSoup",
@@ -455,6 +490,12 @@ function PerkActivityService.Init()
 		profile.Cash += tip
 		profile.StarXP += EconomyConfig.CLEAR_STAR_XP
 		recomputeStarRating(profile)
+		if type(ExperimentService.LogActiveGameplayStep) == "function" then
+			ExperimentService.LogActiveGameplayStep(player, profile, 4, "FirstClearTable")
+		end
+		if type(TelemetryAggregator.RecordActivity) == "function" then
+			TelemetryAggregator.RecordActivity(player.UserId, "clear_table")
+		end
 		popup(player, tip, tablePos, "TIDY TIP")
 		broadcastActivity({
 			Kind = "ClearTable",

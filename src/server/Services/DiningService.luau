@@ -450,6 +450,13 @@ function DiningService.Init()
 			PlotService.UpdateCashierCash(player.UserId, 0)
 		end
 		ExperimentService.LogCashEconomy(player, profile, Enum.AnalyticsEconomyFlowType.Source, collected, profile.Cash, "CashierCollect", "Level1Cashier")
+		ExperimentService.LogOnboardingStep(player, profile, 5, "Tut_FirstCashCollect")
+		if type(TelemetryAggregator.RecordTutorialStep) == "function" then
+			TelemetryAggregator.RecordTutorialStep(player.UserId, 5)
+		end
+		if type(TelemetryAggregator.RecordActivity) == "function" then
+			TelemetryAggregator.RecordActivity(player.UserId, "cash_collect")
+		end
 		DataService.SyncProfile(player)
 	end)
 end

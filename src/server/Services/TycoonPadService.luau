@@ -125,6 +125,16 @@ function TycoonPadService.HandleStepPad(player: Player, padId: string): boolean
 		ExperimentService.LogCashEconomy(player, profile, Enum.AnalyticsEconomyFlowType.Sink, cost, profile.Cash, "PadPurchase", padId)
 	end
 
+	local function countUnlockedPads(unlockedPads: { [string]: boolean }): number
+		local count = 0
+		for _, unlocked in pairs(unlockedPads) do
+			if unlocked then
+				count += 1
+			end
+		end
+		return count
+	end
+
 	local merges = {}
 	if pad.Kind == "SupplierSpawner" and pad.SpawnerTier then
 		profile.SpawnerPurchaseCounts = profile.SpawnerPurchaseCounts or {}
@@ -140,30 +150,100 @@ function TycoonPadService.HandleStepPad(player: Player, padId: string): boolean
 		PlotService.SpawnUnlockedPadVisual(plot, pad)
 	end
 
-	-- Broadcast automatic 5-to-1 cascading merges (ZERO Merge UI!)
+	-- Per-button / per-upgrade analytics + PadPurchaseMilestones funnel (Steps 1..10)
+	local uniqueUnlocked = countUnlockedPads(profile.UnlockedPads)
+	if type(ExperimentService.LogPadPurchase) == "function" then
+		ExperimentService.LogPadPurchase(player, profile, padId, pad.Zone, uniqueUnlocked)
+	end
+	if type(TelemetryAggregator.RecordPadPurchase) == "function" then
+		TelemetryAggregator.RecordPadPurchase(player.UserId, padId, pad.Zone, uniqueUnlocked)
+	end
+
+	-- Broadcast automatic 5-to-1 cascading merges (ZERO Merge UI!) + MergeProgression funnel
 	if #merges > 0 then
 		local toastEv = Remotes.GetEvent(Remotes.Events.AutoMergeToast)
-		for _, m in ipairs(merges) do
+		for cascadeIdx, m in ipairs(merges) do
 			profile.Zone1BFirstMergesCount += 1
-			TelemetryAggregator.RecordMerge(player.UserId)
-			ExperimentService.LogCustomMetric(player, profile, "AutoMerge_5to1", m.ToTier)
+			if type(TelemetryAggregator.RecordMergeDetail) == "function" then
+				TelemetryAggregator.RecordMergeDetail(player.UserId, m.Category, m.Role, m.ToTier, cascadeIdx)
+			else
+				TelemetryAggregator.RecordMerge(player.UserId)
+			end
+			if type(ExperimentService.LogMergeProgression) == "function" then
+				ExperimentService.LogMergeProgression(player, profile, m.Category, m.Role, m.ToTier, cascadeIdx)
+			else
+				ExperimentService.LogCustomMetric(player, profile, "AutoMerge_5to1", m.ToTier)
+			end
 			toastEv:FireClient(player, m)
 		end
 	end
 
-	-- Milestone hooks & EXP-06 Soft Shop Nudge after Zone 1B Unlock
+	-- Tutorial milestone hooks (Onboarding Steps 3, 4, 6)
+	if padId == "z1a_starter_hall" then
+		ExperimentService.LogOnboardingStep(player, profile, 3, "Tut_StarterHall")
+		if type(TelemetryAggregator.RecordTutorialStep) == "function" then
+			TelemetryAggregator.RecordTutorialStep(player.UserId, 3)
+		end
+	elseif padId == "z1a_table_ts2" then
+		ExperimentService.LogOnboardingStep(player, profile, 4, "Tut_FirstTable")
+		if type(TelemetryAggregator.RecordTutorialStep) == "function" then
+			TelemetryAggregator.RecordTutorialStep(player.UserId, 4)
+		end
+	elseif padId == "z1a_kitchen_pass" then
+		ExperimentService.LogOnboardingStep(player, profile, 6, "Tut_KitchenPass")
+		if type(TelemetryAggregator.RecordTutorialStep) == "function" then
+			TelemetryAggregator.RecordTutorialStep(player.UserId, 6)
+		end
+	end
+
+	-- Zone & Floor Progression Funnel (Steps 2..7) + EXP-06 Soft Shop Nudge
+	local sessionKey = tostring(player.UserId)
 	if padId == "z1b_intake_conveyor" then
 		TelemetryAggregator.RecordConveyorUnlock(player.UserId)
-		ExperimentService.LogOnboardingStep(player, profile, 4, "UnlockedIntakeConveyor")
+		ExperimentService.LogProgressionFunnel(player, profile, "ZoneProgression", sessionKey, 2, "Zone1B_ConveyorAFK")
 	elseif padId == "z1b_unlock" then
-		ExperimentService.LogProgressionFunnel(player, profile, "ZoneProgression", tostring(player.UserId), 2, "Zone1B_Unlocked")
+		ExperimentService.LogProgressionFunnel(player, profile, "ZoneProgression", sessionKey, 3, "Zone1B_Unlocked")
+		if type(TelemetryAggregator.RecordFloorMilestone) == "function" then
+			TelemetryAggregator.RecordFloorMilestone(player.UserId, "zone1b")
+		end
 		if ExperimentService.IsVariantB(profile, "EXP-06_ShopPromptTiming") and not profile.GamepassesOwned["AutoCollect"] then
 			Remotes.GetEvent(Remotes.Events.SoftShopNudge):FireClient(player, "AutoCollect")
+			if type(ExperimentService.LogMonetizationStep) == "function" then
+				ExperimentService.LogMonetizationStep(player, profile, 2, "Pass_Prompted")
+			end
+		end
+	elseif padId == "z1b_bian_lian_stage" then
+		ExperimentService.LogProgressionFunnel(player, profile, "ZoneProgression", sessionKey, 4, "Floor1_Complete")
+		if type(TelemetryAggregator.RecordFloorMilestone) == "function" then
+			TelemetryAggregator.RecordFloorMilestone(player.UserId, "floor1_complete")
 		end
 	elseif padId == "z2_mezzanine_unlock" then
-		ExperimentService.LogProgressionFunnel(player, profile, "ZoneProgression", tostring(player.UserId), 3, "Zone2_MezzanineUnlocked")
+		ExperimentService.LogProgressionFunnel(player, profile, "ZoneProgression", sessionKey, 5, "Floor2_MezzanineUnlocked")
+		if type(TelemetryAggregator.RecordFloorMilestone) == "function" then
+			TelemetryAggregator.RecordFloorMilestone(player.UserId, "floor2_unlock")
+		end
+	elseif padId == "z2_gallery_tea" then
+		if type(TelemetryAggregator.RecordFloorMilestone) == "function" then
+			TelemetryAggregator.RecordFloorMilestone(player.UserId, "floor2_complete")
+		end
 	elseif padId == "z3_rooftop_unlock" then
-		ExperimentService.LogProgressionFunnel(player, profile, "ZoneProgression", tostring(player.UserId), 4, "Zone3_RooftopUnlocked")
+		ExperimentService.LogProgressionFunnel(player, profile, "ZoneProgression", sessionKey, 6, "Floor3_RooftopUnlocked")
+		if type(TelemetryAggregator.RecordFloorMilestone) == "function" then
+			TelemetryAggregator.RecordFloorMilestone(player.UserId, "floor3_unlock")
+		end
+	elseif padId == "z3_presidential_suite" then
+		ExperimentService.LogProgressionFunnel(player, profile, "ZoneProgression", sessionKey, 7, "Floor3_PresidentialMaxed")
+		if type(TelemetryAggregator.RecordFloorMilestone) == "function" then
+			TelemetryAggregator.RecordFloorMilestone(player.UserId, "floor3_presidential")
+		end
+	end
+
+	-- Floor 1 completion also triggers if player unlocked 22 unique pads in any order
+	if uniqueUnlocked >= 22 then
+		ExperimentService.LogProgressionFunnel(player, profile, "ZoneProgression", sessionKey, 4, "Floor1_Complete")
+		if type(TelemetryAggregator.RecordFloorMilestone) == "function" then
+			TelemetryAggregator.RecordFloorMilestone(player.UserId, "floor1_complete")
+		end
 	end
 
 	refreshPlotPads(plot, profile)
@@ -176,20 +256,37 @@ function TycoonPadService.Init()
 		TycoonPadService.HandleStepPad(player, padId)
 	end)
 
-	-- Tutorial step completion remote (EXP-02 Simple / SuperSimple + Skip button; C4 finite-number guard)
+	-- Tutorial step completion remote (EXP-02 6-Step Guided vs 3-Step Fast + Skip button; C4 finite-number guard)
 	Remotes.GetEvent(Remotes.Events.RequestTutorialStep).OnServerEvent:Connect(function(player: Player, action: any)
 		local profile = DataService.GetProfile(player.UserId)
 		if not profile then
 			return
 		end
-		if action == "Complete" or action == "Skip" then
-			profile.TutorialCompleted = true
-			TelemetryAggregator.RecordTutorialComplete(player.UserId)
-			ExperimentService.LogOnboardingStep(player, profile, 3, "Tutorial_" .. tostring(action))
-			DataService.SyncProfile(player)
+		if action == "Complete" then
+			if not profile.TutorialCompleted then
+				profile.TutorialCompleted = true
+				profile.Cash += 150 -- One-time tutorial completion welcome bonus
+				TelemetryAggregator.RecordTutorialComplete(player.UserId, false)
+				ExperimentService.LogOnboardingStep(player, profile, 8, "Tut_Completed")
+				ExperimentService.LogCustomMetric(player, profile, "Tutorial_Completed", 1)
+				DataService.SyncProfile(player)
+			end
+		elseif action == "Skip" then
+			if not profile.TutorialCompleted then
+				profile.TutorialCompleted = true
+				TelemetryAggregator.RecordTutorialComplete(player.UserId, true)
+				ExperimentService.LogCustomMetric(player, profile, "Tutorial_Skipped", 1)
+				DataService.SyncProfile(player)
+			end
 		elseif isFiniteNumber(action) then
-			profile.TutorialStep = math.clamp(math.floor(action), 1, 4)
-			DataService.SyncProfile(player)
+			local stepNum = math.clamp(math.floor(action), 1, 6)
+			if stepNum > (profile.TutorialStep or 0) then
+				profile.TutorialStep = stepNum
+				if type(TelemetryAggregator.RecordTutorialStep) == "function" then
+					TelemetryAggregator.RecordTutorialStep(player.UserId, stepNum + 2)
+				end
+				DataService.SyncProfile(player)
+			end
 		end
 	end)
 end

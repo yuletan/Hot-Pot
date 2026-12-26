@@ -1,7 +1,12 @@
 --!strict
--- AI-Ready Telemetry Aggregator (GDD §8B Standardized JSON Cohort Export)
--- Tracks 5m/15m/30m retention milestones, median session duration, merges/min, supply idle downtime %,
--- tutorial completion %, gamepass conversion %, and ARPDAU per experiment cohort.
+-- AI-Ready Telemetry Aggregator (GDD §8B Standardized JSON Cohort Export — v1.2 Full Funnel & Per-Pad Edition)
+-- Tracks per A/B experiment cohort across all 7 experiments (EXP-01..EXP-07):
+--   * Core retention (5m/15m/30m), median session duration, merges/min, supply idle downtime %, ARPDAU & conversion
+--   * Tutorial step funnel (step_1..step_8 reach %, completion %, skip %, median completion seconds)
+--   * Per-button / per-upgrade purchase stats (count & % of players who bought EVERY individual padId)
+--   * Floor & zone unlock funnels (Zone 1B, Floor 1 Complete, Floor 2, Floor 3, Presidential + median time-to-unlock)
+--   * Merge telemetry (total, cascades, Supplier merges by tier T2..T13, Staff merges by role)
+--   * Active gameplay participation (Cook Special, Pour Soup, Clear Table, Table Perks, Bian Lian, Customer Mode, etc.)
 
 local HttpService = game:GetService("HttpService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -17,11 +22,21 @@ export type SessionMetrics = {
 	JoinTime: number,
 	Experiments: { [string]: string },
 	MergesCount: number,
+	CascadeMergesCount: number,
+	SupplierMergesByTier: { [string]: number },
+	StaffMergesByRole: { [string]: number },
 	SupplierHiresCount: number,
 	HighestSupplierTier: number,
 	ReachedFirstMerge: boolean,
 	UnlockedConveyor: boolean,
 	TutorialCompleted: boolean,
+	TutorialSkipped: boolean,
+	TutorialDurationSec: number?,
+	TutorialStepsReached: { [number]: boolean },
+	PadsPurchasedCounts: { [string]: number },
+	UniquePadsUnlocked: number,
+	FloorMilestonesMin: { [string]: number },
+	ActivityCounts: { [string]: number },
 	KitchenStallSec: number,
 	RobuxSpent: number,
 	Reached5m: boolean,
@@ -33,6 +48,10 @@ export type CohortBucket = {
 	players: number,
 	sessionDurationsMin: { number },
 	totalMergesPerMin: number,
+	totalMerges: number,
+	totalCascadeMerges: number,
+	supplierMergesByTier: { [string]: number },
+	staffMergesByRole: { [string]: number },
 	totalSupplierHires: number,
 	totalHighestSupplierTier: number,
 	reached5mCount: number,
@@ -41,6 +60,16 @@ export type CohortBucket = {
 	reachedFirstMergeCount: number,
 	unlockedConveyorCount: number,
 	tutorialCompletedCount: number,
+	tutorialSkippedCount: number,
+	tutorialDurationsSec: { number },
+	tutorialStepReachCounts: { [number]: number },
+	padBuyersCount: { [string]: number },
+	padPurchasesTotal: { [string]: number },
+	totalUniquePadsUnlocked: number,
+	floorMilestoneCounts: { [string]: number },
+	floorMilestoneTimesMin: { [string]: { number } },
+	activityPlayersCount: { [string]: number },
+	activityEventsTotal: { [string]: number },
 	totalStallSec: number,
 	totalSessionSec: number,
 	purchasersCount: number,
@@ -63,6 +92,10 @@ local function getOrCreateBucket(expId: string, variant: string): CohortBucket
 			players = 0,
 			sessionDurationsMin = {},
 			totalMergesPerMin = 0,
+			totalMerges = 0,
+			totalCascadeMerges = 0,
+			supplierMergesByTier = {},
+			staffMergesByRole = {},
 			totalSupplierHires = 0,
 			totalHighestSupplierTier = 0,
 			reached5mCount = 0,
@@ -71,6 +104,16 @@ local function getOrCreateBucket(expId: string, variant: string): CohortBucket
 			reachedFirstMergeCount = 0,
 			unlockedConveyorCount = 0,
 			tutorialCompletedCount = 0,
+			tutorialSkippedCount = 0,
+			tutorialDurationsSec = {},
+			tutorialStepReachCounts = {},
+			padBuyersCount = {},
+			padPurchasesTotal = {},
+			totalUniquePadsUnlocked = 0,
+			floorMilestoneCounts = {},
+			floorMilestoneTimesMin = {},
+			activityPlayersCount = {},
+			activityEventsTotal = {},
 			totalStallSec = 0,
 			totalSessionSec = 0,
 			purchasersCount = 0,
@@ -99,8 +142,26 @@ local function round2(v: number): number
 	return math.floor(v * 100 + 0.5) / 100
 end
 
+local function countUnlockedPads(unlockedPads: { [string]: boolean }?): number
+	if not unlockedPads then
+		return 0
+	end
+	local count = 0
+	for _, isUnlocked in pairs(unlockedPads) do
+		if isUnlocked then
+			count += 1
+		end
+	end
+	return count
+end
+
 function TelemetryAggregator.SetWebhookUrl(url: string?)
 	webhookUrl = url
+end
+
+function TelemetryAggregator.ResetAll()
+	table.clear(activeSessions)
+	table.clear(cohortsByExp)
 end
 
 function TelemetryAggregator.StartSession(userId: number, profile: PlayerProfile)
@@ -111,16 +172,36 @@ function TelemetryAggregator.StartSession(userId: number, profile: PlayerProfile
 			break
 		end
 	end
+
+	local initialPads: { [string]: number } = {}
+	if profile.UnlockedPads then
+		for padId, unlocked in pairs(profile.UnlockedPads) do
+			if unlocked then
+				initialPads[padId] = 1
+			end
+		end
+	end
+
 	activeSessions[userId] = {
 		UserId = userId,
 		JoinTime = os.clock(),
 		Experiments = table.clone(profile.Experiments),
 		MergesCount = 0,
+		CascadeMergesCount = 0,
+		SupplierMergesByTier = {},
+		StaffMergesByRole = {},
 		SupplierHiresCount = 0,
 		HighestSupplierTier = highestSup,
 		ReachedFirstMerge = false,
 		UnlockedConveyor = profile.UnlockedPads["z1b_intake_conveyor"] == true,
 		TutorialCompleted = profile.TutorialCompleted,
+		TutorialSkipped = false,
+		TutorialDurationSec = nil,
+		TutorialStepsReached = { [1] = true },
+		PadsPurchasedCounts = initialPads,
+		UniquePadsUnlocked = countUnlockedPads(profile.UnlockedPads),
+		FloorMilestonesMin = {},
+		ActivityCounts = {},
 		KitchenStallSec = 0,
 		RobuxSpent = 0,
 		Reached5m = false,
@@ -157,6 +238,28 @@ function TelemetryAggregator.RecordMerge(userId: number)
 	end
 end
 
+function TelemetryAggregator.RecordMergeDetail(userId: number, category: string, role: string?, toTier: number, cascadeDepth: number?)
+	local s = activeSessions[userId]
+	if not s then
+		return
+	end
+	s.MergesCount += 1
+	s.ReachedFirstMerge = true
+	if (cascadeDepth or 1) >= 2 then
+		s.CascadeMergesCount += 1
+	end
+	if category == "Supplier" then
+		local tierKey = "T" .. tostring(math.floor(toTier))
+		s.SupplierMergesByTier[tierKey] = (s.SupplierMergesByTier[tierKey] or 0) + 1
+		if toTier > s.HighestSupplierTier then
+			s.HighestSupplierTier = toTier
+		end
+	else
+		local roleKey = role or "Staff"
+		s.StaffMergesByRole[roleKey] = (s.StaffMergesByRole[roleKey] or 0) + 1
+	end
+end
+
 function TelemetryAggregator.RecordSupplierHire(userId: number, highestTierNow: number)
 	local s = activeSessions[userId]
 	if s then
@@ -167,18 +270,66 @@ function TelemetryAggregator.RecordSupplierHire(userId: number, highestTierNow: 
 	end
 end
 
+function TelemetryAggregator.RecordPadPurchase(userId: number, padId: string, _zone: string?, uniqueUnlockedCount: number?)
+	local s = activeSessions[userId]
+	if not s then
+		return
+	end
+	s.PadsPurchasedCounts[padId] = (s.PadsPurchasedCounts[padId] or 0) + 1
+	if uniqueUnlockedCount ~= nil and uniqueUnlockedCount > s.UniquePadsUnlocked then
+		s.UniquePadsUnlocked = uniqueUnlockedCount
+	end
+end
+
+function TelemetryAggregator.RecordFloorMilestone(userId: number, milestoneKey: string)
+	local s = activeSessions[userId]
+	if not s then
+		return
+	end
+	if s.FloorMilestonesMin[milestoneKey] == nil then
+		local elapsedMin = math.max(0, (os.clock() - s.JoinTime) / 60)
+		s.FloorMilestonesMin[milestoneKey] = round2(elapsedMin)
+	end
+end
+
 function TelemetryAggregator.RecordConveyorUnlock(userId: number)
 	local s = activeSessions[userId]
 	if s then
 		s.UnlockedConveyor = true
+		TelemetryAggregator.RecordFloorMilestone(userId, "conveyor_afk")
 	end
 end
 
-function TelemetryAggregator.RecordTutorialComplete(userId: number)
+function TelemetryAggregator.RecordTutorialStep(userId: number, stepNumber: number)
 	local s = activeSessions[userId]
-	if s then
-		s.TutorialCompleted = true
+	if not s then
+		return
 	end
+	s.TutorialStepsReached[math.floor(stepNumber)] = true
+end
+
+function TelemetryAggregator.RecordTutorialComplete(userId: number, skipped: boolean?)
+	local s = activeSessions[userId]
+	if not s then
+		return
+	end
+	s.TutorialCompleted = true
+	if skipped == true then
+		s.TutorialSkipped = true
+	else
+		s.TutorialStepsReached[8] = true
+		if s.TutorialDurationSec == nil then
+			s.TutorialDurationSec = math.max(1, os.clock() - s.JoinTime)
+		end
+	end
+end
+
+function TelemetryAggregator.RecordActivity(userId: number, activityKind: string)
+	local s = activeSessions[userId]
+	if not s then
+		return
+	end
+	s.ActivityCounts[activityKind] = (s.ActivityCounts[activityKind] or 0) + 1
 end
 
 function TelemetryAggregator.RecordGamepassPurchase(userId: number, priceRobux: number)
@@ -209,6 +360,15 @@ function TelemetryAggregator.EndSession(userId: number)
 			b.players += 1
 			table.insert(b.sessionDurationsMin, sessionMin)
 			b.totalMergesPerMin += mergesPerMin
+			b.totalMerges += s.MergesCount
+			b.totalCascadeMerges += s.CascadeMergesCount
+			for tierKey, cnt in pairs(s.SupplierMergesByTier) do
+				b.supplierMergesByTier[tierKey] = (b.supplierMergesByTier[tierKey] or 0) + cnt
+			end
+			for roleKey, cnt in pairs(s.StaffMergesByRole) do
+				b.staffMergesByRole[roleKey] = (b.staffMergesByRole[roleKey] or 0) + cnt
+			end
+
 			b.totalSupplierHires += s.SupplierHiresCount
 			b.totalHighestSupplierTier += s.HighestSupplierTier
 			if s.Reached5m then b.reached5mCount += 1 end
@@ -216,7 +376,47 @@ function TelemetryAggregator.EndSession(userId: number)
 			if s.Reached30m then b.reached30mCount += 1 end
 			if s.ReachedFirstMerge then b.reachedFirstMergeCount += 1 end
 			if s.UnlockedConveyor then b.unlockedConveyorCount += 1 end
-			if s.TutorialCompleted then b.tutorialCompletedCount += 1 end
+
+			if s.TutorialCompleted then
+				b.tutorialCompletedCount += 1
+			end
+			if s.TutorialSkipped then
+				b.tutorialSkippedCount += 1
+			end
+			if s.TutorialDurationSec ~= nil then
+				table.insert(b.tutorialDurationsSec, s.TutorialDurationSec)
+			end
+			for stepNum, reached in pairs(s.TutorialStepsReached) do
+				if reached then
+					b.tutorialStepReachCounts[stepNum] = (b.tutorialStepReachCounts[stepNum] or 0) + 1
+				end
+			end
+
+			b.totalUniquePadsUnlocked += s.UniquePadsUnlocked
+			for padId, cnt in pairs(s.PadsPurchasedCounts) do
+				if cnt > 0 then
+					b.padBuyersCount[padId] = (b.padBuyersCount[padId] or 0) + 1
+					b.padPurchasesTotal[padId] = (b.padPurchasesTotal[padId] or 0) + cnt
+				end
+			end
+
+			for milestoneKey, timeMin in pairs(s.FloorMilestonesMin) do
+				b.floorMilestoneCounts[milestoneKey] = (b.floorMilestoneCounts[milestoneKey] or 0) + 1
+				local list = b.floorMilestoneTimesMin[milestoneKey]
+				if not list then
+					list = {}
+					b.floorMilestoneTimesMin[milestoneKey] = list
+				end
+				table.insert(list, timeMin)
+			end
+
+			for actKind, cnt in pairs(s.ActivityCounts) do
+				if cnt > 0 then
+					b.activityPlayersCount[actKind] = (b.activityPlayersCount[actKind] or 0) + 1
+					b.activityEventsTotal[actKind] = (b.activityEventsTotal[actKind] or 0) + cnt
+				end
+			end
+
 			b.totalStallSec += s.KitchenStallSec
 			b.totalSessionSec += sessionSec
 			if s.RobuxSpent > 0 then
@@ -227,13 +427,41 @@ function TelemetryAggregator.EndSession(userId: number)
 	end
 end
 
--- Produces the standardized AI-Ready JSON cohort summary table (GDD §8B + EXP-07 Supply-Demand KPIs)
+-- Produces the standardized AI-Ready JSON cohort summary table (GDD §8B + Full Funnel & Per-Pad KPIs)
 function TelemetryAggregator.BuildCohortReport(experimentId: string, dateRange: string?): { [string]: any }
 	local buckets = cohortsByExp[experimentId] or {}
 	local cohortsOut: { [string]: any } = {}
 	for variant, b in pairs(buckets) do
 		local p = math.max(1, b.players)
 		local avgStallPct = if b.totalSessionSec > 0 then (b.totalStallSec / b.totalSessionSec) * 100 else 0
+
+		local tutorialStepPct: { [string]: number } = {}
+		for stepNum, cnt in pairs(b.tutorialStepReachCounts) do
+			tutorialStepPct["step_" .. tostring(stepNum)] = round2((cnt / p) * 100)
+		end
+
+		local padPurchasePct: { [string]: number } = {}
+		local padPurchaseCounts: { [string]: number } = {}
+		for padId, buyers in pairs(b.padBuyersCount) do
+			padPurchasePct[padId] = round2((buyers / p) * 100)
+			padPurchaseCounts[padId] = b.padPurchasesTotal[padId] or buyers
+		end
+
+		local floorUnlockPct: { [string]: number } = {}
+		local floorMedianMin: { [string]: number } = {}
+		for milestoneKey, cnt in pairs(b.floorMilestoneCounts) do
+			floorUnlockPct[milestoneKey] = round2((cnt / p) * 100)
+			local times = b.floorMilestoneTimesMin[milestoneKey]
+			floorMedianMin[milestoneKey] = if times then round2(computeMedian(times)) else 0
+		end
+
+		local activityParticipationPct: { [string]: number } = {}
+		local activityCounts: { [string]: number } = {}
+		for actKind, buyers in pairs(b.activityPlayersCount) do
+			activityParticipationPct[actKind] = round2((buyers / p) * 100)
+			activityCounts[actKind] = b.activityEventsTotal[actKind] or buyers
+		end
+
 		cohortsOut[variant] = {
 			players = b.players,
 			median_session_min = round2(computeMedian(b.sessionDurationsMin)),
@@ -250,14 +478,53 @@ function TelemetryAggregator.BuildCohortReport(experimentId: string, dateRange: 
 			avg_kitchen_stall_sec = round2(b.totalStallSec / p),
 			gamepass_conversion_pct = round2((b.purchasersCount / p) * 100),
 			arpdau_robux = round2(b.totalRobux / p),
+			-- v1.2 Granular Funnel & Upgrade Breakdowns (per A/B cohort!)
+			tutorial = {
+				completion_pct = round2((b.tutorialCompletedCount / p) * 100),
+				skip_pct = round2((b.tutorialSkippedCount / p) * 100),
+				median_completion_sec = round2(computeMedian(b.tutorialDurationsSec)),
+				step_reach_pct = tutorialStepPct,
+			},
+			pads = {
+				avg_unique_pads_unlocked = round2(b.totalUniquePadsUnlocked / p),
+				purchase_pct_by_pad = padPurchasePct,
+				purchase_count_by_pad = padPurchaseCounts,
+			},
+			floors = {
+				unlock_pct = floorUnlockPct,
+				median_time_to_unlock_min = floorMedianMin,
+			},
+			merges = {
+				total_merges = b.totalMerges,
+				avg_merges_per_player = round2(b.totalMerges / p),
+				cascade_merges_total = b.totalCascadeMerges,
+				supplier_merges_by_tier = table.clone(b.supplierMergesByTier),
+				staff_merges_by_role = table.clone(b.staffMergesByRole),
+			},
+			activities = {
+				participation_pct = activityParticipationPct,
+				event_counts = activityCounts,
+			},
 		}
 	end
 
 	return {
-		schema_version = "1.1-ai-ready-2layer",
+		schema_version = "1.2-ai-ready-full-funnels",
 		experiment_id = experimentId,
 		date_range = dateRange or os.date("!%Y-%m-%d"),
 		cohorts = cohortsOut,
+	}
+end
+
+function TelemetryAggregator.BuildAllExperimentsReport(dateRange: string?): { [string]: any }
+	local byExp: { [string]: any } = {}
+	for _, expDef in ipairs(ExperimentConfig.Definitions) do
+		byExp[expDef.Id] = TelemetryAggregator.BuildCohortReport(expDef.Id, dateRange)
+	end
+	return {
+		schema_version = "1.2-ai-ready-full-funnels",
+		date_range = dateRange or os.date("!%Y-%m-%d"),
+		experiments = byExp,
 	}
 end
 

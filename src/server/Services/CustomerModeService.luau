@@ -13,6 +13,7 @@ local Remotes = require(Shared.Net.Remotes)
 
 local DataService = require(script.Parent.DataService)
 local ExperimentService = require(script.Parent.ExperimentService)
+local TelemetryAggregator = require(script.Parent.TelemetryAggregator)
 local PlotService = require(script.Parent.PlotService)
 
 type CustomerSession = {
@@ -111,6 +112,13 @@ function CustomerModeService.Init()
 			LastDipTime = 0,
 			LastCoolTime = 0,
 		}
+		local visitorProf = DataService.GetProfile(player.UserId)
+		if visitorProf and type(ExperimentService.LogActiveGameplayStep) == "function" then
+			ExperimentService.LogActiveGameplayStep(player, visitorProf, 6, "FirstBianLianOrCustomerMode")
+		end
+		if type(TelemetryAggregator.RecordActivity) == "function" then
+			TelemetryAggregator.RecordActivity(player.UserId, "customer_mode")
+		end
 		syncSession(player)
 	end)
 

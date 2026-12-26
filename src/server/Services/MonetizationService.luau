@@ -68,6 +68,10 @@ function MonetizationService.Init()
 		if not spec then
 			return
 		end
+		local profile = DataService.GetProfile(player.UserId)
+		if profile and type(ExperimentService.LogMonetizationStep) == "function" then
+			ExperimentService.LogMonetizationStep(player, profile, 2, "Pass_Prompted")
+		end
 		if spec.RobloxPassId > 0 then
 			pcall(function()
 				MarketplaceService:PromptGamePassPurchase(player, spec.RobloxPassId)
@@ -93,8 +97,20 @@ function MonetizationService.Init()
 					return
 				end
 				profile.GamepassesOwned[pass.Key] = true
+				local ownedCount = 0
+				for _, owned in pairs(profile.GamepassesOwned) do
+					if owned then
+						ownedCount += 1
+					end
+				end
 				TelemetryAggregator.RecordGamepassPurchase(player.UserId, pass.PriceRobux)
 				ExperimentService.LogCustomMetric(player, profile, "GamepassPurchased_" .. pass.Key, pass.PriceRobux)
+				if type(ExperimentService.LogMonetizationStep) == "function" then
+					ExperimentService.LogMonetizationStep(player, profile, 3, "FirstPass_Purchased")
+					if ownedCount >= 2 then
+						ExperimentService.LogMonetizationStep(player, profile, 4, "RepeatPass_Purchased")
+					end
+				end
 				MonetizationService.ApplyCharacterPerks(player)
 				DataService.SyncProfile(player)
 				break

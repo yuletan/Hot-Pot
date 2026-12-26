@@ -71,6 +71,10 @@ local function onPlayerAdded(player: Player)
 
 	local plot = PlotService.AssignPlot(player)
 	if plot then
+		ExperimentService.LogOnboardingStep(player, profile, 2, "PlotAssigned")
+		if type(TelemetryAggregator.RecordTutorialStep) == "function" then
+			TelemetryAggregator.RecordTutorialStep(player.UserId, 2)
+		end
 		TycoonPadService.RestorePlotVisuals(player)
 		local function placeAtPlot(char: Model)
 			task.defer(function()
@@ -92,6 +96,9 @@ end
 local function onPlayerRemoving(player: Player)
 	local userId = player.UserId
 	TelemetryAggregator.EndSession(userId)
+	if type(ExperimentService.CleanupPlayer) == "function" then
+		ExperimentService.CleanupPlayer(userId)
+	end
 	PlaytimeRewardService.CleanupPlayer(userId)
 	CustomerModeService.CleanupPlayer(userId)
 	PerkActivityService.CleanupPlayer(userId)

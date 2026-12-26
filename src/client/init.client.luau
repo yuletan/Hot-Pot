@@ -25,6 +25,7 @@ local CameraZoneController = require(Controllers.CameraZoneController)
 local PlayerActivityController = require(Controllers.PlayerActivityController)
 local DayNightController = require(Controllers.DayNightController)
 local AudioController = require(Controllers.AudioController)
+local CameraDirectorController = require(Controllers.CameraDirectorController)
 
 -- SoundGroups controlled live by More -> Music/SFX sliders (Medium Fix)
 local function ensureSoundGroup(name: string, defaultVol: number): SoundGroup
@@ -68,7 +69,7 @@ if Workspace.CurrentCamera then
 	Workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(updateResponsiveScale)
 end
 
--- 2. Initialize all 11 Client Controllers (v2.2: CameraZone, PlayerActivity, DayNight & Audio)
+-- 2. Initialize all 12 Client Controllers (v2.2: CameraZone, CameraDirector, PlayerActivity, DayNight & Audio)
 ModalController.Init(rootGui)
 HUDController.Init(rootGui, function(navId: string)
 	ModalController.Toggle(navId)
@@ -79,6 +80,7 @@ NPCAnimatorController.Init()
 TableVFXController.Init(rootGui)
 CustomerModeUI.Init(rootGui)
 CameraZoneController.Init()
+CameraDirectorController.Init()
 PlayerActivityController.Init(rootGui)
 DayNightController.Init()
 AudioController.Init(musicGroup, sfxGroup, rootGui)
@@ -100,6 +102,7 @@ local function applyProfileUpdate(profile: any, guestsSeated: number?, guestsCap
 	HUDController.UpdateProfile(profile, latestGuestsSeated, latestGuestsCap)
 	ModalController.UpdateProfile(profile)
 	TutorialController.UpdateProfile(profile)
+	CameraDirectorController.UpdateProfile(profile)
 	PlayerActivityController.SetMyPlotIndex(myPlotIndex)
 	PlayerActivityController.UpdateProfile(profile)
 	AudioController.OnProfileUpdated(profile)
@@ -109,6 +112,8 @@ local function applyProfileUpdate(profile: any, guestsSeated: number?, guestsCap
 		NPCAnimatorController.SetLowFX(low)
 		TableVFXController.SetLowFX(low)
 		CameraZoneController.SetLowFX(low)
+		CameraDirectorController.SetLowFX(low)
+		TutorialController.SetLowFX(low)
 		DayNightController.SetLowFX(low)
 		if type(profile.Settings.MusicVolume) == "number" then
 			musicGroup.Volume = math.clamp(profile.Settings.MusicVolume, 0, 1)
@@ -128,6 +133,8 @@ Remotes.GetEvent(Remotes.Events.PlotAssigned).OnClientEvent:Connect(function(plo
 		myPlotIndex = plotIdx
 		TableVFXController.SetMyPlotIndex(plotIdx)
 		CameraZoneController.SetMyPlotIndex(plotIdx)
+		CameraDirectorController.SetMyPlotIndex(plotIdx)
+		TutorialController.SetMyPlotIndex(plotIdx)
 		PlayerActivityController.SetMyPlotIndex(plotIdx)
 		AudioController.SetMyPlotIndex(plotIdx)
 		if latestProfile then
@@ -160,6 +167,8 @@ local function fetchSnapshotWithRetry()
 				myPlotIndex = snap.PlotIndex
 				TableVFXController.SetMyPlotIndex(snap.PlotIndex)
 				CameraZoneController.SetMyPlotIndex(snap.PlotIndex)
+				CameraDirectorController.SetMyPlotIndex(snap.PlotIndex)
+				TutorialController.SetMyPlotIndex(snap.PlotIndex)
 				PlayerActivityController.SetMyPlotIndex(snap.PlotIndex)
 				AudioController.SetMyPlotIndex(snap.PlotIndex)
 			end
