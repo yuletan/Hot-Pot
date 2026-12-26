@@ -1,17 +1,17 @@
 --!strict
--- Server-Only A/B Experimentation & Roblox AnalyticsService Bridge (TRAP 6 Compliant)
+-- Server-Only A/B Experimentation & Roblox AnalyticsService Bridge (TRAP 6 + M9 Rate-Limit Compliant)
 -- Rules Enforced:
 --   1. AnalyticsService calls are strictly server-only and wrapped in pcall for Studio safety.
 --   2. Exactly 6 unique funnels (strictly <= 10 limit); custom fields passed on Step 1:
---        [1] Onboarding (LogOnboardingFunnelStepEvent, Steps 1..8)
+--        [1] Onboarding (LogOnboardingFunnelStepEvent, strictly ordered Steps 1..5: Joined -> Plot -> Hall -> Table -> Completed)
 --        [2] ZoneProgression (Steps 1..7)
 --        [3] MergeProgression (Steps 1..6)
 --        [4] PadPurchaseMilestones (Steps 1..10)
---        [5] ActiveGameplay (Steps 1..6)
+--        [5] ActiveGameplay (Steps 1..7: Joined -> DistinctActivities_1..6 — monotonic, never backfills undone actions!)
 --        [6] MonetizationShop (Steps 1..4)
 --   3. CustomField01..03 ONLY hold compact enum strings (total unique combos ~1,053 << 8,000 cap).
 --      NEVER logs UserId, timestamps, or raw cash numbers in CustomFields!
---   4. Per-player step deduplication prevents double-firing funnel steps within a session.
+--   4. Per-player step deduplication + 6s coalescing for repeatable spawner & economy bursts (M9 rate-limit safety).
 
 local AnalyticsService = game:GetService("AnalyticsService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -22,10 +22,31 @@ local ProfileTypes = require(Shared.Types.ProfileTypes)
 
 type PlayerProfile = ProfileTypes.PlayerProfile
 
+type EconomyBatch = {
+	FlowType: Enum.AnalyticsEconomyFlowType,
+	Amount: number,
+	EndingBalance: number,
+	TransactionType: string,
+	ItemSku: string?,
+}
+
+type PadBatch = {
+	PadId: string,
+	Zone: string,
+	Count: number,
+}
+
 local ExperimentService = {}
 
 -- Deduplication cache: loggedSteps[userId]["FunnelName:StepNum"] = true
 local loggedSteps: { [number]: { [string]: boolean } } = {}
+-- M9 Rate-limit coalescing buffers flushed every 6s (or on leave)
+local economyBuffers: { [number]: { [string]: EconomyBatch } } = {}
+local spawnerPadBuffers: { [number]: { [string]: PadBatch } } = {}
+local lastFlushClock: { [number]: number } = {}
+local FLUSH_INTERVAL_SEC = 6.0
+
+local ACTIVE_KINDS = { "cook_special", "soup_pour", "clear_table", "table_perk", "bian_lian", "customer_mode" }
 
 local PAD_MILESTONE_THRESHOLDS = {
 	{ Count = 1, Step = 1, Name = "Pads_01_FirstUnlock" },
@@ -60,7 +81,6 @@ local function getL1Tag(profile: PlayerProfile): string
 end
 
 -- 2-Layer Mutual Exclusion Analytics Breakdown (9 L1 values x 7 L2 values x 1 schema = 63 combinations << 8,000 cap!)
--- Covers ALL 7 experiments cleanly via each player's 2 enrolled non-conflicting slots!
 local function buildCompactCustomFields(profile: PlayerProfile): { [string]: string }
 	local exps = profile.Experiments
 	local activeL2 = exps["_ActiveL2"]
@@ -82,6 +102,7 @@ function ExperimentService.IsVariantB(profile: PlayerProfile, experimentId: stri
 	return v ~= nil and string.sub(v, -2) == "_B"
 end
 
+-- C1 Fix: Onboarding funnel ONLY logs mandatory ordered steps (1 Joined, 2 Plot, 3 Hall, 4 Table, 5 Completed).
 function ExperimentService.LogOnboardingStep(player: Player, profile: PlayerProfile, stepNumber: number, stepName: string)
 	if not markStepOnce(player.UserId, "Onboarding:" .. tostring(stepNumber)) then
 		return
@@ -108,16 +129,31 @@ function ExperimentService.LogCustomMetric(player: Player, profile: PlayerProfil
 	end)
 end
 
--- Tracks EVERY individual upgrade/spawner button purchase (9 L1 tags x 62 padIds = 558 combos << 8,000 cap)
--- Plus fires PadPurchaseMilestones funnel Steps 1..10 as unique unlocks grow.
-function ExperimentService.LogPadPurchase(player: Player, profile: PlayerProfile, padId: string, zone: string, uniqueUnlockedCount: number)
-	pcall(function()
-		AnalyticsService:LogCustomEvent(player, "PadPurchased", 1, {
-			[Enum.AnalyticsCustomFieldKeys.CustomField01.Name] = getL1Tag(profile),
-			[Enum.AnalyticsCustomFieldKeys.CustomField02.Name] = padId,
-			[Enum.AnalyticsCustomFieldKeys.CustomField03.Name] = zone,
-		})
-	end)
+-- Tracks EVERY individual upgrade/spawner button purchase (9 L1 tags x 62 padIds = 558 combos << 8,000 cap).
+-- M9 Fix: Repeatable spawner purchases are coalesced every 6s so standing on a spawner never hits the 120+20*CCU/min limit.
+function ExperimentService.LogPadPurchase(player: Player, profile: PlayerProfile, padId: string, zone: string, uniqueUnlockedCount: number, isRepeatable: boolean?)
+	if isRepeatable then
+		local uid = player.UserId
+		local buf = spawnerPadBuffers[uid]
+		if not buf then
+			buf = {}
+			spawnerPadBuffers[uid] = buf
+		end
+		local existing = buf[padId]
+		if existing then
+			existing.Count += 1
+		else
+			buf[padId] = { PadId = padId, Zone = zone, Count = 1 }
+		end
+	else
+		pcall(function()
+			AnalyticsService:LogCustomEvent(player, "PadPurchased", 1, {
+				[Enum.AnalyticsCustomFieldKeys.CustomField01.Name] = getL1Tag(profile),
+				[Enum.AnalyticsCustomFieldKeys.CustomField02.Name] = padId,
+				[Enum.AnalyticsCustomFieldKeys.CustomField03.Name] = zone,
+			})
+		end)
+	end
 
 	local sessionKey = tostring(player.UserId)
 	for _, milestone in ipairs(PAD_MILESTONE_THRESHOLDS) do
@@ -128,7 +164,6 @@ function ExperimentService.LogPadPurchase(player: Player, profile: PlayerProfile
 end
 
 -- Tracks EVERY 5->1 automatic merge with exact category/role/tier breakdown (9 L1 tags x 48 tags = 432 combos << 8,000 cap)
--- Plus advances MergeProgression funnel Steps 2..6.
 function ExperimentService.LogMergeProgression(
 	player: Player,
 	profile: PlayerProfile,
@@ -168,14 +203,27 @@ function ExperimentService.LogMergeProgression(
 	end
 end
 
-function ExperimentService.LogActiveGameplayStep(player: Player, profile: PlayerProfile, stepNumber: number, stepName: string)
-	ExperimentService.LogProgressionFunnel(player, profile, "ActiveGameplay", tostring(player.UserId), stepNumber, stepName)
+-- C1 Fix (Patch P2): ActiveGameplay funnel counts DISTINCT active gameplay types tried (1..6),
+-- so Roblox never auto-completes independent activities the player never performed!
+function ExperimentService.LogActiveGameplayProgress(player: Player, profile: PlayerProfile)
+	local counts = profile.ActivityCounts or {}
+	local distinct = 0
+	for _, kind in ipairs(ACTIVE_KINDS) do
+		if (counts[kind] or 0) > 0 then
+			distinct += 1
+		end
+	end
+	local sessionKey = tostring(player.UserId)
+	for i = 1, distinct do
+		ExperimentService.LogProgressionFunnel(player, profile, "ActiveGameplay", sessionKey, i + 1, "DistinctActivities_" .. tostring(i))
+	end
 end
 
 function ExperimentService.LogMonetizationStep(player: Player, profile: PlayerProfile, stepNumber: number, stepName: string)
 	ExperimentService.LogProgressionFunnel(player, profile, "MonetizationShop", tostring(player.UserId), stepNumber, stepName)
 end
 
+-- M9 Fix: Coalesce rapid economy transactions per (FlowType, TransactionType) every 6s to stay well below rate limits
 function ExperimentService.LogCashEconomy(
 	player: Player,
 	profile: PlayerProfile,
@@ -185,22 +233,81 @@ function ExperimentService.LogCashEconomy(
 	transactionType: string,
 	itemSku: string?
 )
-	pcall(function()
-		AnalyticsService:LogEconomyEvent(
-			player,
-			flowType,
-			"Cash",
-			math.max(1, math.floor(amount)),
-			math.max(0, math.floor(endingBalance)),
-			transactionType,
-			itemSku,
-			buildCompactCustomFields(profile)
-		)
-	end)
+	local uid = player.UserId
+	local buf = economyBuffers[uid]
+	if not buf then
+		buf = {}
+		economyBuffers[uid] = buf
+	end
+	local key = tostring(flowType) .. ":" .. transactionType
+	local existing = buf[key]
+	if existing then
+		existing.Amount += math.max(1, math.floor(amount))
+		existing.EndingBalance = math.max(0, math.floor(endingBalance))
+		existing.ItemSku = itemSku or existing.ItemSku
+	else
+		buf[key] = {
+			FlowType = flowType,
+			Amount = math.max(1, math.floor(amount)),
+			EndingBalance = math.max(0, math.floor(endingBalance)),
+			TransactionType = transactionType,
+			ItemSku = itemSku,
+		}
+	end
+end
+
+function ExperimentService.FlushPlayer(player: Player, profile: PlayerProfile?, force: boolean?)
+	local uid = player.UserId
+	local now = os.clock()
+	if not force and (now - (lastFlushClock[uid] or 0)) < FLUSH_INTERVAL_SEC then
+		return
+	end
+	lastFlushClock[uid] = now
+	if not profile then
+		return
+	end
+
+	local ecoBuf = economyBuffers[uid]
+	if ecoBuf then
+		economyBuffers[uid] = nil
+		local fields = buildCompactCustomFields(profile)
+		for _, batch in pairs(ecoBuf) do
+			pcall(function()
+				AnalyticsService:LogEconomyEvent(
+					player,
+					batch.FlowType,
+					"Cash",
+					math.max(1, math.floor(batch.Amount)),
+					math.max(0, math.floor(batch.EndingBalance)),
+					batch.TransactionType,
+					batch.ItemSku,
+					fields
+				)
+			end)
+		end
+	end
+
+	local padBuf = spawnerPadBuffers[uid]
+	if padBuf then
+		spawnerPadBuffers[uid] = nil
+		local l1Tag = getL1Tag(profile)
+		for _, batch in pairs(padBuf) do
+			pcall(function()
+				AnalyticsService:LogCustomEvent(player, "PadPurchased", math.max(1, batch.Count), {
+					[Enum.AnalyticsCustomFieldKeys.CustomField01.Name] = l1Tag,
+					[Enum.AnalyticsCustomFieldKeys.CustomField02.Name] = batch.PadId,
+					[Enum.AnalyticsCustomFieldKeys.CustomField03.Name] = batch.Zone,
+				})
+			end)
+		end
+	end
 end
 
 function ExperimentService.InitPlayer(player: Player, profile: PlayerProfile)
 	loggedSteps[player.UserId] = {}
+	economyBuffers[player.UserId] = {}
+	spawnerPadBuffers[player.UserId] = {}
+	lastFlushClock[player.UserId] = os.clock()
 	profile.Experiments = ExperimentConfig.EnsureAllAssignments(player.UserId, profile.Experiments)
 
 	local sessionKey = tostring(player.UserId)
@@ -214,6 +321,9 @@ end
 
 function ExperimentService.CleanupPlayer(userId: number)
 	loggedSteps[userId] = nil
+	economyBuffers[userId] = nil
+	spawnerPadBuffers[userId] = nil
+	lastFlushClock[userId] = nil
 end
 
 return ExperimentService

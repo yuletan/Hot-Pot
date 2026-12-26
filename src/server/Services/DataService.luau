@@ -137,6 +137,23 @@ local function reconcileProfile(userId: number, loaded: any): PlayerProfile
 	if type(loaded) ~= "table" then
 		return defaults
 	end
+
+	-- M6 Fix: Run legacy save migrations BEFORE filling missing keys from defaults!
+	if loaded.TotalPlaytimeSec == nil then
+		loaded.TotalPlaytimeSec = if isFiniteNumber(loaded.PlaytimeTodaySec) and loaded.PlaytimeTodaySec > 0 then loaded.PlaytimeTodaySec else 0
+	end
+	if loaded.LifetimeCashEarned == nil then
+		local existingCash = if isFiniteNumber(loaded.Cash) and loaded.Cash > 0 then loaded.Cash else 0
+		loaded.LifetimeCashEarned = math.max(EconomyConfig.STARTING_CASH, existingCash)
+	end
+	if loaded.TotalMerges == nil then
+		loaded.TotalMerges = if isFiniteNumber(loaded.Zone1BFirstMergesCount) and loaded.Zone1BFirstMergesCount > 0 then loaded.Zone1BFirstMergesCount else 0
+	end
+	if loaded.FirstJoinUnix == nil then
+		-- Legacy saves predate FirstJoinUnix: store 0 so Admin Inspector displays "N/A" rather than faking "today"
+		loaded.FirstJoinUnix = 0
+	end
+
 	for k, v in pairs(defaults) do
 		if loaded[k] == nil then
 			loaded[k] = deepCopy(v)
@@ -173,8 +190,8 @@ local function reconcileProfile(userId: number, loaded: any): PlayerProfile
 	if not isFiniteNumber(loaded.TotalPlaytimeSec) or loaded.TotalPlaytimeSec < 0 then
 		loaded.TotalPlaytimeSec = loaded.PlaytimeTodaySec
 	end
-	if not isFiniteNumber(loaded.FirstJoinUnix) or loaded.FirstJoinUnix <= 0 then
-		loaded.FirstJoinUnix = os.time()
+	if not isFiniteNumber(loaded.FirstJoinUnix) or loaded.FirstJoinUnix < 0 then
+		loaded.FirstJoinUnix = 0
 	end
 	if not isFiniteNumber(loaded.SessionsCount) or loaded.SessionsCount < 0 then
 		loaded.SessionsCount = 0
@@ -220,6 +237,15 @@ local function reconcileProfile(userId: number, loaded: any): PlayerProfile
 	return loaded :: PlayerProfile
 end
 
+-- M7 Fix: Unified helper so every positive cash grant also updates LifetimeCashEarned
+function DataService.GrantCash(profile: PlayerProfile, amount: number)
+	if not isFiniteNumber(amount) or amount <= 0 then
+		return
+	end
+	profile.Cash += amount
+	profile.LifetimeCashEarned = (profile.LifetimeCashEarned or 0) + amount
+end
+
 local function retryPcall(fn: () -> any): (boolean, any)
 	local lastErr: any = nil
 	for attempt = 1, MAX_RETRIES do
@@ -252,8 +278,7 @@ function DataService.Init()
 			return
 		end
 		pendingOfflineBank[player.UserId] = nil
-		profile.Cash += summary.EarnedCash
-		profile.LifetimeCashEarned = (profile.LifetimeCashEarned or 0) + summary.EarnedCash
+		DataService.GrantCash(profile, summary.EarnedCash)
 		DataService.SyncProfile(player)
 	end)
 
@@ -350,14 +375,36 @@ function DataService.LoadPlayer(player: Player): PlayerProfile
 	end
 
 	if not lockAcquired then
-		warn(string.format("[DataService] Load blocked/failed for User_%d: %s (saving DISABLED to prevent wipe!)", userId, tostring(lastErr)))
 		local safeProfile = DataService.CreateDefaultProfile(userId)
 		profiles[userId] = safeProfile
 		loadSucceeded[userId] = false -- TRAP 4 / C1 Fix: NEVER overwrite DataStore when lock was not acquired!
+
+		-- M10 Fix: In Roblox Studio when API Services are disabled, fall back to memory-only instead of kicking the dev!
+		if RunService:IsStudio() and lastErr ~= "SessionLockedByAnotherServer" then
+			warn(string.format("[DataService] Studio DataStore unavailable for User_%d (%s); running unsaved memory-only session.", userId, tostring(lastErr)))
+			return safeProfile
+		end
+
+		warn(string.format("[DataService] Load blocked/failed for User_%d: %s (saving DISABLED to prevent wipe!)", userId, tostring(lastErr)))
 		pcall(function()
 			player:Kick("Your restaurant save is still finishing on a previous server. Please rejoin in a few seconds.")
 		end)
 		return safeProfile
+	end
+
+	-- H5 Fix (Patch P5): If the player disconnected while UpdateAsync was yielding, immediately release our lock and do NOT leak the profile!
+	local leftDuringLoad = (typeof(player) == "Instance" and player.Parent == nil) or (Players:GetPlayerByUserId(userId) == nil)
+	if leftDuringLoad then
+		pcall(function()
+			(dataStore :: DataStore):UpdateAsync(key, function(oldRecord: any)
+				if type(oldRecord) == "table" and type(oldRecord._Lock) == "table" and oldRecord._Lock.SessionId == sessionId then
+					oldRecord._Lock = nil
+					return oldRecord
+				end
+				return nil
+			end)
+		end)
+		return DataService.CreateDefaultProfile(userId)
 	end
 
 	local profile = reconcileProfile(userId, loadedData)
@@ -426,11 +473,11 @@ end
 
 function DataService.ReleasePlayer(player: Player)
 	local userId = player.UserId
-	-- High #7 Fix: Auto-credit any unclaimed Offline Bank earnings before final save so leaving doesn't lose them
+	-- High #7 + M7 Fix: Auto-credit unclaimed Offline Bank earnings AND record in LifetimeCashEarned before final save
 	local unclaimed = pendingOfflineBank[userId]
 	local profile = profiles[userId]
 	if unclaimed and profile and unclaimed.EarnedCash > 0 then
-		profile.Cash += unclaimed.EarnedCash
+		DataService.GrantCash(profile, unclaimed.EarnedCash)
 		pendingOfflineBank[userId] = nil
 	end
 	DataService.SavePlayer(userId, true)

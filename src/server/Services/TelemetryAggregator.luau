@@ -1,12 +1,10 @@
 --!strict
--- AI-Ready Telemetry Aggregator (GDD §8B Standardized JSON Cohort Export — v1.2 Full Funnel & Per-Pad Edition)
--- Tracks per A/B experiment cohort across all 7 experiments (EXP-01..EXP-07):
---   * Core retention (5m/15m/30m), median session duration, merges/min, supply idle downtime %, ARPDAU & conversion
---   * Tutorial step funnel (step_1..step_8 reach %, completion %, skip %, median completion seconds)
---   * Per-button / per-upgrade purchase stats (count & % of players who bought EVERY individual padId)
---   * Floor & zone unlock funnels (Zone 1B, Floor 1 Complete, Floor 2, Floor 3, Presidential + median time-to-unlock)
---   * Merge telemetry (total, cascades, Supplier merges by tier T2..T13, Staff merges by role)
---   * Active gameplay participation (Cook Special, Pour Soup, Clear Table, Table Perks, Bian Lian, Customer Mode, etc.)
+-- AI-Ready Telemetry Aggregator (GDD §8B Standardized JSON Cohort Export — v1.3 Audit-Hardened Edition)
+-- Audit Fixes Applied:
+--   * H2: Tracks WasTutorialDoneAtJoin (only new tutorial-eligible players count in tutorial numerators/denominators);
+--         skips NEVER count as completions!
+--   * H3: PadsPurchasedCounts starts empty on join (no rejoin inflation); floor unlock times use cumulative profile.TotalPlaytimeSec!
+--   * Low: BuildLiveAllExperimentsReport wraps the temporary cohortsByExp swap in pcall so it always restores cleanly.
 
 local HttpService = game:GetService("HttpService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -29,6 +27,7 @@ export type SessionMetrics = {
 	HighestSupplierTier: number,
 	ReachedFirstMerge: boolean,
 	UnlockedConveyor: boolean,
+	WasTutorialDoneAtJoin: boolean,
 	TutorialCompleted: boolean,
 	TutorialSkipped: boolean,
 	TutorialDurationSec: number?,
@@ -46,6 +45,7 @@ export type SessionMetrics = {
 
 export type CohortBucket = {
 	players: number,
+	tutorialEligibleCount: number,
 	sessionDurationsMin: { number },
 	totalMergesPerMin: number,
 	totalMerges: number,
@@ -90,6 +90,7 @@ local function getOrCreateBucket(expId: string, variant: string): CohortBucket
 	if not bucket then
 		bucket = {
 			players = 0,
+			tutorialEligibleCount = 0,
 			sessionDurationsMin = {},
 			totalMergesPerMin = 0,
 			totalMerges = 0,
@@ -173,15 +174,8 @@ function TelemetryAggregator.StartSession(userId: number, profile: PlayerProfile
 		end
 	end
 
-	local initialPads: { [string]: number } = {}
-	if profile.UnlockedPads then
-		for padId, unlocked in pairs(profile.UnlockedPads) do
-			if unlocked then
-				initialPads[padId] = 1
-			end
-		end
-	end
-
+	local wasDone = profile.TutorialCompleted == true
+	-- H3 Fix: Start PadsPurchasedCounts empty so rejoining players NEVER re-count old pads as new purchases!
 	activeSessions[userId] = {
 		UserId = userId,
 		JoinTime = os.clock(),
@@ -194,11 +188,12 @@ function TelemetryAggregator.StartSession(userId: number, profile: PlayerProfile
 		HighestSupplierTier = highestSup,
 		ReachedFirstMerge = false,
 		UnlockedConveyor = profile.UnlockedPads["z1b_intake_conveyor"] == true,
-		TutorialCompleted = profile.TutorialCompleted,
+		WasTutorialDoneAtJoin = wasDone,
+		TutorialCompleted = false,
 		TutorialSkipped = false,
 		TutorialDurationSec = nil,
-		TutorialStepsReached = { [1] = true },
-		PadsPurchasedCounts = initialPads,
+		TutorialStepsReached = if wasDone then {} else { [1] = true },
+		PadsPurchasedCounts = {},
 		UniquePadsUnlocked = countUnlockedPads(profile.UnlockedPads),
 		FloorMilestonesMin = {},
 		ActivityCounts = {},
@@ -281,43 +276,47 @@ function TelemetryAggregator.RecordPadPurchase(userId: number, padId: string, _z
 	end
 end
 
-function TelemetryAggregator.RecordFloorMilestone(userId: number, milestoneKey: string)
+-- H3 Fix: Time floor milestones using cumulative profile.TotalPlaytimeSec when provided (true player progression time!)
+function TelemetryAggregator.RecordFloorMilestone(userId: number, milestoneKey: string, totalPlaytimeSec: number?)
 	local s = activeSessions[userId]
 	if not s then
 		return
 	end
 	if s.FloorMilestonesMin[milestoneKey] == nil then
-		local elapsedMin = math.max(0, (os.clock() - s.JoinTime) / 60)
-		s.FloorMilestonesMin[milestoneKey] = round2(elapsedMin)
+		local elapsedSec = if type(totalPlaytimeSec) == "number" and totalPlaytimeSec >= 0
+			then totalPlaytimeSec
+			else math.max(0, os.clock() - s.JoinTime)
+		s.FloorMilestonesMin[milestoneKey] = round2(elapsedSec / 60)
 	end
 end
 
-function TelemetryAggregator.RecordConveyorUnlock(userId: number)
+function TelemetryAggregator.RecordConveyorUnlock(userId: number, totalPlaytimeSec: number?)
 	local s = activeSessions[userId]
 	if s then
 		s.UnlockedConveyor = true
-		TelemetryAggregator.RecordFloorMilestone(userId, "conveyor_afk")
+		TelemetryAggregator.RecordFloorMilestone(userId, "conveyor_afk", totalPlaytimeSec)
 	end
 end
 
 function TelemetryAggregator.RecordTutorialStep(userId: number, stepNumber: number)
 	local s = activeSessions[userId]
-	if not s then
+	if not s or s.WasTutorialDoneAtJoin then
 		return
 	end
 	s.TutorialStepsReached[math.floor(stepNumber)] = true
 end
 
+-- H2 Fix: Only genuine completions mark TutorialCompleted; skips ONLY mark TutorialSkipped!
 function TelemetryAggregator.RecordTutorialComplete(userId: number, skipped: boolean?)
 	local s = activeSessions[userId]
-	if not s then
+	if not s or s.WasTutorialDoneAtJoin then
 		return
 	end
-	s.TutorialCompleted = true
 	if skipped == true then
 		s.TutorialSkipped = true
 	else
-		s.TutorialStepsReached[8] = true
+		s.TutorialCompleted = true
+		s.TutorialStepsReached[5] = true
 		if s.TutorialDurationSec == nil then
 			s.TutorialDurationSec = math.max(1, os.clock() - s.JoinTime)
 		end
@@ -339,16 +338,84 @@ function TelemetryAggregator.RecordGamepassPurchase(userId: number, priceRobux: 
 	end
 end
 
+local function accumulateSessionIntoBucket(b: CohortBucket, s: SessionMetrics)
+	local sessionSec = math.max(1, os.clock() - s.JoinTime)
+	local sessionMin = sessionSec / 60
+	local mergesPerMin = s.MergesCount / math.max(0.1, sessionMin)
+	b.players += 1
+	table.insert(b.sessionDurationsMin, sessionMin)
+	b.totalMergesPerMin += mergesPerMin
+	b.totalMerges += s.MergesCount
+	b.totalCascadeMerges += s.CascadeMergesCount
+	for tierKey, cnt in pairs(s.SupplierMergesByTier) do
+		b.supplierMergesByTier[tierKey] = (b.supplierMergesByTier[tierKey] or 0) + cnt
+	end
+	for roleKey, cnt in pairs(s.StaffMergesByRole) do
+		b.staffMergesByRole[roleKey] = (b.staffMergesByRole[roleKey] or 0) + cnt
+	end
+	b.totalSupplierHires += s.SupplierHiresCount
+	b.totalHighestSupplierTier += s.HighestSupplierTier
+	if s.Reached5m or sessionSec >= 300 then b.reached5mCount += 1 end
+	if s.Reached15m or sessionSec >= 900 then b.reached15mCount += 1 end
+	if s.Reached30m or sessionSec >= 1800 then b.reached30mCount += 1 end
+	if s.ReachedFirstMerge then b.reachedFirstMergeCount += 1 end
+	if s.UnlockedConveyor then b.unlockedConveyorCount += 1 end
+
+	-- H2 Fix: Only players who started the session WITHOUT TutorialCompleted belong in tutorial metrics!
+	if not s.WasTutorialDoneAtJoin then
+		b.tutorialEligibleCount += 1
+		if s.TutorialCompleted then
+			b.tutorialCompletedCount += 1
+		end
+		if s.TutorialSkipped then
+			b.tutorialSkippedCount += 1
+		end
+		if s.TutorialDurationSec ~= nil then
+			table.insert(b.tutorialDurationsSec, s.TutorialDurationSec)
+		end
+		for stepNum, reached in pairs(s.TutorialStepsReached) do
+			if reached then
+				b.tutorialStepReachCounts[stepNum] = (b.tutorialStepReachCounts[stepNum] or 0) + 1
+			end
+		end
+	end
+
+	b.totalUniquePadsUnlocked += s.UniquePadsUnlocked
+	for padId, cnt in pairs(s.PadsPurchasedCounts) do
+		if cnt > 0 then
+			b.padBuyersCount[padId] = (b.padBuyersCount[padId] or 0) + 1
+			b.padPurchasesTotal[padId] = (b.padPurchasesTotal[padId] or 0) + cnt
+		end
+	end
+	for milestoneKey, timeMin in pairs(s.FloorMilestonesMin) do
+		b.floorMilestoneCounts[milestoneKey] = (b.floorMilestoneCounts[milestoneKey] or 0) + 1
+		local list = b.floorMilestoneTimesMin[milestoneKey]
+		if not list then
+			list = {}
+			b.floorMilestoneTimesMin[milestoneKey] = list
+		end
+		table.insert(list, timeMin)
+	end
+	for actKind, cnt in pairs(s.ActivityCounts) do
+		if cnt > 0 then
+			b.activityPlayersCount[actKind] = (b.activityPlayersCount[actKind] or 0) + 1
+			b.activityEventsTotal[actKind] = (b.activityEventsTotal[actKind] or 0) + cnt
+		end
+	end
+	b.totalStallSec += s.KitchenStallSec
+	b.totalSessionSec += sessionSec
+	if s.RobuxSpent > 0 then
+		b.purchasersCount += 1
+		b.totalRobux += s.RobuxSpent
+	end
+end
+
 function TelemetryAggregator.EndSession(userId: number)
 	local s = activeSessions[userId]
 	if not s then
 		return
 	end
 	activeSessions[userId] = nil
-
-	local sessionSec = math.max(1, os.clock() - s.JoinTime)
-	local sessionMin = sessionSec / 60
-	local mergesPerMin = s.MergesCount / math.max(0.1, sessionMin)
 
 	-- Only tally player into the 1-2 experiments they are actually enrolled in (zero cohort dilution!)
 	local enrolledIds = ExperimentConfig.GetEnrolledExperimentIds(s.Experiments)
@@ -357,72 +424,7 @@ function TelemetryAggregator.EndSession(userId: number)
 		if expDef then
 			local variant = s.Experiments[expDef.Id] or expDef.VariantA
 			local b = getOrCreateBucket(expDef.Id, variant)
-			b.players += 1
-			table.insert(b.sessionDurationsMin, sessionMin)
-			b.totalMergesPerMin += mergesPerMin
-			b.totalMerges += s.MergesCount
-			b.totalCascadeMerges += s.CascadeMergesCount
-			for tierKey, cnt in pairs(s.SupplierMergesByTier) do
-				b.supplierMergesByTier[tierKey] = (b.supplierMergesByTier[tierKey] or 0) + cnt
-			end
-			for roleKey, cnt in pairs(s.StaffMergesByRole) do
-				b.staffMergesByRole[roleKey] = (b.staffMergesByRole[roleKey] or 0) + cnt
-			end
-
-			b.totalSupplierHires += s.SupplierHiresCount
-			b.totalHighestSupplierTier += s.HighestSupplierTier
-			if s.Reached5m then b.reached5mCount += 1 end
-			if s.Reached15m then b.reached15mCount += 1 end
-			if s.Reached30m then b.reached30mCount += 1 end
-			if s.ReachedFirstMerge then b.reachedFirstMergeCount += 1 end
-			if s.UnlockedConveyor then b.unlockedConveyorCount += 1 end
-
-			if s.TutorialCompleted then
-				b.tutorialCompletedCount += 1
-			end
-			if s.TutorialSkipped then
-				b.tutorialSkippedCount += 1
-			end
-			if s.TutorialDurationSec ~= nil then
-				table.insert(b.tutorialDurationsSec, s.TutorialDurationSec)
-			end
-			for stepNum, reached in pairs(s.TutorialStepsReached) do
-				if reached then
-					b.tutorialStepReachCounts[stepNum] = (b.tutorialStepReachCounts[stepNum] or 0) + 1
-				end
-			end
-
-			b.totalUniquePadsUnlocked += s.UniquePadsUnlocked
-			for padId, cnt in pairs(s.PadsPurchasedCounts) do
-				if cnt > 0 then
-					b.padBuyersCount[padId] = (b.padBuyersCount[padId] or 0) + 1
-					b.padPurchasesTotal[padId] = (b.padPurchasesTotal[padId] or 0) + cnt
-				end
-			end
-
-			for milestoneKey, timeMin in pairs(s.FloorMilestonesMin) do
-				b.floorMilestoneCounts[milestoneKey] = (b.floorMilestoneCounts[milestoneKey] or 0) + 1
-				local list = b.floorMilestoneTimesMin[milestoneKey]
-				if not list then
-					list = {}
-					b.floorMilestoneTimesMin[milestoneKey] = list
-				end
-				table.insert(list, timeMin)
-			end
-
-			for actKind, cnt in pairs(s.ActivityCounts) do
-				if cnt > 0 then
-					b.activityPlayersCount[actKind] = (b.activityPlayersCount[actKind] or 0) + 1
-					b.activityEventsTotal[actKind] = (b.activityEventsTotal[actKind] or 0) + cnt
-				end
-			end
-
-			b.totalStallSec += s.KitchenStallSec
-			b.totalSessionSec += sessionSec
-			if s.RobuxSpent > 0 then
-				b.purchasersCount += 1
-				b.totalRobux += s.RobuxSpent
-			end
+			accumulateSessionIntoBucket(b, s)
 		end
 	end
 end
@@ -433,12 +435,17 @@ function TelemetryAggregator.BuildCohortReport(experimentId: string, dateRange: 
 	local cohortsOut: { [string]: any } = {}
 	for variant, b in pairs(buckets) do
 		local p = math.max(1, b.players)
+		local tutDenom = b.tutorialEligibleCount
 		local avgStallPct = if b.totalSessionSec > 0 then (b.totalStallSec / b.totalSessionSec) * 100 else 0
 
 		local tutorialStepPct: { [string]: number } = {}
-		for stepNum, cnt in pairs(b.tutorialStepReachCounts) do
-			tutorialStepPct["step_" .. tostring(stepNum)] = round2((cnt / p) * 100)
+		if tutDenom > 0 then
+			for stepNum, cnt in pairs(b.tutorialStepReachCounts) do
+				tutorialStepPct["step_" .. tostring(stepNum)] = round2((cnt / tutDenom) * 100)
+			end
 		end
+		local tutCompletionPct = if tutDenom > 0 then round2((b.tutorialCompletedCount / tutDenom) * 100) else 0
+		local tutSkipPct = if tutDenom > 0 then round2((b.tutorialSkippedCount / tutDenom) * 100) else 0
 
 		local padPurchasePct: { [string]: number } = {}
 		local padPurchaseCounts: { [string]: number } = {}
@@ -473,15 +480,16 @@ function TelemetryAggregator.BuildCohortReport(experimentId: string, dateRange: 
 			avg_highest_supplier_tier = round2(b.totalHighestSupplierTier / p),
 			pct_reached_first_merge = round2((b.reachedFirstMergeCount / p) * 100),
 			pct_unlocked_conveyor = round2((b.unlockedConveyorCount / p) * 100),
-			tutorial_completion_pct = round2((b.tutorialCompletedCount / p) * 100),
+			tutorial_completion_pct = tutCompletionPct,
 			supply_idle_downtime_pct = round2(avgStallPct),
 			avg_kitchen_stall_sec = round2(b.totalStallSec / p),
 			gamepass_conversion_pct = round2((b.purchasersCount / p) * 100),
 			arpdau_robux = round2(b.totalRobux / p),
-			-- v1.2 Granular Funnel & Upgrade Breakdowns (per A/B cohort!)
+			-- v1.3 Audit-Hardened Granular Funnel & Upgrade Breakdowns (per A/B cohort!)
 			tutorial = {
-				completion_pct = round2((b.tutorialCompletedCount / p) * 100),
-				skip_pct = round2((b.tutorialSkippedCount / p) * 100),
+				eligible_players = tutDenom,
+				completion_pct = tutCompletionPct,
+				skip_pct = tutSkipPct,
 				median_completion_sec = round2(computeMedian(b.tutorialDurationsSec)),
 				step_reach_pct = tutorialStepPct,
 			},
@@ -509,7 +517,7 @@ function TelemetryAggregator.BuildCohortReport(experimentId: string, dateRange: 
 	end
 
 	return {
-		schema_version = "1.2-ai-ready-full-funnels",
+		schema_version = "1.3-ai-ready-full-funnels",
 		experiment_id = experimentId,
 		date_range = dateRange or os.date("!%Y-%m-%d"),
 		cohorts = cohortsOut,
@@ -532,6 +540,7 @@ end
 local function cloneBucket(b: CohortBucket): CohortBucket
 	local out: CohortBucket = {
 		players = b.players,
+		tutorialEligibleCount = b.tutorialEligibleCount,
 		sessionDurationsMin = table.clone(b.sessionDurationsMin),
 		totalMergesPerMin = b.totalMergesPerMin,
 		totalMerges = b.totalMerges,
@@ -567,93 +576,36 @@ local function cloneBucket(b: CohortBucket): CohortBucket
 	return out
 end
 
-local function accumulateSessionIntoBucket(b: CohortBucket, s: SessionMetrics)
-	local sessionSec = math.max(1, os.clock() - s.JoinTime)
-	local sessionMin = sessionSec / 60
-	local mergesPerMin = s.MergesCount / math.max(0.1, sessionMin)
-	b.players += 1
-	table.insert(b.sessionDurationsMin, sessionMin)
-	b.totalMergesPerMin += mergesPerMin
-	b.totalMerges += s.MergesCount
-	b.totalCascadeMerges += s.CascadeMergesCount
-	for tierKey, cnt in pairs(s.SupplierMergesByTier) do
-		b.supplierMergesByTier[tierKey] = (b.supplierMergesByTier[tierKey] or 0) + cnt
-	end
-	for roleKey, cnt in pairs(s.StaffMergesByRole) do
-		b.staffMergesByRole[roleKey] = (b.staffMergesByRole[roleKey] or 0) + cnt
-	end
-	b.totalSupplierHires += s.SupplierHiresCount
-	b.totalHighestSupplierTier += s.HighestSupplierTier
-	if s.Reached5m or sessionSec >= 300 then b.reached5mCount += 1 end
-	if s.Reached15m or sessionSec >= 900 then b.reached15mCount += 1 end
-	if s.Reached30m or sessionSec >= 1800 then b.reached30mCount += 1 end
-	if s.ReachedFirstMerge then b.reachedFirstMergeCount += 1 end
-	if s.UnlockedConveyor then b.unlockedConveyorCount += 1 end
-	if s.TutorialCompleted then b.tutorialCompletedCount += 1 end
-	if s.TutorialSkipped then b.tutorialSkippedCount += 1 end
-	if s.TutorialDurationSec ~= nil then
-		table.insert(b.tutorialDurationsSec, s.TutorialDurationSec)
-	end
-	for stepNum, reached in pairs(s.TutorialStepsReached) do
-		if reached then
-			b.tutorialStepReachCounts[stepNum] = (b.tutorialStepReachCounts[stepNum] or 0) + 1
-		end
-	end
-	b.totalUniquePadsUnlocked += s.UniquePadsUnlocked
-	for padId, cnt in pairs(s.PadsPurchasedCounts) do
-		if cnt > 0 then
-			b.padBuyersCount[padId] = (b.padBuyersCount[padId] or 0) + 1
-			b.padPurchasesTotal[padId] = (b.padPurchasesTotal[padId] or 0) + cnt
-		end
-	end
-	for milestoneKey, timeMin in pairs(s.FloorMilestonesMin) do
-		b.floorMilestoneCounts[milestoneKey] = (b.floorMilestoneCounts[milestoneKey] or 0) + 1
-		local list = b.floorMilestoneTimesMin[milestoneKey]
-		if not list then
-			list = {}
-			b.floorMilestoneTimesMin[milestoneKey] = list
-		end
-		table.insert(list, timeMin)
-	end
-	for actKind, cnt in pairs(s.ActivityCounts) do
-		if cnt > 0 then
-			b.activityPlayersCount[actKind] = (b.activityPlayersCount[actKind] or 0) + 1
-			b.activityEventsTotal[actKind] = (b.activityEventsTotal[actKind] or 0) + cnt
-		end
-	end
-	b.totalStallSec += s.KitchenStallSec
-	b.totalSessionSec += sessionSec
-	if s.RobuxSpent > 0 then
-		b.purchasersCount += 1
-		b.totalRobux += s.RobuxSpent
-	end
-end
-
--- Non-destructive live snapshot combining ended sessions + currently active players (for in-game Admin Panel)
+-- Non-destructive live snapshot combining ended sessions + currently active players (pcall-guarded restore!)
 function TelemetryAggregator.BuildLiveAllExperimentsReport(dateRange: string?): { [string]: any }
 	local savedCohorts = cohortsByExp
-	local merged: { [string]: { [string]: CohortBucket } } = {}
-	for expId, variants in pairs(savedCohorts) do
-		merged[expId] = {}
-		for variant, b in pairs(variants) do
-			merged[expId][variant] = cloneBucket(b)
-		end
-	end
-	cohortsByExp = merged
-	for _, s in pairs(activeSessions) do
-		local enrolledIds = ExperimentConfig.GetEnrolledExperimentIds(s.Experiments)
-		for _, expId in ipairs(enrolledIds) do
-			local expDef = ExperimentConfig.ById[expId]
-			if expDef then
-				local variant = s.Experiments[expDef.Id] or expDef.VariantA
-				local b = getOrCreateBucket(expDef.Id, variant)
-				accumulateSessionIntoBucket(b, s)
+	local ok, result = pcall(function()
+		local merged: { [string]: { [string]: CohortBucket } } = {}
+		for expId, variants in pairs(savedCohorts) do
+			merged[expId] = {}
+			for variant, b in pairs(variants) do
+				merged[expId][variant] = cloneBucket(b)
 			end
 		end
-	end
-	local report = TelemetryAggregator.BuildAllExperimentsReport(dateRange)
+		cohortsByExp = merged
+		for _, s in pairs(activeSessions) do
+			local enrolledIds = ExperimentConfig.GetEnrolledExperimentIds(s.Experiments)
+			for _, expId in ipairs(enrolledIds) do
+				local expDef = ExperimentConfig.ById[expId]
+				if expDef then
+					local variant = s.Experiments[expDef.Id] or expDef.VariantA
+					local b = getOrCreateBucket(expDef.Id, variant)
+					accumulateSessionIntoBucket(b, s)
+				end
+			end
+		end
+		return TelemetryAggregator.BuildAllExperimentsReport(dateRange)
+	end)
 	cohortsByExp = savedCohorts
-	return report
+	if not ok then
+		error(result)
+	end
+	return result
 end
 
 function TelemetryAggregator.BuildAllExperimentsReport(dateRange: string?): { [string]: any }
@@ -662,7 +614,7 @@ function TelemetryAggregator.BuildAllExperimentsReport(dateRange: string?): { [s
 		byExp[expDef.Id] = TelemetryAggregator.BuildCohortReport(expDef.Id, dateRange)
 	end
 	return {
-		schema_version = "1.2-ai-ready-full-funnels",
+		schema_version = "1.3-ai-ready-full-funnels",
 		date_range = dateRange or os.date("!%Y-%m-%d"),
 		experiments = byExp,
 	}

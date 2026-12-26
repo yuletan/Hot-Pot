@@ -455,10 +455,7 @@ function DiningService.Init()
 		profile.ActivityCounts = profile.ActivityCounts or {}
 		profile.ActivityCounts["cash_collect"] = (profile.ActivityCounts["cash_collect"] or 0) + 1
 		ExperimentService.LogCashEconomy(player, profile, Enum.AnalyticsEconomyFlowType.Source, collected, profile.Cash, "CashierCollect", "Level1Cashier")
-		ExperimentService.LogOnboardingStep(player, profile, 5, "Tut_FirstCashCollect")
-		if type(TelemetryAggregator.RecordTutorialStep) == "function" then
-			TelemetryAggregator.RecordTutorialStep(player.UserId, 5)
-		end
+		ExperimentService.LogCustomMetric(player, profile, "Tut_Milestone_CashCollect", 1)
 		if type(TelemetryAggregator.RecordActivity) == "function" then
 			TelemetryAggregator.RecordActivity(player.UserId, "cash_collect")
 		end

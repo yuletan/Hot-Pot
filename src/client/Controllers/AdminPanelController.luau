@@ -35,6 +35,7 @@ local lastOverview: any = nil
 local lastFunnels: any = nil
 local lastInspected: any = nil
 local lastSearchQuery = ""
+local fetchToken = 0
 local isBusy = false
 
 local TABS = {
@@ -205,15 +206,17 @@ local function updateTabStyles()
 end
 
 local function fetchOverview()
-	if isBusy then
-		return
-	end
+	fetchToken += 1
+	local myToken = fetchToken
 	isBusy = true
 	statusLabel.Text = "Loading live server analytics..."
 	task.spawn(function()
 		local ok, res = pcall(function()
 			return Remotes.GetFunction(Remotes.Functions.AdminGetOverview):InvokeServer()
 		end)
+		if myToken ~= fetchToken then
+			return
+		end
 		isBusy = false
 		if ok and type(res) == "table" then
 			lastOverview = res
@@ -221,22 +224,24 @@ local function fetchOverview()
 		else
 			statusLabel.Text = "Failed to fetch live overview."
 		end
-		if modal.IsOpen() then
+		if modal.IsOpen() and (activeTab == "Overview" or activeTab == "Players") then
 			renderActiveTab()
 		end
 	end)
 end
 
 local function fetchFunnels()
-	if isBusy then
-		return
-	end
+	fetchToken += 1
+	local myToken = fetchToken
 	isBusy = true
 	statusLabel.Text = "Loading live A/B funnels & per-pad stats..."
 	task.spawn(function()
 		local ok, res = pcall(function()
 			return Remotes.GetFunction(Remotes.Functions.AdminGetFunnelStats):InvokeServer()
 		end)
+		if myToken ~= fetchToken then
+			return
+		end
 		isBusy = false
 		if ok and type(res) == "table" then
 			lastFunnels = res
@@ -244,16 +249,15 @@ local function fetchFunnels()
 		else
 			statusLabel.Text = "Failed to fetch funnel report."
 		end
-		if modal.IsOpen() then
+		if modal.IsOpen() and activeTab == "Funnels" then
 			renderActiveTab()
 		end
 	end)
 end
 
 inspectUser = function(query: any)
-	if isBusy then
-		return
-	end
+	fetchToken += 1
+	local myToken = fetchToken
 	lastSearchQuery = tostring(query or "")
 	activeTab = "Inspector"
 	updateTabStyles()
@@ -263,6 +267,9 @@ inspectUser = function(query: any)
 		local ok, res = pcall(function()
 			return Remotes.GetFunction(Remotes.Functions.AdminInspectUser):InvokeServer(query)
 		end)
+		if myToken ~= fetchToken then
+			return
+		end
 		isBusy = false
 		if ok and type(res) == "table" then
 			lastInspected = res
@@ -275,7 +282,7 @@ inspectUser = function(query: any)
 			lastInspected = { Ok = false, Error = "Remote invoke failed." }
 			statusLabel.Text = "DataStore lookup failed."
 		end
-		if modal.IsOpen() then
+		if modal.IsOpen() and activeTab == "Inspector" then
 			renderActiveTab()
 		end
 	end)
@@ -744,8 +751,8 @@ function AdminPanelController.Init(rootGui: ScreenGui)
 	-- Hidden until server confirms IsAdmin == true
 	openButton = UITheme.Button(rootGui, {
 		Name = "AdminPanelButton",
-		Size = UDim2.fromOffset(108, 46),
-		Position = UDim2.new(1, -16, 0, 68),
+		Size = UDim2.fromOffset(112, 54),
+		Position = UDim2.new(1, -16, 0, 72),
 		Anchor = Vector2.new(1, 0),
 		Color = C.Charcoal,
 		LipColor = C.SlateShade,
@@ -767,15 +774,15 @@ function AdminPanelController.Init(rootGui: ScreenGui)
 	modal = UITheme.CreateModal(rootGui, "AdminAnalyticsModal", Vector2.new(780, 560), 30)
 	local panel = modal.Panel
 
-	-- Header bar
-	local header = UITheme.Frame(panel, "Header", UDim2.new(1, -24, 0, 48), UDim2.fromOffset(12, 10), C.LacquerRed, 3)
+	-- Header bar (64px tall so Refresh & Close buttons meet >= 62 design px / >= 52 real px mobile touch rule!)
+	local header = UITheme.Frame(panel, "Header", UDim2.new(1, -24, 0, 64), UDim2.fromOffset(12, 10), C.LacquerRed, 3)
 	UITheme.Corner(header, 12)
 	UITheme.Stroke(header, 2, C.Charcoal)
 
 	UITheme.Text(header, {
 		Name = "Title",
 		Text = "🛡 OWNER ANALYTICS & DATASTORE INSPECTOR",
-		Size = UDim2.new(1, -180, 1, 0),
+		Size = UDim2.new(1, -200, 1, 0),
 		Position = UDim2.fromOffset(14, 0),
 		Display = true,
 		Color = C.ImperialGold,
@@ -788,8 +795,8 @@ function AdminPanelController.Init(rootGui: ScreenGui)
 
 	local refreshBtn = UITheme.Button(header, {
 		Name = "Refresh",
-		Size = UDim2.fromOffset(92, 36),
-		Position = UDim2.new(1, -60, 0.5, 0),
+		Size = UDim2.fromOffset(102, 56),
+		Position = UDim2.new(1, -76, 0.5, 0),
 		Anchor = Vector2.new(1, 0.5),
 		Color = C.Green,
 		LipColor = C.DeepGreen,
@@ -802,14 +809,14 @@ function AdminPanelController.Init(rootGui: ScreenGui)
 
 	local closeBtn = UITheme.Button(header, {
 		Name = "Close",
-		Size = UDim2.fromOffset(44, 36),
-		Position = UDim2.new(1, -8, 0.5, 0),
+		Size = UDim2.fromOffset(62, 56),
+		Position = UDim2.new(1, -6, 0.5, 0),
 		Anchor = Vector2.new(1, 0.5),
 		Color = C.ImperialGold,
 		LipColor = C.GoldShadow,
 		Text = "✕",
 		TextColor = C.Charcoal,
-		TextSize = 18,
+		TextSize = 20,
 		ZIndex = 5,
 	})
 	closeBtn.Button.Activated:Connect(function()
@@ -817,7 +824,7 @@ function AdminPanelController.Init(rootGui: ScreenGui)
 	end)
 
 	-- Tab bar
-	local tabBar = UITheme.Frame(panel, "TabBar", UDim2.new(1, -24, 0, 44), UDim2.fromOffset(12, 66), nil, 3)
+	local tabBar = UITheme.Frame(panel, "TabBar", UDim2.new(1, -24, 0, 52), UDim2.fromOffset(12, 82), nil, 3)
 	local tabLayout = Instance.new("UIListLayout")
 	tabLayout.FillDirection = Enum.FillDirection.Horizontal
 	tabLayout.SortOrder = Enum.SortOrder.LayoutOrder
@@ -839,6 +846,7 @@ function AdminPanelController.Init(rootGui: ScreenGui)
 		tabButtons[tab.Id] = btn
 		local tabId = tab.Id
 		btn.Button.Activated:Connect(function()
+			fetchToken += 1 -- Cancel any stale in-flight render from a previous tab
 			activeTab = tabId
 			updateTabStyles()
 			if tabId == "Funnels" and not lastFunnels then
@@ -856,7 +864,7 @@ function AdminPanelController.Init(rootGui: ScreenGui)
 		Name = "Status",
 		Text = "Ready • Press F8 anytime to toggle Admin Panel",
 		Size = UDim2.new(1, -28, 0, 20),
-		Position = UDim2.fromOffset(14, 114),
+		Position = UDim2.fromOffset(14, 138),
 		Display = false,
 		Color = C.LockedSlate,
 		XAlign = Enum.TextXAlignment.Left,
@@ -868,8 +876,8 @@ function AdminPanelController.Init(rootGui: ScreenGui)
 	-- Main scrolling body
 	contentScroll = Instance.new("ScrollingFrame")
 	contentScroll.Name = "ContentScroll"
-	contentScroll.Size = UDim2.new(1, -24, 1, -150)
-	contentScroll.Position = UDim2.fromOffset(12, 138)
+	contentScroll.Size = UDim2.new(1, -24, 1, -174)
+	contentScroll.Position = UDim2.fromOffset(12, 162)
 	contentScroll.BackgroundTransparency = 1
 	contentScroll.BorderSizePixel = 0
 	contentScroll.ScrollBarThickness = 6
@@ -892,6 +900,10 @@ function AdminPanelController.Init(rootGui: ScreenGui)
 
 	UITheme.OnLayoutChanged(rootGui, function(layout: UITheme.Layout)
 		modal.SetSize(Vector2.new(math.min(780, layout.Width - 24), math.min(560, layout.Height - 28)))
+		-- Low Fix: On narrow portrait phones, tuck ADMIN button cleanly below both top-right pills (Stars + Guests)!
+		openButton.Holder.Position = if layout.Narrow
+			then UDim2.new(1, -12, 0, 122)
+			else UDim2.new(1, -16, 0, 72)
 	end)
 
 	-- PC Hotkey: F8 toggles Admin Panel (admins only)

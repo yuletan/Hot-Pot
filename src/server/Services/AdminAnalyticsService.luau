@@ -152,11 +152,32 @@ local function summarizeProfileDetailed(userId: number, displayName: string, use
 		end
 	end
 
-	-- Gamepasses list
+	-- M7 Fix: GamepassesOwned is cleared in DataStore saves and verified live on join;
+	-- for Offline users, query MarketplaceService if pass IDs are configured, else label clearly!
 	local ownedPasses: { string } = {}
-	for k, owned in pairs(profile.GamepassesOwned or {}) do
-		if owned then
-			table.insert(ownedPasses, k)
+	if status == "Offline" then
+		local MarketplaceService = game:GetService("MarketplaceService")
+		local GamepassConfig = require(Shared.Config.GamepassConfig)
+		local anyConfigured = false
+		for _, pass in ipairs(GamepassConfig.Passes) do
+			if pass.RobloxPassId > 0 then
+				anyConfigured = true
+				local okOwn, owns = pcall(function()
+					return MarketplaceService:UserOwnsGamePassAsync(userId, pass.RobloxPassId)
+				end)
+				if okOwn and owns then
+					table.insert(ownedPasses, pass.Key)
+				end
+			end
+		end
+		if not anyConfigured then
+			table.insert(ownedPasses, "Not stored offline (checked live on join)")
+		end
+	else
+		for k, owned in pairs(profile.GamepassesOwned or {}) do
+			if owned then
+				table.insert(ownedPasses, k)
+			end
 		end
 	end
 	table.sort(ownedPasses)
@@ -354,17 +375,17 @@ function AdminAnalyticsService.InspectUserByQuery(query: any): { [string]: any }
 		if asNum and asNum > 0 then
 			targetUserId = math.floor(asNum)
 		else
-			-- First check currently connected players (instant, zero API call)
+			-- Low Fix: Match exact Roblox Username first (never let an online DisplayName impostor shadow a real username!)
 			local lower = string.lower(trimmed)
 			for _, p in ipairs(Players:GetPlayers()) do
-				if string.lower(p.Name) == lower or string.lower(p.DisplayName) == lower then
+				if string.lower(p.Name) == lower then
 					targetUserId = p.UserId
 					resolvedName = p.Name
 					resolvedDisplay = p.DisplayName
 					break
 				end
 			end
-			-- Fallback to Roblox Players:GetUserIdFromNameAsync for offline users
+			-- Next resolve official Roblox username via Players:GetUserIdFromNameAsync
 			if not targetUserId then
 				local ok, uid = pcall(function()
 					return Players:GetUserIdFromNameAsync(trimmed)
@@ -372,9 +393,21 @@ function AdminAnalyticsService.InspectUserByQuery(query: any): { [string]: any }
 				if ok and type(uid) == "number" and uid > 0 then
 					targetUserId = uid
 					resolvedName = trimmed
-				else
-					return { Ok = false, Error = "User not found: " .. trimmed }
 				end
+			end
+			-- Last resort: match online DisplayName if no official username matched
+			if not targetUserId then
+				for _, p in ipairs(Players:GetPlayers()) do
+					if string.lower(p.DisplayName) == lower then
+						targetUserId = p.UserId
+						resolvedName = p.Name
+						resolvedDisplay = p.DisplayName
+						break
+					end
+				end
+			end
+			if not targetUserId then
+				return { Ok = false, Error = "User not found: " .. trimmed }
 			end
 		end
 	else

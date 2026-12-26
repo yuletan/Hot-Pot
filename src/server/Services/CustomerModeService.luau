@@ -116,8 +116,8 @@ function CustomerModeService.Init()
 		if visitorProf then
 			visitorProf.ActivityCounts = visitorProf.ActivityCounts or {}
 			visitorProf.ActivityCounts["customer_mode"] = (visitorProf.ActivityCounts["customer_mode"] or 0) + 1
-			if type(ExperimentService.LogActiveGameplayStep) == "function" then
-				ExperimentService.LogActiveGameplayStep(player, visitorProf, 6, "FirstBianLianOrCustomerMode")
+			if type(ExperimentService.LogActiveGameplayProgress) == "function" then
+				ExperimentService.LogActiveGameplayProgress(player, visitorProf)
 			end
 		end
 		if type(TelemetryAggregator.RecordActivity) == "function" then
@@ -158,6 +158,7 @@ function CustomerModeService.Init()
 			local cappedStreak = math.min(s.CurrentStreak, MAX_STREAK_PAYOUT_CAP)
 			local bonus = 45 + cappedStreak * 15
 			prof.Cash += bonus
+			prof.LifetimeCashEarned = (prof.LifetimeCashEarned or 0) + bonus
 			if s.CurrentStreak > prof.SpiceBestStreak then
 				prof.SpiceBestStreak = s.CurrentStreak
 				broadcastSpiceLeaderboard()
@@ -225,6 +226,7 @@ function CustomerModeService.Init()
 		-- Reward Visitor
 		local visitorBonus = 250
 		visitorProf.Cash += visitorBonus
+		visitorProf.LifetimeCashEarned = (visitorProf.LifetimeCashEarned or 0) + visitorBonus
 		visitorProf.ReviewsSubmitted += 1
 		ExperimentService.LogCustomMetric(player, visitorProf, "PeerReviewSubmitted", clampedStars)
 		DataService.SyncProfile(player)
@@ -236,7 +238,9 @@ function CustomerModeService.Init()
 			hostProf.ReviewScoreSum += clampedStars
 			hostProf.ReviewCount += 1
 			hostProf.StarRating = math.floor((hostProf.ReviewScoreSum / hostProf.ReviewCount) * 10 + 0.5) / 10
-			hostProf.Cash += clampedStars * 75
+			local hostBonus = clampedStars * 75
+			hostProf.Cash += hostBonus
+			hostProf.LifetimeCashEarned = (hostProf.LifetimeCashEarned or 0) + hostBonus
 			DataService.SyncProfile(hostPlayer)
 		end
 

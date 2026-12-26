@@ -36,6 +36,9 @@ local activeToken = 0
 local activeConn: RBXScriptConnection? = nil
 local isScripted = false
 local cookHoldActive = false
+local revealFloor: number? = nil
+local lastVipGlanceClock = 0
+local VIP_GLANCE_COOLDOWN_SEC = 60
 local seenMilestones: { [string]: boolean } = {}
 local milestonesPrimed = false
 
@@ -48,14 +51,15 @@ local PLOT_LAYOUT = {
 	[6] = { Side = 1, Pos = Vector3.new(53, 0, 72) },
 }
 
--- Milestone architectural pan specs (local offsets relative to plot origin)
-local MILESTONE_PANS: { [string]: { From: Vector3, To: Vector3, LookAt: Vector3, Duration: number, Fov: number } } = {
+-- Milestone architectural pan specs (local offsets relative to plot origin + H4 RevealFloor override)
+local MILESTONE_PANS: { [string]: { From: Vector3, To: Vector3, LookAt: Vector3, Duration: number, Fov: number, RevealFloor: number? } } = {
 	z1b_unlock = {
 		From = Vector3.new(-16, 10, 6),
 		To = Vector3.new(-8, 12, 20),
 		LookAt = Vector3.new(6, 3, 18),
 		Duration = 2.2,
 		Fov = 62,
+		RevealFloor = 1,
 	},
 	z2_mezzanine_unlock = {
 		From = Vector3.new(-22, 24, -18),
@@ -63,20 +67,24 @@ local MILESTONE_PANS: { [string]: { From: Vector3, To: Vector3, LookAt: Vector3,
 		LookAt = Vector3.new(0, 17, 0),
 		Duration = 2.5,
 		Fov = 64,
+		RevealFloor = 2,
 	},
 	z3_rooftop_unlock = {
-		From = Vector3.new(-24, 40, -20),
-		To = Vector3.new(12, 41, 18),
+		From = Vector3.new(-24, 42, -20),
+		To = Vector3.new(12, 43, 18),
 		LookAt = Vector3.new(4, 31, 4),
 		Duration = 2.6,
 		Fov = 64,
+		RevealFloor = 3,
 	},
+	-- Elevated courtyard angle looking cleanly over the arched bridge into the Water Pavilion
 	z3_presidential_suite = {
-		From = Vector3.new(-14, 37, -6),
-		To = Vector3.new(2, 39, 14),
-		LookAt = Vector3.new(10, 32, 0),
+		From = Vector3.new(-16, 44, -14),
+		To = Vector3.new(-4, 45, 14),
+		LookAt = Vector3.new(8, 32, 0),
 		Duration = 2.6,
-		Fov = 58,
+		Fov = 60,
+		RevealFloor = 3,
 	},
 }
 
@@ -101,9 +109,24 @@ local function isPlayerMoving(): boolean
 	return hum.MoveDirection.Magnitude > 0.2
 end
 
+local function isAnyModalOpen(): boolean
+	local playerGui = localPlayer:FindFirstChild("PlayerGui")
+	local hud = if playerGui then playerGui:FindFirstChild("ImperialHotPotHUD") else nil
+	if not hud then
+		return false
+	end
+	for _, child in ipairs(hud:GetChildren()) do
+		if child:IsA("GuiObject") and child.Visible and (string.find(child.Name, "Modal", 1, true) ~= nil or child.Name == "CustomerModeFrame") then
+			return true
+		end
+	end
+	return false
+end
+
 local function restoreCamera(smoothSec: number?)
 	activeToken += 1
 	cookHoldActive = false
+	revealFloor = nil
 	if activeConn then
 		activeConn:Disconnect()
 		activeConn = nil
@@ -127,6 +150,10 @@ local function restoreCamera(smoothSec: number?)
 	end
 end
 
+function CameraDirectorController.GetRevealFloor(): number?
+	return revealFloor
+end
+
 function CameraDirectorController.Cancel()
 	restoreCamera(0.25)
 end
@@ -142,8 +169,8 @@ function CameraDirectorController.SetMyPlotIndex(plotIdx: number?)
 	myPlotIndex = plotIdx
 end
 
--- Smooth timed pan from startCF -> endCF (auto-cancels if player moves after graceSec)
-local function runPan(fromPos: Vector3, toPos: Vector3, lookAtPos: Vector3, durationSec: number, targetFov: number, graceSec: number?)
+-- Smooth timed pan from startCF -> endCF (auto-cancels if player moves after graceSec; H4 supports RevealFloor override)
+local function runPan(fromPos: Vector3, toPos: Vector3, lookAtPos: Vector3, durationSec: number, targetFov: number, graceSec: number?, floorOverride: number?)
 	if lowFXMode or cookHoldActive then
 		return
 	end
@@ -153,6 +180,7 @@ local function runPan(fromPos: Vector3, toPos: Vector3, lookAtPos: Vector3, dura
 	end
 
 	restoreCamera(0)
+	revealFloor = floorOverride
 	local myToken = activeToken
 	local startCF = cam.CFrame
 	local startFov = cam.FieldOfView
@@ -201,7 +229,7 @@ local function runPan(fromPos: Vector3, toPos: Vector3, lookAtPos: Vector3, dura
 	end)
 end
 
--- Over-the-shoulder close-up zoom while player plays the Cook Special Wok Toss QTE
+-- Over-the-shoulder close-up zoom while player plays the Cook Special Wok Toss QTE (M4 Fix: cancels on walk!)
 function CameraDirectorController.StartCookFocus(kitchenWorldPos: Vector3)
 	if lowFXMode then
 		return
@@ -230,7 +258,6 @@ function CameraDirectorController.StartCookFocus(kitchenWorldPos: Vector3)
 	end
 	local sideVec = Vector3.new(-dirFromKitchen.Z, 0, dirFromKitchen.X)
 	local camPos = root.Position + dirFromKitchen * 5.8 + sideVec * 4.2 + Vector3.new(0, 3.6, 0)
-	local targetCF = CFrame.lookAt(camPos, midTarget)
 
 	local elapsed = 0
 	activeConn = RunService.RenderStepped:Connect(function(dt: number)
@@ -238,6 +265,11 @@ function CameraDirectorController.StartCookFocus(kitchenWorldPos: Vector3)
 			return
 		end
 		elapsed += dt
+		-- M4 Fix: Cancel camera focus immediately if the player walks away (after 0.25s startup grace)
+		if elapsed > 0.25 and isPlayerMoving() then
+			restoreCamera(0.25)
+			return
+		end
 		local a = math.clamp(elapsed / 0.35, 0, 1)
 		local s = 1 - (1 - a) * (1 - a)
 		-- Gentle cinematic breathing drift while cooking
@@ -252,6 +284,11 @@ end
 
 -- Quick celebratory FOV zoom-punch on wok toss release, then smooth return to 3rd person
 function CameraDirectorController.PulseCookRelease(isPerfect: boolean)
+	-- M4 Fix: Disconnect the RenderStepped loop FIRST so it never overwrites the FOV punch tween!
+	if activeConn then
+		activeConn:Disconnect()
+		activeConn = nil
+	end
 	local cam = Workspace.CurrentCamera
 	if not cam then
 		restoreCamera(0.30)
@@ -291,7 +328,7 @@ function CameraDirectorController.FocusOnTable(tableWorldPos: Vector3, durationS
 	local lookAt = tableWorldPos + Vector3.new(0, 3.2, 0)
 	local fromP = tableWorldPos + away * 8.0 + side * 2.4 + Vector3.new(0, 6.2, 0)
 	local toP = tableWorldPos + away * 7.2 - side * 1.4 + Vector3.new(0, 5.4, 0)
-	runPan(fromP, toP, lookAt, durationSec or 0.95, 58, 0.35)
+	runPan(fromP, toP, lookAt, durationSec or 0.95, 58, 0.35, nil)
 end
 
 -- Subtle non-blocking FOV pulse (e.g., on Auto-Merge 5->1)
@@ -341,7 +378,7 @@ function CameraDirectorController.UpdateProfile(profile: any)
 			local fromW = (origin * CFrame.new(spec.From)).Position
 			local toW = (origin * CFrame.new(spec.To)).Position
 			local lookW = (origin * CFrame.new(spec.LookAt)).Position
-			runPan(fromW, toW, lookW, spec.Duration, spec.Fov, 0.70)
+			runPan(fromW, toW, lookW, spec.Duration, spec.Fov, 0.70, spec.RevealFloor)
 			break
 		end
 	end
@@ -372,7 +409,7 @@ function CameraDirectorController.Init()
 		local fromW = (origin * CFrame.new(-10, 7.5, 11)).Position
 		local toW = (origin * CFrame.new(8, 6.2, 13)).Position
 		local lookW = (origin * CFrame.new(0, 4.0, 24.25)).Position
-		runPan(fromW, toW, lookW, 2.2, 58, 0.50)
+		runPan(fromW, toW, lookW, 2.2, 58, 0.50, 1)
 	end)
 
 	-- Auto-Merge 5->1: energetic golden FOV punch
@@ -380,7 +417,7 @@ function CameraDirectorController.Init()
 		CameraDirectorController.PulseFOV(63, 0.30)
 	end)
 
-	-- Table Activity VFX (Pour Soup / Clear Table / VIP Cloche) quick zoom on own plot
+	-- Table Activity VFX (Pour Soup / Clear Table / Noodle QTE) quick zoom on own plot
 	task.spawn(function()
 		local folder = ReplicatedStorage:WaitForChild(Remotes.FOLDER_NAME, 15)
 		local vfxEv = if folder then folder:WaitForChild(Remotes.Events.TableActivityVFX, 15) else nil
@@ -398,9 +435,12 @@ function CameraDirectorController.Init()
 		end
 	end)
 
-	-- VIP Grand Cloche Reveal: subtle glance zoom if standing right near the VIP table on your own plot
+	-- M3 Fix: VIP Grand Cloche Reveal now has a 60s cooldown, skips if moving or modal open, and re-checks distance after 1.8s!
 	Remotes.GetEvent(Remotes.Events.DiningVisualEvent).OnClientEvent:Connect(function(ev: any)
 		if type(ev) ~= "table" or ev.Action ~= "SeatParty" or ev.IsVIP ~= true or ev.PlotIndex ~= myPlotIndex then
+			return
+		end
+		if lowFXMode or cookHoldActive or isScripted or (os.clock() - lastVipGlanceClock) < VIP_GLANCE_COOLDOWN_SEC then
 			return
 		end
 		local pad = if type(ev.TableId) == "string" then PadConfig.ById[ev.TableId] else nil
@@ -413,9 +453,17 @@ function CameraDirectorController.Init()
 		local anchor = PadConfig.GetTableAnchor(pad)
 		local tablePos = (origin * CFrame.new(anchor[1], anchor[2], anchor[3])).Position
 		if (root.Position - tablePos).Magnitude <= 16 and math.abs(root.Position.Y - tablePos.Y) <= 6 then
-			-- Wait ~1.8s for Pack 2 runner to arrive & lift the Golden Cloche
 			task.delay(1.8, function()
-				if not cookHoldActive and not isScripted then
+				if lowFXMode or cookHoldActive or isScripted or isPlayerMoving() or isAnyModalOpen() then
+					return
+				end
+				if (os.clock() - lastVipGlanceClock) < VIP_GLANCE_COOLDOWN_SEC then
+					return
+				end
+				local curChar = localPlayer.Character
+				local curRoot = if curChar then curChar:FindFirstChild("HumanoidRootPart") :: BasePart? else nil
+				if curRoot and (curRoot.Position - tablePos).Magnitude <= 16 and math.abs(curRoot.Position.Y - tablePos.Y) <= 6 then
+					lastVipGlanceClock = os.clock()
 					CameraDirectorController.FocusOnTable(tablePos, 1.05)
 				end
 			end)

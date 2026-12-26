@@ -98,6 +98,10 @@ end
 
 local function onPlayerRemoving(player: Player)
 	local userId = player.UserId
+	local prof = DataService.GetProfile(userId)
+	if prof and type(ExperimentService.FlushPlayer) == "function" then
+		ExperimentService.FlushPlayer(player, prof, true)
+	end
 	TelemetryAggregator.EndSession(userId)
 	if type(ExperimentService.CleanupPlayer) == "function" then
 		ExperimentService.CleanupPlayer(userId)
@@ -112,6 +116,20 @@ local function onPlayerRemoving(player: Player)
 	PlotService.ReleasePlot(userId)
 	DataService.ReleasePlayer(player)
 end
+
+-- M8 Fix: Flush active sessions & webhooks cleanly on server shutdown
+game:BindToClose(function()
+	for _, p in ipairs(Players:GetPlayers()) do
+		local prof = DataService.GetProfile(p.UserId)
+		if prof and type(ExperimentService.FlushPlayer) == "function" then
+			ExperimentService.FlushPlayer(p, prof, true)
+		end
+		TelemetryAggregator.EndSession(p.UserId)
+	end
+	for _, exp in ipairs(ExperimentConfig.Definitions) do
+		TelemetryAggregator.FlushWebhookAsync(exp.Id)
+	end
+end)
 
 Players.PlayerAdded:Connect(onPlayerAdded)
 Players.PlayerRemoving:Connect(onPlayerRemoving)
@@ -134,7 +152,10 @@ RunService.Heartbeat:Connect(function(dt: number)
 		DiningService.TickPlayer(player, stepDt)
 		PerkActivityService.TickPlayer(player, stepDt)
 		PlaytimeRewardService.TickPlayer(player, stepDt)
+		if type(ExperimentService.FlushPlayer) == "function" then
+			ExperimentService.FlushPlayer(player, DataService.GetProfile(player.UserId), false)
+		end
 	end
 end)
 
-print("[ImperialHotPotTycoon] Server v2.2 booted successfully (72x60 6-plot lightweight sim, 7 A/B experiments, Playtime Rewards active).")
+print("[ImperialHotPotTycoon] Server v2.2 booted successfully (72x60 6-plot lightweight sim, 7 A/B experiments, Playtime Rewards & Admin Analytics active).")

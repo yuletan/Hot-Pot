@@ -153,7 +153,7 @@ function TycoonPadService.HandleStepPad(player: Player, padId: string): boolean
 	-- Per-button / per-upgrade analytics + PadPurchaseMilestones funnel (Steps 1..10)
 	local uniqueUnlocked = countUnlockedPads(profile.UnlockedPads)
 	if type(ExperimentService.LogPadPurchase) == "function" then
-		ExperimentService.LogPadPurchase(player, profile, padId, pad.Zone, uniqueUnlocked)
+		ExperimentService.LogPadPurchase(player, profile, padId, pad.Zone, uniqueUnlocked, pad.Repeatable == true)
 	end
 	if type(TelemetryAggregator.RecordPadPurchase) == "function" then
 		TelemetryAggregator.RecordPadPurchase(player.UserId, padId, pad.Zone, uniqueUnlocked)
@@ -179,7 +179,7 @@ function TycoonPadService.HandleStepPad(player: Player, padId: string): boolean
 		end
 	end
 
-	-- Tutorial milestone hooks (Onboarding Steps 3, 4, 6)
+	-- C1 Fix: Onboarding funnel ONLY logs mandatory ordered steps (3 Hall, 4 Table); optional pads fire custom events!
 	if padId == "z1a_starter_hall" then
 		ExperimentService.LogOnboardingStep(player, profile, 3, "Tut_StarterHall")
 		if type(TelemetryAggregator.RecordTutorialStep) == "function" then
@@ -191,21 +191,19 @@ function TycoonPadService.HandleStepPad(player: Player, padId: string): boolean
 			TelemetryAggregator.RecordTutorialStep(player.UserId, 4)
 		end
 	elseif padId == "z1a_kitchen_pass" then
-		ExperimentService.LogOnboardingStep(player, profile, 6, "Tut_KitchenPass")
-		if type(TelemetryAggregator.RecordTutorialStep) == "function" then
-			TelemetryAggregator.RecordTutorialStep(player.UserId, 6)
-		end
+		ExperimentService.LogCustomMetric(player, profile, "Tut_Milestone_KitchenPass", 1)
 	end
 
-	-- Zone & Floor Progression Funnel (Steps 2..7) + EXP-06 Soft Shop Nudge
+	-- Zone & Floor Progression Funnel (Steps 2..7) + EXP-06 Soft Shop Nudge (H3 Fix: timed by cumulative TotalPlaytimeSec!)
 	local sessionKey = tostring(player.UserId)
+	local totalPlaySec = profile.TotalPlaytimeSec or 0
 	if padId == "z1b_intake_conveyor" then
-		TelemetryAggregator.RecordConveyorUnlock(player.UserId)
+		TelemetryAggregator.RecordConveyorUnlock(player.UserId, totalPlaySec)
 		ExperimentService.LogProgressionFunnel(player, profile, "ZoneProgression", sessionKey, 2, "Zone1B_ConveyorAFK")
 	elseif padId == "z1b_unlock" then
 		ExperimentService.LogProgressionFunnel(player, profile, "ZoneProgression", sessionKey, 3, "Zone1B_Unlocked")
 		if type(TelemetryAggregator.RecordFloorMilestone) == "function" then
-			TelemetryAggregator.RecordFloorMilestone(player.UserId, "zone1b")
+			TelemetryAggregator.RecordFloorMilestone(player.UserId, "zone1b", totalPlaySec)
 		end
 		if ExperimentService.IsVariantB(profile, "EXP-06_ShopPromptTiming") and not profile.GamepassesOwned["AutoCollect"] then
 			Remotes.GetEvent(Remotes.Events.SoftShopNudge):FireClient(player, "AutoCollect")
@@ -216,34 +214,26 @@ function TycoonPadService.HandleStepPad(player: Player, padId: string): boolean
 	elseif padId == "z1b_bian_lian_stage" then
 		ExperimentService.LogProgressionFunnel(player, profile, "ZoneProgression", sessionKey, 4, "Floor1_Complete")
 		if type(TelemetryAggregator.RecordFloorMilestone) == "function" then
-			TelemetryAggregator.RecordFloorMilestone(player.UserId, "floor1_complete")
+			TelemetryAggregator.RecordFloorMilestone(player.UserId, "floor1_complete", totalPlaySec)
 		end
 	elseif padId == "z2_mezzanine_unlock" then
 		ExperimentService.LogProgressionFunnel(player, profile, "ZoneProgression", sessionKey, 5, "Floor2_MezzanineUnlocked")
 		if type(TelemetryAggregator.RecordFloorMilestone) == "function" then
-			TelemetryAggregator.RecordFloorMilestone(player.UserId, "floor2_unlock")
+			TelemetryAggregator.RecordFloorMilestone(player.UserId, "floor2_unlock", totalPlaySec)
 		end
 	elseif padId == "z2_gallery_tea" then
 		if type(TelemetryAggregator.RecordFloorMilestone) == "function" then
-			TelemetryAggregator.RecordFloorMilestone(player.UserId, "floor2_complete")
+			TelemetryAggregator.RecordFloorMilestone(player.UserId, "floor2_complete", totalPlaySec)
 		end
 	elseif padId == "z3_rooftop_unlock" then
 		ExperimentService.LogProgressionFunnel(player, profile, "ZoneProgression", sessionKey, 6, "Floor3_RooftopUnlocked")
 		if type(TelemetryAggregator.RecordFloorMilestone) == "function" then
-			TelemetryAggregator.RecordFloorMilestone(player.UserId, "floor3_unlock")
+			TelemetryAggregator.RecordFloorMilestone(player.UserId, "floor3_unlock", totalPlaySec)
 		end
 	elseif padId == "z3_presidential_suite" then
 		ExperimentService.LogProgressionFunnel(player, profile, "ZoneProgression", sessionKey, 7, "Floor3_PresidentialMaxed")
 		if type(TelemetryAggregator.RecordFloorMilestone) == "function" then
-			TelemetryAggregator.RecordFloorMilestone(player.UserId, "floor3_presidential")
-		end
-	end
-
-	-- Floor 1 completion also triggers if player unlocked 22 unique pads in any order
-	if uniqueUnlocked >= 22 then
-		ExperimentService.LogProgressionFunnel(player, profile, "ZoneProgression", sessionKey, 4, "Floor1_Complete")
-		if type(TelemetryAggregator.RecordFloorMilestone) == "function" then
-			TelemetryAggregator.RecordFloorMilestone(player.UserId, "floor1_complete")
+			TelemetryAggregator.RecordFloorMilestone(player.UserId, "floor3_presidential", totalPlaySec)
 		end
 	end
 
@@ -252,24 +242,40 @@ function TycoonPadService.HandleStepPad(player: Player, padId: string): boolean
 	return true
 end
 
+local function meetsTutorialGoal(profile: any): boolean
+	local unlocked = profile.UnlockedPads or {}
+	return unlocked["z1a_starter_hall"] == true
+		and unlocked["z1a_table_ts2"] == true
+		and SupplierConfig.GetHighestTier(profile.Suppliers or {}) >= 2
+end
+
 function TycoonPadService.Init()
 	Remotes.GetEvent(Remotes.Events.RequestStepPad).OnServerEvent:Connect(function(player: Player, padId: any)
 		TycoonPadService.HandleStepPad(player, padId)
 	end)
 
-	-- Tutorial step completion remote (EXP-02 6-Step Guided vs 3-Step Fast + Skip button; C4 finite-number guard)
+	-- Tutorial step completion remote (H1 server-validated goal, M2 refreshPlotPads after Skip/Complete, H2 no fake step logging)
 	Remotes.GetEvent(Remotes.Events.RequestTutorialStep).OnServerEvent:Connect(function(player: Player, action: any)
 		local profile = DataService.GetProfile(player.UserId)
 		if not profile then
 			return
 		end
 		if action == "Complete" then
-			if not profile.TutorialCompleted then
+			if not profile.TutorialCompleted and meetsTutorialGoal(profile) then
 				profile.TutorialCompleted = true
-				profile.Cash += 150 -- One-time tutorial completion welcome bonus
+				if type(DataService.GrantCash) == "function" then
+					DataService.GrantCash(profile, 150)
+				else
+					profile.Cash += 150
+					profile.LifetimeCashEarned = (profile.LifetimeCashEarned or 0) + 150
+				end
 				TelemetryAggregator.RecordTutorialComplete(player.UserId, false)
-				ExperimentService.LogOnboardingStep(player, profile, 8, "Tut_Completed")
+				ExperimentService.LogOnboardingStep(player, profile, 5, "Tut_Completed")
 				ExperimentService.LogCustomMetric(player, profile, "Tutorial_Completed", 1)
+				local plot = PlotService.GetPlotForUser(player.UserId)
+				if plot then
+					refreshPlotPads(plot, profile)
+				end
 				DataService.SyncProfile(player)
 			end
 		elseif action == "Skip" then
@@ -277,15 +283,17 @@ function TycoonPadService.Init()
 				profile.TutorialCompleted = true
 				TelemetryAggregator.RecordTutorialComplete(player.UserId, true)
 				ExperimentService.LogCustomMetric(player, profile, "Tutorial_Skipped", 1)
+				-- M2 Fix: Immediately re-price Variant B's Walker pad from FREE ($0) back to $45!
+				local plot = PlotService.GetPlotForUser(player.UserId)
+				if plot then
+					refreshPlotPads(plot, profile)
+				end
 				DataService.SyncProfile(player)
 			end
 		elseif isFiniteNumber(action) then
 			local stepNum = math.clamp(math.floor(action), 1, 6)
 			if stepNum > (profile.TutorialStep or 0) then
 				profile.TutorialStep = stepNum
-				if type(TelemetryAggregator.RecordTutorialStep) == "function" then
-					TelemetryAggregator.RecordTutorialStep(player.UserId, stepNum + 2)
-				end
 				DataService.SyncProfile(player)
 			end
 		end

@@ -1,7 +1,9 @@
 --!strict
 -- Guided ~1-Minute Onboarding Tutorial Controller with 3D World Guide Arrows & Glowing Beam Trail
--- Preserves EXP-02 A/B test (Variant A: 6 crisp steps ~55s vs Variant B: 3 fast steps ~25s).
--- Strictly NEVER teaches mandatory hot pot chores (Zero-Stall AFK spec): Cook Special is framed as an optional bonus tip.
+-- Preserves EXP-02 A/B test (Variant A: 6 crisp steps vs Variant B: 3 fast steps).
+-- Strictly NEVER teaches mandatory hot pot chores (Zero-Stall AFK spec): Cook Special auto-advances after 12s if skipped.
+-- Audit Fixes Applied: B1 (Variant B Hall before Walker), M1 (optional Cook timeout + Cashier hint when short on cash),
+--   M5 (mobile clearance), plus Lows (no Skip flicker, no 0,0,0 beacon before PlotAssigned, GetHighestTier >= 2, AutoCollect check).
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -10,6 +12,7 @@ local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local PadConfig = require(Shared.Config.PadConfig)
+local SupplierConfig = require(Shared.Config.SupplierConfig)
 local Remotes = require(Shared.Net.Remotes)
 local UITheme = require(script.Parent.UITheme)
 
@@ -31,6 +34,8 @@ local latestProfile: any = nil
 local lastSentStep: number = 0
 local sentTerminalAction = false
 local didCookSpecial = false
+local cookStepSkippedByTimer = false
+local cookTimerStarted = false
 local didCollectCash = false
 local prevPendingCash = 0
 
@@ -50,6 +55,7 @@ local beaconAnchor: Part? = nil
 local beaconTip: Part? = nil
 local beaconShaft: Part? = nil
 local beaconRing: Part? = nil
+local beaconBillboard: BillboardGui? = nil
 local beaconDistanceLabel: TextLabel? = nil
 local guideBeam: Beam? = nil
 local playerAttach: Attachment? = nil
@@ -118,6 +124,42 @@ local function resolveTargetWorldPos(target: GuideTarget): Vector3?
 	return nil
 end
 
+local function getLivePadCost(padId: string): number
+	local plotIdx = myPlotIndex
+	if plotIdx then
+		local plotsFolder = Workspace:FindFirstChild("TycoonPlots")
+		local plotFolder = if plotsFolder then plotsFolder:FindFirstChild("Plot_" .. tostring(plotIdx)) else nil
+		local greenFolder = if plotFolder then plotFolder:FindFirstChild("GreenPads") else nil
+		local padPart = if greenFolder then greenFolder:FindFirstChild(padId) else nil
+		if padPart then
+			local attr = padPart:GetAttribute("PadCost")
+			if type(attr) == "number" then
+				return attr
+			end
+		end
+	end
+	local spec = PadConfig.ById[padId]
+	return if spec then spec.Cost else 0
+end
+
+local function setBeaconVisible(visible: boolean)
+	if beaconShaft then
+		beaconShaft.Transparency = if visible then 0 else 1
+	end
+	if beaconTip then
+		beaconTip.Transparency = if visible then 0 else 1
+	end
+	if beaconRing then
+		beaconRing.Transparency = if visible then 0.35 else 1
+	end
+	if beaconBillboard then
+		beaconBillboard.Enabled = visible
+	end
+	if guideBeam and not visible then
+		guideBeam.Enabled = false
+	end
+end
+
 local function clearGuideVisuals()
 	activeGuide = nil
 	if arrowConn then
@@ -136,6 +178,7 @@ local function clearGuideVisuals()
 	beaconTip = nil
 	beaconShaft = nil
 	beaconRing = nil
+	beaconBillboard = nil
 	beaconDistanceLabel = nil
 	guideBeam = nil
 	targetAttach = nil
@@ -167,12 +210,13 @@ local function ensureGuideVisuals()
 	tAttach.Parent = anchor
 	targetAttach = tAttach
 
-	-- Downward-pointing 3D golden arrow (shaft + diamond/cone tip + glowing ground ring)
+	-- Start hidden (Transparency = 1) until PlotAssigned resolves a real target position (no 0,0,0 ghost!)
 	local shaft = Instance.new("Part")
 	shaft.Name = "ArrowShaft"
 	shaft.Size = Vector3.new(0.9, 2.4, 0.9)
 	shaft.Color = C.ImperialGold
 	shaft.Material = Enum.Material.Neon
+	shaft.Transparency = 1
 	shaft.Anchored = true
 	shaft.CanCollide = false
 	shaft.CanQuery = false
@@ -187,6 +231,7 @@ local function ensureGuideVisuals()
 	tip.Size = Vector3.new(1.85, 1.85, 0.9)
 	tip.Color = C.Green
 	tip.Material = Enum.Material.Neon
+	tip.Transparency = 1
 	tip.Anchored = true
 	tip.CanCollide = false
 	tip.CanQuery = false
@@ -201,7 +246,7 @@ local function ensureGuideVisuals()
 	ring.Size = Vector3.new(0.18, 5.2, 5.2)
 	ring.Color = C.Green
 	ring.Material = Enum.Material.Neon
-	ring.Transparency = 0.35
+	ring.Transparency = 1
 	ring.Anchored = true
 	ring.CanCollide = false
 	ring.CanQuery = false
@@ -216,9 +261,11 @@ local function ensureGuideVisuals()
 	bb.Size = UDim2.fromOffset(220, 44)
 	bb.StudsOffset = Vector3.new(0, 9.5, 0)
 	bb.AlwaysOnTop = true
+	bb.Enabled = false
 	bb.MaxDistance = 180
 	bb.Adornee = anchor
 	bb.Parent = anchor
+	beaconBillboard = bb
 
 	local pill = Instance.new("Frame")
 	pill.Size = UDim2.fromScale(1, 1)
@@ -261,6 +308,7 @@ local function ensureGuideVisuals()
 	beam.Segments = 8
 	beam.LightEmission = 1
 	beam.FaceCamera = true
+	beam.Enabled = false
 	beam.Parent = folder
 	guideBeam = beam
 
@@ -271,11 +319,10 @@ local function ensureGuideVisuals()
 		end
 		local targetPos = resolveTargetWorldPos(target)
 		if not targetPos then
-			if guideBeam then
-				guideBeam.Enabled = false
-			end
+			setBeaconVisible(false)
 			return
 		end
+		setBeaconVisible(true)
 
 		local t = os.clock()
 		local bob = if lowFXMode then 0 else math.sin(t * 4.2) * 0.65
@@ -343,17 +390,20 @@ local function showBanner(target: GuideTarget)
 	end
 end
 
-local function evaluateGuide(profile: any)
+-- Forward declaration for optional step timeout
+local evaluateGuide: (profile: any) -> ()
+
+evaluateGuide = function(profile: any)
 	if not banner then
 		return
 	end
-	if profile.TutorialCompleted then
+	-- Low fix: never re-open or flicker banner if player already clicked Skip/Complete while awaiting server sync
+	if profile.TutorialCompleted or sentTerminalAction then
 		banner.Visible = false
 		clearGuideVisuals()
 		return
 	end
 
-	-- Detect cashier collection via pending drop or earned cash progress
 	local pending = profile.PendingCashAtCashier or 0
 	if prevPendingCash > 0 and pending == 0 then
 		didCollectCash = true
@@ -361,38 +411,39 @@ local function evaluateGuide(profile: any)
 	prevPendingCash = pending
 
 	local unlocked = profile.UnlockedPads or {}
-	local hasBicycle = (profile.Suppliers and (profile.Suppliers[2] or 0) >= 1) == true
+	local hasAutoCollect = profile.GamepassesOwned and profile.GamepassesOwned["AutoCollect"] == true
+	-- Low fix: check GetHighestTier >= 2 (handles skipping tier 2 via double-cascade!)
+	local hasMergedSupplier = SupplierConfig.GetHighestTier(profile.Suppliers or {}) >= 2
 	local isSuperSimple = profile.Experiments and profile.Experiments["EXP-02_TutorialMode"] == "EXP02_B"
 
 	local target: GuideTarget? = nil
 
 	if isSuperSimple then
-		-- EXP-02 Variant B (~25s, 3 crisp steps): Instant 5->1 Merge -> Open Hall/Table -> Collect Cash!
-		if hasBicycle and unlocked["z1a_starter_hall"] and unlocked["z1a_table_ts2"] and (didCollectCash or (profile.Cash or 0) >= 75) then
-			if not sentTerminalAction then
-				sentTerminalAction = true
-				sendStep("Complete")
-			end
+		-- B1 Fix (Patch P1): Hall MUST come first because z1a_hire_supplier_lv1 requires z1a_starter_hall!
+		-- Order: Hall ($0) -> FREE Walker ($0, instant 5->1 Bicycle!) -> 1st Table ($25) -> Collect Cash (or instant Complete w/ AutoCollect)
+		if hasMergedSupplier and unlocked["z1a_starter_hall"] and unlocked["z1a_table_ts2"] and (didCollectCash or hasAutoCollect or (profile.Cash or 0) >= 75) then
+			sentTerminalAction = true
+			sendStep("Complete")
 			banner.Visible = false
 			clearGuideVisuals()
 			return
-		elseif not hasBicycle then
-			target = {
-				StepIndex = 1,
-				TotalSteps = 3,
-				ShortLabel = "FREE 5→1 MERGE",
-				PromptText = "Follow the Gold Arrow to the FREE ($0) Lv 1 Walker Pad for an instant 5→1 Bicycle Merge!",
-				TargetKind = "Pad",
-				PadId = "z1a_hire_supplier_lv1",
-			}
 		elseif not unlocked["z1a_starter_hall"] then
 			target = {
-				StepIndex = 2,
+				StepIndex = 1,
 				TotalSteps = 3,
 				ShortLabel = "OPEN HALL",
 				PromptText = "Step on the FREE Entrance Pad to open your Imperial Hot Pot Hall!",
 				TargetKind = "Pad",
 				PadId = "z1a_starter_hall",
+			}
+		elseif not hasMergedSupplier then
+			target = {
+				StepIndex = 2,
+				TotalSteps = 3,
+				ShortLabel = "FREE 5→1 MERGE",
+				PromptText = "Follow the Gold Arrow to the FREE ($0) Lv 1 Walker Pad for an instant 5→1 Bicycle Merge!",
+				TargetKind = "Pad",
+				PadId = "z1a_hire_supplier_lv1",
 			}
 		elseif not unlocked["z1a_table_ts2"] then
 			target = {
@@ -414,12 +465,10 @@ local function evaluateGuide(profile: any)
 			}
 		end
 	else
-		-- EXP-02 Variant A (~55s, 6 crisp guided steps): Hall -> Table -> Cash -> Kitchen -> Cook Bonus -> 5->1 Merge!
-		if hasBicycle and unlocked["z1a_starter_hall"] and unlocked["z1a_table_ts2"] then
-			if not sentTerminalAction then
-				sentTerminalAction = true
-				sendStep("Complete")
-			end
+		-- EXP-02 Variant A (~55s, 6 guided steps): Hall -> Table -> Cash -> Kitchen -> Optional Cook (12s auto-advance) -> 5->1 Merge!
+		if hasMergedSupplier and unlocked["z1a_starter_hall"] and unlocked["z1a_table_ts2"] then
+			sentTerminalAction = true
+			sendStep("Complete")
 			banner.Visible = false
 			clearGuideVisuals()
 			return
@@ -441,7 +490,7 @@ local function evaluateGuide(profile: any)
 				TargetKind = "Pad",
 				PadId = "z1a_table_ts2",
 			}
-		elseif not didCollectCash and not unlocked["z1a_kitchen_pass"] and (pending > 0 or (profile.Cash or 0) < 75) then
+		elseif not hasAutoCollect and not didCollectCash and not unlocked["z1a_kitchen_pass"] and (pending > 0 or (profile.Cash or 0) < 75) then
 			target = {
 				StepIndex = 3,
 				TotalSteps = 6,
@@ -459,12 +508,24 @@ local function evaluateGuide(profile: any)
 				TargetKind = "Pad",
 				PadId = "z1a_kitchen_pass",
 			}
-		elseif not didCookSpecial then
+		elseif not didCookSpecial and not cookStepSkippedByTimer then
+			-- M1 Fix: Cook is 100% optional -> auto-advance to Step 6 after 12s so player NEVER stalls!
+			if not cookTimerStarted then
+				cookTimerStarted = true
+				task.delay(12, function()
+					if not didCookSpecial and not sentTerminalAction then
+						cookStepSkippedByTimer = true
+						if latestProfile then
+							evaluateGuide(latestProfile)
+						end
+					end
+				end)
+			end
 			target = {
 				StepIndex = 5,
 				TotalSteps = 6,
 				ShortLabel = "COOK BONUS",
-				PromptText = "Walk to the Kitchen Pass & tap COOK SPECIAL! for a bonus tip (100% optional)!",
+				PromptText = "Optional Bonus: Walk to the Kitchen Pass & tap COOK SPECIAL! (auto-continues in a few sec)",
 				TargetKind = "Kitchen",
 				PadId = nil,
 			}
@@ -478,6 +539,21 @@ local function evaluateGuide(profile: any)
 				PromptText = string.format("Hire %d more Lv 1 Walker%s at the Rear Dock for your first automatic 5→1 Bicycle Merge (+$150)!", remaining, if remaining == 1 then "" else "s"),
 				TargetKind = "Pad",
 				PadId = "z1a_hire_supplier_lv1",
+			}
+		end
+	end
+
+	-- M1 Fix: If pointing at a paid pad the player can't afford yet while cash is waiting at the Cashier, steer to Cashier first!
+	if target and target.TargetKind == "Pad" and target.PadId and not hasAutoCollect and pending > 0 then
+		local padCost = getLivePadCost(target.PadId)
+		if padCost > 0 and (profile.Cash or 0) < padCost then
+			target = {
+				StepIndex = target.StepIndex,
+				TotalSteps = target.TotalSteps,
+				ShortLabel = "COLLECT CASH",
+				PromptText = string.format("Collect cash at the Level 1 Cashier to afford %s!", target.ShortLabel),
+				TargetKind = "Cashier",
+				PadId = nil,
 			}
 		end
 	end

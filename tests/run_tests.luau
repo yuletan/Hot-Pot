@@ -650,31 +650,32 @@ test("Funnels & Telemetry v1.2: 6 TRAP-6 funnels, per-pad %, tutorial steps, flo
 	local TelemetryAggregator = loadModule("src/server/Services/TelemetryAggregator.luau")
 	TelemetryAggregator.ResetAll()
 
-	-- Simulate 2 players explicitly enrolled in EXP-02_TutorialMode (Variant A vs Variant B)
+	-- Simulate 2 players explicitly enrolled in EXP-02_TutorialMode (Variant A vs Variant B) + 1 returning player (H2/H3 check!)
 	local pA = { UserId = 90001 }
 	local profA = {
 		Experiments = { _ActiveL1 = "EXP-02_TutorialMode", _ActiveL2 = "EXP-04_PerkFrequency", ["EXP-02_TutorialMode"] = "EXP02_A", ["EXP-04_PerkFrequency"] = "EXP04_A" },
 		Suppliers = { [1] = 1 },
 		UnlockedPads = {},
+		ActivityCounts = { customer_mode = 1 }, -- C1 test: only 1 distinct activity!
 		TutorialCompleted = false,
 	}
 	ExperimentService.InitPlayer(pA, profA)
 	TelemetryAggregator.StartSession(pA.UserId, profA)
 	ExperimentService.LogOnboardingStep(pA, profA, 2, "PlotAssigned")
-	ExperimentService.LogPadPurchase(pA, profA, "z1a_starter_hall", "Zone1A", 1)
+	ExperimentService.LogPadPurchase(pA, profA, "z1a_starter_hall", "Zone1A", 1, false)
 	TelemetryAggregator.RecordPadPurchase(pA.UserId, "z1a_starter_hall", "Zone1A", 1)
 	TelemetryAggregator.RecordPadPurchase(pA.UserId, "z1a_table_ts2", "Zone1A", 2)
 	ExperimentService.LogMergeProgression(pA, profA, "Supplier", nil, 2, 1)
 	ExperimentService.LogMergeProgression(pA, profA, "Staff", "Cook", 2, 2)
 	TelemetryAggregator.RecordMergeDetail(pA.UserId, "Supplier", nil, 2, 1)
 	TelemetryAggregator.RecordMergeDetail(pA.UserId, "Staff", "Cook", 2, 2)
-	ExperimentService.LogActiveGameplayStep(pA, profA, 2, "FirstCookSpecial")
+	ExperimentService.LogActiveGameplayProgress(pA, profA)
 	TelemetryAggregator.RecordActivity(pA.UserId, "cook_special")
 	ExperimentService.LogMonetizationStep(pA, profA, 2, "Pass_Prompted")
 	nowClock += 48
 	TelemetryAggregator.RecordTutorialStep(pA.UserId, 3)
 	TelemetryAggregator.RecordTutorialComplete(pA.UserId, false)
-	TelemetryAggregator.RecordFloorMilestone(pA.UserId, "zone1b")
+	TelemetryAggregator.RecordFloorMilestone(pA.UserId, "zone1b", 600) -- H3: 10.0 min cumulative playtime
 	TelemetryAggregator.EndSession(pA.UserId)
 	ExperimentService.CleanupPlayer(pA.UserId)
 
@@ -683,15 +684,29 @@ test("Funnels & Telemetry v1.2: 6 TRAP-6 funnels, per-pad %, tutorial steps, flo
 		Experiments = { _ActiveL1 = "EXP-02_TutorialMode", _ActiveL2 = "EXP-04_PerkFrequency", ["EXP-02_TutorialMode"] = "EXP02_B", ["EXP-04_PerkFrequency"] = "EXP04_B" },
 		Suppliers = { [1] = 4 },
 		UnlockedPads = {},
+		ActivityCounts = {},
 		TutorialCompleted = false,
 	}
 	ExperimentService.InitPlayer(pB, profB)
 	TelemetryAggregator.StartSession(pB.UserId, profB)
 	TelemetryAggregator.RecordPadPurchase(pB.UserId, "z1a_hire_supplier_lv1", "Zone1A", 0)
 	nowClock += 20
-	TelemetryAggregator.RecordTutorialComplete(pB.UserId, true)
+	TelemetryAggregator.RecordTutorialComplete(pB.UserId, true) -- H2: skip must NOT count as completion!
 	TelemetryAggregator.EndSession(pB.UserId)
 	ExperimentService.CleanupPlayer(pB.UserId)
+
+	-- H2/H3 Returning player joining with TutorialCompleted=true and old pads already unlocked
+	local pRet = { UserId = 90003 }
+	local profRet = {
+		Experiments = { _ActiveL1 = "EXP-02_TutorialMode", _ActiveL2 = "EXP-04_PerkFrequency", ["EXP-02_TutorialMode"] = "EXP02_B", ["EXP-04_PerkFrequency"] = "EXP04_B" },
+		Suppliers = { [2] = 1 },
+		UnlockedPads = { z1a_starter_hall = true, z1a_table_ts2 = true },
+		ActivityCounts = {},
+		TutorialCompleted = true,
+	}
+	TelemetryAggregator.StartSession(pRet.UserId, profRet)
+	nowClock += 10
+	TelemetryAggregator.EndSession(pRet.UserId)
 
 	-- Verify TRAP 6: exactly 6 unique funnels (<= 10 limit) & bounded custom field combinations
 	local funnelCount = 0
@@ -708,34 +723,42 @@ test("Funnels & Telemetry v1.2: 6 TRAP-6 funnels, per-pad %, tutorial steps, flo
 	end
 	assert(comboCount > 0 and comboCount < 8000, "CustomField01..03 combos strictly < 8,000")
 
-	-- Verify A/B cohort report for EXP-02_TutorialMode
+	-- Verify A/B cohort report for EXP-02_TutorialMode (v1.3 audit-hardened!)
 	local report = TelemetryAggregator.BuildCohortReport("EXP-02_TutorialMode", "2026-12-26")
-	assertEq(report.schema_version, "1.2-ai-ready-full-funnels")
+	assertEq(report.schema_version, "1.3-ai-ready-full-funnels")
 	local cA = report.cohorts["EXP02_A"]
 	local cB = report.cohorts["EXP02_B"]
 	assert(cA ~= nil and cB ~= nil, "Both A/B cohorts populated cleanly")
 	assertEq(cA.players, 1)
+	assertEq(cA.tutorial.eligible_players, 1)
 	assertEq(cA.tutorial.completion_pct, 100)
 	assertEq(cA.tutorial.skip_pct, 0)
 	assertEq(cA.tutorial.median_completion_sec, 48)
 	assertEq(cA.pads.purchase_pct_by_pad["z1a_starter_hall"], 100)
 	assertEq(cA.pads.purchase_pct_by_pad["z1a_table_ts2"], 100)
 	assertEq(cA.floors.unlock_pct["zone1b"], 100)
+	assertEq(cA.floors.median_time_to_unlock_min["zone1b"], 10, "H3: Floor time uses cumulative TotalPlaytimeSec")
 	assertEq(cA.merges.total_merges, 2)
 	assertEq(cA.merges.cascade_merges_total, 1)
 	assertEq(cA.merges.supplier_merges_by_tier["T2"], 1)
 	assertEq(cA.merges.staff_merges_by_role["Cook"], 1)
 	assertEq(cA.activities.event_counts["cook_special"], 1)
 	assertEq(cA.activities.participation_pct["cook_special"], 100)
-	assertEq(cB.tutorial.skip_pct, 100)
-	assertEq(cB.pads.purchase_pct_by_pad["z1a_hire_supplier_lv1"], 100)
+
+	-- H2 & H3 Verification on Variant B (1 skipper + 1 returning player)
+	assertEq(cB.players, 2)
+	assertEq(cB.tutorial.eligible_players, 1, "H2: Returning player excluded from tutorial denominator")
+	assertEq(cB.tutorial.completion_pct, 0, "H2: Skipper NEVER counts as tutorial completion!")
+	assertEq(cB.tutorial.skip_pct, 100, "H2: Skipper = 100% of eligible tutorial players")
+	assertEq(cB.pads.purchase_count_by_pad["z1a_starter_hall"], nil, "H3: Rejoining player old pads NEVER inflated as purchases")
+	assertEq(cB.pads.purchase_count_by_pad["z1a_hire_supplier_lv1"], 1)
 
 	local allReport = TelemetryAggregator.BuildAllExperimentsReport("2026-12-26")
 	assert(allReport.experiments["EXP-02_TutorialMode"] ~= nil, "Unified 7-experiment report built")
 end)
 
--- 18. Owner/Admin Analytics & Read-Only DataStore Inspector (Zero-Trust Auth + Online/Offline Inspection + Live A/B)
-test("AdminAnalyticsService: Zero-trust auth, live KPIs, live A/B snapshot & read-only offline DataStore lookup", function()
+-- 18. Owner/Admin Analytics, Read-Only DataStore Inspector, H5 Lock Release, M6 Legacy Migration & M7 Offline Passes
+test("AdminAnalyticsService + Audit Regressions (H5 lock release, M6 legacy migration, M7 offline passes)", function()
 	local fs = require("@lune/fs")
 	local luau = require("@lune/luau")
 
@@ -760,6 +783,16 @@ test("AdminAnalyticsService: Zero-trust auth, live KPIs, live A/B snapshot & rea
 				DiscoveredPots = { true, true, true, false, false },
 				ActivityCounts = { cook_special = 14, soup_pour = 9 },
 				TutorialCompleted = true,
+			},
+		},
+		-- M6 Legacy pre-v1.3 save (missing TotalPlaytimeSec, LifetimeCashEarned, TotalMerges, FirstJoinUnix!)
+		User_888 = {
+			Profile = {
+				Cash = 500000,
+				PlaytimeTodaySec = 900,
+				Zone1BFirstMergesCount = 7,
+				UnlockedPads = { z1a_starter_hall = true },
+				Suppliers = { [2] = 1 },
 			},
 		},
 	}
@@ -838,6 +871,8 @@ test("AdminAnalyticsService: Zero-trust auth, live KPIs, live A/B snapshot & rea
 			GetService = function(_, name)
 				if name == "DataStoreService" then
 					return { GetDataStore = function() return mockDataStore end }
+				elseif name == "MarketplaceService" then
+					return { UserOwnsGamePassAsync = function() return false end }
 				elseif name == "Players" then
 					return {
 						GetPlayers = function() return onlinePlayers end,
@@ -874,6 +909,7 @@ test("AdminAnalyticsService: Zero-trust auth, live KPIs, live A/B snapshot & rea
 			elseif p == "Shared/Config/StaffConfig" then return StaffConfig
 			elseif p == "Shared/Config/FoodConfig" then return FoodConfig
 			elseif p == "Shared/Config/PadConfig" then return PadConfig
+			elseif p == "Shared/Config/GamepassConfig" then return GamepassConfig
 			elseif p == "Shared/Types/ProfileTypes" then return {}
 			elseif p == "Shared/Net/Remotes" then return mockRemotes
 			elseif p == "src/server/Services/DataService" then return loadMod("src/server/Services/DataService.luau")
@@ -926,7 +962,7 @@ test("AdminAnalyticsService: Zero-trust auth, live KPIs, live A/B snapshot & rea
 	local l1Var = ownerProf.Experiments[l1Exp]
 	assert(funnels.experiments[l1Exp].cohorts[l1Var].players == 1, "Live A/B funnel snapshot includes active player")
 
-	-- 4. Offline Read-Only DataStore Lookup by Username (NEVER modifies _Lock!)
+	-- 4. Offline Read-Only DataStore Lookup by Username (NEVER modifies _Lock! + M7 honest gamepass label!)
 	nowClock += 2
 	local inspected = invokedFns.AdminInspectUser.OnServerInvoke(ownerPlayer, "OfflineVIP")
 	assertEq(inspected.Ok, true, "Offline lookup succeeded")
@@ -939,7 +975,152 @@ test("AdminAnalyticsService: Zero-trust auth, live KPIs, live A/B snapshot & rea
 	assertEq(inspected.Data.HighestFloor, 2)
 	assertEq(inspected.Data.TotalMerges, 19)
 	assertEq(inspected.Data.PotsDiscovered, 3)
+	assertEq(inspected.Data.GamepassesOwned[1], "Not stored offline (checked live on join)", "M7: Honest offline gamepass label")
 	assertEq(fakeStore.User_777._Lock.SessionId, "other_server", "Read-only inspect NEVER touches session lock!")
+
+	-- 5. M6 Legacy Save Migration Check (User_888 predates new lifetime fields!)
+	nowClock += 2
+	local leg = invokedFns.AdminInspectUser.OnServerInvoke(ownerPlayer, 888)
+	assertEq(leg.Ok, true)
+	assertEq(leg.Data.LifetimeCashEarned, 500000, "M6: Legacy Cash migrated to LifetimeCashEarned")
+	assertEq(leg.Data.TotalPlaytimeSec, 900, "M6: Legacy PlaytimeTodaySec migrated to TotalPlaytimeSec")
+	assertEq(leg.Data.TotalMerges, 7, "M6: Legacy Zone1BFirstMergesCount migrated to TotalMerges")
+	assertEq(leg.Data.FirstJoinUnix, 0, "M6: Legacy FirstJoinUnix stays 0 (N/A) instead of faking today")
+
+	-- 6. H5 Orphaned Lock Release Check: player disconnects before LoadPlayer finishes!
+	local ghostPlayer = { UserId = 555, Name = "Ghost", DisplayName = "Ghost" } -- NOT in onlinePlayers!
+	DataService.LoadPlayer(ghostPlayer)
+	assertEq(DataService.GetProfile(555), nil, "H5: Disconnected player profile NOT leaked into memory")
+	assert(fakeStore.User_555 == nil or fakeStore.User_555._Lock == nil, "H5: Orphaned session lock immediately released!")
+end)
+
+-- 19. Audit Regressions H1 & M2 (Server-verified tutorial +$150 bonus & Variant B Walker re-pricing after Skip)
+test("TycoonPadService Audit Regressions (H1 forged tutorial bonus blocked + M2 Skip re-prices FREE Walker)", function()
+	local fs = require("@lune/fs")
+	local luau = require("@lune/luau")
+	local roblox = require("@lune/roblox")
+
+	local events: { [string]: any } = {}
+	local mockRemotes = {
+		Events = setmetatable({}, { __index = function(_, k) return k end }),
+		Functions = setmetatable({}, { __index = function(_, k) return k end }),
+		GetEvent = function(name)
+			if not events[name] then
+				local handlers = {}
+				events[name] = {
+					OnServerEvent = {
+						Connect = function(_, fn) table.insert(handlers, fn) end,
+						Fire = function(_, ...) for _, fn in ipairs(handlers) do fn(...) end end,
+					},
+					FireClient = function() end,
+					FireAllClients = function() end,
+				}
+			end
+			return events[name]
+		end,
+	}
+
+	local prof = {
+		Cash = 75,
+		LifetimeCashEarned = 75,
+		TotalPlaytimeSec = 30,
+		TutorialCompleted = false,
+		TutorialStep = 1,
+		UnlockedPads = {},
+		Suppliers = { [1] = 4, [2] = 0, [3] = 0, [4] = 0, [5] = 0, [6] = 0, [7] = 0, [8] = 0, [9] = 0, [10] = 0, [11] = 0, [12] = 0, [13] = 0 },
+		Staff = { Cook = { [1] = 1 }, Server = { [1] = 1 }, Manager = {}, Performer = {} },
+		Experiments = { ["EXP-02_TutorialMode"] = "EXP02_B", ["EXP-03_EarlyMergeCost"] = "EXP03_A" },
+		SpawnerPurchaseCounts = {},
+		GamepassesOwned = {},
+		Zone1BFirstMergesCount = 0,
+		TotalMerges = 0,
+	}
+	local refreshedWalkerCost: number? = nil
+	local mockPlot = { PlotIndex = 1, Origin = roblox.CFrame.new(0, 0, 0) }
+	local fakePlayer = { UserId = 321 }
+
+	local function node(path: string)
+		return setmetatable({ __path = path }, {
+			__index = function(_, key)
+				if key == "WaitForChild" then return function(_, name) return node(if path == "" then name else path .. "/" .. name) end end
+				if key == "Parent" then return node(path:match("^(.*)/[^/]+$") or "") end
+				return node(if path == "" then key else path .. "/" .. key)
+			end,
+		})
+	end
+
+	local env = {
+		game = { GetService = function(_, name) if name == "ReplicatedStorage" then return node("") end return {} end },
+		require = function(target)
+			local p = target.__path
+			if p == "Shared/Config/EconomyConfig" then return EconomyConfig
+			elseif p == "Shared/Config/PadConfig" then return PadConfig
+			elseif p == "Shared/Config/SupplierConfig" then return SupplierConfig
+			elseif p == "Shared/Config/StaffConfig" then return StaffConfig
+			elseif p == "Shared/Net/Remotes" then return mockRemotes
+			elseif p == "src/server/Services/DataService" then
+				return {
+					GetProfile = function() return prof end,
+					SyncProfile = function() end,
+					GrantCash = function(pr, amt) pr.Cash += amt pr.LifetimeCashEarned += amt end,
+				}
+			elseif p == "src/server/Services/ExperimentService" then
+				return {
+					IsVariantB = function(pr, id) return pr.Experiments[id] and string.sub(pr.Experiments[id], -2) == "_B" end,
+					LogOnboardingStep = function() end,
+					LogCustomMetric = function() end,
+					LogProgressionFunnel = function() end,
+					LogPadPurchase = function() end,
+					LogMergeProgression = function() end,
+					LogCashEconomy = function() end,
+				}
+			elseif p == "src/server/Services/TelemetryAggregator" then
+				return setmetatable({}, { __index = function() return function() end end })
+			elseif p == "src/server/Services/MergeService" then return MergeService
+			elseif p == "src/server/Services/PlotService" then
+				return {
+					GetPlotForUser = function() return mockPlot end,
+					SpawnUnlockedPadVisual = function() end,
+					RefreshGreenPads = function(_, _unlocked, costFn)
+						refreshedWalkerCost = costFn(PadConfig.ById["z1a_hire_supplier_lv1"])
+					end,
+				}
+			end
+			error("Unexpected require: " .. tostring(p))
+		end,
+		os = { clock = function() return 100 end },
+		CFrame = roblox.CFrame,
+		Enum = roblox.Enum,
+	}
+
+	local fnEnv = table.clone(env)
+	fnEnv.script = node("src/server/Services/TycoonPadService.luau")
+	local TycoonPadService = luau.load(fs.readFile("src/server/Services/TycoonPadService.luau"), {
+		debugName = "src/server/Services/TycoonPadService.luau",
+		environment = fnEnv,
+		injectGlobals = true,
+	})()
+	TycoonPadService.Init()
+
+	-- H1: Forged "Complete" on join MUST be rejected ($0 granted, TutorialCompleted stays false!)
+	events.RequestTutorialStep.OnServerEvent:Fire(fakePlayer, "Complete")
+	assertEq(prof.Cash, 75, "H1: Forged Complete must NOT grant +$150")
+	assertEq(prof.TutorialCompleted, false, "H1: Forged Complete must NOT mark TutorialCompleted")
+
+	-- M2: Sending "Skip" on Variant B must immediately refresh pads so Walker cost flips from $0 -> $45!
+	events.RequestTutorialStep.OnServerEvent:Fire(fakePlayer, "Skip")
+	assertEq(prof.TutorialCompleted, true)
+	assertEq(refreshedWalkerCost, 45, "M2: Skip immediately refreshes Variant B Walker pad from $0 to $45")
+
+	-- H1 Legitimate completion: once Hall + Table + Tier>=2 are owned, Complete grants +$150 cleanly
+	prof.TutorialCompleted = false
+	prof.UnlockedPads["z1a_starter_hall"] = true
+	prof.UnlockedPads["z1a_table_ts2"] = true
+	prof.Suppliers[2] = 1
+	events.RequestTutorialStep.OnServerEvent:Fire(fakePlayer, "Complete")
+	assertEq(prof.TutorialCompleted, true, "Legitimate Complete succeeds")
+	assertEq(prof.Cash, 225, "Legitimate Complete grants +$150 once")
+	assertEq(prof.LifetimeCashEarned, 225, "M7: Tutorial bonus tracked in LifetimeCashEarned")
 end)
 
 print("============================================================")

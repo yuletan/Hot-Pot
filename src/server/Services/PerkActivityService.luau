@@ -182,6 +182,7 @@ function PerkActivityService.TickPlayer(player: Player, _dt: number)
 			if passiveRate > 0 then
 				local passiveTip = math.max(5, math.floor(math.max(20, profile.RollingCashPerMin * 0.15) * perk.TipBonusMult * passiveRate))
 				profile.Cash += passiveTip
+				profile.LifetimeCashEarned = (profile.LifetimeCashEarned or 0) + passiveTip
 				DataService.SyncProfile(player)
 			end
 		end
@@ -254,8 +255,8 @@ function PerkActivityService.Init()
 		end
 
 		ExperimentService.LogCustomMetric(player, profile, "TablePerk_" .. perk.PerkType, 1)
-		if type(ExperimentService.LogActiveGameplayStep) == "function" then
-			ExperimentService.LogActiveGameplayStep(player, profile, 5, "FirstTablePerk")
+		if type(ExperimentService.LogActiveGameplayProgress) == "function" then
+			ExperimentService.LogActiveGameplayProgress(player, profile)
 		end
 		if type(TelemetryAggregator.RecordActivity) == "function" then
 			TelemetryAggregator.RecordActivity(player.UserId, "table_perk")
@@ -302,8 +303,8 @@ function PerkActivityService.Init()
 		recordProfileActivity(profile, "bian_lian", 0)
 
 		ExperimentService.LogCustomMetric(player, profile, "BianLianShowStarted", 1)
-		if type(ExperimentService.LogActiveGameplayStep) == "function" then
-			ExperimentService.LogActiveGameplayStep(player, profile, 6, "FirstBianLianOrCustomerMode")
+		if type(ExperimentService.LogActiveGameplayProgress) == "function" then
+			ExperimentService.LogActiveGameplayProgress(player, profile)
 		end
 		if type(TelemetryAggregator.RecordActivity) == "function" then
 			TelemetryAggregator.RecordActivity(player.UserId, "bian_lian")
@@ -416,12 +417,8 @@ function PerkActivityService.Init()
 		DiningService.GrantNextTableBonus(player.UserId, EconomyConfig.CHEF_SPECIAL_BONUS)
 
 		ExperimentService.LogCustomMetric(player, profile, "CookSpecial", 1)
-		ExperimentService.LogOnboardingStep(player, profile, 7, "Tut_FirstActiveCook")
-		if type(ExperimentService.LogActiveGameplayStep) == "function" then
-			ExperimentService.LogActiveGameplayStep(player, profile, 2, "FirstCookSpecial")
-		end
-		if type(TelemetryAggregator.RecordTutorialStep) == "function" then
-			TelemetryAggregator.RecordTutorialStep(player.UserId, 7)
+		if type(ExperimentService.LogActiveGameplayProgress) == "function" then
+			ExperimentService.LogActiveGameplayProgress(player, profile)
 		end
 		if type(TelemetryAggregator.RecordActivity) == "function" then
 			TelemetryAggregator.RecordActivity(player.UserId, "cook_special")
@@ -458,8 +455,8 @@ function PerkActivityService.Init()
 		profile.StarXP += EconomyConfig.SOUP_STAR_XP
 		recordProfileActivity(profile, "soup_pour", 0)
 		recomputeStarRating(profile)
-		if type(ExperimentService.LogActiveGameplayStep) == "function" then
-			ExperimentService.LogActiveGameplayStep(player, profile, 3, "FirstSoupPour")
+		if type(ExperimentService.LogActiveGameplayProgress) == "function" then
+			ExperimentService.LogActiveGameplayProgress(player, profile)
 		end
 		if type(TelemetryAggregator.RecordActivity) == "function" then
 			TelemetryAggregator.RecordActivity(player.UserId, "soup_pour")
@@ -505,8 +502,8 @@ function PerkActivityService.Init()
 		profile.StarXP += EconomyConfig.CLEAR_STAR_XP
 		recordProfileActivity(profile, "clear_table", tip)
 		recomputeStarRating(profile)
-		if type(ExperimentService.LogActiveGameplayStep) == "function" then
-			ExperimentService.LogActiveGameplayStep(player, profile, 4, "FirstClearTable")
+		if type(ExperimentService.LogActiveGameplayProgress) == "function" then
+			ExperimentService.LogActiveGameplayProgress(player, profile)
 		end
 		if type(TelemetryAggregator.RecordActivity) == "function" then
 			TelemetryAggregator.RecordActivity(player.UserId, "clear_table")

@@ -684,8 +684,8 @@ local function buildUI()
 	UITheme.OnLayoutChanged(gui, function(layout: UITheme.Layout)
 		local bottom = if layout.Narrow
 			then layout.PerkOffset.Y + layout.MaxPerks * 72 + 12
-			elseif layout.Compact then 104
-			else 120
+			elseif layout.Compact then 124
+			else 124
 		promptButton.Holder.Position = UDim2.new(0.5, 0, 1, -bottom)
 		timingHolder.Position = UDim2.new(0.5, 0, 1, -bottom)
 		noodleButton.Holder.Position = UDim2.new(0.5, 0, 0, if layout.Narrow then 140 else 86)

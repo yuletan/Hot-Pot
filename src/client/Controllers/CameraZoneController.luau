@@ -11,6 +11,8 @@ local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
+local CameraDirectorController = require(script.Parent.CameraDirectorController)
+
 local CameraZoneController = {}
 
 local HYSTERESIS = 0.8
@@ -211,12 +213,13 @@ function CameraZoneController.Init()
 		local root = if char then char:FindFirstChild("HumanoidRootPart") :: BasePart? else nil
 		local cam = Workspace.CurrentCamera
 
-		-- 1. Camera Zone Wall-Hide Rules (lightweight attribute check, zero raycasts!)
+		-- 1. Camera Zone Wall-Hide Rules (lightweight attribute check, zero raycasts; H4 respects active reveal floor!)
 		if root and cam then
 			local pIdx, fl, zName = detectPlayerPlotAndFloor(root.Position)
 			activePlotIndex = pIdx
 			activeZone = zName
-			updateWallVisibility(pIdx, fl, zName, cam.CFrame.Position)
+			local revealFl = CameraDirectorController.GetRevealFloor()
+			updateWallVisibility(pIdx, math.max(fl, revealFl or 1), zName, cam.CFrame.Position)
 		end
 
 		-- 2. Smooth Proximity Auto-Open Sliding Baojian Doors & Hinged Pavilion Double Doors
